@@ -2,7 +2,7 @@
 
 Een Nederlandstalige 3D-game over windhondenrennen in Nederland en België, 1987-1992. Je runt een eigen kennel met whippets: fokken, trainen en rennen, van je eerste ren in klasse B tot de titelrennen. De ster van de kennel is Hattrick's Insulotje, roepnaam Lotje, een whippet die echt heeft bestaan.
 
-Tijdens een ren stuur je niet. De hond die je zelf hebt gefokt en getraind, vecht het uit tegen vijf andere honden met hun eigen gedrag. Gokken zit niet in het spel.
+Tijdens een ren stuur je niet, maar bij een hond met genoeg uithouding zet je één keer een boost in. De hond die je zelf hebt gefokt en getraind, vecht het uit tegen vijf andere honden met hun eigen gedrag. Gokken zit niet in het spel.
 
 ## Spelen
 

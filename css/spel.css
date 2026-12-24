@@ -124,3 +124,11 @@ button.breed{width:100%}
 /* de hond die de camera volgt */
 #hud #stand button{display:flex;gap:8px;align-items:center;background:none;border:0;padding:0 6px 0 0;min-height:26px;color:inherit;font:inherit;text-shadow:inherit;cursor:pointer;border-radius:3px}#hud #stand button:hover .nm{text-decoration:underline}#stand svg{display:none;flex:none}#stand .volgt svg{display:block}#stand .volgt button{background:rgb(26 23 18/.72)}#denk small{display:block;font-size:13px;opacity:.85}#denk small:empty,#denk[hidden],#mijn[hidden]{display:none}
 #volgtip{position:absolute;left:18px;top:calc(20px + var(--n)*31px);margin:0;font:15px/1.2 Barlow,Arial}#volgtip[hidden]{display:none}@media(max-width:760px){#volgtip{left:12px;top:calc(20px + var(--n)*27px);max-width:46vw}}
+
+#boost{position:absolute;right:18px;bottom:212px;width:250px;padding:10px 14px;background:var(--rood);border:2px solid #fff;color:#fff;text-align:left;text-shadow:none;touch-action:manipulation}#boost b{display:block;font:800 24px/1.1 var(--kop)}#boost small{font:15px/1.2 Barlow,Arial;color:#fff}#boost:hover:not(:disabled){background:#a3151c}#boost:disabled{background:rgb(26 23 18/.82);border-color:transparent;opacity:1;color:#d8d2c2}#boost.bezig{background:var(--geel);color:var(--zwart)}#boost.bezig small{color:var(--zwart)}#boost[hidden]{display:none}
+@media(min-width:761px) and (max-width:1180px){#boost{bottom:262px}}
+@media(max-width:760px){#boost{right:12px;bottom:236px;width:auto;min-width:150px;min-height:56px}}
+/* de weg naar de start is groot en blijft in beeld, overslaan is klein */
+.heat .opstart:not(:has(:disabled)){position:sticky;bottom:-26px;z-index:2}.opstart{margin:12px -14px 0;padding:10px 14px;background:var(--vak)}.opstart .hok{display:flex;gap:14px;align-items:center;justify-content:center;min-height:72px;font-size:26px}.opstart .hok[hidden]{display:none}.opstart .hok svg{flex:none}
+.skip{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;margin:14px 0 0;font-size:15px}.skip button{min-height:32px;padding:4px 2px;border:0;background:none;font:inherit;text-decoration:underline;color:inherit}.skip button:disabled{text-decoration:none}
+@media(max-width:760px){.heat .opstart:not(:has(:disabled)){bottom:-20px}.skip button{min-height:44px}.opstart .hok{font-size:22px;min-height:64px}}
