@@ -2,15 +2,17 @@
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Red Palulu</title>
-<meta name="claude:search" content="Een Nederlandstalige 3D-game over windhondenrennen in Nederland en België, 1987-1992. Je fokt, traint en verzorgt whippets in een eigen kennel en laat ze rennen tegen vijf honden met hun eigen koersgedrag, van klasse C naar A. Met kunsthaas, finishfoto en programmaboekje in geel en zwart. Ook: greyhound racing manager, dog racing simulation, kennel game.">
+<meta name="claude:search" content="Een Nederlandstalige 3D-game over windhondenrennen in Nederland en België, 1987-1992. Je fokt, traint en verzorgt whippets in een eigen kennel en laat ze rennen tegen vijf honden met hun eigen koersgedrag, van klasse B naar A. Met een rondleiding, een handleiding, kunsthaas, finishfoto en programmaboekje in geel en zwart. Ook: greyhound racing manager, dog racing simulation, kennel game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/spel.css">
+<link rel="stylesheet" href="css/uitleg.css">
 </head><body>
 <canvas id="beeld" role="img" aria-label="Driedimensionaal beeld van de kennel of de renbaan"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hondfilter" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values=".29 .67 .04 0 0  .29 .67 .04 0 0  0 .12 .88 0 0  0 0 0 1 0"/></filter></svg>
 <div id="laad"><h1>Red Palulu</h1><p id="laadtekst">De honden worden wakker.</p></div>
 <div id="kop" hidden><b id="kopnaam"></b><span id="kopdatum"></span></div>
 <button id="tand" data-doe="instel" aria-label="Instellingen" title="Instellingen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 2h4l.6 2.7 1.9.8 2.3-1.5 2.8 2.8-1.5 2.3.8 1.9L23 11.600v.8l-.1 1.6-2.700.6-.8 1.900 1.500 2.300-2.800 2.800-2.300-1.500-1.900.8L14 23h-4l-.6-2.700-1.900-.8-2.300 1.500-2.800-2.800 1.500-2.300-.8-1.900L1 14v-4l2.700-.6.8-1.900L3 5.200 5.800 2.400l2.300 1.500 1.900-.8zM12 8.200a3.800 3.800 0 1 0 0 7.600 3.800 3.800 0 0 0 0-7.600z"/></svg></button>
+<button id="hulp" data-doe="hulp" aria-label="Handleiding" title="Handleiding" hidden>?</button>
 <button id="terug" data-doe="terug" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.200" d="M15 4 7 12l8 8"/></svg>Terug <kbd>Esc</kbd></button>
 <div id="voorbeeld" hidden></div>
 <div id="fps" hidden></div>
@@ -18,6 +20,8 @@
 <div id="hud" hidden></div>
 <div id="uitslag" hidden role="dialog" aria-modal="true" aria-label="Uitslag"></div>
 <div id="instel" hidden role="dialog" aria-modal="true" aria-labelledby="insteltitel"></div>
+<div id="gids" role="region" aria-label="Rondleiding" aria-live="polite" hidden></div>
+<div id="handboek" hidden role="dialog" aria-modal="true" aria-labelledby="hulptitel"></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
 <script src="js/spel.js"></script>
 <script src="js/instel.js"></script>
@@ -33,5 +37,7 @@
 <script src="js/kant.js"></script>
 <script src="js/toneel.js"></script>
 <script src="js/opslag.js"></script>
+<script src="js/handleiding.js"></script>
+<script src="js/rondleiding.js"></script>
 <script src="js/scherm.js"></script>
 </body></html>
