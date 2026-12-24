@@ -1,0 +1,9 @@
+/* Instellingen: onthoudt per apparaat wat de speler kiest en zet kleur en tekstgrootte klaar voor het scherm. */
+const Instel = (() => {
+  const SL = 'red-palulu-instel-1', STD = { kleur: 'auto', tekst: 'normaal', geluid: true, honden: true, volume: 70, camera: 'regie', oefcam: 'ogen', camcorder: true, omroep: true, denk: true, rustig: null, fps: false }; let v = {}; try { v = JSON.parse(localStorage.getItem(SL) || '{}') || {}; } catch (e) {}
+  const H = document.documentElement, donkerM = matchMedia('(prefers-color-scheme:dark)'), rustM = matchMedia('(prefers-reduced-motion:reduce)'); let bijWissel = null;
+  const get = k => k === 'rustig' && v.rustig == null ? rustM.matches : v[k] ?? STD[k], donker = () => get('kleur') === 'donker' || (get('kleur') === 'auto' && (H.dataset.theme ? H.dataset.theme === 'dark' : donkerM.matches));
+  function pas() { H.dataset.kleur = donker() ? 'donker' : 'licht'; H.dataset.tekst = get('tekst'); H.dataset.omroep = get('omroep') ? 'aan' : 'uit'; H.dataset.denk = get('denk') ? 'aan' : 'uit'; }
+  const wissel = () => { const was = H.dataset.kleur; pas(); if (was !== H.dataset.kleur && bijWissel) bijWissel(); }; donkerM.addEventListener('change', wissel); new MutationObserver(wissel).observe(H, { attributes: true, attributeFilter: ['data-theme'] }); pas();
+  return { get, donker, zet(k, w) { v[k] = w; try { localStorage.setItem(SL, JSON.stringify(v)); } catch (e) {} wissel(); }, standaard() { v = {}; try { localStorage.removeItem(SL); } catch (e) {} wissel(); }, set bijWissel(f) { bijWissel = f; } };
+})();

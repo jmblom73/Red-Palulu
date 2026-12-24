@@ -1,0 +1,1357 @@
+# Gemini-prompts voor Red Palulu
+
+Zo werkt het: kopieer één prompt per keer. Lever de beelden aan in deze thread, dan verwerk ik ze in het spel.
+De belangrijkste zijn 1 tot en met 5: die komen rechtstreeks op de 3D-honden.
+Tip: geef bij prompt 7 tot en met 10 je beste hondenportret mee als stijlvoorbeeld.
+
+## A. Vacht en details voor op de 3D-honden
+
+### 1. vacht-zand (2048 x 2048, vierkant)
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a fawn whippet. Individual fine hairs clearly visible, all lying flat in one direction from left to right, subtle natural variation from warm sand to pale cream. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 2. vacht-gestroomd (2048 x 2048, vierkant)
+Seamless tileable texture, extreme macro photograph of the very short glossy coat of a brindle whippet. Irregular dark brown tiger stripes with soft broken edges on a warm reddish-gold base, fine hairs all lying flat from left to right, stripes running vertically. Perfectly even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge.
+Avoid: text, watermark, seams, vignette, zebra pattern, long fur, blur.
+
+### 3. vacht-blauw (2048 x 2048, vierkant)
+Seamless tileable texture, extreme macro photograph of the very short dense coat of a blue whippet, steel grey with a faint silver sheen, fine hairs all lying flat from left to right. Perfectly even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge.
+Avoid: text, watermark, seams, vignette, long fur, blur.
+
+### 4. oog (1024 x 1024, vierkant)
+Extreme macro photograph of a single whippet iris and pupil seen straight on, perfectly round and centred, dark hazel brown iris with fine radial fibres and a darker outer ring, round black pupil. Filling the whole frame, no eyelids, no lashes, no reflections, plain solid black background, even lighting.
+Avoid: text, watermark, human eye, cat pupil, catchlight.
+
+### 5. neus (1024 x 1024, vierkant)
+Seamless tileable texture, extreme macro photograph of the black leathery nose skin of a dog, fine pebbled cobblestone pattern, slightly moist, dark charcoal. Even flat lighting, orthographic top-down view, sharp focus edge to edge.
+Avoid: text, watermark, seams, nostrils, fur, strong highlights.
+
+## B. Beelden voor het boekje
+
+Vast stijlblok, staat al achter elke prompt: "Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark."
+
+### 6. titel (1600 x 900, liggend)
+Six whippets at full gallop on a sand oval, muzzled, wearing racing jackets in red, blue, white, black, yellow, and black-and-white stripes, seen low from the inside of the bend, sand flying from their paws, white rail and poplars behind. Clear empty sky in the upper third. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
+
+### 7. fietsen (1200 x 900, liggend)
+A fawn whippet trotting beside a black Dutch city bicycle on a shell path through heathland, only the rider's legs and the wheels visible, slack red lead. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
+
+### 8. duinen (1200 x 900, liggend)
+A brindle whippet sprinting flat out after a yellow tennis ball across an inland sand drift with low dunes, marram grass, birches and Scots pines, sand spraying up behind the hind paws. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
+
+### 9. sok (1200 x 900, liggend)
+A whippet leaning back and tugging fiercely on a striped woollen sock, held by a hand entering from the right edge, on the lawn of a small brick kennel with green doors. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
+
+### 10. zandbakje (1200 x 900, liggend)
+Six muzzled whippets in coloured racing jackets jumping up around a person seen from behind, who holds a white sheepskin lure high above their head, in a small sandbox with a wooden edge beside a sand race track. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
+
+## Licentie
+Controleer de actuele voorwaarden van Gemini als het spel ooit geld moet opleveren.
+
+<!-- VERVOLG -->
+# Vervolg: prompts 11 tot en met 211
+
+Dezelfde prompts staan met kopieerknop op de pagina "Gemini-prompts Red Palulu".
+Een ster (*) betekent: begin hiermee.
+
+## Stijlen voor Gemini
+Maak ze in Gemini via Bibliotheek, Stijlen. Plak de tekst bij Richtlijnen. Typ daarna @ en de naam van de stijl voor je prompt.
+
+### rp-hond: Whippets van opzij
+Voorbeeldbeelden: bouw-1-donker-gestroomd, bouw-2-gestroomd-met-wit, bouw-3-licht-gestroomd, bouw-4-blauw-met-wit, bouw-7-wit-met-gestroomd. Kleuren en lettertypen: leeg laten.
+
+Purpose: realistic studio photographs of whippets for a game about Dutch and Belgian sighthound racing.
+
+Dog: always a refined, slim whippet with light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. Extremely short, smooth, close hair. Brindle stripes are always irregular, thin and broken, never bold like a tiger. Never a terrier or Labrador look, never a heavy muzzle, thick neck, thick legs, big paws or bushy tail.
+
+Reference images: use them only for the build, proportions and stance. Never copy their backgrounds, collars, people, light or the exact dog. The prompt decides the coat colour and markings.
+
+Composition: one dog, strict side view facing left, head in exact profile, all four legs and the whole tail in frame, camera at shoulder height, long lens.
+
+Light and background: soft even light, plain seamless light grey background, only a faint shadow under the feet.
+
+Never add: text, logo, watermark, collar, lead, people or props, unless the prompt asks for it.
+
+### rp-ren: Rennende honden
+Voorbeeldbeelden: ren-10-strek-bont, ren-18-opgevouwen-bont, ren-8-afzet, ren-5-twee-naast-elkaar, ren-22-voor-landing-zand. Kleuren en lettertypen: leeg laten.
+
+Purpose: action photographs of racing whippets for a game set in the Netherlands and Belgium, 1987 to 1992.
+
+Dog: a refined, slim whippet with a long narrow head, small folded ears, slender neck, deep chest, tucked-up waist, fine bones and a thin tail. Lean muscles clearly visible. If the prompt asks for a Greyhound, make it larger and more muscular.
+
+Movement: a true double-suspension gallop. The dog is in the air twice in every stride: once fully stretched, with hind legs far back and front legs forward, and once gathered, with an arched back and the hind legs reaching forward under the belly past the front legs. Always exactly four legs, neck low, head level, ears flat.
+
+Reference images: use them only for leg positions, muscles and build. Never copy their dogs, backgrounds, collars or jackets.
+
+Racing gear: light wire muzzle and a smooth, tight racing jacket. Jacket colours are only solid red, blue, white, black, yellow, or black-and-white stripes. Never print a number.
+
+Camera: low, at dog height, long lens, panning. The dog is sharp, the background streaks. Sand or grass flies from the paws. Slightly faded 35mm colours, warm late afternoon light from the left.
+
+Never add: text, logo, watermark, extra dogs or modern objects.
+
+### rp-foto: Fotorolletje rond 1988
+Voorbeeldbeelden: liefst eigen familiefoto’s uit die tijd, zonder herkenbare mensen. Anders leeg laten. Kleuren: #f5c918, #c4161f, #2f6b46, #fffdf6. Lettertypen: leeg laten.
+
+Look: amateur 35mm colour photograph from a family album, Netherlands or Belgium around 1988. Slightly faded colours, natural greens, small yellow and red accents, fine film grain, soft contrast, warm late afternoon light from the left. Snapshot framing, a little imperfect, never glossy or cinematic.
+
+Period: only things that existed between 1987 and 1992. Windbreakers, tracksuits, boxy cars without badges, folding chairs, thermos flasks, brick houses, small caravans. Never phones, modern cars, LED lights or wind turbines.
+
+Dogs: every adult whippet is refined and slim, with a long narrow head, small folded ears, slender neck, deep chest, tucked-up waist and a thin tail. Puppies are rounder.
+
+People: only fictional people. If the prompt describes a character, show the face. Never a recognisable real person.
+
+Mood: warm, dry humour, a Sunday at the race track.
+
+Reference images: use only their colour, grain and light, never their people, dogs or places.
+
+Never add: text, logo, watermark, date stamp or white photo border.
+
+### rp-spullen: Losse voorwerpen
+Voorbeeldbeelden, kleuren en lettertypen: leeg laten.
+
+Purpose: loose objects that are cut out and placed on screens in a game set between 1987 and 1992.
+
+Object: one single object, real and slightly used, made in the late 1980s, with believable materials: enamel, silver plate, leather, satin, wood, sheepskin.
+
+Composition: centred, fully in frame, space all around, seen slightly from above, always the same angle and the same distance so that all objects fit together.
+
+Light and background: soft even studio light from the upper left, clean edges, transparent background. If that is not possible, use a plain solid light grey background. No cast shadow.
+
+Never add: text, numbers, logo, watermark, hands, people, dogs or other objects.
+
+### rp-textuur: Vacht en materiaal
+Voorbeeldbeelden, kleuren en lettertypen: leeg laten.
+
+Purpose: surface textures for 3D models in a game.
+
+Image: a square photograph that shows only the material and fills the whole frame. The left edge must continue in the right edge and the top edge in the bottom edge, so that the image repeats without visible seams.
+
+Light: perfectly flat and even. No shadows, no highlights, no vignette, no darker corners.
+
+Camera: straight above or straight in front, no perspective, everything sharp from edge to edge. Detail is spread evenly, with no single spot that stands out, because it would be visible in every repeat.
+
+Dog hair: extremely short, smooth whippet hair, lying flat from left to right. Never long, curly or fluffy.
+
+Never add: text, logo, watermark, objects, body parts or a horizon.
+
+### rp-boekje: Programmaboekje
+Voorbeeldbeelden: leeg laten. Kleuren: #f5c918 (geel), #1a1712 (zwart), #c4161f (rood), #fffdf6 (papier). Lettertypen: Barlow Condensed voor koppen, Barlow voor tekst.
+
+Look: cheap printed matter from a Dutch sighthound club around 1988: race programmes, posters, notices and cards. Bright yellow paper, black ink and one red accent. Bold, simple linocut-like shapes, slightly misprinted ink, paper grain, flat areas without gradients.
+
+Whippets in drawings are slim and elegant, with a long narrow head, deep chest, tucked-up waist and thin tail.
+
+Layout: clear, large shapes with plenty of empty space for text that is added later. Do not write any text or numbers unless the prompt gives the exact words.
+
+Show only the flat design itself, seen straight from the front. Never a mock-up with hands, a table or shadows.
+
+Never add: logos, existing club emblems, betting or money, photographs, 3D effects or a watermark.
+
+## Honden in alle kleuren
+De kleuren uit jouw kennel, plus een gespikkelde die nog niet in het spel zit. Het plaatje toont hoe die kleur er nu ongeveer uitziet in het spel. Bij elke kleur staat welke van jouw foto's je bij de prompt uploadt: eerst de bouw, dan de kleur. Ze kijken allemaal naar links; ik spiegel ze waar nodig. Je beeld wordt het voorbeeld voor zijn vacht en kan op de hondkaart.
+
+Teef: zet "female" voor "whippet" en voeg toe: "Almost the same height as a male but a little lighter, finer narrower head, slimmer neck, lighter bones, softer outline."
+Reu: zet "male" voor "whippet" en voeg toe: "Almost the same height as a female but a little stronger, stronger head, more muscular neck, shoulders and thighs, still refined."
+
+### 11. hond-zand
+Zandkleurig. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-1-donker-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna kleur-zand (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: solid warm fawn, slightly paler on the belly and the inside of the legs, faint dark shading on the muzzle, no white. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 12. hond-creme
+Crème. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-1-donker-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna kleur-creme (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: very pale cream, almost ivory, with slightly warmer ears and back, black nose and dark eye rims, no white patches. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 13. hond-rood
+Rood. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-1-donker-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna kleur-rood (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: deep fox red, rich and even, slightly lighter on the belly, with a soft black mask on the muzzle. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 14. hond-zwart
+Zwart. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-1-donker-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna kleur-zwart (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: solid glossy black, soft sheen that shows the muscles of shoulder and thigh, no white. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 15. hond-blauw *
+Blauw. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-4-blauw-met-wit (bouw, niet nodig met de stijl rp-hond), daarna kleur-blauw (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: solid blue, an even steel grey with a faint silver sheen, slate grey nose, grey-brown eyes, no white. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 16. hond-blauwzand
+Blauwzand. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-6-grijs (bouw, niet nodig met de stijl rp-hond), daarna kleur-blauwzand (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: blue fawn, a soft beige with a smoky blue-grey haze over the back, blue-grey muzzle and slate grey nose. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 17. hond-gestroomd *
+Gestroomd. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-2-gestroomd-met-wit (bouw, niet nodig met de stijl rp-hond), daarna kleur-gestroomd (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: brindle, narrow irregular dark brown stripes with soft broken edges running down from the spine over a reddish-gold base, stripes finer on the legs and head. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 18. hond-gestroomd-licht
+Licht gestroomd. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-3-licht-gestroomd.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: pale brindle, thin and widely spaced grey-brown stripes with soft broken edges on a light cream-gold base. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 19. hond-gestroomd-donker
+Donker gestroomd. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-1-donker-gestroomd.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: very dark brindle, almost black at first sight, with thin broken golden-red lines glowing through on the ribs, thighs and shoulders. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 20. hond-blauw-gestroomd *
+Blauw gestroomd. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-5-grijsgestroomd.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: blue brindle, irregular slate grey stripes with soft broken edges over a beige-silver base, slate grey nose. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 21. hond-zand-wit
+Zand met wit. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-1-donker-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna kleur-zand (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: warm fawn with a white chest, four white socks, a white tail tip and a narrow white blaze on the face. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 22. hond-gestroomd-wit
+Gestroomd met wit. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-2-gestroomd-met-wit.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: reddish-gold brindle with narrow dark stripes, a white chest and throat, four white socks and a white tail tip. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 23. hond-zwart-wit
+Zwart met wit. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-1-donker-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna kleur-zwart-met-wit (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: glossy black with a white chest and throat, white feet, a white tail tip and a thin white blaze. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 24. hond-blauw-wit
+Blauw met wit. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-4-blauw-met-wit.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: steel grey blue with a white chest and throat, white feet and a white tail tip, slate grey nose. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 25. hond-bont-gestroomd *
+Bont: wit met gestroomd. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-7-wit-met-gestroomd.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: parti-colour, mainly white with three or four large, clearly edged brindle patches on the back, flank and tail root, a brindle head with a white blaze, white legs. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 26. hond-bont-zand
+Bont: wit met zand. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-7-wit-met-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna kleur-bont-zand (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: parti-colour, mainly white with large, clearly edged warm fawn patches on the back and flank, a fawn head with a broad white blaze, white legs. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 27. hond-bont-creme
+Bont: wit met crème. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-7-wit-met-gestroomd, alleen voor de bouw.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: parti-colour, white with large, soft pale cream patches on the back and flank, a cream head with a white blaze, white legs, black nose. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 28. hond-bont-rood *
+Bont: wit met rood. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-7-wit-met-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna kleur-bont-zand (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: parti-colour, bright white with bold, clearly edged fox red patches on the shoulder, back and thigh, a red head with a white blaze, white legs. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 29. hond-bont-zwart *
+Bont: wit met zwart. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-7-wit-met-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna pup-zwart-wit (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: parti-colour, bright white with large, clearly edged glossy black patches on the back and flank, a black head with a white blaze, white legs. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 30. hond-bont-blauw
+Bont: wit met blauw. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-7-wit-met-gestroomd (bouw, niet nodig met de stijl rp-hond), daarna kop-3-blauwbont (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: parti-colour, white with large, clearly edged steel grey blue patches on the back and flank, a blue-grey head with a white blaze, white legs, slate grey nose. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 31. hond-bont-blauw-gestroomd
+Bont: wit met blauw gestroomd. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-8-wit-met-grijs.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: parti-colour, white with large patches of blue brindle, slate stripes on beige-silver, on the back and flank, a blue brindle head with a white blaze, white legs. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 32. hond-gespikkeld
+Bijna wit met spikkels. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-7-wit-met-gestroomd, alleen voor de bouw.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: almost entirely white with fine grey-brown ticking scattered over the body and legs, one coloured brindle patch over the left eye and ear, and one small patch at the tail root. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+## Vachten voor op de 3D-honden
+Vierkante close-ups van alleen haar. Samen met vacht-zand, vacht-gestroomd en vacht-blauw uit de eerste lijst is elke kleur compleet.
+
+### 33. vacht-creme *
+Crème haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: pale cream to ivory, with a hint of warm gold at the hair roots. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 34. vacht-rood *
+Rood haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: deep fox red, subtle variation from copper to russet. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 35. vacht-zwart *
+Zwart haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: deep glossy black, with very faint warm brown at the hair tips. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 36. vacht-wit *
+Wit haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: clean white, slightly warm, with a trace of pink skin showing through. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 37. vacht-blauwzand
+Blauwzand haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: soft beige hairs with smoky blue-grey tips. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 38. vacht-gestroomd-licht
+Licht gestroomd haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: pale brindle, thin irregular grey-brown stripes with soft broken edges running vertically on a light cream-gold base. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 39. vacht-gestroomd-donker
+Donker gestroomd haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: very dark brindle, nearly black, with thin broken golden-red lines running vertically. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 40. vacht-blauw-gestroomd *
+Blauw gestroomd haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: blue brindle, irregular slate grey stripes with soft broken edges running vertically on a beige-silver base. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 41. vacht-spikkels
+Spikkels op wit. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: clean white with small, irregular grey-brown ticking spots of different sizes, loosely scattered. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, long fur, curls, blur.
+
+### 42. vacht-overgang
+Rand van een plaat.
+
+Extreme macro photograph of the very short coat of a parti-colour whippet, exactly where a black patch meets white. The border runs vertically through the middle with a slightly wavy, natural edge where black and white hairs mix over a few millimetres. Hairs lie flat from left to right. Even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, vignette, long fur, blur, straight artificial edge.
+
+### 43. masker-platen *
+Patroon van bonte platen.
+
+Flat black and white pattern, pure black shapes on a pure white background, no grey. Large irregular organic patches like the markings of a parti-colour whippet: four or five big rounded islands with slightly ragged natural edges, and two very small ones. Plenty of white between the patches. Square 1:1 image.
+Avoid: text, watermark, gradients, texture, cow silhouette, symmetry, outlines.
+
+### 44. huid-roze
+Blote huid van buik en oor. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the thin pink skin on the inside of a whippet ear, sparse tiny pale hairs, faint fine veins. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur.
+
+### 45. voetzool
+Voetzool. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of a dog paw pad, dark grey leathery skin with a fine rough pebbled grain. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, claws, whole paw.
+
+### 46. oog-amber
+Lichtbruin oog.
+
+Extreme macro photograph of a single dog iris and pupil seen straight on, perfectly round and centred, light amber brown iris with fine radial fibres and a darker outer ring, round black pupil. Filling the whole frame, no eyelids, no lashes, no reflections, plain solid black background, even lighting, square 1:1 image.
+Avoid: text, watermark, human eye, cat pupil, catchlight.
+
+### 47. oog-grijs
+Grijsbruin oog voor blauwe honden.
+
+Extreme macro photograph of a single dog iris and pupil seen straight on, perfectly round and centred, muted grey-brown iris with fine radial fibres and a darker outer ring, round black pupil. Filling the whole frame, no eyelids, no lashes, no reflections, plain solid black background, even lighting, square 1:1 image.
+Avoid: text, watermark, human eye, bright blue eye, cat pupil, catchlight.
+
+### 48. neus-blauw
+Leigrijze neus. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the slate grey leathery nose skin of a blue whippet, fine pebbled cobblestone pattern, slightly moist. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, nostrils, fur.
+
+## Portretten van de honden in het spel
+De zes dekreuen en Fleur zijn verzonnen, met de kleur die ze in het spel hebben. Upload een foto van een fijn whippethoofd bij de prompt als voorbeeld. Lotje is echt.
+
+### 49. kop-lotje
+Lotje. Stijl: @rp-foto. Upload een eigen foto van Lotje bij de prompt, anders wordt het een willekeurige zandkleurige whippet. Haar echte foto is altijd mooier.
+
+The same whippet as in the attached photo, keep her head shape, colour and markings exactly as they are. Head and shoulders portrait, looking slightly past the camera, calm and clever, on the grass beside a race track. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Square 1:1 image.
+Avoid: muzzle, racing jacket, new markings, extra ears.
+
+### 50. kop-fleur
+Fleur, je eerste teef. Stijl: @rp-foto. Upload deze foto bij de prompt: kop-2-gestroomd-bles, voor de vorm van het hoofd.
+
+Head and shoulders portrait of a gentle brindle whippet bitch with a white chest, soft friendly eyes, ears folded back, resting her chin on a green wooden kennel door. Refined whippet head: long, lean and narrow, tapering smoothly to a small nose, flat skull, almost no stop, small thin rose ears folded back, long slim arched neck, extremely short smooth hair. Eyes sharp, background softly out of focus. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Square 1:1 image.
+Avoid: heavy or short muzzle, broad skull, terrier or Labrador look, thick neck, wire muzzle, racing jacket, human features, extra ears.
+
+### 51. kop-bliksem
+Bliksem van de Polderdijk. Stijl: @rp-foto.
+
+Head and shoulders portrait of a lean, tense brindle whippet dog with a white chest, ears half raised, staring at something far away, on a Dutch polder dyke with wide sky behind him. Refined whippet head: long, lean and narrow, tapering smoothly to a small nose, flat skull, almost no stop, small thin rose ears folded back, long slim arched neck, extremely short smooth hair. Eyes sharp, background softly out of focus. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Square 1:1 image.
+Avoid: heavy or short muzzle, broad skull, terrier or Labrador look, thick neck, wire muzzle, racing jacket, human features, extra ears.
+
+### 52. kop-janssen
+Meneer Janssen. Stijl: @rp-foto. Upload deze foto bij de prompt: kop-4-wit, voor de vorm van het hoofd.
+
+Head and shoulders portrait of a dignified white whippet dog with pale cream patches, a cream head and a white blaze, patient and slightly weary look, sitting upright like an old gentleman on a park bench. Refined whippet head: long, lean and narrow, tapering smoothly to a small nose, flat skull, almost no stop, small thin rose ears folded back, long slim arched neck, extremely short smooth hair. Eyes sharp, background softly out of focus. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Square 1:1 image.
+Avoid: heavy or short muzzle, broad skull, terrier or Labrador look, thick neck, wire muzzle, racing jacket, human features, extra ears.
+
+### 53. kop-nachttrein
+Nachttrein naar Luik. Stijl: @rp-foto.
+
+Head and shoulders portrait of a powerful solid black whippet dog, intense dark eyes, head lowered and looking straight at the camera, on a small railway platform at dusk with warm lamps far behind. Refined whippet head: long, lean and narrow, tapering smoothly to a small nose, flat skull, almost no stop, small thin rose ears folded back, long slim arched neck, extremely short smooth hair. Eyes sharp, background softly out of focus. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Square 1:1 image.
+Avoid: heavy or short muzzle, broad skull, terrier or Labrador look, thick neck, wire muzzle, racing jacket, human features, extra ears.
+
+### 54. kop-maandag
+Blauwe Maandag. Stijl: @rp-foto. Upload deze foto bij de prompt: kop-1-blauw, voor de vorm van het hoofd.
+
+Head and shoulders portrait of an elegant steel grey blue whippet dog with a white chest, dreamy look, slate grey nose, on a misty morning meadow. Refined whippet head: long, lean and narrow, tapering smoothly to a small nose, flat skull, almost no stop, small thin rose ears folded back, long slim arched neck, extremely short smooth hair. Eyes sharp, background softly out of focus. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Square 1:1 image.
+Avoid: heavy or short muzzle, broad skull, terrier or Labrador look, thick neck, wire muzzle, racing jacket, human features, extra ears.
+
+### 55. kop-stormwind
+Kapitein Stormwind. Stijl: @rp-foto.
+
+Head and shoulders portrait of a proud white whippet dog with large red brindle patches and a brindle head with white blaze, chin up, ears blown back by strong wind, in the dunes under a dramatic sky. Refined whippet head: long, lean and narrow, tapering smoothly to a small nose, flat skull, almost no stop, small thin rose ears folded back, long slim arched neck, extremely short smooth hair. Eyes sharp, background softly out of focus. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Square 1:1 image.
+Avoid: heavy or short muzzle, broad skull, terrier or Labrador look, thick neck, wire muzzle, racing jacket, human features, extra ears.
+
+### 56. kop-oudgoud
+Oud Goud. Stijl: @rp-foto.
+
+Head and shoulders portrait of a noble golden fawn whippet dog with a white chest, a few grey hairs on the muzzle, calm and confident, in golden evening light by an old farm gate. Refined whippet head: long, lean and narrow, tapering smoothly to a small nose, flat skull, almost no stop, small thin rose ears folded back, long slim arched neck, extremely short smooth hair. Eyes sharp, background softly out of focus. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Square 1:1 image.
+Avoid: heavy or short muzzle, broad skull, terrier or Labrador look, thick neck, wire muzzle, racing jacket, human features, extra ears.
+
+## Pups, oude honden en Greyhounds
+Voor het nest, het opgroeien en de rennen om naar te kijken.
+
+### 57. nest
+Het nest. Stijl: @rp-foto.
+
+A whippet mother lying in a wooden whelping box with a red heat lamp, five newborn puppies in different colours, fawn, brindle, black and white patched, drinking in a row on an old checked blanket. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 58. pups-kleuren
+Zes pups op een rij. Stijl: @rp-foto.
+
+Six whippet puppies of seven weeks old sitting in a messy row on a lawn: one fawn, one brindle, one black, one blue-grey, one white with red patches and one cream. One yawns, one looks the wrong way. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 59. pup-kiezen
+Eén pup blijft. Stijl: @rp-foto.
+
+One small brindle whippet puppy with a white chest sitting alone on a doormat of a Dutch brick house, looking up at the camera with big eyes, a chewed slipper beside it. Low camera at puppy height. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 60. jonge-hond
+Slungel van zes maanden. Stijl: @rp-foto.
+
+A leggy six-month-old fawn and white whippet, all legs and ears, tripping over its own paws while running across a lawn with a stolen tea towel. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 61. oude-hond
+Met pensioen. Stijl: @rp-foto.
+
+An old brindle whippet with a grey muzzle asleep on a worn velvet armchair near a window, a small trophy and a dried bouquet on the windowsill. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 62. roedel
+De hele kennel los. Stijl: @rp-foto.
+
+Seven whippets in different colours, fawn, brindle, black, blue-grey, cream, white with black patches and white with red patches, racing around freely in a fenced green field, motion blur on the legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 63. grey-gestroomd
+Greyhound, gestroomd.
+
+Full body photograph of one standing adult racing Greyhound, clearly taller and more muscular than a whippet. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, dry build with a long, narrow, tapering head, small folded ears, a long arched neck, a very deep chest, a strongly tucked-up waist, powerful but long and lean thighs, slender straight legs, small neat feet and a long, thin tail with very short hair. Coat: dark brindle. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 64. grey-zwart
+Greyhound, zwart.
+
+Full body photograph of one standing adult racing Greyhound, clearly taller and more muscular than a whippet. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, dry build with a long, narrow, tapering head, small folded ears, a long arched neck, a very deep chest, a strongly tucked-up waist, powerful but long and lean thighs, slender straight legs, small neat feet and a long, thin tail with very short hair. Coat: glossy black with a small white spot on the chest. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 65. grey-bont
+Greyhound, wit met rood.
+
+Full body photograph of one standing adult racing Greyhound, clearly taller and more muscular than a whippet. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, dry build with a long, narrow, tapering head, small folded ears, a long arched neck, a very deep chest, a strongly tucked-up waist, powerful but long and lean thighs, slender straight legs, small neat feet and a long, thin tail with very short hair. Coat: white with large, clearly edged red patches. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 66. grey-en-whippet
+Groot en klein. Stijl: @rp-foto.
+
+A tall black racing Greyhound and a small fawn whippet standing side by side on grass, clear difference in size, both looking at the same thing outside the frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+## Kennel, voeding en training
+De schermen waar je het vaakst komt. Fietsen, tennisbal en sok staan al in de eerste lijst.
+
+### 67. kennel-zomer
+De kennel in de zomer. Stijl: @rp-foto.
+
+A small family dog kennel behind a Dutch brick house: a low brick building with green wooden doors, wire runs, a water bucket, racing jackets drying on a washing line in red, blue, white, black, yellow and black-and-white stripes. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 68. kennel-winter
+Winterstop. Stijl: @rp-foto.
+
+The same kind of small brick kennel with green doors in light snow at dusk, warm light in the window, paw prints of several dogs leading to the door. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 69. kachel
+Bij de kachel. Stijl: @rp-foto.
+
+Three whippets, fawn, brindle and blue-grey, asleep in one tangled heap on a rug before a coal stove in a 1980s Dutch living room, orange glow, brown patterned curtains. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 70. autorit
+Zondagochtend op pad. Stijl: @rp-foto.
+
+An old boxy estate car without brand badges, tailgate open, three whippets looking out from blankets, a folding chair, a thermos flask and a wicker basket beside it, early morning mist on a Dutch street. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 71. training-bocht
+Bochten lopen. Stijl: @rp-foto.
+
+A black and white whippet leaning hard into a tight bend on a sand track, inside front leg stretched, sand spraying outwards, white rail on the inside. Low camera in the bend. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 72. training-samen
+Koersen in de groep. Stijl: @rp-foto.
+
+Four muzzled whippets, brindle, fawn, black and white with red patches, running shoulder to shoulder on a grass track during practice, no jackets, seen from the front. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 73. training-rust
+Rust en massage. Stijl: @rp-foto.
+
+Two hands massaging the thigh of a relaxed blue-grey whippet lying on its side on a blanket on a kitchen table, eyes half closed. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 74. inlopen
+Inlopen voor de ren. Stijl: @rp-foto.
+
+A brindle whippet in a red racing jacket and wire muzzle walking briskly on a lead beside a person seen only from the waist down, on a path behind the race track, breath visible in cool air. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 75. uitlopen
+Uitlopen na de ren. Stijl: @rp-foto.
+
+A tired, happy fawn whippet with sand on its legs and its tongue out, walking slowly on a slack lead beside rubber boots, a folded yellow racing jacket in the hand of the owner. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 76. dierenarts
+Drie weken rust. Stijl: @rp-foto.
+
+A white whippet with black patches lying in a basket with a neat bandage on one front leg, looking offended, a chew bone within reach. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 77. voer-brok
+Gewone brok. Stijl: @rp-spullen.
+
+An enamel dog bowl filled with plain dry dog kibble. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 78. voer-vlees
+Vers vlees en pens. Stijl: @rp-spullen.
+
+An enamel dog bowl filled with fresh chopped raw beef and tripe. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 79. voer-pasta
+Extra rijst en pasta. Stijl: @rp-spullen.
+
+An enamel dog bowl filled with boiled rice, macaroni and small pieces of meat. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 80. voer-soep
+Kippenbouillon met ei. Stijl: @rp-spullen.
+
+An enamel dog bowl with clear chicken broth, shreds of chicken and a halved boiled egg. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 81. voer-klein
+Kleine portie. Stijl: @rp-spullen.
+
+A large enamel dog bowl with only a very small heap of dry dog kibble in the middle. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+## Op de renbaan
+Sfeerbeelden, geen nauwkeurige afbeelding van een bestaande baan. Voor een echte baan zijn jouw eigen foto’s beter.
+
+### 82. baan-gras
+Grasbaan in het bos. Stijl: @rp-foto.
+
+A small amateur sighthound track with a grass oval, white rail, surrounded by tall oaks and pines, a few spectators far away on folding chairs, long shadows across the turf. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 83. baan-zand
+Zandbaan. Stijl: @rp-foto.
+
+A freshly raked sand oval of an amateur sighthound track, white rail, birches and low floodlight poles, a tractor with a rake in the distance, bright summer clouds. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 84. baan-polder
+Baan in de polder. Stijl: @rp-foto.
+
+A grass sighthound track in the flat, open Dutch polder, a row of poplars bent by wind, colourful flags flapping, enormous cloudy sky. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 85. baan-bergen
+Titelrennen in de bergen. Stijl: @rp-foto.
+
+A small sighthound track in an Alpine valley in early autumn, sand oval, flags of several colours without emblems, wooded slopes and pale mountain peaks behind. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 86. starthok
+In het starthok. Stijl: @rp-foto.
+
+Close view from the front of a six-box starting trap for racing dogs, dark green painted wood and wire doors, muzzled whippets crouched low behind the wire, some barking with open mouths, some whining, some silent and staring, each with a glimpse of a coloured racing jacket. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 87. start
+Weg zijn ze. Stijl: @rp-foto.
+
+Six muzzled whippets bursting out of a dark green starting trap, front doors just flown up, racing jackets in red, blue, white, black, yellow and black-and-white stripes, sand exploding under their paws, seen from low in front. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 88. haas
+De haas. Stijl: @rp-foto.
+
+A fluffy white sheepskin lure racing over the sand on a thin cable, blurred background, six small whippets chasing far behind it. Extreme low camera close to the lure. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 89. finish
+Op de streep. Stijl: @rp-foto.
+
+Two whippets, one brindle in a red jacket and one white with black patches in a yellow jacket, crossing a white finish line nose to nose, exact side view, sharp dogs and streaked background. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 90. laatste-bocht
+Laatste bocht in de regen. Stijl: @rp-foto.
+
+Six muzzled whippets in coloured racing jackets in a rain-soaked sand bend, wet sand and water flying, dark sky, umbrellas in a blurred row along the rail. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 91. ere-ronde
+Beker en bloemen. Stijl: @rp-foto.
+
+A fawn whippet in a yellow racing jacket standing proudly on grass beside a small silver cup and a bouquet of dahlias, the kneeling owner seen from behind in a windbreaker. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 92. kantine
+De kantine. Stijl: @rp-foto.
+
+Inside a small race track clubhouse in the 1980s, brown wood panelling, coffee cups and a plate of rolls on a formica counter, dog leads on hooks, two whippets under a table, blurred visitors. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 93. parkeerplaats
+Tussen de caravans. Stijl: @rp-foto.
+
+A grassy car park beside a sighthound track, small 1980s caravans with striped awnings, folding tables, thermos flasks, whippets in knitted blankets, people chatting seen from a distance. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Wide 16:9 image.
+
+## Mensen langs de baan
+Allemaal verzonnen. Geef hier geen foto’s van bestaande mensen mee, tenzij zij dat goed vinden.
+
+### 94. mens-omroeper
+De omroeper. Stijl: @rp-foto.
+
+Fictional track announcer, a cheerful round man in his sixties with a moustache and a checked jacket, leaning into a large old microphone in a cramped wooden cabin with a window onto the track. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 95. mens-starter
+De starter. Stijl: @rp-foto.
+
+Fictional race starter, a stern tall woman in her fifties in a long raincoat, one arm raised with a small yellow flag, starting trap behind her. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 96. mens-haas
+De man van de haas. Stijl: @rp-foto.
+
+Fictional lure operator, a thin concentrated man in his forties with a cap and a cigarette behind his ear, both hands on the lever of a home-made electric winch in a wooden tower, watching the track. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 97. mens-kantine
+De kantinedame. Stijl: @rp-foto.
+
+Fictional canteen lady in her sixties with permed hair and an apron, pouring coffee and slipping a piece of cheese to a begging whippet. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 98. mens-rivaal
+De rivaal. Stijl: @rp-foto.
+
+Fictional rival dog breeder, a smartly dressed woman in her forties with sunglasses pushed up in her hair and a white coat, holding two perfectly groomed black whippets, amused look. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 99. mens-oudgediende
+De oudgediende. Stijl: @rp-foto.
+
+Fictional old dog man in his eighties with a flat cap and a walking stick on a folding chair by the rail, a stopwatch in his hand, an old grey-muzzled whippet against his knee. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 100. publiek
+Juichend publiek. Stijl: @rp-foto.
+
+A row of fictional spectators along a white rail in late 1980s windbreakers, tracksuits and big glasses, cheering and pointing, seen from the track side. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Wide 16:9 image.
+
+## Bekers, dekken en spullen
+Losse voorwerpen op een effen achtergrond, zodat ik ze kan uitknippen. Nummers en letters zet ik er zelf op.
+
+### 101. beker-c
+Beker klasse C. Stijl: @rp-spullen.
+
+A small, slightly crooked silver-plated trophy cup on a plain dark wooden base. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 102. beker-b
+Beker klasse B. Stijl: @rp-spullen.
+
+A medium silver trophy cup with two handles on a black marble base. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 103. beker-a
+Beker klasse A. Stijl: @rp-spullen.
+
+A tall, polished gold-coloured trophy cup with two elegant handles on a stepped marble base. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 104. beker-titel
+Beker titelrennen. Stijl: @rp-spullen.
+
+A very large, richly decorated silver challenge cup with a lid and a small running sighthound figure on top. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 105. bloemen-vers
+Winnaarsboeket. Stijl: @rp-spullen.
+
+A fresh winner bouquet of red dahlias, yellow chrysanthemums and white asters, wrapped in cellophane with a plain red ribbon. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 106. bloemen-droog
+Hetzelfde boeket, jaren later. Stijl: @rp-spullen.
+
+A dried, faded winner bouquet of dahlias and chrysanthemums with a dusty plain red ribbon. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 107. dekken
+De zes dekken. Stijl: @rp-spullen.
+
+Six racing jackets for whippets laid out flat side by side in one row, seen straight from above, in this exact order from left to right: solid red, solid blue, solid white, solid black, solid yellow, and black-and-white vertical stripes. Smooth late 1980s satin fabric with stitched edges and one elastic belly strap each. No numbers. Plain solid light grey background, soft even light, wide 16:9 image.
+Avoid: text, numbers, logos, dogs, people, hard shadows.
+
+### 108. muilkorf
+Muilkorf. Stijl: @rp-spullen.
+
+A light wire racing muzzle for a whippet with a thin leather strap. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 109. halsband
+Halsband. Stijl: @rp-spullen.
+
+A broad, worn brown leather sighthound collar, wide in the middle and narrow at the ends, with a brass buckle. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 110. haas-los
+De haas. Stijl: @rp-spullen.
+
+A fluffy off-white sheepskin racing lure with a few streaks of sand and a short steel ring at the front. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 111. stopwatch
+Stopwatch. Stijl: @rp-spullen.
+
+An old chrome mechanical stopwatch with a blank white dial and a single red hand, on a short black cord. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 112. filmrolletje
+Filmrolletje. Stijl: @rp-spullen.
+
+A 35mm film cartridge in plain yellow and black without any lettering, with a short strip of film sticking out. One single object, centred, fully in frame with space around it, seen slightly from above, soft even light, plain solid light grey background, realistic photograph, late 1980s object, no text, no logos, no watermark, square 1:1 image.
+Avoid: hands, people, other objects, busy background, hard shadows.
+
+### 113. prikbord
+Prikbord.
+
+A cork notice board in a wooden frame hanging on brown wood panelling, seen exactly from the front, with a few blank sheets of cream paper, blank yellow cards and coloured drawing pins along the edges, the middle left empty. Even light, no text, no logos, no watermark, landscape 4:3 image.
+Avoid: writing, photos of people, perspective, hard shadows.
+
+### 114. boekje-omslag
+Omslag van het programmaboekje. Stijl: @rp-boekje.
+
+Flat front cover illustration for a small late 1980s race day programme, bright yellow paper with black ink printing and one red accent, a galloping whippet in simple bold linocut style in the lower half, the upper half completely empty for a title, slightly misprinted ink and paper grain. Portrait 3:4 image, no text, no numbers, no logos, no watermark.
+Avoid: lettering, photo, 3D mock-up, hands, table.
+
+## Lucht, horizon en ondergrond
+Voor de 3D-wereld zelf. De vier luchten passen bij het weer dat elke baan in het spel heeft.
+
+### 115. lucht-zon
+Lucht: zon.
+
+Wide panorama of only sky above a Dutch summer landscape, clear blue with small white cumulus clouds, brighter towards the horizon, sun outside the frame. No ground, no trees, no birds, no aircraft, no text, no watermark, realistic photograph, very wide 21:9 image.
+
+### 116. lucht-wolk
+Lucht: bewolkt.
+
+Wide panorama of only sky, large bright Dutch clouds with flat grey bases and patches of blue between them, soft daylight. No ground, no trees, no birds, no aircraft, no text, no watermark, realistic photograph, very wide 21:9 image.
+
+### 117. lucht-laat
+Lucht: laat licht.
+
+Wide panorama of only sky in the late afternoon, warm gold near the horizon fading into soft blue, thin streaks of high cloud. No sun disc, no ground, no trees, no birds, no aircraft, no text, no watermark, realistic photograph, very wide 21:9 image.
+
+### 118. lucht-grijs
+Lucht: grijs.
+
+Wide panorama of only sky, low even grey Dutch overcast with subtle darker folds and a paler strip near the horizon. No rain streaks, no ground, no trees, no birds, no aircraft, no text, no watermark, realistic photograph, very wide 21:9 image.
+
+### 119. horizon-bos
+Horizon: bosrand.
+
+Long, continuous Dutch forest edge seen from far across a field, oaks, birches and Scots pines in summer green, straight level horizon, evenly lit, plain solid white sky above for cutting out. No people, no buildings, no text, no watermark, realistic photograph, very wide 21:9 image.
+
+### 120. horizon-polder
+Horizon: polder.
+
+Distant flat Dutch polder horizon with rows of poplars, a church tower and a few farm roofs, very small and far away, straight level horizon, evenly lit, plain solid white sky above for cutting out. No people, no wind turbines, no text, no watermark, realistic photograph, very wide 21:9 image.
+
+### 121. horizon-stad
+Horizon: stadsrand.
+
+Distant edge of a Dutch city in the 1980s, blocks of flats, trees and a gas holder, small and hazy, straight level horizon, evenly lit, plain solid white sky above for cutting out. No modern glass towers, no people, no text, no watermark, realistic photograph, very wide 21:9 image.
+
+### 122. horizon-berg
+Horizon: bergen.
+
+Distant Alpine mountain range with wooded foothills, hazy blue layers and a little snow on the highest peaks, evenly lit, plain solid white sky above for cutting out. No people, no buildings, no text, no watermark, realistic photograph, very wide 21:9 image.
+
+### 123. grond-gras
+Gras van de baan. Stijl: @rp-textuur.
+
+Seamless tileable texture, photograph from straight above of short, dense sports turf, slightly worn, a few clover leaves and dry blades, natural green. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, flowers, stones.
+
+### 124. grond-zand
+Zand van de baan. Stijl: @rp-textuur.
+
+Seamless tileable texture, photograph from straight above of raked race track sand, light yellow-brown, fine parallel rake lines, a few small grains and crumbs. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, footprints, shells.
+
+### 125. grond-zand-nat
+Nat zand. Stijl: @rp-textuur.
+
+Seamless tileable texture, photograph from straight above of wet, dark brown race track sand, compacted, with small soft dents and tiny puddled hollows. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, footprints, shells.
+
+### 126. grond-duin
+Stuifzand en heide. Stijl: @rp-textuur.
+
+Seamless tileable texture, photograph from straight above of pale inland drift sand with scattered pine needles, tiny twigs, dry grass and small tufts of heather. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, footprints, shells.
+
+### 127. muur-baksteen
+Baksteen. Stijl: @rp-textuur.
+
+Seamless tileable texture, flat front view photograph of an old Dutch brown-red brick wall with pale mortar, regular stretcher bond, slightly weathered. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, windows, plants.
+
+### 128. hout-groen
+Groen geverfd hout. Stijl: @rp-textuur.
+
+Seamless tileable texture, flat front view photograph of vertical wooden planks painted dark green, slightly chipped and sun-bleached paint. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, handles, nails in a row.
+
+### 129. stof-dek
+Stof van een dek. Stijl: @rp-textuur.
+
+Seamless tileable texture, macro photograph of neutral white satin racing jacket fabric with a fine, regular weave. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, folds, seams, stitching.
+
+### 130. wol-haas
+Schapenvacht van de haas. Stijl: @rp-textuur.
+
+Seamless tileable texture, macro photograph of off-white sheepskin, dense soft curly wool. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur.
+
+### 131. schors-den
+Schors van een den. Stijl: @rp-textuur.
+
+Seamless tileable texture, flat front view photograph of Scots pine bark, plated, orange-brown and grey. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, moss, branches.
+
+### 132. schors-berk
+Schors van een berk. Stijl: @rp-textuur.
+
+Seamless tileable texture, flat front view photograph of birch bark, white with fine dark horizontal lines and a few rough black cracks. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, branches.
+
+## Verhaal op het fotorolletje
+Kleine momenten voor tussen de rennen door, van 1987 tot 1992.
+
+### 133. foto-eerste-ren
+Zenuwen voor de eerste ren. Stijl: @rp-foto.
+
+A young brindle whippet in a blue racing jacket too big for it, trembling with excitement between two rubber boots, seen from dog height, bustling track behind. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 134. foto-haas-gemist
+De verkeerde kant op. Stijl: @rp-foto.
+
+A whippet in a white racing jacket happily running the wrong way on a grass track while five others disappear in the distance. Funny amateur snapshot, slightly tilted. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 135. foto-broodje
+Broodje kwijt. Stijl: @rp-foto.
+
+A black and white whippet stealing a filled roll from a folding table beside a caravan, caught in the act, slightly blurred amateur flash photo. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 136. foto-grens
+Over de grens. Stijl: @rp-foto.
+
+View from the back seat of a 1980s car over the head of a sleeping fawn whippet, rain on the windscreen, a quiet border crossing ahead between the Netherlands and Belgium. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 137. foto-regen
+Schuilen. Stijl: @rp-foto.
+
+Four whippets in coats and one person seen from behind squeezed under one large umbrella beside a flooded sand track. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 138. foto-nacht
+Laat thuis. Stijl: @rp-foto.
+
+A small silver cup on a car dashboard at night, orange street lights passing, the reflection of a sleeping whippet in the side window. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 139. foto-afscheid
+Laatste ren. Stijl: @rp-foto.
+
+An old fawn whippet with a grey muzzle and a folded racing jacket beside it, sitting on an empty track in evening light and looking at the finish line, seen from behind. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 140. foto-contactvel
+Leeg contactvel.
+
+A blank photographic contact sheet, five horizontal strips of six empty light grey frames on black film with sprocket holes, seen exactly from above, slight dust and scratches, no text, no numbers, no watermark, landscape 4:3 image.
+Avoid: pictures in the frames, lettering, perspective, hands.
+
+## Te grof beeld verfijnen
+Voor een beeld dat goed is, maar waarvan de hond te zwaar is uitgevallen.
+
+### 141. verfijn-hond
+Maak deze whippet fijner. Stijl: @rp-hond. Alleen nodig om een bestaand beeld te repareren. Upload twee beelden bij de prompt, in deze volgorde: eerst het beeld van Gemini, daarna jouw voorbeeld van de fijne whippet.
+
+Edit the first attached image. Keep the coat colours, the position and shape of the patches, the realistic photo style, the light and the plain grey background. Rebuild the dog so that its body matches the second attached image: same proportions, same outline, same pose, facing the same way in strict side view. The result must be a refined whippet with light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. Take only the body shape from the second image, not its drawing style or its colours. The result is one realistic photograph of one dog, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered tail, three-quarter view, head turned to the camera, drawing, pencil lines, second dog, text, watermark.
+
+## Rennende honden
+Naar jouw renfoto’s. De houdingen kloppen met de galop: eerst gestrekt, dan opgevouwen.
+
+### 142. ren-strek *
+Volledig gestrekt. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-10-strek-bont, alleen voor de houding.
+
+One fawn brindle whippet at full gallop in the extended flight phase, exact side view facing left: all four feet off the ground, both hind legs stretched far back almost together with the pads showing, both front legs reaching forward and slightly bent, back almost straight, neck low and stretched, head in line with the back, ears flat, thin tail trailing low. Light wire racing muzzle and a smooth, tight red racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the running pose from it, not the dog, the background or the jacket. Sharp dog, background streaked by panning, green grass or sand track, fast shutter, realistic photograph. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+Avoid: extra legs, missing legs, fused legs, both dogs in one, standing pose, thick neck, heavy muzzle, text, numbers.
+
+### 143. ren-verzamel *
+Opgevouwen. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-18-opgevouwen-bont, alleen voor de houding.
+
+One black and white whippet at full gallop in the gathered flight phase, exact side view facing right: all four feet off the ground, back strongly arched, both hind legs swung forward under the belly past the front legs, both front legs folded back, head level, ears flat, tail down. Light wire racing muzzle and a smooth, tight blue racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the running pose from it, not the dog, the background or the jacket. Sharp dog, background streaked by panning, green grass or sand track, fast shutter, realistic photograph. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+Avoid: extra legs, missing legs, fused legs, both dogs in one, standing pose, thick neck, heavy muzzle, text, numbers.
+
+### 144. ren-landing
+Voorpoot raakt de grond. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-5-twee-naast-elkaar, alleen voor de houding.
+
+One blue-grey whippet at full gallop, exact side view facing left, just landing: one front leg straight and touching the ground, the other front leg close behind it, hind legs still stretched back from the push-off, shoulder muscles tense, small spray of sand under the paw. Light wire racing muzzle and a smooth, tight yellow racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the running pose from it, not the dog, the background or the jacket. Sharp dog, background streaked by panning, green grass or sand track, fast shutter, realistic photograph. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+Avoid: extra legs, missing legs, fused legs, both dogs in one, standing pose, thick neck, heavy muzzle, text, numbers.
+
+### 145. ren-reeks
+Hele galop in zes beelden. Upload deze foto bij de prompt: galop, alleen voor de houding.
+
+Reference sheet of one fawn whippet galloping, six separate exact side views facing left in two rows of three, same dog, same size, same light, plain light grey background. In order: 1 hind legs push off while the front legs lift and reach forward, 2 extended flight with all feet off the ground, 3 the first front leg lands with the hind legs still behind, 4 the front legs carry the body with the hindquarters high and the hind legs folded, 5 only the last front leg touches the ground while the hind legs swing forward under an arched back, 6 gathered flight with all feet off the ground, the hind legs reaching past the folded front legs. If a reference sheet is attached, take only the six leg positions and their order from it, not the dogs or the backgrounds. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Realistic photographs, no jacket, no muzzle, wide 16:9 image.
+Avoid: text, numbers, arrows, extra legs, merged dogs, drawing style, cartoon.
+
+### 146. ren-bocht
+Schuin door de zandbocht. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-4-zandbocht, alleen voor de houding.
+
+One fawn whippet with a white face racing through a wet sand bend towards the camera, seen from the front at an angle: body leaning into the bend, weight on one front leg, the other front leg folded, tail swung out sideways as a counterweight, clods of sand flying, rail blurred behind. Light wire racing muzzle and a smooth, tight blue racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the running pose from it, not the dog, the background or the jacket. Sharp dog, background streaked by panning, green grass or sand track, fast shutter, realistic photograph. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+Avoid: extra legs, missing legs, fused legs, both dogs in one, standing pose, thick neck, heavy muzzle, text, numbers.
+
+### 147. ren-duo
+Kop aan kop. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-5-twee-naast-elkaar, alleen voor de houding.
+
+Two muzzled whippets racing side by side on a grass track, seen from the front at an angle and facing left, the nearest white in a red racing jacket, the other black and white in a white racing jacket, heads low and still, front legs about to land, hind legs still stretched back, dark hedge softly blurred behind. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 148. ren-zes
+Alle zes in de bocht. Stijl: @rp-ren.
+
+Six muzzled whippets in a sand bend seen from the side, each in a different moment of the gallop, some fully stretched and some gathered with an arched back, one jacket each in red, blue, white, black, yellow and black-and-white stripes, the leader two lengths ahead, sand hanging in the air. Exactly six dogs, four legs each. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 149. ren-greyhound
+Greyhound op volle snelheid. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-2-strekfase-greyhound, alleen voor de houding.
+
+One red fawn racing Greyhound, larger and more muscular than a whippet, at full gallop in the extended flight phase, exact side view facing right: all four feet off the ground, hind legs stretched far back, front legs reaching forward, neck low, very deep chest. Light wire racing muzzle and a smooth, tight blue racing jacket without a number, held by one thin elastic strap behind the front legs. If a reference image is attached, take only the running pose from it, not the dog, the background or the jacket. Sharp dog, background streaked by panning, green grass or sand track, fast shutter, realistic photograph. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+Avoid: extra legs, missing legs, fused legs, both dogs in one, standing pose, thick neck, heavy muzzle, text, numbers.
+
+## Nog twee kleuren
+Deze zag ik op jouw foto’s en ze stonden nog niet in de lijst.
+
+### 150. hond-wit
+Helemaal wit. Stijl: @rp-hond. Upload deze foto's bij de prompt: bouw-8-wit-met-grijs (bouw, niet nodig met de stijl rp-hond), daarna kleur-wit (kleur).
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: pure white all over, faint pink skin at the ears and belly, dark eyes, black nose. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+### 151. hond-grijs-gestroomd
+Grijs gestroomd. Stijl: @rp-hond. Upload deze foto bij de prompt: bouw-5-grijsgestroomd.
+
+Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If reference images are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second; do not copy their background, light, drawing style or the exact dog. Coat: silver-grey brindle, dense broken charcoal stripes over a pale ash-grey base, dark smudges on the thighs, white toes. The hair is extremely short, smooth and close. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
+Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
+
+## Meer renhoudingen
+De momenten die nog ontbraken, naar je nieuwe foto’s. Ook van voren, zoals de haas ze ziet.
+
+### 152. ren-afzet
+De afzet. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-8-afzet, alleen voor de houding.
+
+One grey brindle whippet at full gallop, exact side view facing left, pushing off: both hind legs driving into the ground far behind the body, front legs just lifted and reaching forward, back opening out, neck low, thigh muscles tense. Light wire racing muzzle and a smooth, tight white racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the running pose from it, not the dog, the background or the jacket. Sharp dog, background streaked by panning, green grass or sand track, fast shutter, realistic photograph. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+Avoid: extra legs, missing legs, fused legs, both dogs in one, standing pose, thick neck, heavy muzzle, text, numbers.
+
+### 153. ren-steun
+Steun op de voorpoten. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-15-steun-voor, alleen voor de houding.
+
+One fawn whippet with a dark mask and a white blaze at full gallop, exact side view facing left, weight on the front legs: both front feet on the ground just apart, body tipping forward over them, hindquarters high, both hind legs lifted and folded, tail stretched out behind. Light wire racing muzzle and a smooth, tight black racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the running pose from it, not the dog, the background or the jacket. Sharp dog, background streaked by panning, green grass or sand track, fast shutter, realistic photograph. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+Avoid: extra legs, missing legs, fused legs, both dogs in one, standing pose, thick neck, heavy muzzle, text, numbers.
+
+### 154. ren-voor-zand
+Recht op je af. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-22-voor-landing-zand, alleen voor de houding.
+
+One grey brindle whippet racing straight towards the camera on a dry sand track, seen exactly from the front at dog height: one front leg planted with sand bursting up around the paw, the other lifted, shoulders and haunches visible on both sides of the narrow chest, eyes fixed on the lens. Light wire racing muzzle and a smooth, tight blue racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the running pose from it, not the dog, the background or the jacket. Sharp dog, background streaked by panning, green grass or sand track, fast shutter, realistic photograph. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+Avoid: extra legs, missing legs, fused legs, both dogs in one, standing pose, thick neck, heavy muzzle, text, numbers.
+
+### 155. ren-voor-zwevend
+Zwevend van voren. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-23-voor-zwevend, alleen voor de houding.
+
+One dark brindle whippet flying straight towards the camera, seen from the front at dog height: all four feet off the ground, both front paws stretched to the lens with the pads visible, a small cloud of sand below, tail up behind. Light wire racing muzzle and a smooth, tight yellow racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the running pose from it, not the dog, the background or the jacket. Sharp dog, background streaked by panning, green grass or sand track, fast shutter, realistic photograph. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+Avoid: extra legs, missing legs, fused legs, both dogs in one, standing pose, thick neck, heavy muzzle, text, numbers.
+
+### 156. ren-achter-haas
+Door de ogen van de haas. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-24-voor-met-haas, alleen voor de houding.
+
+Seen backwards from a racing lure, extremely low above a sand track: a fluffy white sheepskin lure on a thin cable large and slightly blurred at the bottom edge, six muzzled whippets chasing straight towards the camera some distance behind it, racing jackets in red, blue, white, black, yellow and black-and-white stripes, eyes fixed on the lure, sand flying. Exactly six dogs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 157. ren-stof
+Drie honden in het stof. Stijl: @rp-ren. Upload deze foto bij de prompt: ren-26-drie-honden-stof, alleen voor de houding.
+
+Three muzzled whippets, one cream, one black and one white, racing closely together from right to left on a dry sand track, each in a different moment of the gallop: one stretched out, one landing on its front legs, one gathered with an arched back. Racing jackets in red, blue and yellow, a low cloud of dust behind them. Exactly three dogs, four legs each. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+## Hondeneigenaren
+Allemaal verzonnen. Maak eerst de acht personages. Upload daarna het beeld van een personage bij een scène, dan blijft het dezelfde persoon. Gebruik geen foto’s van bestaande mensen, tenzij zij dat goed vinden.
+
+### 158. eig-speler-vrouw
+Jij als speler, vrouw. Stijl: @rp-foto.
+
+Full body portrait of a fictional dog owner: woman in her early thirties, shoulder-length brown hair with a fringe, open friendly face, yellow windbreaker, jeans and green rubber boots. Standing on the grass beside a small sighthound track, seen from the front, holding a loose leather lead with a gentle brindle whippet bitch with a white chest. Natural, unposed, late 1980s clothing without brand names, whole person and dog in frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Portrait 3:4 image.
+
+### 159. eig-speler-man
+Jij als speler, man. Stijl: @rp-foto.
+
+Full body portrait of a fictional dog owner: man in his early thirties, dark curly hair, short moustache, red and navy tracksuit top, jeans and white trainers. Standing on the grass beside a small sighthound track, seen from the front, holding a loose leather lead with a gentle brindle whippet bitch with a white chest. Natural, unposed, late 1980s clothing without brand names, whole person and dog in frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Portrait 3:4 image.
+
+### 160. eig-boer
+De boer. Stijl: @rp-foto.
+
+Full body portrait of a fictional dog owner: farmer in his late fifties, broad and weathered, flat cap, blue work jacket, corduroy trousers and wooden clogs. Standing on the grass beside a small sighthound track, seen from the front, holding a loose leather lead with a lean brindle whippet dog with a white chest. Natural, unposed, late 1980s clothing without brand names, whole person and dog in frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Portrait 3:4 image.
+
+### 161. eig-dame
+De deftige dame. Stijl: @rp-foto.
+
+Full body portrait of a fictional dog owner: elegant lady in her sixties, grey hair in a neat bun, camel coat, silk scarf and sensible shoes. Standing on the grass beside a small sighthound track, seen from the front, holding a loose leather lead with a calm golden fawn whippet dog with a white chest. Natural, unposed, late 1980s clothing without brand names, whole person and dog in frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Portrait 3:4 image.
+
+### 162. eig-vrachtwagen
+De vrachtwagenchauffeur. Stijl: @rp-foto.
+
+Full body portrait of a fictional dog owner: big friendly lorry driver in his forties, beard, checked flannel shirt, body warmer and a bunch of keys on his belt. Standing on the grass beside a small sighthound track, seen from the front, holding a loose leather lead with a powerful solid black whippet dog. Natural, unposed, late 1980s clothing without brand names, whole person and dog in frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Portrait 3:4 image.
+
+### 163. eig-tiener
+De jongste deelnemer. Stijl: @rp-foto.
+
+Full body portrait of a fictional dog owner: girl of about sixteen, blond ponytail, oversized pastel sweatshirt, stonewashed jeans and high-top trainers, proud and a little nervous. Standing on the grass beside a small sighthound track, seen from the front, holding a loose leather lead with a small steel grey blue whippet with a white chest. Natural, unposed, late 1980s clothing without brand names, whole person and dog in frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Portrait 3:4 image.
+
+### 164. eig-echtpaar
+Het echtpaar. Stijl: @rp-foto.
+
+Full body portrait of a fictional dog owner: married couple in their fifties in matching blue and white tracksuits, she with permed hair and big glasses, he with a bald head and a stopwatch round his neck. Standing on the grass beside a small sighthound track, seen from the front, holding a loose leather lead with two white whippets with cream patches, one for each of them. Natural, unposed, late 1980s clothing without brand names, whole person and dog in frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Portrait 3:4 image.
+
+### 165. eig-belg
+De Belgische kampioen. Stijl: @rp-foto.
+
+Full body portrait of a fictional dog owner: cheerful Belgian man in his fifties, neatly combed grey hair, dark green waxed jacket, tie and polished shoes, small cigar in his breast pocket. Standing on the grass beside a small sighthound track, seen from the front, holding a loose leather lead with a proud white whippet dog with large red brindle patches. Natural, unposed, late 1980s clothing without brand names, whole person and dog in frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Portrait 3:4 image.
+
+### 166. eig-loting
+Wachten op de loting. Stijl: @rp-foto.
+
+Five fictional dog owners of different ages crowded around a table in a wooden clubhouse, waiting for the starting boxes to be drawn from a small cloth bag, whippets on short leads between their legs, tense and joking faces. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 167. eig-dek-aan
+Het dek gaat aan. Stijl: @rp-foto.
+
+A fictional owner kneeling on the grass, fastening a yellow racing jacket on a brindle whippet that already wears a wire muzzle and stares past the owner at the track. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 168. eig-inlopen
+Samen naar de start. Stijl: @rp-foto.
+
+Six fictional owners walking in a line to the start on a path beside a sand track, each with one muzzled whippet on a lead, racing jackets in the order red, blue, white, black, yellow and black-and-white stripes. Exactly six people and six dogs. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Wide 16:9 image.
+
+### 169. eig-starthok
+In het starthok zetten. Stijl: @rp-foto.
+
+Six fictional owners seen from behind, bending over side by side to put their muzzled whippets into a dark green six-box starting trap, one hand under the belly and one at the chest, racing jackets in red, blue, white, black, yellow and black-and-white stripes. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Wide 16:9 image.
+
+### 170. eig-aanmoedigen
+Schreeuwen langs de lijn. Stijl: @rp-foto.
+
+Four fictional owners leaning over a white rail, shouting and waving empty leads, coats flapping, one with both hands on the head, seen from the track. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Wide 16:9 image.
+
+### 171. eig-vangen
+Hond weer vangen. Stijl: @rp-foto.
+
+Fictional owners running onto the grass after the finish to catch their excited muzzled whippets in coloured racing jackets, one owner sliding on the wet grass, laughter all around. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Wide 16:9 image.
+
+### 172. eig-gewonnen
+Gewonnen. Stijl: @rp-foto.
+
+A fictional owner on both knees hugging a sandy fawn whippet in a red racing jacket, tears and laughter, a small silver cup lying forgotten in the grass. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 173. eig-verloren
+Verloren. Stijl: @rp-foto.
+
+A fictional owner sitting on the bumper of an old car, chin in hand, while a cheerful black and white whippet licks their ear, a folded blue racing jacket on their knee. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 174. eig-ruzie
+Discussie na het storen. Stijl: @rp-foto.
+
+Two fictional owners arguing with big gestures beside the track in front of a calm race official with a clipboard, while their two whippets sniff each other in a friendly way. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 175. eig-nazit
+Napraten in de kantine. Stijl: @rp-foto.
+
+Fictional owners around a table with coffee, soup and rolls late on a Sunday afternoon, one acting out the last bend with both hands, whippets asleep under the table on a pile of coats. Everyday late 1980s clothing without brand names: windbreakers, tracksuits, knitted jumpers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 4:3 image.
+
+### 176. eig-3d-blad
+Voorbeeldblad voor de 3D-mensen. Upload het beeld van een personage bij de prompt. Daarmee kan ik de eigenaren in 3D namaken.
+
+Character reference sheet of the same fictional person as in the attached image, same face, hair and clothes. Four full body views side by side at the same size: front, left side, back and right side. Standing upright, arms held slightly away from the body, relaxed neutral expression, feet flat, no dog, no props. Even light, plain solid light grey background, realistic photograph, late 1980s clothing, wide 16:9 image.
+Avoid: text, labels, logos, watermark, hard shadows, different clothes between views, cropped feet.
+
+## In het starthok
+Zoals jij het vertelde: blaffend, jankend en klaar voor de start. Upload jouw eigen Gemini-beelden als voorbeeld voor de houding.
+
+### 177. sta-klaar
+Klaar voor de start. Upload deze foto bij de prompt: start-1-gebukt, alleen voor de houding.
+
+One fawn whippet with a white blaze crouched for the start, exact side view facing right: front legs stretched far forward with the elbows low, chest close to the ground, hind legs deeply bent under a rounded back like a compressed spring, neck stretched forward, eyes locked on the lure, ears back, tail low. Light wire racing muzzle and a smooth, tight red racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the pose and the expression from it. Realistic studio photograph, soft even light, plain seamless white background, whole dog in frame, landscape 3:2 image.
+Avoid: collar, lead, text, numbers, watermark, people, heavy muzzle, thick neck, round belly, big paws, bushy tail, extra legs.
+
+### 178. sta-blaft
+Blaffend. Upload deze foto bij de prompt: start-3-blaffend-gestroomd, alleen voor de houding.
+
+One brindle whippet barking wildly in the crouched start position, seen from the side at a slight angle: front legs braced wide and forward, hindquarters high, head up, mouth open inside the wire muzzle with teeth and tongue visible, neck muscles tense, eyes wide with excitement, not aggressive. Light wire racing muzzle and a smooth, tight blue racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the pose and the expression from it. Realistic studio photograph, soft even light, plain seamless white background, whole dog in frame, landscape 3:2 image.
+Avoid: collar, lead, text, numbers, watermark, people, heavy muzzle, thick neck, round belly, big paws, bushy tail, extra legs.
+
+### 179. sta-jankt
+Jankend van ongeduld. Upload deze foto bij de prompt: start-5-laag-wachtend, alleen voor de houding.
+
+One small blue-grey whippet whining with impatience in the start position, side view facing right: body low and trembling, one front paw lifted, muzzle pointed upwards with the mouth slightly open, forehead wrinkled, ears back, tail between the hind legs. Light wire racing muzzle and a smooth, tight white racing jacket without a number, held by one thin elastic strap behind the front legs. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. If a reference image is attached, take only the pose and the expression from it. Realistic studio photograph, soft even light, plain seamless white background, whole dog in frame, landscape 3:2 image.
+Avoid: collar, lead, text, numbers, watermark, people, heavy muzzle, thick neck, round belly, big paws, bushy tail, extra legs.
+
+### 180. sta-zes
+Zes honden achter het gaas. Stijl: @rp-foto.
+
+Six muzzled whippets seen from the front through the wire doors of a dark green six-box starting trap, one dog in each box, all different: two crouched and staring, two barking with open mouths, one whining with its nose up, one scratching at the door with a front paw. Racing jackets from left to right in red, blue, white, black, yellow and black-and-white stripes. Exactly six dogs, one per box, no numbers. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 181. sta-doorsnede
+Starthok van opzij opengewerkt. Stijl: @rp-foto.
+
+Cutaway side view of a single dark green wooden starting box for racing dogs, near wall removed: a muzzled fawn whippet in a yellow racing jacket crouched inside with its nose almost against the wire front door, hind paws pressed against the floor, worn wood, sand and scratch marks, bright daylight coming in from the track. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 182. sta-binnen
+Wat de hond ziet. Stijl: @rp-foto.
+
+View from inside a dark wooden starting box at the eye height of a small dog, looking through the wire front door onto a bright sand track, the white sheepskin lure approaching from the left on its cable, scratched green wood on both sides, the tips of two white paws at the bottom of the picture. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 183. sta-open
+De klep vliegt open. Stijl: @rp-foto.
+
+The exact moment the front doors of a dark green six-box starting trap fly up: six muzzled whippets in racing jackets in red, blue, white, black, yellow and black-and-white stripes launching themselves forward from a deep crouch, hind legs fully pushing, front legs just leaving the ground, one dog half a length late. Side view at an angle, sand spraying backwards. Exactly six dogs, four legs each. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+## Geluid: honden
+Deze prompts maken in Gemini een kort filmpje met geluid, want in de uitleg van Google staat geen aparte knop voor losse geluiden. Kies in de zijbalk van gemini.google.com "Video maken", plak de prompt en klik daarna op Delen en Video downloaden. Stuur het filmpje in het project; het beeld is niet belangrijk, ik haal het geluid eruit. Je hebt er een betaald Google AI-abonnement voor nodig. Maak de blaf een paar keer, met steeds een andere hond, dan klinkt niet elke hond in het spel hetzelfde. Hoor je toch galm of muziek? Maak hem dan opnieuw.
+
+### 184. geluid-blaf
+Felle blaf.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of one slim fawn whippet standing on short grass, barking excitedly at something out of frame.
+Audio: Six single, short, sharp, high-pitched barks of a small, slim sighthound, each a little different in pitch and force, about one and a half seconds apart. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 185. geluid-blaf-reeks
+Reeks blaffen achter elkaar.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of one brindle whippet pulling forward on a lead and barking non-stop with excitement.
+Audio: Three quick bursts of eager, high-pitched barking by one small sighthound, four or five barks in each burst, a little hoarse, with a breath between the bursts. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 186. geluid-woef
+Korte woef met dichte bek.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a whippet lying on a blanket in the grass, lifting its head and giving a soft, half-hearted woof with its mouth almost closed.
+Audio: Five soft, short, muffled woofs of one small dog with its mouth almost closed, about two seconds apart. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 187. geluid-piep
+Piepen van ongeduld.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a small blue-grey whippet trembling with impatience, ears back, looking ahead.
+Audio: Thin, high, nasal whining of one impatient small dog: five separate whines, some short, some long and rising at the end. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 188. geluid-jank
+Janken en gillen bij de haas.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a whippet held back by its collar on the grass, going wild with excitement as it stares at a lure out of frame.
+Audio: The raw, shrill, screaming yowl of an excited whippet that sees the lure: four separate long yelps that rise, crack and fall, full of excitement, not pain. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 189. geluid-muilkorf
+Blaffen met een muilkorf.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a whippet wearing a light wire racing muzzle, crouched and barking.
+Audio: Six short, sharp barks of one small sighthound inside an open wire muzzle, with a tiny metallic rattle of the wire after each bark. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 190. geluid-grom
+Grommen bij het sjorren.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a whippet tugging playfully on an old knotted sock, shaking its head from side to side.
+Audio: Low, rattling, playful growling of one small dog with a cloth in its mouth, in four separate growls, with short tugs and snorts. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 191. geluid-hijg
+Hijgen na de ren.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of the head and chest of a whippet standing on the grass after a race, panting with its tongue out.
+Audio: Fast, regular, breathy panting of one small dog, only breath, no voice, starting quickly and slowly calming down. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 192. geluid-greyhound
+Blaf van een Greyhound.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of one large racing Greyhound standing on short grass and barking.
+Audio: Five single, deep, full barks of one large sighthound, clearly lower than a small dog, about two seconds apart. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 193. geluid-pups
+Pups in het nest.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of six very young whippet puppies crawling over each other on a thick woollen blanket.
+Audio: Soft, tiny squeaks, grunts and short whimpers of very young puppies, close and gentle. Recorded with a microphone very close to the source, in a small room full of thick blankets and soft furnishings that absorb all echo. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+## Geluid: baan en training
+Ook deze maken een filmpje met geluid, via "Video maken". De geluiden met "achtergrond" lopen in het spel steeds door; de andere knip ik los.
+
+### 194. geluid-starthok
+Zes honden in het starthok.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Front view of a dark green six-box starting trap on a sand track in an open field, six muzzled whippets behind the wire doors.
+Audio: Six small sighthounds in a wooden starting box, all wild with excitement: overlapping high barks, screaming yelps, whining, claws scratching on wood, wire doors rattling. Heard from three metres away. Natural open-air sound, even in volume from beginning to end so that it can be looped, no echo, no hall, no music, no narration.
+No text or logos in the picture.
+
+### 195. geluid-klep
+De klep vliegt open.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of the front of an empty dark green wooden starting trap; the wire front door springs open, then is closed by hand, three times.
+Audio: The hard metallic click of a latch followed at once by the bang of a spring-loaded wire and wood door flying open, three times, with silence in between. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 196. geluid-poten-zand
+Galop op zand.
+
+A 10 second realistic video, one continuous shot, smooth tracking shot, natural daylight. Low close view of the paws of one whippet galloping over a sand track, the camera moving along beside it.
+Audio: Light, very fast, rhythmic paw beats of one small dog galloping on firm damp sand, soft thuds with a little spraying sand, no voice. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 197. geluid-poten-gras
+Galop op gras.
+
+A 10 second realistic video, one continuous shot, smooth tracking shot, natural daylight. Low close view of the paws of one whippet galloping over short dry grass, the camera moving along beside it.
+Audio: Light, very fast, rhythmic paw beats of one small dog galloping on firm turf, soft dull thuds and a slight swish of grass, no voice. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 198. geluid-veld
+Zes honden komen voorbij.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Side view from the rail of a sand track: six muzzled whippets in coloured racing jackets run past from left to right in a close group.
+Audio: The drumming paws and hard breathing of six small dogs running past, growing from soft to loud and dying away again, no barking. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 199. geluid-haas
+De haas aan de kabel (achtergrond).
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a white sheepskin lure being pulled along a sand track by a thin cable over small pulleys.
+Audio: The steady electric hum of a winch motor and the whirring, slightly rattling run of a thin steel cable over small metal pulleys. Natural open-air sound, even in volume from beginning to end so that it can be looped, no echo, no hall, no music, no narration.
+No text or logos in the picture.
+
+### 200. geluid-publiek
+Publiek langs de baan (achtergrond).
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. A small group of about forty people in late 1980s clothing standing along the rail of a small dog track in an open field.
+Audio: The calm murmur of a small outdoor crowd, no words that can be understood, a cough, a laugh, one dog barking far away. Natural open-air sound, even in volume from beginning to end so that it can be looped, no echo, no hall, no music, no narration.
+No text or logos in the picture.
+
+### 201. geluid-juichen
+Aanmoedigen tot aan de finish.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. A small group of about forty fictional people in late 1980s clothing leaning over the rail of a small dog track, cheering the dogs home.
+Audio: A small outdoor crowd of about forty people shouting and cheering louder and louder for eight seconds, then clapping, no words that can be understood. Natural open-air sound, rising to a peak and then falling, no echo, no hall, no music, no narration.
+No text or logos in the picture.
+
+### 202. geluid-fiets
+Fietsen met de hond.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Side view of an old Dutch bicycle ridden slowly along a sandy forest path, a whippet trotting beside it on a lead.
+Audio: The soft ticking of a bicycle freewheel, tyres on fine sand, a light chain, the small paws of one dog trotting beside it. Recorded with a microphone very close to the source, outdoors in an open heath landscape. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 203. geluid-bal
+Bal vangen in de duinen.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a whippet in loose sand jumping up and catching a tennis ball, three times.
+Audio: The quick swish of a thrown ball, the hollow snap of a dog's jaws closing on a tennis ball, then paws landing in loose sand, three times. Recorded with a microphone very close to the source, outdoors in open sand dunes. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 204. geluid-voer
+Eten uit de bak.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a whippet eating from an enamel bowl on the grass, then licking it clean.
+Audio: Quick eating sounds of one small dog, dry food rattling and crunching, then licking an empty enamel bowl. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 205. geluid-schud
+Uitschudden.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a whippet with a leather collar shaking its whole body from head to tail, three times.
+Audio: The fast flapping of small soft ears and the light jingle of a collar ring when a small dog shakes itself, three times. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+### 206. geluid-wind
+Wind over het veld (achtergrond).
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. A wide open grass field with a small empty sand track, tall grass at the edge moving in the breeze.
+Audio: A gentle, steady breeze over open grassland, soft and low, a skylark far away now and then, no gusts hitting the microphone. Natural open-air sound, even in volume from beginning to end so that it can be looped, no echo, no hall, no music, no narration.
+No text or logos in the picture.
+
+### 207. geluid-omroep
+Omroeptoon.
+
+A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of an old grey horn loudspeaker on a wooden pole beside a small dog track.
+Audio: A simple two-note announcement chime, ding-dong, from an old horn loudspeaker, slightly tinny, played three times. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+No text or logos in the picture.
+
+## Muziek
+Hiervoor kies je in Gemini "Muziek maken". Download het als MP3 en stuur het in het project. Volgens de uitleg van Google werkt dit vanaf 18 jaar en duurt een kort nummer ongeveer een minuut.
+
+### 208. muziek-titel
+Titelscherm.
+
+Instrumental only, no vocals. A warm, slightly nostalgic opening theme for a story about a small Dutch kennel in 1988. Fingerpicked acoustic guitar, soft analogue synthesizer pad, brushed drums, a simple melody that is easy to remember, 96 BPM, major key. Sounds like a well-kept cassette tape. Hopeful and calm, with a gentle ending.
+
+### 209. muziek-kennel
+Rustig in de kennel.
+
+Instrumental only, no vocals. Quiet background music for looking after dogs at home on a summer evening in 1988. Soft electric piano, light acoustic guitar, warm bass, no drums, 80 BPM, major key. Even in volume, no big changes, suitable for looping under a game.
+
+### 210. muziek-voor-de-start
+Spanning voor de start.
+
+Instrumental only, no vocals. Tension before a dog race. A low pulsing analogue synthesizer bass, ticking hi-hat, soft muted electric guitar notes, 120 BPM, minor key, slowly building without ever reaching a climax. Late 1980s sports programme feeling, original melody, suitable for looping.
+
+### 211. muziek-winst
+Beker en bloemen.
+
+Instrumental only, no vocals. A short, cheerful victory tune for a small local dog race in 1988. Bright brass band with trumpet, trombone, tuba and snare drum, played by enthusiastic amateurs, 116 BPM, major key, original melody. Proud and a little funny, with a clear final chord.

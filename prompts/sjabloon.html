@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini-prompts Red Palulu</title>
+<meta name="claude:search" content="Een Nederlandstalige lijst met 211 Engelse beeld- en geluidsprompts voor het whippetspel Red Palulu: honden in alle kleuren, vachten, portretten, renbaan, eigenaren, mensen en voorwerpen, plus hondengeluiden, baangeluiden en muziek. Je zoekt, kopieert een prompt met één knop en vinkt af wat klaar is. Ook zes teksten om eigen stijlen in Gemini te maken. Geel en zwart, als een programmaboekje. Ook: prompt library, image prompt checklist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--geel:#f5c918;--zwart:#1a1712;--bg:light-dark(#fffdf6,#1a1712);--ink:light-dark(#1a1712,#f7f0dc);--grijs:light-dark(#625b4e,#b8ae98);--lijn:light-dark(#d9d2bf,#443d30);--rood:#c4161f;--kop:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--kop);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(36px,6vw,52px)}h2{font-size:32px}h3{font-size:23px}
+p{margin:.4em 0;max-width:68ch}button,input{font:inherit;color:inherit}
+header,.balk,main{padding-inline:max(16px,calc((100vw - 1200px)/2))}
+header{background:var(--geel);color:var(--zwart);padding-top:26px;overflow:hidden}
+.stoet{display:flex;margin:6px -10px 0;justify-content:space-between}.stoet img{width:22%;margin:0 -2.2%;display:block}
+.balk{position:sticky;top:0;z-index:2;background:var(--zwart);color:#fff;padding-block:10px}
+.rij{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#zoek{flex:1 1 200px;min-height:44px;font-size:16px;padding:6px 12px;border:0;border-radius:4px;background:#fffdf6;color:#1a1712}
+.balk label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+nav{position:relative;display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:thin}
+nav a{flex:none;font:600 18px/1 var(--kop);color:#fff;text-decoration:none;padding:13px 12px;border-radius:4px;white-space:nowrap}nav a:hover{background:#3a3428}nav a[aria-current=true]{background:var(--geel);color:var(--zwart)}
+main{padding-block:28px 60px}.p{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:20px;padding:18px 0;border-top:1px solid var(--lijn);align-items:start}
+main>p{margin-bottom:18px}.p.geen{grid-template-columns:minmax(0,1fr) 150px}.p>img{width:150px;background:var(--geel);border-radius:4px;display:block}
+.bij{color:var(--grijs);font-size:14px;overflow-wrap:anywhere}.tekst{white-space:pre-line;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.open .tekst{display:block}
+.meer{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;cursor:pointer;color:var(--grijs)}
+.kop{width:100%;min-height:48px;border:0;border-radius:4px;background:var(--rood);color:#fff;font:600 20px/1 var(--kop);cursor:pointer}.kop:hover{background:#a00f17}
+.twee{display:grid;gap:8px}.af{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:var(--rood)}
+.klaar h3{text-decoration:line-through}.klaar>img,.klaar .tekst{opacity:.5}
+:focus-visible{outline:3px solid #4f8df0;outline-offset:2px}
+@media(max-width:640px){.p,.p.geen{grid-template-columns:minmax(0,1fr) 128px;gap:8px 14px}.p>img{width:128px;grid-column:2;grid-row:1}.p .m{grid-column:1/-1}.p:not(.geen) .m{grid-column:1}.twee{grid-template-columns:1fr 1fr}.twee .kop{padding:4px 6px}.p .k{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:14px}.stoet img{width:30%;margin:0 -3%}.stoet img:nth-child(n+5){display:none}}
+</style></head><body>
+<header><h1>Gemini-prompts Red Palulu</h1><p>Upload de genoemde voorbeeldfoto in Gemini, plak de prompt erbij en verstuur ze samen. Maak eerst één keer de stijlen aan, dan passen alle beelden bij elkaar. Stuur het beeld daarna in het project, dan verwerk ik het in het spel.</p><div class="stoet" id="stoet"></div></header>
+<div class="balk"><div class="rij"><input id="zoek" type="search" placeholder="Zoek, bijvoorbeeld gestroomd" aria-label="Zoek in alle prompts"><label><input type="checkbox" id="verberg">Verberg wat klaar is</label><span id="teller" role="status"></span></div><nav id="nav" class="scroll" aria-label="Soorten"></nav></div>
+<main id="lijst"></main>
+<script>
+{
+const G=/*G*/,H=/*H*/,S=/*S*/,$=i=>document.getElementById(i),SL='red-palulu-prompts-klaar',alle=G.flatMap(g=>g.p);
+let klaar=new Set();try{klaar=new Set(JSON.parse(localStorage.getItem(SL)||'[]'))}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+G.unshift({id:'begin',t:'Begin hiermee',s:'De opvallendste honden, plus de vachten en het vlekkenpatroon voor de 3D-honden. Bij elke hond staat welke voorbeeldfoto je uploadt.',p:alle.filter(p=>p.e).sort((a,b)=>(b.id==='verfijn-hond')-(a.id==='verfijn-hond'))});
+G.splice(1,0,{id:'stijlen',t:'Stijlen maken',s:'Een stijl onthoudt het uiterlijk, zodat alle beelden bij elkaar passen. Open gemini.google.com, ga in de zijbalk naar Bibliotheek en klik onder Stijlen op het lege vak. Geef de stijl de naam hieronder, plak de tekst bij Richtlijnen en vul de rest in zoals erbij staat. Typ daarna voor elke prompt @ en kies de stijl. Begin met rp-hond en rp-foto.',p:S});
+$('stoet').innerHTML=['bont-gestroomd','blauw','gestroomd','bont-zwart','zand','bont-rood'].map(k=>`<img src="${H[k]}" alt="">`).join('');
+const RT={teef:['female','Sex: female. Almost the same height as a male but a little lighter, finer narrower head, slimmer neck, lighter bones, softer outline. Show the sex only through size and build.'],reu:['male','Sex: male. Almost the same height as a female but a little stronger, somewhat longer and stronger head, more muscular neck, shoulders and thighs, still refined and never heavy. Show the sex only through size and build.']};
+const kan=p=>/^(hond|grey)-/.test(p.id)&&p.p.includes(' Coat: '),als=(p,s)=>s?p.p.replace('standing adult','standing adult '+RT[s][0]).replace(' Coat: ',' '+RT[s][1]+' Coat: '):p.p;
+const kaart=p=>`<article class="p${p.h?'':' geen'}${klaar.has(p.id)?' klaar':''}" data-id="${p.id}">${p.h?`<img src="${H[p.h]}" alt="Zo ziet deze kleur er nu uit in het spel" loading="lazy">`:''}<div class="m"><h3>${p.n?p.n+'. '+esc(p.t):esc(p.id)}</h3><div class="bij">${p.n?'Bestand: '+p.id:esc(p.t)}</div>${p.st?`<p><b>Stijl:</b> @${p.st}</p>`:''}${p.tip?`<p><b>${!p.n?'Verder invullen:':p.tip.startsWith('Upload deze')?'Voorbeeld:':'Let op:'}</b> ${esc(p.tip)}</p>`:''}<div class="tekst" lang="en">${esc(p.p)}</div><button class="meer" aria-expanded="false">Alles tonen</button></div><div class="k">${kan(p)?'<div class="twee"><button class="kop" data-s="teef">Kopieer als teef</button><button class="kop" data-s="reu">Kopieer als reu</button></div>':`<button class="kop">${p.n?'Kopieer prompt':'Kopieer tekst'}</button>`}<label class="af"><input type="checkbox" id="af-${p.id}"${klaar.has(p.id)?' checked':''}>Klaar</label></div></article>`;
+const nu=()=>G.find(g=>'#'+g.id===location.hash)||G[0];
+function teken(){const q=$('zoek').value.trim().toLowerCase(),g=nu(),weg=$('verberg').checked;
+ let l=q?alle.filter(p=>(p.t+' '+p.id+' '+p.p.split('\nAvoid')[0]).toLowerCase().includes(q)):g.p;const tot=l.length;if(weg)l=l.filter(p=>!klaar.has(p.id));
+ $('nav').innerHTML=G.map(x=>`<a href="#${x.id}" aria-current="${!q&&x===g}">${x.t}</a>`).join('');
+ $('lijst').innerHTML=(q?`<h2>${tot} gevonden</h2><p>Gezocht in alle soorten.</p>`:`<h2>${g.t}</h2><p>${g.s}</p>`)+(l.map(kaart).join('')||`<p>${tot?'Alles hier is klaar.':'Niets gevonden. Probeer een korter woord, of een Engels woord.'}</p>`);tel();
+ const a=$('nav').querySelector('[aria-current=true]');if(a)$('nav').scrollLeft=a.offsetLeft-16}
+function tel(){$('teller').textContent=`${alle.filter(p=>klaar.has(p.id)).length} van ${alle.length} klaar`}
+async function kopieer(b,t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
+ if(!ok){const k=b.closest('.p');k.classList.add('open');getSelection().selectAllChildren(k.querySelector('.tekst'))}
+ const oud=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=ok?'Gekopieerd':'Druk op Ctrl+C';setTimeout(()=>b.textContent=oud,1800)}
+$('lijst').addEventListener('click',e=>{const k=e.target.closest('.p');if(!k)return;if(e.target.matches('.kop'))kopieer(e.target,als([...alle,...S].find(p=>p.id===k.dataset.id),e.target.dataset.s));
+ if(e.target.matches('.meer')){const o=k.classList.toggle('open');e.target.textContent=o?'Minder tonen':'Alles tonen';e.target.setAttribute('aria-expanded',o)}});
+$('lijst').addEventListener('change',e=>{const k=e.target.closest('.p');if(!k)return;const id=k.dataset.id;e.target.checked?klaar.add(id):klaar.delete(id);k.classList.toggle('klaar',e.target.checked);try{localStorage.setItem(SL,JSON.stringify([...klaar]))}catch(e){}if($('verberg').checked)teken();else tel()});
+$('zoek').addEventListener('input',teken);$('verberg').addEventListener('change',teken);
+addEventListener('hashchange',()=>{$('zoek').value='';teken();$('lijst').scrollIntoView&&scrollTo({top:Math.min(scrollY,document.querySelector('header').offsetHeight)})});
+const h=window.claude&&window.claude.hot;h&&h.snapshot&&h.snapshot(()=>({q:$('zoek').value,v:$('verberg').checked}));
+const start=d=>{if(d){$('zoek').value=d.q||'';$('verberg').checked=!!d.v}teken()};h&&h.ready?h.ready(start):start(h&&h.data);
+}
+</script></body></html>
