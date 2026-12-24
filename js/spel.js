@@ -283,12 +283,12 @@ const Spel = (() => {
     if (T.r === 2) { inRennen(T, 3, fit(ids(rij)).slice(0, 6), 1); return T; }
     sluit(S, T, ev); return T;
   }
-  /* ---------- prijzengeld en honden kopen (wens van Jeroen). Alle bedragen, honden en kennels zijn verzonnen ---------- */
-  const PRIJS = [125, 75, 50, 25, 15, 10], prijzengeld = (pl, kl, ev) => Math.round((PRIJS[pl] || 0) * { A: 1, B: .7, C: .5 }[kl] * (ev.titel || ev.ti ? 3 : ev.int ? 1.5 : 1) / 5) * 5;
+  /* ---------- prijzengeld en honden kopen (wens van Jeroen). Verteld door Jeroen: de winnaar kreeg 50 (nationaal) of 75 (internationaal), en een beker of een sierdek. De hondenprijzen en kennels zijn verzonnen ---------- */
+  const PRIJS = { nat: 50, int: 75 }, prijzengeld = (pl, ev) => pl ? 0 : ev.int ? PRIJS.int : PRIJS.nat;
   const KENNELS = ['De Natte Neus', 'Het Warme Mandje', 'De Losse Lijn', 'De Kromme Haas', 'De Vroege Vogel', 'Het Laatste Bot', 'De Vier Poten', 'De Scheve Bank'], MARKT = 4;
-  const waarde = o => EK.reduce((a, e) => a + o[e] * 20 * GEW[e], 0), rond25 = x => Math.max(75, Math.round(x / 25) * 25), schat = (p, ruis) => Object.fromEntries(EK.map(e => [e, clamp(Math.round((p[e] + gauss() * ruis) / 20 * 2) / 2, .5, 5)]));
+  const waarde = o => EK.reduce((a, e) => a + o[e] * 20 * GEW[e], 0), rond = x => Math.max(40, Math.round(x / 5) * 5), schat = (p, ruis) => Object.fromEntries(EK.map(e => [e, clamp(Math.round((p[e] + gauss() * ruis) / 20 * 2) / 2, .5, 5)]));
   // de vraagprijs volgt wat de verkoper denkt dat erin zit: een schatting, dus soms een koopje en soms een kat in de zak
-  const vraagprijs = (h, t) => { const m = maanden(h, t), zicht = m >= 12 ? h.perks.reduce((a, k) => a + (PERKS[k].goed ? .12 : PERKS[k].neutraal ? 0 : -.1), 0) : 0; return rond25(280 * Math.exp((waarde(h.oog) - 50) * .055) * (.8 + Math.min(m, 24) * .03) * (1 + zicht)); };
+  const vraagprijs = (h, t) => { const m = maanden(h, t), zicht = m >= 12 ? h.perks.reduce((a, k) => a + (PERKS[k].goed ? .12 : PERKS[k].neutraal ? 0 : -.1), 0) : 0; return rond(75 * Math.exp((waarde(h.oog) - 50) * .055) * (.8 + Math.min(m, 24) * .03) * (1 + zicht)); };
   function teKoop(S, bezet) {
     const t = S.t, sekse = kies(['teef', 'reu']), m = rnd(3, 20), gen = maakGen(clamp(62 + gauss() * 8, 46, 84), 9), vrij = NAMEN.filter(x => !bezet.has(x)), naam = vrij.length ? kies(vrij) : kies(NAMEN) + ' II'; bezet.add(naam);
     const h = hond({ naam, sekse, geb: t - m * 30.44 * DAG, gen, klaar: .5, vorm: 60, vader: `${kies(RR)} ${kies(R2)}`, moeder: `${kies(RT)} ${kies(R2)}` }); rijp(h, t); h.ruw = clamp((gen.stoor[0] + gen.stoor[1]) / 2 + gauss() * 9, 0, 99); h.oog = schat(plafond(gen), m < 12 ? 7 : 4.5); h.van = kies(KENNELS); h.prijs = vraagprijs(h, t); return h;
@@ -297,7 +297,7 @@ const Spel = (() => {
   function markt(S) {
     if (S.markt && S.markt.t === S.t) return S.markt; const oud = S.markt ? S.markt.l.filter(h => maanden(h, S.t) < 22 && Math.random() < .55) : [], bezet = new Set([...S.honden, ...Object.values(S.riv || {}).flat(), ...oud].map(h => h.naam)); for (const h of oud) { rijp(h, S.t); h.prijs = vraagprijs(h, S.t); }
     while (oud.length < MARKT) oud.push(teKoop(S, bezet)); const kan = schud(Object.entries(S.riv || {}).filter(([k]) => /^(teef|reu)[BC]$/.test(k)).flatMap(([, l]) => l).filter(h => h.gezien && maanden(h, S.t) < 30)).slice(0, 2);
-    for (const h of kan) { h.oog = schat(plafond(h.gen), 3); h.van = kies(KENNELS); h.prijs = rond25(vraagprijs(h, S.t) * 1.35); } S.markt = { t: S.t, l: oud, baan: kan.map(h => h.id) }; return S.markt;
+    for (const h of kan) { h.oog = schat(plafond(h.gen), 3); h.van = kies(KENNELS); h.prijs = rond(vraagprijs(h, S.t) * 1.35); } S.markt = { t: S.t, l: oud, baan: kan.map(h => h.id) }; return S.markt;
   }
   const opDeBaan = S => { const M = markt(S), l = Object.values(S.riv || {}).flat(); return M.baan.map(id => l.find(h => h.id === id)).filter(Boolean); };
   // geeft een reden als kopen niet kan
@@ -312,8 +312,8 @@ const Spel = (() => {
     const gehad = new Set(), eind = []; for (const o of [...T.oud].reverse()) for (const u of opRij(o.h)) if (!gehad.has(u.id)) { gehad.add(u.id); eind.push({ id: u.id, f: u.f, r: o.r }); } const dis = [...new Set(T.oud.flatMap(o => o.h.flatMap(r => r.uit.filter(u => u.dis).map(u => u.id))))]; T.eind = eind.filter(x => !dis.includes(x.id)); T.dis = dis; T.punt = {};
     for (const id in T.moe) { const h = vind(S, T, id); if (h) h.moe = T.moe[id]; } T.moe = {};
     for (const h of S.honden) { const pl = T.eind.findIndex(x => x.id === h.id), weg = dis.includes(h.id); if (pl < 0 && !weg) continue; const res = T.punt[h.id] = { plaats: pl + 1, dis: weg ? 1 : 0, pro: 0, deg: 0 };
-      if (!weg) { res.geld = prijzengeld(pl, T.kl, ev); S.kas = (S.kas || 0) + res.geld; }
-      if (!weg) S.roem += Math.round((ROEM[pl] ?? 1) * 1.5 * { C: .15, B: .3, A: .5 }[T.kl] * (ev.titel ? 3 : ev.int ? 1.5 : 1)); if (!weg && pl === 0) krijgt(h, 'vertrouwen', S.t); if (!weg && pl < 3) S.bekers.push({ t: S.t, h: h.naam, b: ev.baan, kl: T.kl, ti: ev.titel || 0, p: pl + 1, ...(ev.int ? { int: 1 } : {}) });
+      if (!weg) { res.geld = prijzengeld(pl, ev); S.kas = (S.kas || 0) + res.geld; }
+      if (!weg) S.roem += Math.round((ROEM[pl] ?? 1) * 1.5 * { C: .15, B: .3, A: .5 }[T.kl] * (ev.titel ? 3 : ev.int ? 1.5 : 1)); if (!weg && pl === 0) krijgt(h, 'vertrouwen', S.t); if (!weg && pl < 3) S.bekers.push({ t: S.t, h: h.naam, b: ev.baan, kl: T.kl, ti: ev.titel || 0, p: pl + 1, ...(ev.int ? { int: 1 } : {}), ...(!pl && !ev.titel && S.bekers.filter(b => b.p === 1).length % 3 === 1 ? { dek: 1 } : {}) });
       if (!ev.titel) { if (!weg) { res.pro = PRO[pl] || 0; res.deg = pl < 6 ? 0 : T.eind[pl].r === 2 ? DEG.half : DEG.her; } const ki = KLASSEN.indexOf(h.klasse); h.boek.push([res.pro, res.deg]); if (h.boek.length > 10) h.boek.shift(); const [sp, sd] = stand(h);
         if (sp >= PROMO && ki < 2) { h.klasse = KLASSEN[ki + 1]; h.boek = []; res.promotie = h.klasse; } else if (sd >= PROMO && ki > 0) { h.klasse = KLASSEN[ki - 1]; h.boek = []; res.degradatie = h.klasse; } }
       S.gelopen[h.id] = res; }
@@ -478,7 +478,7 @@ const Spel = (() => {
   const T0 = KAL[0].t;
   const LOTJELOOPS = { t0: dat('1986-01-01'), c: 214 }; // verzonnen: zo valt haar loopsheid nooit op een kampioenschap
   function nieuw(kennel) {
-    const S = { hoogte: 2, kv: 3, v: 1, toer: {}, kennel, t: T0, i: 0, roem: 0, kas: 0, honden: [], bekers: [], records: {}, riv: {}, gelopen: {}, haas: 0, haasBest: 0, feit: 0, nestIn: null, nieuws: [] };
+    const S = { hoogte: 2, kv: 3, v: 1, toer: {}, kennel, t: T0, i: 0, roem: 0, kas: 0, geld: 2, honden: [], bekers: [], records: {}, riv: {}, gelopen: {}, haas: 0, haasBest: 0, feit: 0, nestIn: null, nieuws: [] };
     // Echt: naam, geboortedatum, kleur, ouders, maat. Verzonnen: alle eigenschappen en haar klasse in het spel.
     S.honden.push(hond({ id: 'insulotje', naam: "Hattrick's Insulotje", sekse: 'teef', geb: dat('1984-12-16'), zaad: 4.2, echt: 1, klasse: 'A', klaar: .97, vorm: 85, maat: 48.5 / CM, bouw: 0, ruim: 1, kg: 12.4, karakter: 'Slimmerik', perks: [...LOTJEPERK], vader: 'Permit the Grashopper', moeder: 'Aspasia van het Jaagpad', gen: { ...LOTJE, bocht: [84, 78], hart: [90, 86], fel: [76, 72], stoor: [0, 0], K: ['y', 'y'], D: ['D', 'D'], S: ['S', 'S'], tint: [.42, .46] } })); S.honden[S.honden.length - 1].ren124 = 1; S.honden[S.honden.length - 1].lc = { ...LOTJELOOPS }; return S;
   }
@@ -486,7 +486,9 @@ const Spel = (() => {
   // een oude kennel bijwerken naar de regels van nu
   function bij(S) {
     if (!(S.kv >= 2)) { S.kv = 2; S.toer = {}; const i = KAL.findIndex(e => e.t >= S.t); S.i = i < 0 ? KAL.length - 1 : i; if (KAL[S.i].t !== S.t) S.gelopen = {}; S.t = KAL[S.i].t; } // de kalender kreeg er wedstrijden bij
-    if (S.kas == null) { S.kas = S.bekers.reduce((a, b) => a + prijzengeld((b.p || 1) - 1, b.kl, b), 0); if (S.kas) (S.nieuws = S.nieuws || []).push(`Er is nu prijzengeld. Voor de bekers die je al had, krijg je ${gulden(S.kas)}. Je kunt er een jonge hond van kopen.`); }
+    // de eerste versie rekende met bijna vier keer zo hoge bedragen: de kas gaat mee omlaag, zodat je er evenveel hond voor koopt
+    if (S.kas != null && S.geld !== 2) { if (S.kas) (S.nieuws = S.nieuws || []).push(`Het prijzengeld is nu zoals vroeger: ƒ\u00a050 of ƒ\u00a075 voor de winnaar. Je kas en de prijzen van honden zijn mee omlaag gegaan.`); S.kas = Math.round(S.kas * 75 / 280 / 5) * 5; S.geld = 2; S.markt = null; }
+    if (S.kas == null) { S.kas = S.bekers.reduce((a, b) => a + prijzengeld((b.p || 1) - 1, b), 0); S.geld = 2; if (S.kas) (S.nieuws = S.nieuws || []).push(`Er is nu prijzengeld. Voor de bekers die je al had, krijg je ${gulden(S.kas)}. Je kunt er een jonge hond van kopen.`); }
     const nu = KAL.findIndex(e => e.t === S.t); if (nu >= 0) S.i = nu; // de datum telt, ook als de kalender er een wedstrijd bij kreeg
     const gen = g => { if (!g.fel) g.fel = [0, 1].map(i => clamp((g.start[i] + g.hart[i]) / 2 + gauss() * 6, 10, 99)); if (!g.stoor) g.stoor = stoorGen(); };
     for (const h of S.honden || []) if (h.echt && !h.ruim) { Object.assign(h.gen, JSON.parse(JSON.stringify(LOTJE))); h.ruim = 1; if (h.k) for (const e of ['start', 'duur', 'inzicht']) h.k[e] = Math.max(h.k[e], plafond(h.gen)[e] * .93); }
