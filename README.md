@@ -10,6 +10,8 @@ Download de repo (**Code > Download ZIP**), pak hem uit en open `index.html` in 
 
 Internet is daarna niet nodig: Three.js 0.160.1 en de letters zitten in de map `lib/`. Online spelen kan ook, op https://jmblom73.github.io/Red-Palulu/.
 
+Op je telefoon installeer je het spel als app: open die site in Chrome en kies in het menu **App installeren** of **Toevoegen aan startscherm**. Daarna werkt het ook zonder internet.
+
 Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je kennel kwijt.
 
 ## Wat staat waar
@@ -31,6 +33,7 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 | `handleiding.html`, `js/handleiding.js`, `img/` | Handleiding, ook in het spel te openen met het vraagteken |
 | `css/uitleg.css` | Opmaak van rondleiding en handleiding |
 | `lib/` | Three.js (MIT) en de letters Barlow en Barlow Condensed (SIL Open Font License), met hun licenties |
+| `manifest.webmanifest`, `sw.js`, `app/` | Installeren als app, met de iconen |
 | `prompts/` | De Gemini-prompts voor beeld, geluid en muziek |
 
 ## Gemini-prompts
