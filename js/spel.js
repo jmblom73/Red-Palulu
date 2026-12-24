@@ -430,7 +430,7 @@ const Spel = (() => {
       if (this.band) { const b = this.band; b.t.push(this.t); b.haas.push(this.haas.s, this.haas.v, this.gap); b.d.push(this.d.map(d => { const x = BAND.map(k => d[k]); x.push(d.wie ? d.wie.i : -1); return x; })); } return r;
     }
     // dezelfde ren nog een keer, precies zoals hij liep: een koers die de band afspeelt
-    herhaal() { const b = this.band, K = Object.create(Koers.prototype); Object.assign(K, this, { bron: b, band: null, t: 0, j: 0, log: [], klaar: [], bronLog: this.log, haas: { ...b.haas0 }, d: b.d0.map(d => ({ ...d })) }); for (const k of ['wacht', 'wacht0', 'naloop', 'uitloop', 'op', 'mij', 'bak', 'oog']) delete K[k]; return K; }
+    herhaal() { const b = this.band, K = Object.create(Koers.prototype); Object.assign(K, this, { bron: b, band: null, t: 0, j: 0, log: [], klaar: [], bronLog: this.log, haas: { ...b.haas0 }, d: b.d0.map(d => ({ ...d })) }); for (const k of ['wacht', 'wacht0', 'naloop', 'uitloop', 'op', 'mij', 'bak', 'oog', 'volg']) delete K[k]; return K; }
     speelAf(dt) {
       const b = this.bron, T = b.t, n = T.length - 1; if (this.t + dt > T[n]) { this.bron = null; if (this.t < T[n]) dt = this.t + dt - T[n]; this.zetBand(n, n, 0); this.t = T[n]; return this.loop(dt); }
       this.t += dt; while (this.j < n && T[this.j + 1] <= this.t) this.j++; const j = this.j; if (this.t < T[0]) return false; this.zetBand(j, Math.min(n, j + 1), clamp((this.t - T[j]) / Math.max(1e-6, T[Math.min(n, j + 1)] - T[j]), 0, 1)); return this.klaar.length === this.d.length;
