@@ -24,6 +24,9 @@ Je hebt wel internet nodig: Three.js 0.160.1 komt van jsDelivr en de letters kom
 | `js/training3d.js`, `js/hondspel.js` | Trainingen |
 | `js/blaf.js`, `js/kant.js` | Hondengeluiden en honden langs de kant |
 | `js/instel.js`, `js/kwaliteit.js`, `js/opslag.js` | Instellingen, beeldkwaliteit en bewaren |
+| `js/rondleiding.js` | Rondleiding voor nieuwe spelers |
+| `handleiding.html`, `js/handleiding.js`, `img/` | Handleiding, ook in het spel te openen met het vraagteken |
+| `css/uitleg.css` | Opmaak van rondleiding en handleiding |
 | `prompts/` | De Gemini-prompts voor beeld, geluid en muziek |
 
 ## Gemini-prompts
