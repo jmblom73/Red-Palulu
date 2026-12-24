@@ -25,6 +25,7 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 | `js/baan3d.js`, `js/natuur3d.js` | Renbanen en landschap |
 | `js/training3d.js`, `js/hondspel.js` | Trainingen |
 | `js/blaf.js`, `js/blafecht.js`, `js/kant.js` | Hondengeluiden (berekend en opgenomen) en honden langs de kant |
+| `img/honden/`, `js/hondbeeld.js` | Hondenbeelden voor de hondkaarten, door Jeroen gemaakt met Gemini |
 | `js/instel.js`, `js/kwaliteit.js`, `js/opslag.js` | Instellingen, beeldkwaliteit en bewaren |
 | `js/rondleiding.js` | Rondleiding voor nieuwe spelers |
 | `handleiding.html`, `js/handleiding.js`, `img/` | Handleiding, ook in het spel te openen met het vraagteken |
@@ -52,4 +53,4 @@ De volledige lijst staat in het spel bij de prijzenkast.
 
 ## Rechten
 
-Er is nog geen licentie gekozen. Vraag toestemming voordat je code of teksten hergebruikt. In deze repo staan geen foto's.
+Er is nog geen licentie gekozen. Vraag toestemming voordat je code of teksten hergebruikt. In deze repo staan geen foto's van echte honden of mensen.

@@ -410,15 +410,16 @@ const Hond3D = (() => {
       const d1 = wrap(a1 - R[0]) * mix, d2 = wrap(a2 - R[1]) * mix, d3 = wrap(pa - R[2]) * mix;
       B[n[0] + s].rotation.z = d1 - ouder; B[n[1] + s].rotation.z = wrap(d2 - d1); B[n[2] + s].rotation.z = wrap(d3 - d2);
     }
-    galop(dt, v, helling = 0) {
+    // start = 1 vlak na het openen van het hok: laag en met volle uitslag afzetten, korte snelle sprongen. Zakt naar 0 op kruissnelheid
+    galop(dt, v, helling = 0, start = 0) {
       pak(this.ras);
-      const amp = clamp(v / 10, 0, 1), pas = 1.05 + .27 * v; this.fase = (this.fase + dt * v / pas) % 1; this.t += dt; const f = this.fase, T = 6.28318531;
+      const amp = Math.max(clamp(v / 10, 0, 1), start), pas = 1.05 + .27 * v; this.fase = (this.fase + dt * Math.max(v / pas, start * 3.1)) % 1; this.t += dt; const f = this.fase, T = 6.28318531;
       const strek = Math.cos(T * (f - .33)) * amp, B = this.B; // +1 gestrekt, -1 gebogen
       const bo = .02 + strek * (strek > 0 ? .015 : .22) - .03 * amp + .05 * Math.sin(T * (f - .1)) * amp;
-      B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0); B.root.rotation.z = Math.sin(T * (f - .02)) * .022 * amp;
+      B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0) - .04 * start; B.root.rotation.z = Math.sin(T * (f - .02)) * .022 * amp - .07 * start;
       const rz = B.root.rotation.z; B.bekken.rotation.z = (.16 - strek * (strek < 0 ? .46 : .12)) * amp; B.borst.rotation.z = bo - .02;
       const bz = rz + B.borst.rotation.z, hz = rz + B.bekken.rotation.z;
-      B.nek.rotation.z = (-.58 - .2 * strek) * amp - bz * .85 + .05 * strek; const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .07 * amp + .04 * strek; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
+      B.nek.rotation.z = (-.58 - .2 * strek) * amp - bz * .85 + .05 * strek - .1 * start; const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .07 * amp + .04 * strek; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
       const ry = B.root.position.y, zak = (p, q, a) => (p.x - q.x) * Math.sin(a) + (p.y - q.y) * Math.cos(a), lager = J.hip.y - ry - zak(J.hip, J.lende, hz);
       const F = { voorL: f - .55, voorR: f - .45, achterL: f, achterR: f - .07 };
       for (const s of 'LR') {
@@ -430,6 +431,9 @@ const Hond3D = (() => {
       const st = -.92 * amp + .18 * Math.sin(T * (f - .1)) * amp; this.zet('st1', st - hz * .6); this.zet('st2', -.18 * amp + .16 * Math.sin(T * (f - .22)) * amp); this.zet('st3', -.12 * amp + .2 * Math.sin(T * (f - .34)) * amp); this.zet('st4', -.62 * amp + .22 * Math.sin(T * (f - .46)) * amp);
       this.kiep.rotation.x = helling; const af = (g, u) => Math.pow(Math.max(0, Math.cos(T * (g - u))), 2) * amp; this.sp.set(af(F.voorL, .1), af(F.voorR, .1), af(F.achterL, .08), af(F.achterR, .08));
     }
+    // vloeiend van de ene houding in de andere: bewaar de stand van alle botten en meng die er nog even doorheen
+    onthoud() { this.oud = {}; for (const n in this.B) { const b = this.B[n]; this.oud[n] = [b.rotation.x, b.rotation.y, b.rotation.z, b.position.x, b.position.y]; } }
+    meng(u) { if (!this.oud) return; if (u <= 0) { this.oud = null; return; } for (const n in this.oud) { const b = this.B[n], o = this.oud[n], r = b.rotation; r.set(lerp(r.x, o[0], u), lerp(r.y, o[1], u), lerp(r.z, o[2], u)); if (n === 'root') { b.position.x = lerp(b.position.x, o[3], u); b.position.y = lerp(b.position.y, o[4], u); } } }
     stand(dt, wind = 1) { // rustig staan: ademen, rondkijken, staart
       pak(this.ras);
       this.t += dt; this.sp.set(0, 0, 0, 0); const t = this.t, B = this.B; for (const n of BONES) B[n].rotation.set(0, 0, 0); B.root.position.y = J.lende.y; B.root.position.x = J.lende.x;

@@ -117,3 +117,7 @@ button.breed{width:100%}
 .herhaal #knoppen{flex-direction:column;align-items:center}.herhaal #knoppen>div{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.herhaal #omroep{bottom:136px}
 @media(max-width:760px){.herhaal #knoppen{align-items:stretch;overflow:visible}.herhaal #knoppen>div{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.herhaal #denk{display:none}.herhaal #omroep{bottom:126px}}
 @media(max-width:760px){.rij.uit:has([data-doe=herhaal]){flex-direction:column}.rij.uit:has([data-doe=herhaal])>*{flex:none;width:100%}}
+/* uitlopen: de herstelbalk */
+#herstel{position:absolute;right:18px;top:16px;width:min(280px,46vw);background:rgb(26 23 18/.82);padding:10px 14px 12px;border-radius:4px;text-shadow:none;font:16px/1.3 Barlow,Arial}#herstel b{display:flex;justify-content:space-between;font:800 22px/1.1 var(--kop);color:var(--geel)}#herstel .balk{height:12px;margin:8px 0 6px;background:#4a4538;overflow:visible}#herstel .balk i{background:var(--geel)}#herstel .balk u{width:2px;top:-3px;bottom:-3px;background:#fff}
+/* Jeroens hondenbeelden op de kaart */
+.vacht.foto{width:calc(var(--w)*.125px);height:auto;min-height:0;border:0;border-radius:0;flex:none}.keus button:has(.foto){grid-template-columns:90px 1fr auto}.keus .vacht.foto{width:calc(var(--w)*.085px);align-self:center}@media(max-width:760px){.naam .vacht.foto{width:calc(var(--w)*.1px)}}.keus button:disabled .foto{opacity:.5}

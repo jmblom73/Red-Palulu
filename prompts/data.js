@@ -259,7 +259,7 @@ for(const g of module.exports)for(const p of g.p){const v=V[p[0]],r=R[p[0]],q=Q[
 
 const SH={hond:['bouw-1-donker-gestroomd','bouw-2-gestroomd-met-wit','bouw-3-licht-gestroomd','bouw-4-blauw-met-wit','bouw-7-wit-met-gestroomd'],ren:['ren-10-strek-bont','ren-18-opgevouwen-bont','ren-8-afzet','ren-5-twee-naast-elkaar','ren-22-voor-landing-zand']};
 module.exports.STIJL=[
-['rp-hond','Whippets van opzij',`Voorbeeldbeelden: ${SH.hond.join(', ')}. Kleuren en lettertypen: leeg laten.`,`Purpose: realistic studio photographs of whippets for a game about Dutch and Belgian sighthound racing.
+['rp-hond','Whippets van opzij',`Referenties: ${SH.hond.join(', ')}. Kleuren en lettertypen: leeg laten.`,`Purpose: realistic studio photographs of whippets for a game about Dutch and Belgian sighthound racing.
 
 Dog: always a refined, slim whippet with ${VORM}. Extremely short, smooth, close hair. Brindle stripes are always irregular, thin and broken, never bold like a tiger. Never a terrier or Labrador look, never a heavy muzzle, thick neck, thick legs, big paws or bushy tail.
 
@@ -270,7 +270,7 @@ Composition: one dog, strict side view facing left, head in exact profile, all f
 Light and background: soft even light, plain seamless light grey background, only a faint shadow under the feet.
 
 Never add: text, logo, watermark, collar, lead, people or props, unless the prompt asks for it.`],
-['rp-ren','Rennende honden',`Voorbeeldbeelden: ${SH.ren.join(', ')}. Kleuren en lettertypen: leeg laten.`,`Purpose: action photographs of racing whippets for a game set in the Netherlands and Belgium, 1987 to 1992.
+['rp-ren','Rennende honden',`Referenties: ${SH.ren.join(', ')}. Kleuren en lettertypen: leeg laten.`,`Purpose: action photographs of racing whippets for a game set in the Netherlands and Belgium, 1987 to 1992.
 
 Dog: a refined, slim whippet with a long narrow head, small folded ears, slender neck, deep chest, tucked-up waist, fine bones and a thin tail. Lean muscles clearly visible. If the prompt asks for a Greyhound, make it larger and more muscular.
 
@@ -283,7 +283,7 @@ Racing gear: light wire muzzle and a smooth, tight racing jacket. Jacket colours
 Camera: low, at dog height, long lens, panning. The dog is sharp, the background streaks. Sand or grass flies from the paws. Slightly faded 35mm colours, warm late afternoon light from the left.
 
 Never add: text, logo, watermark, extra dogs or modern objects.`],
-['rp-foto','Fotorolletje rond 1988','Voorbeeldbeelden: liefst eigen familiefoto’s uit die tijd, zonder herkenbare mensen. Anders leeg laten. Kleuren: #f5c918, #c4161f, #2f6b46, #fffdf6. Lettertypen: leeg laten.',`Look: amateur 35mm colour photograph from a family album, Netherlands or Belgium around 1988. Slightly faded colours, natural greens, small yellow and red accents, fine film grain, soft contrast, warm late afternoon light from the left. Snapshot framing, a little imperfect, never glossy or cinematic.
+['rp-foto','Fotorolletje rond 1988','Referenties: liefst eigen familiefoto’s uit die tijd, zonder herkenbare mensen. Anders leeg laten. Kleuren: #f5c918, #c4161f, #2f6b46, #fffdf6. Lettertypen: leeg laten.',`Look: amateur 35mm colour photograph from a family album, Netherlands or Belgium around 1988. Slightly faded colours, natural greens, small yellow and red accents, fine film grain, soft contrast, warm late afternoon light from the left. Snapshot framing, a little imperfect, never glossy or cinematic.
 
 Period: only things that existed between 1987 and 1992. Windbreakers, tracksuits, boxy cars without badges, folding chairs, thermos flasks, brick houses, small caravans. Never phones, modern cars, LED lights or wind turbines.
 
@@ -296,7 +296,7 @@ Mood: warm, dry humour, a Sunday at the race track.
 Reference images: use only their colour, grain and light, never their people, dogs or places.
 
 Never add: text, logo, watermark, date stamp or white photo border.`],
-['rp-spullen','Losse voorwerpen','Voorbeeldbeelden, kleuren en lettertypen: leeg laten.',`Purpose: loose objects that are cut out and placed on screens in a game set between 1987 and 1992.
+['rp-spullen','Losse voorwerpen','Referenties, kleuren en lettertypen: leeg laten.',`Purpose: loose objects that are cut out and placed on screens in a game set between 1987 and 1992.
 
 Object: one single object, real and slightly used, made in the late 1980s, with believable materials: enamel, silver plate, leather, satin, wood, sheepskin.
 
@@ -305,7 +305,7 @@ Composition: centred, fully in frame, space all around, seen slightly from above
 Light and background: soft even studio light from the upper left, clean edges, transparent background. If that is not possible, use a plain solid light grey background. No cast shadow.
 
 Never add: text, numbers, logo, watermark, hands, people, dogs or other objects.`],
-['rp-textuur','Vacht en materiaal','Voorbeeldbeelden, kleuren en lettertypen: leeg laten.',`Purpose: surface textures for 3D models in a game.
+['rp-textuur','Vacht en materiaal','Referenties, kleuren en lettertypen: leeg laten.',`Purpose: surface textures for 3D models in a game.
 
 Image: a square photograph that shows only the material and fills the whole frame. The left edge must continue in the right edge and the top edge in the bottom edge, so that the image repeats without visible seams.
 
@@ -316,7 +316,7 @@ Camera: straight above or straight in front, no perspective, everything sharp fr
 Dog hair: extremely short, smooth whippet hair, lying flat from left to right. Never long, curly or fluffy.
 
 Never add: text, logo, watermark, objects, body parts or a horizon.`],
-['rp-boekje','Programmaboekje','Voorbeeldbeelden: leeg laten. Kleuren: #f5c918 (geel), #1a1712 (zwart), #c4161f (rood), #fffdf6 (papier). Lettertypen: Barlow Condensed voor koppen, Barlow voor tekst.',`Look: cheap printed matter from a Dutch sighthound club around 1988: race programmes, posters, notices and cards. Bright yellow paper, black ink and one red accent. Bold, simple linocut-like shapes, slightly misprinted ink, paper grain, flat areas without gradients.
+['rp-boekje','Programmaboekje','Referenties: leeg laten. Kleuren: #f5c918 (geel), #1a1712 (zwart), #c4161f (rood), #fffdf6 (papier). Lettertypen: Barlow Condensed voor koppen, Barlow voor tekst.',`Look: cheap printed matter from a Dutch sighthound club around 1988: race programmes, posters, notices and cards. Bright yellow paper, black ink and one red accent. Bold, simple linocut-like shapes, slightly misprinted ink, paper grain, flat areas without gradients.
 
 Whippets in drawings are slim and elegant, with a long narrow head, deep chest, tucked-up waist and thin tail.
 

@@ -127,6 +127,7 @@ const Spel = (() => {
     haasdol: { n: 'Dol op de haas', goed: 1, d: 28, x: 'na goed trekken aan de sok, niet af te leiden', mom: { afgeleid: 0 }, v: .015 },
     los: { n: 'Lekker los', goed: 1, d: 14, x: 'na rust en massage, minder kans op blessures', mom: { slechtestart: .6 }, bles: .5, weg: 'stram' },
     tank: { n: 'Volle tank', goed: 1, d: 14, x: 'door extra rijst en pasta, minder snel leeg', mom: { eindboost: 1.3, pijpleeg: .5 } },
+    stijf: { n: 'Stijve poten', d: 1, x: 'niet goed uitgelopen, vandaag langzamer', v: -.035, mom: { slechtestart: 1.6 } },
     stram: { n: 'Stramme spieren', d: 14, x: 'niet uitgelopen, iets langzamer', v: -.045, mom: { slechtestart: 1.6 }, weg: 'los' },
     deuk: { n: 'Deuk in het zelfvertrouwen', d: 14, x: 'gestoord door een ander, iets voorzichtiger', v: -.03, weg: 'vertrouwen' },
     herstel: { n: 'Net hersteld', d: 21, x: 'komt terug van een blessure, nog niet op volle kracht', v: -.045 }
@@ -265,7 +266,7 @@ const Spel = (() => {
         h.stoorde = (h.stoorde || 0) + 1; h.stoorT = [...(h.stoorT || []), S.t]; const jaar = h.stoorT.filter(x => new Date(x).getUTCFullYear() === new Date(S.t).getUTCFullYear()).length, twee = h.stoorT.filter(x => S.t - x < 730 * DAG).length;
         if (twee >= 4) { h.rondjes = 3; h.stoorT = []; res.straf = 'De licentie is ingetrokken. Eerst drie keer goed rond: kies "Koersen in de groep".'; } else if (jaar >= 2) { h.schors = S.t + (jaar === 2 ? 28 : 56) * DAG; res.straf = `Dit is keer ${jaar} dit jaar: ${jaar === 2 ? 'vier' : 'acht'} weken geschorst.`; } else res.straf = 'De eerste keer dit jaar: alleen vandaag geen start meer.';
       }
-      const W = INLOPEN[h.warm]; if (eerst && W && Math.random() < W.pech * maal(h, S.t, 'bles')) { h.blessure = 14; res.pech = 1; }
+      const W = warmVoor(S, h, T.r) && INLOPEN[h.inl.k]; if (W && Math.random() < W.pech * maal(h, S.t, 'bles')) { h.blessure = 14; res.pech = 1; } res.inl = h.inl; h.inl = null; delete h.warm; // voor de volgende ren kies je opnieuw
       const rec = S.records[key], oudPR = h.pr?.[ev.afstand]; if (!d.storen && (!oudPR || d.f < oudPR)) { h.pr = { ...h.pr, [ev.afstand]: d.f }; res.pr = !!oudPR; } if (!d.storen && (!rec || d.f < rec.t)) { S.records[key] = { t: d.f, n: h.naam }; res.record = !!rec; }
       { const q = plafond(h.gen); for (const [e, x] of [['inzicht', .035], ['bocht', .015]]) h.k[e] += Math.max(0, q[e] - h.k[e]) * x; } // wedstrijdervaring
       h.uitslagen.push({ t: S.t, b: ev.baan, a: ev.afstand, p: pl + 1, s: +d.f.toFixed(2), kl: h.klasse, r: T.r, ti: ev.titel || 0, dis: d.storen || 0 }); if (d.gehinderd && !d.storen) krijgt(h, 'deuk', S.t); res.leer = { lijn: d.lijn, tempo: d.tempo, goed: sterk.indexOf(d) - pl };
@@ -319,7 +320,7 @@ const Spel = (() => {
       S.gelopen[h.id] = res; }
   }
   // rennen waar geen hond van jou in loopt, rekent het spel zelf door; met alles = 1 ook die van jou
-  function speelDoor(S, T, ev, alles) { let n = 0; while (!T.eind && n++ < 8) { for (const r of T.h) if (!r.uit) { if (!alles && r.l.some(id => S.honden.some(h => h.id === id))) continue; const K = new Koers(veldVan(S, T, r), BANEN[ev.baan], ev.afstand, S.t); K.uit(); verwerk(S, T, r, K, ev); } if (T.h.some(r => !r.uit)) return T; verder(S, T, ev); } return T; }
+  function speelDoor(S, T, ev, alles) { let n = 0; while (!T.eind && n++ < 8) { for (const r of T.h) if (!r.uit) { const mijn = S.honden.filter(h => r.l.includes(h.id)); if (!alles && mijn.length) continue; mijn.forEach(h => inlopen(S, h, T.r)); const K = new Koers(veldVan(S, T, r), BANEN[ev.baan], ev.afstand, S.t); K.uit(); verwerk(S, T, r, K, ev); if (T.r < 3) mijn.forEach(h => naRen(h, .5, S.t)); } if (T.h.some(r => !r.uit)) return T; verder(S, T, ev); } return T; }
 
   /* ---------- dagvorm en rondevorm (wens van Jeroen: soms een topdag, soms niet, en in de serie soms heel anders dan later). De maten zijn verzonnen ---------- */
   const VORMMAAT = { dag: .12, ronde: .09 };
@@ -343,7 +344,7 @@ const Spel = (() => {
   const momentKansen = (h, t) => { const k = kracht(h, t), B = buffs(h, t), l = Object.entries(MOMENT).filter(([m]) => m !== 'misstap').map(([m, x]) => [m, x.n, momKans(m, k, h, B), x.goed]); const top = g => l.filter(x => !!x[3] === g).sort((a, b) => b[2] - a[2])[0]; return { goed: top(true), slecht: top(false) }; };
   const MSW = .6; // geijkt op 5.900 rennen
   // Lotje wint weer ongeveer 63% van haar gewone wedstrijden (wens van Jeroen): een klein beetje extra snelheid, in m/s
-  const LOTJEPLUS = .069;
+  const LOTJEPLUS = .042;
   const toeval = tekst => { let x = 2166136261; for (let i = 0; i < tekst.length; i++) x = Math.imul(x ^ tekst.charCodeAt(i), 16777619); x ^= x >>> 15; x = Math.imul(x, 2246822507); x ^= x >>> 13; x = Math.imul(x, 3266489909); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
   // zelfde hond en dag geeft steeds dezelfde dagvorm: ongeveer -1 tot 1, op een echte topdag of slechte dag tot 2,2
   const dagvorm = (h, t) => { const z = `${h.id}|${h.naam}|${Math.round(t / DAG)}`, a = toeval(z + 'a'), b = toeval(z + 'b'), v = toeval(z + 'c') + toeval(z + 'd') - 1; return a < .1 ? 1.4 + b * .8 : a < .2 ? -1.4 - b * .8 : v; };
@@ -357,7 +358,7 @@ const Spel = (() => {
   // tegenstanders hebben hier meestal al gelopen: hun toptijd komt uit rennen die het spel zelf doorrekent
   function toptijden(S, veld, ev) { const key = ev.baan + ev.afstand, l = veld.filter(x => !S.honden.includes(x) && !(x.tt && key in x.tt)); if (!l.length) return; for (const x of l) x.tt = { ...x.tt, [key]: 0 }; const mee = l.filter(x => vlek(x.zaad, key.length * 7 + key.charCodeAt(0)) > .22); if (!mee.length) return; for (let i = 0; i < 3; i++) { const K = new Koers(mee, BANEN[ev.baan], ev.afstand, S.t); K.uit(); for (const d of K.klaar) if (!d.storen && d.f && (!d.h.tt[key] || d.f < d.h.tt[key])) d.h.tt[key] = +d.f.toFixed(2); } }
   // winstkans: gewichten geschat uit 13.000 doorgerekende rennen op vier banen
-  const WG = { start: .0906, top: .1236, duur: .0149, bocht: .0286, inzicht: .0039, hart: .0053, fel: .0016 }, WARM = { geen: -.32, rustig: 0, sprint: .25 };
+  const WG = { start: .083, top: .119, duur: .0175, bocht: .0255, inzicht: .0045, hart: .003, fel: .002 }, WARM = { geen: -.32, rustig: 0, sprint: .25 };
   function kansen(S, veld, afstand = 350) { // op 475 meter telt uithouding drie keer zo zwaar (geijkt)
     const s = veld.map((h, i) => { const k = kracht(h, S.t), n = h.inl && h.inl.t === S.t ? h.inl : null; return EK.reduce((a, e) => a + k[e] * (e === 'duur' && afstand > 400 ? .058 : WG[e]), 0) + cm(h) * .1708 + ((h.echt ? LOTJEPLUS : 0) + plus(h, S.t, 'v')) * 5.5 + momentSaldo(k, h, S.t) * MSW + (veld.geloot ? (i ? 0 : .2) : 0) + (n ? (WARM[n.k] || 0) - (n.trek ? .7 : 0) : 0); }), m = Math.max(...s), e = s.map(x => Math.exp(x - m)), t = e.reduce((a, b) => a + b, 0); return e.map(x => x / t); }
   const VERH = [[1, 10], [1, 5], [1, 3], [1, 2], [2, 3], [1, 1], [3, 2], [2, 1], [5, 2], [3, 1], [4, 1], [5, 1], [6, 1], [8, 1], [10, 1], [14, 1], [20, 1], [33, 1], [50, 1], [100, 1]], quote = p => { const o = Math.log((1 - p) / p); return VERH.reduce((a, b) => Math.abs(Math.log(b[0] / b[1]) - o) < Math.abs(Math.log(a[0] / a[1]) - o) ? b : a).join(':'); };
@@ -368,19 +369,23 @@ const Spel = (() => {
   }
 
   const INLOPEN = {
-    geen: { n: 'Niet inlopen', x: 'Altijd op tijd voor de loting en nog fris. Wel koude spieren: trage start en kans op een blessure.', traag: .012, acc: .99, v: .999, e: 1, pech: .04, laat: 0, trek: 0 },
+    geen: { n: 'Niet inlopen', x: 'Altijd op tijd voor de loting en nog fris. Wel koude spieren: trage start en kans op een blessure.', traag: .012, acc: .99, v: .999, e: 1, pech: .025, laat: 0, trek: 0 },
     rustig: { n: 'Rustig inlopen', x: 'Stappen, draven, spieren los.', traag: 0, acc: 1, v: 1, e: 1, pech: 0, laat: .12, trek: 1 },
-    sprint: { n: 'Inlopen met sprintjes', x: 'Sneller weg, maar het kost adem en tijd.', traag: -.025, acc: 1.022, v: 1, e: .945, pech: .01, laat: .18, trek: 1.25 }
+    sprint: { n: 'Inlopen met sprintjes', x: 'Sneller weg, maar het kost adem en tijd.', traag: -.025, acc: 1.022, v: 1, e: .945, pech: .004, laat: .18, trek: 1.25 }
   };
   // verteld door Jeroen: wie niet inloopt is altijd op tijd voor de loting, en de hond kan niet moe worden van het trekken. De kansen zelf zijn verzonnen.
-  const TREK = { e: .89, moe: 9 };
+  const TREK = { e: .89, moe: 5 };
   const trekKans = (h, t, soort = 'rustig') => clamp(.05 + ((h.k.hart + h.k.fel) / 2 - 40) * .012 + (maanden(h, t) < 24 ? .1 : 0), .05, .6) * INLOPEN[soort].trek * maal(h, t, 'trek'); // haasvaste, felle en jonge honden trekken harder
-  function inlopen(S, h) { // één keer per wedstrijddag, daarna ligt het vast
-    if (h.inl && h.inl.t === S.t) return h.inl; const k = INLOPEN[h.warm] ? h.warm : 'rustig'; h.inl = { t: S.t, k, laat: Math.random() < INLOPEN[k].laat, trek: Math.random() < trekKans(h, S.t, k) };
+  const warmVoor = (S, h, r) => !!h.inl && h.inl.t === S.t && h.inl.r === r;
+  function inlopen(S, h, r = 0, soort) { // voor elke ren opnieuw (verteld door Jeroen); daarna ligt het vast tot de volgende ronde
+    if (warmVoor(S, h, r)) return h.inl; const k = INLOPEN[soort] ? soort : 'rustig'; h.warm = k; h.inl = { t: S.t, r, k, laat: Math.random() < INLOPEN[k].laat, trek: Math.random() < trekKans(h, S.t, k) };
     if (h.inl.trek) h.moe = clamp(h.moe + TREK.moe, 0, 100); return h.inl;
   }
-  function naRen(h, uitlopen, t = 0) { // na de finish: uitlopen of meteen de auto in
-    if (uitlopen) { h.moe = clamp(h.moe - 9, 0, 100); return ''; } h.moe = clamp(h.moe + 12, 0, 100); h.vorm = clamp(h.vorm - 5, 0, 100); if (t) krijgt(h, 'stram', t);
+  // na elke ren uitlopen (wens van Jeroen): een filmpje dat de speler tijd kost. u = welk deel je uitkeek, 0..1. Wie overslaat kan meteen verder, maar de hond herstelt niet goed. De maten zijn verzonnen
+  const UITLOOP = { duur: 20, stijf: .4 };
+  function naRen(h, u, t = 0, laatste = false) {
+    u = clamp(+u, 0, 1); const stijf = u < UITLOOP.stijf; h.uitl = { t, u }; u = Math.sqrt(u); /* de eerste minuten helpen het meest */ if (!laatste) { h.moe = clamp(h.moe + 6 - 11 * u, 0, 100); if (stijf) krijgt(h, 'stijf', t); return ''; }
+    h.moe = clamp(h.moe + 10 - 19 * u, 0, 100); h.vorm = clamp(h.vorm - 5 * (1 - u), 0, 100); if (!stijf) return ''; krijgt(h, 'stram', t);
     if (!h.blessure && Math.random() < .08 * maal(h, t, 'bles')) { h.blessure = 14; return `${h.naam} is stijf uit de auto gekomen en heeft kramp. Twee weken rust.`; } return `${h.naam} is stijf en extra moe. Volgende keer uitlopen.`;
   }
 
@@ -401,7 +406,7 @@ const Spel = (() => {
         const dag = dagvorm(h, t), ren = rondevorm(), vv = dag * VORMMAAT.dag + ren * VORMMAAT.ronde + (h.echt ? LOTJEPLUS : 0) + plus(h, t, 'v');
         const mom = this.haasHand ? '' : kiesMoment(k, h, t);
         const vm = (grey ? 17 : 14.5) + .0225 * k.top + (grey ? 0 : clamp(cm(h) - 49.5, -4, 4) * .028) + gauss() * .09 + vv;
-        return { h, i, k, naam: h.naam, s: this.s0 - 1.1, v: 0, lat: 1.0 + i * .98, latD: 1.0 + i * .98, vl: 0, e: W.e * (h.inl && h.inl.t === t && h.inl.trek ? TREK.e : 1), vm: vm * W.v, dag, ren, mom, momS: this.s0 + 45 + rnd(afstand * .5), momT: 0, reactie: W.traag + clamp(.3 - k.start * .0021 + gauss() * .035 - ren * .02, .06, .5) + (mom === 'superstart' ? -.055 : mom === 'slechtestart' ? .17 : 0), acc: ((grey ? 4.9 : 4.6) + k.start * .028) * W.acc, lijn: kiesUit(l.lijn), tempo: h.echt && afstand > 400 ? 'sparen' : kiesUit(l.tempo), denk: 'wacht', waaier: h.ruim && Math.random() < .75, nx: rnd(.1), rem: 1, stoot: 0, tijd: 0, top: 0, ingesloten: 0, neiging: grey ? 0 : neiging(h), stoort: 0, hinder: 0, storen: 0, gehinderd: 0 };
+        return { h, i, k, naam: h.naam, s: this.s0 - 1.1, v: 0, lat: 1.0 + i * .98, latD: 1.0 + i * .98, vl: 0, e: W.e * (h.inl && h.inl.t === t && h.inl.trek ? TREK.e : 1), vm: vm * W.v * .9895, dag, ren, mom, momS: this.s0 + 45 + rnd(afstand * .5), momT: 0, reactie: W.traag + clamp(.3 - k.start * .0021 + gauss() * .035 - ren * .02, .06, .5) + (mom === 'superstart' ? -.055 : mom === 'slechtestart' ? .17 : 0), acc: ((grey ? 4.9 : 4.6) + k.start * .028) * W.acc, lijn: kiesUit(l.lijn), tempo: h.echt && afstand > 400 ? 'sparen' : kiesUit(l.tempo), denk: 'wacht', waaier: h.ruim && Math.random() < .75, nx: rnd(.1), rem: 1, stoot: 0, tijd: 0, top: 0, ingesloten: 0, neiging: grey ? 0 : neiging(h), stoort: 0, hinder: 0, storen: 0, gehinderd: 0 };
       });
       if (!this.haasHand) this.band = { t: [], haas: [], d: [], haas0: { ...this.haas }, d0: this.d.map(d => ({ ...d })) };
     }
@@ -454,7 +459,7 @@ const Spel = (() => {
         if (d.stoort > 0) { d.stoort -= dt; v = Math.min(v * .93, d.wie.v * (d.s > d.wie.s ? .97 : 1.03)); if (d.wie.f) d.stoort = 0; } if (d.hinder > 0) { d.hinder -= dt; v *= .945; }
         // storen: alleen met een andere hond vlak naast zich, en één keer per ren
         if (!d.storen && d.neiging > .03 && this.t > 3 && rest > 12 && Math.random() < dt * Math.pow(d.neiging, 1.8) * .08) { const q = this.d.find(x => x !== d && !x.f && Math.abs(x.s - d.s) < 1.5 && Math.abs(x.lat - d.lat) < 1.5); if (q) { d.storen = 1; d.stoort = rnd(1.1, 1.9); d.wie = q; q.hinder = d.stoort; q.wie = d; q.gehinderd = 1; d.nx = q.nx = 0; } }
-        const a = v > d.v ? Math.min(d.acc * (1 - Math.pow(d.v / (d.vm * 1.05), 2.6)) + .25, (v - d.v) / dt) : Math.max(-6, (v - d.v) / dt); d.v += a * dt; if (d.f) d.v = Math.max(d.v - 2.2 * dt, 7);
+        const a = v > d.v ? Math.min(d.acc * (1 + .9 * clamp(1 - d.v / 6, 0, 1)) * (1 - Math.pow(d.v / (d.vm * 1.05), 2.6)) + .25, (v - d.v) / dt) : Math.max(-6, (v - d.v) / dt); d.v += a * dt; if (d.f) d.v = Math.max(d.v - 2.2 * dt, 7);
         d.e -= dt * Math.pow(d.v / d.vm / .985, 5) * (.0535 - .00026 * k.duur); d.top = Math.max(d.top, d.v);
         const span = .8 + k.bocht * .012, uit = inB ? (1 - k.bocht / 100) * (d.h.ruim ? .2 + krap * .3 : .06 + krap * .13) + (d.wijd > 0 ? .8 : 0) : 0; let doel = d.ontsnapt ? d.latD : d.lat; d.vl += clamp((doel - d.lat) * 3.2 + uit - d.vl, -5 * dt * span, 5 * dt * span); d.vl = clamp(d.vl, -1.7, 1.7); d.lat = clamp(d.lat + d.vl * dt, .4, BREED - .4);
         d.s += d.v * dt * (inB ? (R + .8) / (R + .8 + (d.lat - .8) * BUITEN) : 1); d.tijd = this.t;
@@ -509,6 +514,6 @@ const Spel = (() => {
     for (const h of S.honden) if (h.drachtig && S.t >= h.drachtig.t) { const v = REUEN.find(r => r.id === h.drachtig.v) || S.honden.find(x => x.id === h.drachtig.v) || h.drachtig.kopie; S.nestIn = { kleur: 1, moeder: h.id, pups: nest(v, h, h.drachtig.t, S.honden.map(x => x.naam)) }; h.laatsteNest = h.drachtig.t; h.zoogt = h.drachtig.t + 56 * DAG; h.lc = { t0: h.drachtig.t + rnd(120, 170) * DAG, c: cyclus(h).c }; h.drachtig = null; n.push(`${h.naam} heeft een nest!`); }
     S.nieuws = n; return n;
   }
-  return { PRIJS, prijzengeld, markt, opDeBaan, magKopen, koop, PERKS, TIJDELIJK, buffs, krijgt, perksVan, momentSaldo, MOMENT, momentKansen, ontwikkeling, dagvorm, VORMMAAT, RONDE, PRO, DEG, soortWedstrijd, deelnemers, groep, begin, veldVan, vind, verder, speelDoor, rating, plaatsLijst, LIJST, toptijd, toptijden, kansen, quote, kleurSoort: soort, baanReuen, loops, weinig, cm, lijf, bouwNaam: h => (b => b < -.35 ? 'fijn en licht gebouwd' : b > .35 ? 'stevig en gespierd gebouwd' : 'gemiddeld gebouwd')(h.bouw || 0), m0, sFin, speelWinst, ECHTRECORD, VOEDING, ideaal, over, neiging, bij, EIG, EK, KLASSEN, PROMO, INLOPEN, inlopen, trekKans, naRen, stand, KENNELMAX, BANEN, KAL, FEITEN, TRAINING, REUEN, NAMEN, NIV, BREED, FLEUR, DAG, Koers, vacht, plafond, maakGen, kruis, hond, nest, verwant, kanDekken, maanden, leeftijd, leeftijdFactor, kracht, totaal, train, haasTraining, maakVeld, rivaal, verwerk, magStarten, nieuw, vooruit, datum, dat, clamp, rnd, kies };
+  return { PRIJS, prijzengeld, markt, opDeBaan, magKopen, koop, PERKS, TIJDELIJK, buffs, krijgt, perksVan, momentSaldo, MOMENT, momentKansen, ontwikkeling, dagvorm, VORMMAAT, RONDE, PRO, DEG, soortWedstrijd, deelnemers, groep, begin, veldVan, vind, verder, speelDoor, rating, plaatsLijst, LIJST, toptijd, toptijden, kansen, quote, kleurSoort: soort, baanReuen, loops, weinig, cm, lijf, bouwNaam: h => (b => b < -.35 ? 'fijn en licht gebouwd' : b > .35 ? 'stevig en gespierd gebouwd' : 'gemiddeld gebouwd')(h.bouw || 0), m0, sFin, speelWinst, ECHTRECORD, VOEDING, ideaal, over, neiging, bij, EIG, EK, KLASSEN, PROMO, INLOPEN, UITLOOP, warmVoor, inlopen, trekKans, naRen, stand, KENNELMAX, BANEN, KAL, FEITEN, TRAINING, REUEN, NAMEN, NIV, BREED, FLEUR, DAG, Koers, vacht, plafond, maakGen, kruis, hond, nest, verwant, kanDekken, maanden, leeftijd, leeftijdFactor, kracht, totaal, train, haasTraining, maakVeld, rivaal, verwerk, magStarten, nieuw, vooruit, datum, dat, clamp, rnd, kies };
 })();
 if (typeof module !== 'undefined') module.exports = Spel;
