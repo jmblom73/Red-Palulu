@@ -1,6 +1,6 @@
-/* Blaf: hondenstemmen, helemaal uitgerekend. Er zitten geen opnames in het spel.
+/* Blaf: hondenstemmen. Soorten met een opname (blafecht.js) klinken echt, de andere worden uitgerekend.
    Een stem is een stapel boventonen op een glijdende grondtoon (de stembanden), gekleurd door de bek (formanten), met ruis van de adem erdoor.
-   maak(soort, zaad) geeft een Float32Array op Blaf.HZ. */
+   maak(soort, zaad) geeft een Float32Array op Blaf.HZ, opname(soort, nr) een Float32Array op Blaf.OHZ of niets. */
 const Blaf = (() => {
   const HZ = 32000, TAU = Math.PI * 2, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const toeval = z => () => { z |= 0; z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -40,6 +40,13 @@ const Blaf = (() => {
     // hijgen: alleen adem, uit en weer in
     hijg(r) { const d = .3, n = Math.floor(d * HZ), y = new Float32Array(n), x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = r() * 2 - 1; const uit = band(x, 1150 + r() * 250, 1.1), in_ = band(x, 1900 + r() * 300, 1.5), hu = lijn([[0, 0], [.14, 1], [.45, .1], [.5, 0], [1, 0]]), hi = lijn([[0, 0], [.5, 0], [.68, .6], [.95, .05], [1, 0]]); for (let i = 0; i < n; i++) y[i] = uit[i] * hu(i / n) + in_[i] * hi(i / n); return klaar(y, .8); }
   };
-  return { HZ, SOORTEN: { blaf: 8, woef: 3, piep: 6, jank: 5, grom: 4, hijg: 3 }, maak: (soort, zaad) => S[soort](toeval(zaad * 7919 + soort.length * 101 + soort.charCodeAt(0))) };
+  // opnamen: even hard maken als de uitgerekende stemmen
+  const SOORTEN = { blaf: 8, woef: 3, piep: 6, jank: 5, grom: 4, hijg: 3 }, O = {};
+  const STAP = [7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767]; // stappentabel van IMA ADPCM
+  // welke opnamen van dezelfde hond zijn, met [eerste, aantal]. Een hond in het spel houdt altijd dezelfde stem
+  const STEMMEN = { blaf: [[0, 6], [6, 8]] }, stemNr = t => Math.round(t * 1000) % 2;
+  function opnamen(o) { for (const s in o) if (o[s].length) { O[s] = o[s]; SOORTEN[s] = o[s].length; } }
+  function opname(s, nr) { const b = O[s]?.[nr]; if (!b) return null; const t = atob(b), d = new Float32Array(t.length * 2); let e = 0, v = 0, i = 0; for (let k = 0; k < d.length; k++) { const c = t.charCodeAt(k >> 1) >> (k & 1) * 4 & 15, st = STAP[i]; const u = (st >> 3) + (c & 4 ? st : 0) + (c & 2 ? st >> 1 : 0) + (c & 1 ? st >> 2 : 0); v = clamp(c & 8 ? v - u : v + u, -32768, 32767); i = clamp(i + [-1, -1, -1, -1, 2, 4, 6, 8][c & 7], 0, 88); d[k] = v / 32768; e += d[k] * d[k]; } const g = Math.min(2, .3 / Math.sqrt(e / d.length || 1)); for (let k = 0; k < d.length; k++) d[k] = Math.tanh(d[k] * g * 1.1) / 1.1; return d; }
+  return { HZ, OHZ: 48000, SOORTEN, STEMMEN, stemNr, opnamen, opname, maak: (soort, zaad) => S[soort](toeval(zaad * 7919 + soort.length * 101 + soort.charCodeAt(0))) };
 })();
 if (typeof module !== 'undefined') module.exports = Blaf;

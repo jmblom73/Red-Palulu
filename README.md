@@ -24,7 +24,7 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 | `js/hond3d.js`, `js/mens3d.js` | Honden en mensen in 3D |
 | `js/baan3d.js`, `js/natuur3d.js` | Renbanen en landschap |
 | `js/training3d.js`, `js/hondspel.js` | Trainingen |
-| `js/blaf.js`, `js/kant.js` | Hondengeluiden en honden langs de kant |
+| `js/blaf.js`, `js/blafecht.js`, `js/kant.js` | Hondengeluiden (berekend en opgenomen) en honden langs de kant |
 | `js/instel.js`, `js/kwaliteit.js`, `js/opslag.js` | Instellingen, beeldkwaliteit en bewaren |
 | `js/rondleiding.js` | Rondleiding voor nieuwe spelers |
 | `handleiding.html`, `js/handleiding.js`, `img/` | Handleiding, ook in het spel te openen met het vraagteken |
