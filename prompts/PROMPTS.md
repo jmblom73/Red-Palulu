@@ -1,58 +1,11 @@
 # Gemini-prompts voor Red Palulu
 
-Zo werkt het: kopieer één prompt per keer. Lever de beelden aan in deze thread, dan verwerk ik ze in het spel.
-De belangrijkste zijn 1 tot en met 5: die komen rechtstreeks op de 3D-honden.
-Tip: geef bij prompt 7 tot en met 10 je beste hondenportret mee als stijlvoorbeeld.
-
-## A. Vacht en details voor op de 3D-honden
-
-### 1. vacht-zand (2048 x 2048, vierkant)
-Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a fawn whippet. Individual fine hairs clearly visible, all lying flat in one direction from left to right, subtle natural variation from warm sand to pale cream. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge.
-Avoid: text, watermark, seams, vignette, long fur, curls, blur.
-
-### 2. vacht-gestroomd (2048 x 2048, vierkant)
-Seamless tileable texture, extreme macro photograph of the very short glossy coat of a brindle whippet. Irregular dark brown tiger stripes with soft broken edges on a warm reddish-gold base, fine hairs all lying flat from left to right, stripes running vertically. Perfectly even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge.
-Avoid: text, watermark, seams, vignette, zebra pattern, long fur, blur.
-
-### 3. vacht-blauw (2048 x 2048, vierkant)
-Seamless tileable texture, extreme macro photograph of the very short dense coat of a blue whippet, steel grey with a faint silver sheen, fine hairs all lying flat from left to right. Perfectly even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge.
-Avoid: text, watermark, seams, vignette, long fur, blur.
-
-### 4. oog (1024 x 1024, vierkant)
-Extreme macro photograph of a single whippet iris and pupil seen straight on, perfectly round and centred, dark hazel brown iris with fine radial fibres and a darker outer ring, round black pupil. Filling the whole frame, no eyelids, no lashes, no reflections, plain solid black background, even lighting.
-Avoid: text, watermark, human eye, cat pupil, catchlight.
-
-### 5. neus (1024 x 1024, vierkant)
-Seamless tileable texture, extreme macro photograph of the black leathery nose skin of a dog, fine pebbled cobblestone pattern, slightly moist, dark charcoal. Even flat lighting, orthographic top-down view, sharp focus edge to edge.
-Avoid: text, watermark, seams, nostrils, fur, strong highlights.
-
-## B. Beelden voor het boekje
-
-Vast stijlblok, staat al achter elke prompt: "Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark."
-
-### 6. titel (1600 x 900, liggend)
-Six whippets at full gallop on a sand oval, muzzled, wearing racing jackets in red, blue, white, black, yellow, and black-and-white stripes, seen low from the inside of the bend, sand flying from their paws, white rail and poplars behind. Clear empty sky in the upper third. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
-
-### 7. fietsen (1200 x 900, liggend)
-A fawn whippet trotting beside a black Dutch city bicycle on a shell path through heathland, only the rider's legs and the wheels visible, slack red lead. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
-
-### 8. duinen (1200 x 900, liggend)
-A brindle whippet sprinting flat out after a yellow tennis ball across an inland sand drift with low dunes, marram grass, birches and Scots pines, sand spraying up behind the hind paws. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
-
-### 9. sok (1200 x 900, liggend)
-A whippet leaning back and tugging fiercely on a striped woollen sock, held by a hand entering from the right edge, on the lawn of a small brick kennel with green doors. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
-
-### 10. zandbakje (1200 x 900, liggend)
-Six muzzled whippets in coloured racing jackets jumping up around a person seen from behind, who holds a white sheepskin lure high above their head, in a small sandbox with a wooden edge beside a sand race track. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark.
+Kopieer één prompt per keer en lever de beelden aan in het project.
+Dezelfde 211 prompts staan met kopieerknop op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.
+Een ster (*) betekent: begin hiermee.
 
 ## Licentie
 Controleer de actuele voorwaarden van Gemini als het spel ooit geld moet opleveren.
-
-<!-- VERVOLG -->
-# Vervolg: prompts 11 tot en met 211
-
-Dezelfde prompts staan met kopieerknop op de pagina "Gemini-prompts Red Palulu".
-Een ster (*) betekent: begin hiermee.
 
 ## Stijlen voor Gemini
 Maak ze in Gemini via Bibliotheek, Stijlen. Plak de tekst bij Richtlijnen. Typ daarna @ en de naam van de stijl voor je prompt.
@@ -286,7 +239,25 @@ Full body photograph of one standing adult whippet, refined, elegant and slim. S
 Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
 
 ## Vachten voor op de 3D-honden
-Vierkante close-ups van alleen haar. Samen met vacht-zand, vacht-gestroomd en vacht-blauw uit de eerste lijst is elke kleur compleet.
+Vierkante close-ups van alleen haar, voor elke kleur in het spel. Daarna nog ogen, neuzen en andere details.
+
+### 1. vacht-zand *
+Zandkleurig haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a fawn whippet. Individual fine hairs clearly visible, all lying flat in one direction from left to right, subtle natural variation from warm sand to pale cream. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge.
+Square 1:1 image.
+
+### 2. vacht-gestroomd *
+Gestroomd haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short glossy coat of a brindle whippet. Irregular dark brown tiger stripes with soft broken edges on a warm reddish-gold base, fine hairs all lying flat from left to right, stripes running vertically. Perfectly even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge.
+Square 1:1 image.
+
+### 3. vacht-blauw *
+Blauw haar. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the very short dense coat of a blue whippet, steel grey with a faint silver sheen, fine hairs all lying flat from left to right. Perfectly even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge.
+Square 1:1 image.
 
 ### 33. vacht-creme *
 Crème haar. Stijl: @rp-textuur.
@@ -366,6 +337,12 @@ Voetzool. Stijl: @rp-textuur.
 Seamless tileable texture, extreme macro photograph of a dog paw pad, dark grey leathery skin with a fine rough pebbled grain. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, objects, blur, claws, whole paw.
 
+### 4. oog
+Donker oog.
+
+Extreme macro photograph of a single whippet iris and pupil seen straight on, perfectly round and centred, dark hazel brown iris with fine radial fibres and a darker outer ring, round black pupil. Filling the whole frame, no eyelids, no lashes, no reflections, plain solid black background, even lighting.
+Square 1:1 image.
+
 ### 46. oog-amber
 Lichtbruin oog.
 
@@ -377,6 +354,12 @@ Grijsbruin oog voor blauwe honden.
 
 Extreme macro photograph of a single dog iris and pupil seen straight on, perfectly round and centred, muted grey-brown iris with fine radial fibres and a darker outer ring, round black pupil. Filling the whole frame, no eyelids, no lashes, no reflections, plain solid black background, even lighting, square 1:1 image.
 Avoid: text, watermark, human eye, bright blue eye, cat pupil, catchlight.
+
+### 5. neus
+Zwarte neus. Stijl: @rp-textuur.
+
+Seamless tileable texture, extreme macro photograph of the black leathery nose skin of a dog, fine pebbled cobblestone pattern, slightly moist, dark charcoal. Even flat lighting, orthographic top-down view, sharp focus edge to edge.
+Square 1:1 image.
 
 ### 48. neus-blauw
 Leigrijze neus. Stijl: @rp-textuur.
@@ -492,7 +475,7 @@ Groot en klein. Stijl: @rp-foto.
 A tall black racing Greyhound and a small fawn whippet standing side by side on grass, clear difference in size, both looking at the same thing outside the frame. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
 
 ## Kennel, voeding en training
-De schermen waar je het vaakst komt. Fietsen, tennisbal en sok staan al in de eerste lijst.
+De schermen waar je het vaakst komt.
 
 ### 67. kennel-zomer
 De kennel in de zomer. Stijl: @rp-foto.
@@ -513,6 +496,21 @@ Three whippets, fawn, brindle and blue-grey, asleep in one tangled heap on a rug
 Zondagochtend op pad. Stijl: @rp-foto.
 
 An old boxy estate car without brand badges, tailgate open, three whippets looking out from blankets, a folding chair, a thermos flask and a wicker basket beside it, early morning mist on a Dutch street. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 7. fietsen
+Fietsen met de hond. Stijl: @rp-foto.
+
+A fawn whippet trotting beside a black Dutch city bicycle on a shell path through heathland, only the rider's legs and the wheels visible, slack red lead. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 8. duinen
+Tennisbal in de duinen. Stijl: @rp-foto.
+
+A brindle whippet sprinting flat out after a yellow tennis ball across an inland sand drift with low dunes, marram grass, birches and Scots pines, sand spraying up behind the hind paws. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
+
+### 9. sok
+Trekken aan de sok. Stijl: @rp-foto.
+
+A whippet leaning back and tugging fiercely on a striped woollen sock, held by a hand entering from the right edge, on the lawn of a small brick kennel with green doors. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
 
 ### 71. training-bocht
 Bochten lopen. Stijl: @rp-foto.
@@ -577,6 +575,11 @@ Avoid: hands, people, other objects, busy background, hard shadows.
 ## Op de renbaan
 Sfeerbeelden, geen nauwkeurige afbeelding van een bestaande baan. Voor een echte baan zijn jouw eigen foto’s beter.
 
+### 6. titel
+Titelbeeld. Stijl: @rp-foto.
+
+Six whippets at full gallop on a sand oval, muzzled, wearing racing jackets in red, blue, white, black, yellow, and black-and-white stripes, seen low from the inside of the bend, sand flying from their paws, white rail and poplars behind. Clear empty sky in the upper third. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
 ### 82. baan-gras
 Grasbaan in het bos. Stijl: @rp-foto.
 
@@ -616,6 +619,11 @@ A fluffy white sheepskin lure racing over the sand on a thin cable, blurred back
 Op de streep. Stijl: @rp-foto.
 
 Two whippets, one brindle in a red jacket and one white with black patches in a yellow jacket, crossing a white finish line nose to nose, exact side view, sharp dogs and streaked background. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
+
+### 10. zandbakje
+Haas omhoog in het zandbakje. Stijl: @rp-foto.
+
+Six muzzled whippets in coloured racing jackets jumping up around a person seen from behind, who holds a white sheepskin lure high above their head, in a small sandbox with a wooden edge beside a sand race track. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 4:3 image.
 
 ### 90. laatste-bocht
 Laatste bocht in de regen. Stijl: @rp-foto.

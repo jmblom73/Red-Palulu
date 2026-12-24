@@ -8,7 +8,9 @@ Tijdens een ren stuur je niet. De hond die je zelf hebt gefokt en getraind, vech
 
 Download de repo (**Code > Download ZIP**), pak hem uit en open `index.html` in een browser. Installeren of bouwen hoeft niet.
 
-Je hebt wel internet nodig: Three.js 0.160.1 komt van jsDelivr en de letters komen van Google Fonts. Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je kennel kwijt.
+Internet is daarna niet nodig: Three.js 0.160.1 en de letters zitten in de map `lib/`. Online spelen kan ook, op https://jmblom73.github.io/Red-Palulu/.
+
+Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je kennel kwijt.
 
 ## Wat staat waar
 
@@ -27,13 +29,14 @@ Je hebt wel internet nodig: Three.js 0.160.1 komt van jsDelivr en de letters kom
 | `js/rondleiding.js` | Rondleiding voor nieuwe spelers |
 | `handleiding.html`, `js/handleiding.js`, `img/` | Handleiding, ook in het spel te openen met het vraagteken |
 | `css/uitleg.css` | Opmaak van rondleiding en handleiding |
+| `lib/` | Three.js (MIT) en de letters Barlow en Barlow Condensed (SIL Open Font License), met hun licenties |
 | `prompts/` | De Gemini-prompts voor beeld, geluid en muziek |
 
 ## Gemini-prompts
 
 - `prompts/PROMPTS.md`: alle prompts om te lezen.
 - `prompts/index.html`: dezelfde lijst met kopieerknoppen. Download het bestand en open het in een browser.
-- Prompts wijzigen: pas `prompts/data.js` aan en draai `node prompts/bouw.js`. Dat werkt `PROMPTS.md` en `index.html` bij. Prompts 1 tot en met 10 staan direct in `PROMPTS.md`.
+- Prompts wijzigen: pas `prompts/data.js` aan en draai `node prompts/bouw.js`. Dat werkt `PROMPTS.md` en `index.html` bij.
 
 Bij sommige prompts staat dat je een voorbeeldfoto moet uploaden. Die foto's staan niet in deze repo, omdat ze van anderen kunnen zijn.
 
