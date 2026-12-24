@@ -366,7 +366,7 @@ const Spel = (() => {
   // tegenstanders hebben hier meestal al gelopen: hun toptijd komt uit rennen die het spel zelf doorrekent
   function toptijden(S, veld, ev) { const key = ev.baan + ev.afstand, l = veld.filter(x => !S.honden.includes(x) && !(x.tt && key in x.tt)); if (!l.length) return; for (const x of l) x.tt = { ...x.tt, [key]: 0 }; const mee = l.filter(x => vlek(x.zaad, key.length * 7 + key.charCodeAt(0)) > .22); if (!mee.length) return; for (let i = 0; i < 3; i++) { const K = new Koers(mee, BANEN[ev.baan], ev.afstand, S.t, { veilig: 1 }); K.uit(); for (const d of K.klaar) if (!d.storen && d.f && (!d.h.tt[key] || d.f < d.h.tt[key])) d.h.tt[key] = +d.f.toFixed(2); } }
   // winstkans: gewichten geschat uit 13.000 doorgerekende rennen op vier banen
-  const WG = { start: .083, top: .119, duur: .0175, bocht: .0255, inzicht: .0045, hart: .003, fel: .002, sterk: .0095 }, WARM = { geen: -.32, rustig: 0, sprint: .25 };
+  const WG = { start: .083, top: .119, duur: .0175, bocht: .0255, inzicht: .0045, hart: .003, fel: .002, sterk: .0095 }, WARM = { geen: -1, rustig: 0, sprint: -.15 };
   function kansen(S, veld, afstand = 350) { // op 475 meter telt uithouding drie keer zo zwaar (geijkt)
     const s = veld.map((h, i) => { const k = kracht(h, S.t), n = h.inl && h.inl.t === S.t ? h.inl : null; return EK.reduce((a, e) => a + k[e] * (e === 'duur' && afstand > 400 ? .058 : WG[e]), 0) + cm(h) * .1708 + ((h.echt ? LOTJEPLUS : 0) + plus(h, S.t, 'v')) * 5.5 + momentSaldo(k, h, S.t) * MSW + (veld.geloot ? (i ? 0 : .2) : 0) + (n ? (WARM[n.k] || 0) - (n.trek ? .7 : 0) : 0); }), m = Math.max(...s), e = s.map(x => Math.exp(x - m)), t = e.reduce((a, b) => a + b, 0); return e.map(x => x / t); }
   const VERH = [[1, 10], [1, 5], [1, 3], [1, 2], [2, 3], [1, 1], [3, 2], [2, 1], [5, 2], [3, 1], [4, 1], [5, 1], [6, 1], [8, 1], [10, 1], [14, 1], [20, 1], [33, 1], [50, 1], [100, 1]], quote = p => { const o = Math.log((1 - p) / p); return VERH.reduce((a, b) => Math.abs(Math.log(b[0] / b[1]) - o) < Math.abs(Math.log(a[0] / a[1]) - o) ? b : a).join(':'); };
@@ -376,10 +376,11 @@ const Spel = (() => {
     let v = klaar(l); if (titel) v.sort((a, b) => totaal(b.k) - totaal(a.k)); else schud(v); v = v.slice(0, n); if (v.length < n) v.push(...stel(S, 'B', sekse, n - v.length + 4).sort((a, b) => totaal(b.k) - totaal(a.k)).slice(0, n - v.length)); return v;
   }
 
+  // niet inlopen kost duidelijk snelheid bij de start (keuze van Jeroen, 24-12-2026): een gewone hond wint dan ongeveer 16% in plaats van 27%
   const INLOPEN = {
-    geen: { n: 'Niet inlopen', x: 'Altijd op tijd voor de loting en nog fris. Wel koude spieren: trage start en 3% kans op een spierscheuring.', traag: .012, acc: .99, v: .999, e: 1, scheur: .03, laat: 0, trek: 0 },
-    rustig: { n: 'Rustig inlopen', x: 'Stappen, draven, spieren los.', traag: 0, acc: 1, v: 1, e: 1, scheur: 0, laat: .12, trek: 1 },
-    sprint: { n: 'Inlopen met sprintjes', x: 'Sneller weg, maar het kost adem en tijd.', traag: -.025, acc: 1.022, v: 1, e: .945, scheur: 0, laat: .18, trek: 1.25 }
+    geen: { n: 'Niet inlopen', plus: 'Geen getrek aan de lijn', min: 'Koude spieren: trage start en 3% kans op een gescheurde spier', traag: .045, acc: .97, v: .999, e: 1, scheur: .03, laat: 0, trek: 0 },
+    rustig: { n: 'Rustig inlopen', plus: 'Warme spieren, goede start', min: 'Trekken aan de lijn maakt moe', traag: 0, acc: 1, v: 1, e: 1, scheur: 0, laat: .12, trek: 1 },
+    sprint: { n: 'Inlopen met sprintjes', plus: 'Snelste start', min: 'Kost adem, en trekken maakt moe', traag: -.025, acc: 1.022, v: 1, e: .945, scheur: 0, laat: .18, trek: 1.25 }
   };
   // verteld door Jeroen: wie niet inloopt is altijd op tijd voor de loting, en de hond kan niet moe worden van het trekken. De kansen zelf zijn verzonnen.
   const TREK = { e: .89, moe: 5 };

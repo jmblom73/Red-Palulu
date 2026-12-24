@@ -237,12 +237,20 @@ const Hond3D = (() => {
   const LIJN = 'float lijn(vec2 p,vec2 a,vec2 b,float w){vec2 q=p-a,d=b-a;float h=clamp(dot(q,d)/dot(d,d),0.,1.);float e=length(q-d*h)/w;return exp(-e*e)*smoothstep(0.,.18,h)*smoothstep(1.,.75,h);}\n';
   const HAAR = `float haarl(vec3 p){float kop=smoothstep(.27,.31,p.x)*smoothstep(.54,.58,p.y);float l=.0019;l+=.0021*smoothstep(-.215,-.25,p.x)*smoothstep(.2,.3,p.y);l+=.0009*smoothstep(.36,.29,p.y)*smoothstep(.05,.02,abs(p.z));l*=1.-.62*kop;l*=mix(.4,1.,smoothstep(.02,.2,p.y));l*=1.-smoothstep(.425,.452,p.x);l*=smoothstep(.013,.02,length((p.xy-vec2(.341,.6394))*vec2(.85,1.3)));return l;}
   `;
+  // echt haar: Jeroens vachtbeeld in grijs, van kop naar staart en langs de poten omlaag; tegel van 20 cm
+  const HAARTEX = (() => { const t = new THREE.Texture(); t.image = { data: new Uint8Array([128, 128, 128, 255]), width: 1, height: 1 }; t.isDataTexture = true; t.needsUpdate = true; const u = { value: t };
+    if (typeof VACHTHAAR !== 'undefined') { const im = new Image(); im.onload = () => { const h = new THREE.Texture(im); h.wrapS = h.wrapT = THREE.RepeatWrapping; h.anisotropy = 4; h.needsUpdate = true; u.value = h; t.dispose(); }; im.src = VACHTHAAR; } return u; })();
+  const VACHTTEX = `uniform sampler2D uHaar;float hs(vec2 p){return texture2D(uHaar,p*5.).r;}
+  float echt(vec3 r){vec3 n=abs(normalize(cross(dFdx(r),dFdy(r))+1e-12));float zij=smoothstep(.45,.75,n.z);vec3 q=r+.004*vec3(sin(r.y*31.),sin(r.x*23.),sin(r.x*19.));
+    float romp=mix(hs(vec2(-q.x,q.z+.31)),hs(vec2(-q.x+.17*step(0.,r.z),q.y)),zij),poot=mix(hs(vec2(-q.y,q.z+.53)),hs(vec2(-q.y+.23*step(0.,r.z),q.x)),zij);
+    float om=max(smoothstep(.31,.25,r.y),smoothstep(.75,.95,n.x)*step(r.y,.52));return mix(romp,poot,om)-.5;}
+  `;
   function vachtMat(vacht, sp, schil, bw, bek) {
     const m = new THREE.MeshPhysicalMaterial({ roughness: .5, clearcoat: .16, clearcoatRoughness: .46, sheen: .38, sheenRoughness: .4, sheenColor: new THREE.Color(vacht.basis).lerp(new THREE.Color('#fff'), .45), envMapIntensity: .75 });
     m.customProgramCacheKey = () => 'vacht' + (schil ? 's' : ''); m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader;
-      Object.assign(s.uniforms, { uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') } });
+      Object.assign(s.uniforms, { uHaar: HAARTEX, uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') } });
       s.vertexShader = 'varying vec3 vR;varying float vK;attribute vec3 rust;\n' + SPIER + BOUW + (schil ? HAAR + 'attribute float laag;varying float vL;\n' : '') + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;vK=step(.5893+(.45-rust.x)*.115,rust.y);transformed+=normal*spier(rust)+bouw(rust,normal);' + (schil ? 'vL=laag;{float hl=haarl(rust);vec3 km=vec3(-1.,mix(-1.3,-.3,smoothstep(.2,.4,rust.y)),0.);km=normalize(km-normal*dot(km,normal)+1e-5);transformed+=normal*hl*(laag*.8+.04)+km*hl*laag*laag*1.5;}' : ''));
-      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ;uniform vec3 uN;\n' + LIJN + RUIS + s.fragmentShader
+      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ;uniform vec3 uN;\n' + LIJN + RUIS + VACHTTEX + s.fragmentShader
         .replace('#include <color_fragment>', `
         vec3 r=vR;float az=abs(r.z);if(uBek>.06&&r.x>.353&&r.y>.55&&vK>.03&&vK<.97)discard;vec3 q=r+uZ*vec3(1.7,.9,1.3);
         vec3 col=uB;
@@ -263,7 +271,7 @@ const Hond3D = (() => {
         if(uWit>.05){float so=.03+.24*min(uWit,.55);wt=max(wt,smoothstep(so+f,so-.012+f,r.y));wt=max(wt,smoothstep(.012,-.004,az-.02-f*.6)*smoothstep(.17,.2,r.x)*smoothstep(.55,.45,r.y));wt=max(wt,smoothstep(.13,.14,-r.x-.18+f)*smoothstep(.15,.13,r.y));}
         if(uWit>.4){float n=fb(q*7.5+vec3(uZ*5.));n+=(vn(vec3(r.x*240.+r.y*110.,r.y*420.,r.z*380.))-.5)*.035;float g=smoothstep(.47,.5,n+(.33-r.y)*.55*uWit+(uWit-.7)*.3);wt=max(wt,g);wt=max(wt,smoothstep(.2,.21,r.x-(r.y-.45)*.35+f*.4)*smoothstep(.585,.56,r.y));wt=max(wt,smoothstep(.007,.003,az-f*.12)*smoothstep(.3,.32,r.x));}
         col=mix(col,vec3(.86,.83,.77),wt);
-        float haar=vn(vec3(r.x*170.+r.y*60.,r.y*420.,r.z*420.));float ver=length(vViewPosition);float fijn=vn(vec3(r.x*330.+r.y*150.,r.y*1100.-r.x*260.,r.z*1100.));col*=.95+.09*haar+(fijn-.5)*.09*smoothstep(3.2,1.,ver);
+        float haar=vn(vec3(r.x*170.+r.y*60.,r.y*420.,r.z*420.));float ver=length(vViewPosition);float fijn=vn(vec3(r.x*330.+r.y*150.,r.y*1100.-r.x*260.,r.z*1100.));float kaal=smoothstep(.4585,.4605,r.x-(r.y-.6035)*.18)*smoothstep(.589,.592,r.y),hv=echt(r)*(1.-kaal)*(1.-.4*smoothstep(.27,.32,r.x)*smoothstep(.53,.58,r.y));col*=.96+.07*haar+(fijn-.5)*.04*smoothstep(3.2,1.,ver)+hv*1.7;
         // kop: ooglijn, mondlijn, donkere lippen en roze binnenrand; tenen onder aan de poot
         float og=length((r.xy-vec2(.3415,.6394))/vec2(.0132,.0098));col=mix(col,vec3(.03,.022,.018),smoothstep(1.,.8,og)*step(.012,az)*.94);
         float mo=abs(r.y-(.5893+(.45-r.x)*.115));col=mix(col,vec3(.045,.028,.026),smoothstep(.0015,.0004,mo)*smoothstep(.372,.41,r.x)*step(r.x,.454)*.7);
@@ -274,10 +282,10 @@ const Hond3D = (() => {
         float ng=(r.x>-.05?smoothstep(.1425,.1445,r.x-step(.0095,abs(az-.046))*-.0065):smoothstep(-.2195,-.2175,r.x-step(.0095,abs(az-.05))*-.0065))*smoothstep(.0115,.0095,r.y);col=mix(col,vec3(.07,.055,.045),ng*.9);
         ${schil ? `{float hl=haarl(r);if(hl<.0003)discard;vec3 hp=r*vec3(820.,1000.,1000.);vec3 id=floor(hp),fc=fract(hp)-.5;float hh=h3(id+3.1);float px=length(fwidth(r))*900.;float rad=.62*(1.-vL*.82);if(vL>.25+.75*hh||length(fc)>mix(rad,.9,smoothstep(.7,1.6,px)*step(vL,.45)))discard;col*=mix(.84,1.05,vL)*(.94+.12*h3(id+9.));}` : ''}
         diffuseColor.rgb=col;`)
-        .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.42+.16*haar,.4,ns);')
+        .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.44+.1*haar-hv*.25,.4,ns);')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {float rb=smoothstep(.0,.03,r.x+.055)*smoothstep(.12,.09,r.x)*smoothstep(.27,.31,r.y)*smoothstep(.43,.4,r.y);
-        float hh=sin((r.x*1.-r.y*.3)*300.)*rb*(.00038-.0003*uBw.x)+haar*.00006;
+        float hh=sin((r.x*1.-r.y*.3)*300.)*rb*(.00038-.0003*uBw.x)+haar*.00004+hv*.0002;
         // spierlijnen: schouderblad, bovenarm, dijspieren, achillespees en de rand van de ribbenkast
         float az2=smoothstep(.022,.04,abs(r.z)),df=.62+.38*abs(uBw.x)+.35*max(uBw.x,0.);
         float g=lijn(r.xy,vec2(.092,.452),vec2(.148,.362),.0085)*.9+lijn(r.xy,vec2(.142,.345),vec2(.092,.29),.007)+lijn(r.xy,vec2(.06,.35),vec2(.082,.278),.008)*.8
@@ -473,7 +481,7 @@ const Hond3D = (() => {
       B.nek.rotation.z = -.62 + k * .03; B.nek.rotation.y = Math.sin(t * 10) * .05; B.kop.rotation.z = .66; B.kop.rotation.y = Math.sin(t * 10 + .6) * .13; B.kop.rotation.x = Math.sin(t * 10 + 1.2) * .16; B.st1.rotation.z = -.55; B.st2.rotation.z = -.2; B.st1.rotation.x = Math.sin(t * 8) * .25; B.st2.rotation.x = Math.sin(t * 8 - .5) * .2; this.sp.set(.7 + k * .3, .7 - k * .3, .8 - k * .2, .8 + k * .2);
     }
     // kan de eigen materialen weggooien; de vormen worden gedeeld
-    weg() { this.groep.parent && this.groep.parent.remove(this.groep); this.groep.traverse(m => m.material && m.material.dispose && m.material.dispose()); }
+    weg() { this.groep.parent && this.groep.parent.remove(this.groep); this.groep.traverse(m => { m.material && m.material.dispose && m.material.dispose(); m.skeleton && m.skeleton.dispose(); m.geometry && m.geometry.type === 'TorusGeometry' && m.geometry.dispose(); }); } // de andere vormen delen alle honden
   }
   return { maskeer, opnieuw() { for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } }, Hond, vormen, dekTextuur, BONES };
 })();

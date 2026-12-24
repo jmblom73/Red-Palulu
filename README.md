@@ -23,7 +23,7 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 | `js/spel.js` | Spelregels, erfelijkheid, kalender en gedrag tijdens de ren |
 | `js/scherm.js` | Programmaboekje, menu's en beeldinformatie |
 | `js/toneel.js`, `js/film.js` | Camera, licht, geluid en het filmbeeld |
-| `js/hond3d.js`, `js/mens3d.js` | Honden en mensen in 3D |
+| `js/hond3d.js`, `js/vachthaar.js`, `js/mens3d.js` | Honden en mensen in 3D |
 | `js/baan3d.js`, `js/natuur3d.js` | Renbanen en landschap |
 | `js/training3d.js`, `js/hondspel.js` | Trainingen |
 | `js/blaf.js`, `js/blafecht.js`, `js/kant.js` | Hondengeluiden (berekend en opgenomen) en honden langs de kant |

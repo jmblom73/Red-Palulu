@@ -47,7 +47,7 @@ const Kant = (() => {
           const til = sp * .34; q.g.rotation.z = til; q.g.position.y = til * .1; for (const s of 'LR') { const w = Math.sin(h.t * 15 + (s === 'L' ? 0 : 2.4)) * .35 * sp; B['boven' + s].rotation.z += sp * .55 + w; B['onder' + s].rotation.z -= sp * .95; } B.nek.rotation.z += -til * .5 + k * .2 - q.op * .1; B.kop.rotation.z += k * .24 - til * .35; B.st1.rotation.x += Math.sin(h.t * 13) * .4 * q.op; B.st1.rotation.z -= q.op * .35;
           q.baas.userData.stap(0, 0, .03 - sp * .09, 1); q.g.updateMatrixWorld(true); q.baas.updateMatrixWorld(true); const a = h.mond(.2, .515), e = q.baas.userData.vuist(); q.lijn.scale.y = a.distanceTo(e); q.lijn.position.copy(a).lerp(e, .5); q.lijn.quaternion.setFromUnitVectors(V3(0, 1, 0), e.sub(a).normalize());
         } },
-      weg() { for (const q of lijst) { q.h.weg(); for (const G of [q.baas, q.lijn]) { S.remove(G); G.traverse(m => { m.geometry && m.geometry.dispose(); m.material && m.material.dispose(); }); } } lijst.length = 0; } };
+      weg() { for (const q of lijst) { q.h.weg(); for (const G of [q.baas, q.lijn]) { S.remove(G); G.traverse(m => { m.geometry && m.geometry.dispose(); m.material && m.material.dispose(); m.skeleton && m.skeleton.dispose(); }); } } lijst.length = 0; } };
   }
   return { maak, stem };
 })();
