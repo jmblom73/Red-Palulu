@@ -2,6 +2,7 @@ const fs=require('fs'),d=require('./data.js'),H=JSON.parse(fs.readFileSync(__dir
 const EERST=new Set('vacht-zand vacht-gestroomd vacht-blauw ren-strek ren-verzamel hond-gestroomd hond-bont-gestroomd hond-bont-zwart hond-bont-rood hond-blauw hond-blauw-gestroomd vacht-zwart vacht-wit vacht-rood vacht-creme vacht-blauw-gestroomd masker-platen'.split(' '));
 let n=10;const G=d.map(g=>({id:g.id,t:g.t,s:g.s,p:g.p.map(([id,t,h,p,tip])=>({id,n:++n,t,h,p,tip,e:EERST.has(id)?1:0}))}));
 const voor={};for(const p of d.OUD){const[gi,v]=d.PLEK[p.id],L=G.find(g=>g.id===gi).p;let k=v?L.findIndex(x=>x.id===v):voor[gi]||0;if(k<0)throw 'plek '+p.id;if(!v)voor[gi]=k+1;L.splice(k,0,{...p,e:EERST.has(p.id)?1:0})}
+n=Math.max(n,...d.OUD.map(p=>p.n));
 for(const g of G)for(const p of g.p)p.st??=d.stijl(g.id,p.id);
 if([...EERST].some(e=>!G.some(g=>g.p.some(p=>p.id===e))))throw 'eerst';
 let md=`# Gemini-prompts voor Red Palulu\n\nKopieer één prompt per keer en lever de beelden aan in het project.\nDezelfde ${n} prompts staan met kopieerknop op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.\nEen ster (*) betekent: begin hiermee.\n\n## Licentie\nControleer de actuele voorwaarden van Gemini als het spel ooit geld moet opleveren.\n`;
