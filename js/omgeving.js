@@ -26,7 +26,7 @@ const Omgeving = (() => {
 
   // het gereedschap waarmee een plan een baan aankleedt. k komt uit maakBaan
   function gereedschap(k) {
-    const { b, G, wit, T, fx, plek, starts, inUit } = k, { L, R } = b, W = Spel.BREED, H = L / 2, zP = R + W + 1.4, veel = { licht: .35, hoog: .7 }[Kwaliteit.k] || 1, op = (x, z, ry = 0) => new THREE.Matrix4().compose(V3(x, 0, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V3(1, 1, 1)), schuif = (M, x, y, z) => M.clone().multiply(new THREE.Matrix4().makeTranslation(x, y, z));
+    const { b, G, wit, T, fx, plek, starts, inUit } = k, { L, R } = b, W = Spel.BREED, H = L / 2, zP = R + W + 1.4, veel = { licht: .35, tv: .35, mobiel: .5, hoog: .7 }[Kwaliteit.k] || 1, op = (x, z, ry = 0) => new THREE.Matrix4().compose(V3(x, 0, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), V3(1, 1, 1)), schuif = (M, x, y, z) => M.clone().multiply(new THREE.Matrix4().makeTranslation(x, y, z));
     const steen = new Muur(T.steen, 1.76, 1.04), hout = new Muur(T.hout, 1.2, 2.4), bomen = [], mensen = [], hekken = [], bezet = k.bezet, grondM = {};
     const lat = (x, z) => Math.hypot(Math.max(0, Math.abs(x) - H), z) - R; // hoe ver buiten de reling
     const blok = (x, z, hw, hd, ry = 0) => bezet.push({ x, z, hw, hd, c: Math.cos(ry), n: Math.sin(ry) }), vrij = k.vrij;

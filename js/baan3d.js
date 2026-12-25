@@ -94,7 +94,7 @@ void velN(vec2 q,out vec3 p,out vec3 n,out vec3 tu,out vec3 tv){p=vel(q);tu=norm
 float rand0(vec2 q){return max(abs(q.y)-(.93+.09*(wn(vec2(q.x*24.,q.y>0.?3.:9.))-.4)),q.x-(.965+.06*(wn(vec2(q.y*7.,5.))-.5)));}
 `;
   function haasMesh() {
-    const G = new THREE.Group(), lagen = { max: 44, ultra: 32, hoog: 20, licht: 11 }[Kwaliteit.k] || 20, nu = lagen > 15 ? 40 : 26, nv = lagen > 15 ? 22 : 14, U = { uT: { value: 0 }, uHang: { value: 0 }, uSnel: { value: 0 } }, WOL = .044;
+    const G = new THREE.Group(), lagen = { max: 44, ultra: 32, hoog: 20, mobiel: 16, licht: 11, tv: 11 }[Kwaliteit.k] || 20, nu = lagen > 15 ? 40 : 26, nv = lagen > 15 ? 22 : 14, U = { uT: { value: 0 }, uHang: { value: 0 }, uSnel: { value: 0 } }, WOL = .044;
     const P = [], I = []; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) P.push(i / nu, j / nv * 2 - 1); for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; I.push(a, b, a + 1, a + 1, b, b + 1); }
     const net = g => { const n = P.length / 2, nul = new Float32Array(n * 3); for (let i = 0; i < n; i++) nul[i * 3 + 1] = 1; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(nul, 3)); g.setAttribute('plek', new THREE.Float32BufferAttribute(P, 2)); g.setIndex(I); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), .6); return g; };
     // het leer, met de korte wol vlak op de huid aan de bovenkant

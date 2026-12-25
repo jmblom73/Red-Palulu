@@ -1,12 +1,44 @@
-/* Kwaliteit: hoeveel detail het beeld krijgt. Ultra is voor een pc met een losse grafische kaart. */
+/* Kwaliteit: hoeveel detail het beeld krijgt. Het spel kiest zelf een stand die past bij de videokaart; de speler kan een andere kiezen.
+   Maximaal is afgestemd op een pc met een losse videokaart. Hoe scherp het beeld precies wordt, meet toneel.js tijdens het spelen (meet). */
 const Kwaliteit = (() => {
+  // dpr: grofste en fijnste beeld per schermpunt; start: waar een stand begint. traag: hoeveel een beeld te laat mag zijn voordat het beeld minder scherp wordt
   const S = {
-    // voor de grafische chip van een televisie: begint rond 720 lijnen en wordt scherper als de tv dat aankan (start, meet() in toneel.js)
-    tv: { n: 'Tv', hond: .0075, fijn: .0045, mens: 1.55, publiek: 100, rijen: 3, gras: 4500, breed: 12, erf: 4200, blad: 95, dichtbij: 70, schaduw: 1024, dpr: [.7, 1.667], start: 1.12, stof: 100, film: 0 },
-    licht: { n: 'Licht', hond: .007, fijn: .0042, mens: 1.45, publiek: 130, rijen: 3, gras: 6000, breed: 13, erf: 5000, blad: 110, dichtbij: 80, schaduw: 1024, dpr: [.5, 1.25], stof: 120, film: 0 },
-    hoog: { n: 'Hoog', hond: .0058, fijn: .003, mens: 1, publiek: 190, rijen: 3, gras: 15000, breed: 13, erf: 9000, blad: 190, dichtbij: 95, schaduw: 2048, dpr: [.5, 1.75], stof: 170, film: 0 },
+    // voor de grafische chip van een televisie: begint rond 720 lijnen en wordt scherper als de tv dat aankan
+    tv: { n: 'Tv', hond: .0075, fijn: .0045, mens: 1.55, publiek: 100, rijen: 3, gras: 4500, breed: 12, erf: 4200, blad: 95, dichtbij: 70, schaduw: 1024, dpr: [.7, 1.667], start: 1.12, stof: 100, film: 0, traag: 1.33 },
+    licht: { n: 'Licht', hond: .007, fijn: .0042, mens: 1.45, publiek: 130, rijen: 3, gras: 6000, breed: 13, erf: 5000, blad: 110, dichtbij: 80, schaduw: 1024, dpr: [.6, 1.25], stof: 120, film: 0, traag: 1.33 },
+    // voor een nieuwe telefoon of tablet: scherper dan Licht en met meer gras, zonder de zware nabewerking
+    mobiel: { n: 'Telefoon', hond: .0064, fijn: .0036, mens: 1.25, publiek: 160, rijen: 3, gras: 10000, breed: 13, erf: 7500, blad: 150, dichtbij: 90, schaduw: 2048, dpr: [.9, 2.5], start: Math.min(Math.max(1, self.devicePixelRatio || 1), 1.75), stof: 140, film: 0, traag: 1.2 },
+    hoog: { n: 'Hoog', hond: .0058, fijn: .003, mens: 1, publiek: 190, rijen: 3, gras: 15000, breed: 13, erf: 9000, blad: 190, dichtbij: 95, schaduw: 2048, dpr: [.7, 1.75], stof: 170, film: 0, traag: 1.2 },
     ultra: { n: 'Ultra', hond: .0047, fijn: .0024, schil: 8, schilnet: .0075, mens: .8, publiek: 430, rijen: 6, gras: 85000, breed: 24, erf: 42000, blad: 420, dichtbij: 150, schaduw: 4096, dpr: [1.25, 2], stof: 420, film: 1 },
     max: { n: 'Maximaal', hond: .0042, fijn: .0019, schil: 16, schilnet: .0062, mens: .68, publiek: 640, rijen: 7, gras: 170000, breed: 34, erf: 95000, blad: 560, dichtbij: 210, schaduw: 8192, dpr: [1.5, 2.5], stof: 800, film: 1 }
-  }, SL = self.Tv?.aan ? 'red-palulu-beeld-tv' : 'red-palulu-beeld-2'; const eigen = self.Tv?.aan ? 'tv' : matchMedia('(pointer:coarse)').matches ? 'licht' : 'max'; let k = eigen; try { const w = localStorage.getItem(SL); if (S[w]) k = w; } catch (e) {}
-  return { standaard: () => eigen, vergeet() { try { localStorage.removeItem(SL); } catch (e) {} }, masker: { value: 0 }, get k() { return k; }, get d() { return S[k]; }, zet(w, bewaar = true) { k = w; if (bewaar) try { localStorage.setItem(SL, w); } catch (e) {} }, volgende: () => ({ max: 'ultra', ultra: 'hoog', hoog: 'licht', licht: 'max', tv: 'licht' })[k] };
+  }, tv = !!self.Tv?.aan, SL = tv ? 'red-palulu-beeld-tv' : 'red-palulu-beeld-2', grof = matchMedia('(pointer:coarse)').matches;
+
+  const zacht = t => /swiftshader|llvmpipe|softpipe|basic render|software/i.test(t); // geen videokaart: de processor tekent
+  // de naam van de videokaart, zonder alles eromheen
+  const lees = g => { const e = g.getExtension('WEBGL_debug_renderer_info'); return String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER) || ''); };
+  const naam = t => { if (zacht(t)) return 'geen, de processor tekent'; t = t.replace(/\((?:TM|R|C)\)/gi, ' ').replace(/\s+/g, ' ').trim(); const m = t.match(/ANGLE \([^,]*, ?(.+?) ?(?:\(0x[0-9a-f]+\)|Direct3D|OpenGL|Vulkan|\/PCIe|,|\)$)/i); return (m ? m[1] : t).replace(/^(NVIDIA|AMD|Intel) \1/i, '$1').replace(/\/PCIe.*$/, '').replace(/^ANGLE Metal Renderer: /, '').trim() || 'onbekend'; };
+  function klas(t, vinger) {
+    t = t.replace(/\((?:TM|R|C)\)/gi, ' ').replace(/\s+/g, ' '); let m; if (zacht(t)) return 'licht';
+    if (vinger) { if (m = t.match(/Adreno (\d{3})/)) return +m[1] >= 730 ? 'mobiel' : 'licht'; if (m = t.match(/Mali-G(\d+)/)) return +m[1] >= 710 || m[1] === '78' ? 'mobiel' : 'licht'; if (m = t.match(/Xclipse (\d+)/)) return +m[1] >= 920 ? 'mobiel' : 'licht'; return /Immortalis|Apple|DXT-|Adreno X/.test(t) ? 'mobiel' : 'licht'; }
+    if (/or similar/i.test(t)) return /Intel/i.test(t) ? 'hoog' : 'max'; // Firefox noemt alleen een oude kaart uit dezelfde familie; te zwaar gekozen herstelt zichzelf
+    const lap = /Laptop|Mobile|Max-Q/i.test(t); if (/RTX (?:A|PRO|\d{4} Ada)|Quadro RTX|TITAN/i.test(t)) return 'max';
+    if (m = t.match(/RTX (\d)0(\d)0/)) { const s = +m[1], q = +m[2] * 10; return (lap ? q >= 70 : q >= 70 || q >= 60 && s >= 3) ? 'max' : 'ultra'; }
+    if (m = t.match(/GTX (\d{3,4})/)) return +m[1] >= 1060 && +m[1] !== 1650 || +m[1] >= 970 && +m[1] < 1000 ? 'ultra' : 'hoog'; if (/NVIDIA|GeForce/i.test(t)) return 'hoog';
+    if (m = t.match(/Radeon (?:Pro )?RX (\d{3,4})/i)) { const n = +m[1]; return n >= 9000 || n >= 6600 && n % 1000 >= 600 ? 'max' : n >= 5500 || n >= 470 && n < 1000 && n !== 550 && n !== 560 ? 'ultra' : 'hoog'; }
+    if (/Radeon RX Vega (?:56|64)|Radeon VII/i.test(t)) return 'ultra'; if (/Radeon (?:[78]\d{2}M|89\dM)/i.test(t)) return 'hoog'; if (/Radeon Graphics/i.test(t)) return 'licht'; if (/Radeon|AMD/i.test(t)) return 'hoog'; // Radeon Graphics is het kleine deel van een processor
+    if (m = t.match(/Arc [^,]*?([AB])(\d)\d{2}/)) return m[1] === 'B' && +m[2] >= 5 && !lap ? 'max' : +m[2] >= 5 ? 'ultra' : 'hoog'; if (/Iris|Arc/i.test(t)) return 'hoog'; if (/Intel/i.test(t)) return 'licht';
+    if (/Apple M\d+ (?:Pro|Max|Ultra)/.test(t)) return 'max'; if (/Apple/.test(t)) return 'ultra'; if (/Adreno/.test(t)) return 'hoog'; if (/Mali|PowerVR|Xclipse/.test(t)) return 'licht'; return 'ultra';
+  }
+  let eigen = ''; function standaard() {
+    if (eigen) return eigen; if (tv) return eigen = 'tv'; let t = ''; try { const c = document.createElement('canvas'), g = c.getContext('webgl2', { powerPreference: 'high-performance' }) || c.getContext('webgl'); if (g) { t = lees(g); g.getExtension('WEBGL_lose_context')?.loseContext(); } } catch (e) {} return eigen = klas(t, grof);
+  }
+  const bewaard = () => { try { const w = localStorage.getItem(SL); return S[w] ? w : ''; } catch (e) { return ''; } };
+  // Ultra was ooit de hoogste stand. Wie die toen koos op een pc die Maximaal aankan, krijgt voortaan vanzelf de beste stand; daarna telt elke keuze weer
+  try { if (bewaard() === 'ultra' && !localStorage.getItem(SL + '-v') && standaard() === 'max') localStorage.removeItem(SL); localStorage.setItem(SL + '-v', '1'); } catch (e) {}
+  // rijk: Maximaal met nog meer gras en blad, als de kaart na het scherpste beeld nog tijd over heeft
+  const RK = 'red-palulu-rijk'; let k = bewaard() || standaard(), rijk = false, d; try { rijk = !!localStorage.getItem(RK); } catch (e) {}
+  const pas = () => { d = S[k]; if (rijk && k === 'max') d = { ...d, gras: 290000, breed: 42, erf: 150000, blad: 760, dichtbij: 260, publiek: 800 }; }; pas();
+  return { standaard, naam, lees, klas, zacht, get auto() { return !bewaard(); }, vergeet() { try { localStorage.removeItem(SL); localStorage.removeItem(RK); } catch (e) {} rijk = false; pas(); }, masker: { value: 0 }, get k() { return k; }, get d() { return d; }, get n() { return S[k].n; }, naamVan: q => S[q].n,
+    zet(w, bewaar = true) { const auto = w === 'auto'; k = auto ? standaard() : w; if (bewaar) try { auto ? localStorage.removeItem(SL) : localStorage.setItem(SL, w); } catch (e) {} pas(); },
+    get rijk() { return rijk && k === 'max'; }, set rijk(v) { rijk = !!v; try { v ? localStorage.setItem(RK, '1') : localStorage.removeItem(RK); } catch (e) {} pas(); } };
 })();
