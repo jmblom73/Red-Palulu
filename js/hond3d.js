@@ -192,6 +192,24 @@ const Hond3D = (() => {
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(S, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(W, 4)); g.setIndex(I); return g;
   }
 
+  /* ---------- halsband: een riem op het huidvlak van de hals ----------
+     Elk punt van de riem weet op welk punt van de huid het ligt (rust, huidn) en hangt aan dezelfde botten. Zo buigt de band met de hals mee en blijft hij overal evenveel boven de vacht. */
+  const RIEM = { x: .222, y: .528, dx: .5465, dy: .8375, w: .0138 };
+  function bouwBand(M, n) {
+    const { x, y, dx, dy, w } = RIEM, S = [-1, -1, -.93, -.6, 0, .6, .93, 1, 1], D = [-.0025, .0024, .0038, .0043, .0044, .0043, .0038, .0024, -.0025], m = S.length, P = [], I = [];
+    const l = PR.filter(p => afst(p, x, y, 0) < .09);
+    for (let i = 0; i < n; i++) { const a = i / n * TAU, u = Math.cos(a), rz = Math.sin(a), rx = dy * u, ry = -dx * u; // a = 0 is de keel
+      for (const s of S) { const cx = x + dx * w * s, cy = y + dy * w * s; let r0 = .008, r1 = .085; for (let q = 0; q < 22; q++) { const r = (r0 + r1) / 2; if (veld(cx + rx * r, cy + ry * r, rz * r, l) < 0) r0 = r; else r1 = r; } P.push(cx + rx * r0, cy + ry * r0, rz * r0); } }
+    for (let i = 0; i < n; i++) for (let j = 0; j < m - 1; j++) { const a = i * m + j, b = ((i + 1) % n) * m + j; I.push(a, a + 1, b, b, a + 1, b + 1); }
+    const g = inVorm(huidAf(P, I), M), p = g.attributes.position, h = g.attributes.normal.clone(); g.setAttribute('huidn', h);
+    for (let v = 0; v < p.count; v++) { const d = D[v % m]; p.setXYZ(v, p.getX(v) + h.getX(v) * d, p.getY(v) + h.getY(v) * d, p.getZ(v) + h.getZ(v) * d); }
+    g.computeVertexNormals();
+    // de ring ligt onder de band plat tegen de keel
+    const k = m >> 1, q = A => [0, 1, 2, 3].slice(0, A.itemSize).map(c => A.array[k * A.itemSize + c]), hn = q(h), ru = q(g.attributes.rust), si = q(g.attributes.skinIndex), sw = q(g.attributes.skinWeight), r = new THREE.TorusGeometry(.0086, .0013, 7, 22), t = r.attributes.position.count, vul = (a, C = Float32Array) => { const b = new C(t * a.length); for (let i = 0; i < t; i++) b.set(a, i * a.length); return new THREE.BufferAttribute(b, a.length); };
+    const nn = new THREE.Vector3(...hn), zz = new THREE.Vector3(0, 0, 1), op = new THREE.Vector3().crossVectors(zz, nn).normalize(); r.applyMatrix4(new THREE.Matrix4().makeBasis(zz, op, nn).setPosition(p.getX(k) + nn.x * .0016 - op.x * .0118 * Math.sign(op.y), p.getY(k) + nn.y * .0016 - op.y * .0118 * Math.sign(op.y), p.getZ(k)));
+    r.setAttribute('rust', vul(ru)); r.setAttribute('huidn', vul(hn)); r.setAttribute('skinIndex', vul(si, Uint16Array)); r.setAttribute('skinWeight', vul(sw)); return [g, r];
+  }
+
   /* ---------- kleine delen aan de kop ---------- */
   function voegSamen(lijst) {
     let n = 0, m = 0; lijst.forEach(g => { n += g.attributes.position.count; m += g.index.count; });
@@ -348,6 +366,11 @@ const Hond3D = (() => {
   /* ---------- gedeelde vormen ---------- */
   // honden krijgen alpha 0: daaraan herkent de nabewerking ze, zodat ze scherp blijven
   const maskeer = m => { const eigen = Object.hasOwn(m, 'onBeforeCompile'), oud = m.onBeforeCompile, sl = eigen ? m.customProgramCacheKey() : ''; m.onBeforeCompile = s => { if (eigen) oud(s); s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;'); }; m.customProgramCacheKey = () => 'hondmasker' + sl; return m; };
+  const opHuid = (m, bw, naam, fr) => { m.onBeforeCompile = s => { s.uniforms.uBw = { value: bw || new THREE.Vector4() }; s.vertexShader = 'varying vec3 vR;attribute vec3 rust,huidn;\n' + BOUW + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;transformed+=bouw(rust,huidn);'); s.fragmentShader = 'varying vec3 vR;\n' + s.fragmentShader.replace('#include <color_fragment>', fr); }; m.customProgramCacheKey = () => naam; return maskeer(m); };
+  // leer met een naad langs beide randen
+  const bandMat = (kleur, bw) => opHuid(new THREE.MeshPhysicalMaterial({ color: kleur, roughness: .55, clearcoat: .25, clearcoatRoughness: .4 }), bw, 'riem', `vec2 rq=vR.xy-vec2(${RIEM.x},${RIEM.y});float rs=dot(rq,vec2(${RIEM.dx},${RIEM.dy}))/${RIEM.w},ra=atan(vR.z,dot(rq,vec2(${RIEM.dy},-${RIEM.dx})));
+        diffuseColor.rgb*=1.-.38*smoothstep(.84,1.,abs(rs));diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.55+.3,smoothstep(.075,.03,abs(abs(rs)-.74))*smoothstep(.3,.42,abs(fract(ra*13.)-.5)*1.4)*smoothstep(1.6,.5,fwidth(rs)*9.)*.75);`);
+  const ringMat = bw => opHuid(new THREE.MeshStandardMaterial({ color: '#d8d8d4', metalness: .9, roughness: .25 }), bw, 'riemring', '');
   function oogMat() { // donkerbruine iris met pupil; de oogbol kijkt schuin naar voren
     const m = new THREE.MeshPhysicalMaterial({ color: '#fff', roughness: .08, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .8 });
     m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.vertexShader = 'varying vec3 vO;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=normalize(position);');
@@ -374,7 +397,7 @@ const Hond3D = (() => {
   function vormen(ras = 'whippet') {
     if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; PR = delen(ras); const huid = bouwHuid(q.hond, q.fijn), dek = inVorm(bouwDek(huid), M); inVorm(huid, M); let schil = null;
     if (q.schil) { const b = inVorm(bouwHuid(q.schilnet, .0034), M); schil = new THREE.InstancedBufferGeometry(); for (const k in b.attributes) schil.setAttribute(k, b.attributes[k]); schil.setIndex(b.index); schil.setAttribute('laag', new THREE.InstancedBufferAttribute(new Float32Array([...Array(q.schil)].map((_, i) => (i + 1) / q.schil)), 1)); schil.instanceCount = q.schil; }
-    return G[ras] = { huid, schil, dek, korf: opKop(korf(), M), oren: opKop(voegSamen([oor(1), oor(-1)]), M), oog: new THREE.SphereGeometry(.0107, 32, 24) };
+    const [band, ring] = bouwBand(M, q.fijn ? 72 : 44); return G[ras] = { huid, schil, dek, band, ring, korf: opKop(korf(), M), oren: opKop(voegSamen([oor(1), oor(-1)]), M), oog: new THREE.SphereGeometry(.0107, 32, 24) };
   }
 
   /* ---------- een hond ---------- */
@@ -421,7 +444,7 @@ const Hond3D = (() => {
         const hx = RAS[ras].hals[0], hy = RAS[ras].hals[1] + RAS[ras].poot, m = bekMat(), b = bekVorm(), aan = (geo, mt, bot) => { const s = new THREE.Mesh(geo, mt), j = bot === 'kop' ? J.kop : wp.kaak; s.position.set(hx - j.x, hy - j.y, 0); s.visible = false; B[bot].add(s); return s; };
         this.bekDelen = [aan(b.boven, m.rood, 'kop'), aan(b.tandB, m.tand, 'kop'), aan(b.onder, m.rood, 'kaak'), aan(b.tandO, m.tand, 'kaak'), aan(b.tong, m.tong, 'kaak')]; }
       if (o.korf) aanKop(g.korf, maskeer(new THREE.MeshStandardMaterial({ color: '#e9e7e0', roughness: .35, metalness: .55 })));
-      if (o.halsband) { const h = new THREE.Mesh(new THREE.TorusGeometry(.0442, .003, 8, 48), maskeer(new THREE.MeshPhysicalMaterial({ color: o.halsband, roughness: .55, clearcoat: .25, clearcoatRoughness: .4 }))); h.scale.set(1.02, 1.16, 4.4); h.castShadow = true; const ri = new THREE.Mesh(new THREE.TorusGeometry(.008, .0014, 6, 20), maskeer(new THREE.MeshStandardMaterial({ color: '#d8d8d4', metalness: .9, roughness: .25 }))); { const u = trekVorm(RAS[ras], .2605, .4955, 0); ri.position.set(u[0] - J.nek.x, u[1] - J.nek.y, 0); }; ri.rotation.y = 1.2; B.nek.add(ri); { const u = trekVorm(RAS[ras], .222, .528, 0); h.position.set(u[0] - J.nek.x, u[1] - J.nek.y, 0); }; h.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(.55, .835, 0).normalize()); B.nek.add(h); }
+      if (o.halsband) { mk(g.band, bandMat(o.halsband, bw)); mk(g.ring, ringMat(bw)); }
       const S = o.schaal || 1; this.S = S; this.groep.scale.set(S, S, S * (1 + .055 * bw.x)); this.kopMaat(1 + .022 * bw.w);
       if (o.pup) this.maakPup(o.pup);
       this.kijk = 0; this.kijkDoel = 0; this.stand(0);

@@ -1,6 +1,6 @@
 /* Instellingen: onthoudt per apparaat wat de speler kiest en zet kleur en tekstgrootte klaar voor het scherm. */
 const Instel = (() => {
-  const SL = 'red-palulu-instel-1', STD = { kleur: 'auto', tekst: 'normaal', geluid: true, honden: true, volume: 70, camera: 'regie', oefcam: 'ogen', camcorder: true, omroep: true, denk: true, rustig: null, fps: false }; let v = {}; try { v = JSON.parse(localStorage.getItem(SL) || '{}') || {}; } catch (e) {}
+  const SL = 'red-palulu-instel-1', STD = { kleur: 'auto', tekst: 'normaal', geluid: true, honden: true, volume: 70, camera: 'regie', oefcam: 'ogen', camcorder: 'oud', omroep: true, denk: true, rustig: null, fps: false }; let v = {}; try { v = JSON.parse(localStorage.getItem(SL) || '{}') || {}; } catch (e) {}
   const H = document.documentElement, donkerM = matchMedia('(prefers-color-scheme:dark)'), rustM = matchMedia('(prefers-reduced-motion:reduce)'); let bijWissel = null;
   const get = k => k === 'rustig' && v.rustig == null ? rustM.matches : v[k] ?? STD[k], donker = () => get('kleur') === 'donker' || (get('kleur') === 'auto' && (H.dataset.theme ? H.dataset.theme === 'dark' : donkerM.matches));
   const kleur = () => get('kleur') === 'grijs' ? 'grijs' : donker() ? 'donker' : 'licht';
