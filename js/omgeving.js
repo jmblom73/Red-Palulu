@@ -57,7 +57,7 @@ const Omgeving = (() => {
       const M = op(x, z), d2 = (...a) => wit.doos(...a, 0, 0, M), n = 4, t = .86, h = .4, v = -n * t / 2; blok(x, z, w / 2 + .5, n * t / 2 + .7); for (let i = 0; i < n; i++) { d2(w, h * (i + 1), t, 0, h * (i + 1) / 2, v + (i + .5) * t, i % 2 ? '#e4e1d6' : '#efece1'); for (let q = -w / 2 + .5 + r(.3); q < w / 2 - .3; q += r(.62, 1.5)) mensen.push([x + q, z + v + (i + .5) * t + r(-.1, .1), Math.PI + r(-.35, .35), r() < .12 ? r(.62, .78) : r(.93, 1.05), r(.95, 1.15), 0, h * (i + 1)]); }
       const a = v + n * t; d2(w, 3.5, .1, 0, 1.75, a + .06, '#d9d5c7'); for (const q of [-1, 0, 1]) { d2(.12, 3.2, .12, q * (w / 2 - .1), 1.6, v - .15, '#f1eee4'); d2(.12, 3.6, .12, q * (w / 2 - .1), 1.8, a - .05, '#f1eee4'); } wit.zet(golf(w + .8, [3.75, v - .75], [3.3, a + .5]), kl, M); d2(w + .8, .2, .06, 0, 3.68, v - .76, '#f1eee4');
     }
-    // afdak boven een starthok, zoals in Rotterdam en Amsterdam. De palen staan naast de zes vakken
+    // afdak boven een starthok, zoals in Rotterdam. De palen staan naast de zes vakken
     function afdak(u, kl, h = 2.45) { const p = plek(u.q, u.s - 1.35, 0), M = op(p.x, p.z, p.h); for (const x of [-1.5, .12]) for (const z of [-.45, 6.95]) wit.doos(.11, h + .2, .11, x, h / 2, z, '#e6e2d5', 0, 0, M); const g = golf(7.9, [h + .34, -1.75], [h + .04, 2.95]).rotateY(-Math.PI / 2); wit.zet(g, kl, schuif(M, 0, 0, 3.25)); wit.doos(.06, .16, 7.9, 1.76, h + .3, 3.25, '#e6e2d5', 0, 0, M); wit.doos(.06, .16, 7.9, -2.96, h, 3.25, '#e6e2d5', 0, 0, M); }
 
     // grond: paden en pleinen. De rand loopt rafelig in het gras over
@@ -122,13 +122,16 @@ const Omgeving = (() => {
       for (let i = 0; i < 13; i++) { const x = -t.H - 8 + i * 6.2 + r(-.6, .6); if (Math.abs(x + 6) > 13) i % 3 ? t.auto(x, z + r(-1, 1)) : t.caravan(x, z + r(-1, 1), r(-.15, .15)); } t.parkeer(-t.H + 4, z + 10, 9, 6);
       for (let i = 0; i < 34; i++) t.boom(-125 + i * 7.6 + r(-1.2, 1.2), -t.R - t.W - 17 - r(3), r(11, 16.5), 0); t.ver(); for (let i = 0; i < 9; i++) t.boom(r(-t.H + 14, t.H - 14), r(-9, 7), r(1.8, 3), 1);
     } },
-    amsterdam: { extra: [31, 0, 1], bouw(t) {
-      t.jury({ w: 7.6, d: 5, h: 3, dk: '#33383b' }); t.starts.forEach(u => t.afdak(u, '#c3c7c3'));
-      t.huis({ x: -60.5, z: -57.6, w: 21, d: 11, h: 3, ry: .563 + Math.PI, dk: '#2c463a', rh: 2.6, ramen: 7, deur: 3, naam: 'KANTINE' }); t.huis({ x: -91.5, z: -65.5, w: 12, d: 6, h: 2.6, ry: Math.PI, muur: '#c9c4b6', dak: 'golf', dk: '#8b9094', rh: .9, ramen: 4 }); t.huis({ x: -92.5, z: -58, w: 9, d: 5, h: 2.5, ry: Math.PI, muur: 'hout', dak: 'golf', dk: '#6d5a4c', rh: .8 });
-      t.veld([[-86, -46], [-72, -37], [-60, -45.5], [-47, -56.5], [-56, -71], [-77, -61], [-86, -63]], 'beton'); t.veld([[-112, -51], [-86, -52], [-77, -46], [-79, -41], [-110, -40]], 'asfalt'); t.parkeer(-108, -46, 8, 3.1); for (const [x, z] of [[-84, -55], [-81, -50], [-76, -47], [-72, -43]]) t.parasol(x, z);
-      t.pad([[-45, -58.6], [0, -59], [66, -58.8], [73.5, -56], [78, -46], [88, -12], [97, 24], [101, 48], [98, 57], [80, 59]], 2.4, 'beton'); t.veld([[-45, -72], [-28, -72.5], [-28, -69], [-45, -68.6]], 'zand', .3); t.doel(7, -63.5, Math.PI);
-      for (const [x, z] of [[-43, -12.5], [-43, 14.5], [37, -13], [38, 14.5], [-15, -39], [11, -38.5], [-16, t.R - 6.2], [23, t.R - 6.2]]) t.lamp(x, z, [x * 1.4, z * 1.4]);
-      t.vlek(-20, -20, 11, 10, 'aarde', .5); t.vlek(50, 0, 8, 10, 'aarde', .5); t.bosvak(-86, 66, 104, 90, 190, [9, 14], .1); t.bosvak(-58, -106, 80, -82, 130, [11, 16], .1); t.ver(150);
+    // Ookmeer, van de topografische kaart van 1988: twee gebouwen langs het finishrechte stuk, water achter het rechte stuk aan de overkant, een grote hal in het noorden en de Ookmeerweg in het zuiden.
+    // Waar de gebouwen voor dienden, het juryhuis en de hokken zijn niet bekend en dus gekozen
+    amsterdam: { bouw(t) {
+      t.jury({ w: 5.6, d: 4.4, h: 2.9, dk: '#3b4043' }); t.podium(6);
+      t.huis({ x: 28, z: 63, w: 18, d: 7.5, h: 3, dak: 'golf', dk: '#8f9497', rh: 1.4, ramen: 6, deur: 2, naam: 'KANTINE' }); t.huis({ x: -7.6, z: 61, w: 25, d: 5, h: 2.6, muur: 'hout', dak: 'golf', dk: '#6d5a4c', rh: .9, ramen: 6, deur: 4 });
+      t.veld([[-24, 65.5], [40, 68.5], [42, 78], [-26, 80]], 'grind'); t.parkeer(-20, 73, 9, 3.1); t.parkeer(14, 74, 8, 3.1); t.pad([[-14, 78], [-17, 96], [-18, 130]], 5, 'grind'); for (const [x, z] of [[41, 60], [45, 64], [40, 65]]) t.parasol(x, z);
+      t.blok(-25, -70, 127, 14); t.blok(114, 20, 13, 125); t.water([[-150, -57.5], [-90, -58], [-30, -57], [30, -57.5], [100, -58], [101, -81], [40, -82], [-30, -81], [-90, -82.5], [-150, -82]], { riet: 1700 }); t.pad([[-150, -87], [-60, -87.5], [30, -87], [98, -88]], 2.6, 'asfalt');
+      t.huis({ x: -121, z: 11, w: 33, d: 55, h: 7.5, muur: '#c3beb0', dak: 'plat', dk: '#8b8f90', plint: 1.6, ramen: 5, deur: 1 }); t.pad([[127, -100], [119, -30], [110, 50], [101, 140]], 9, 'asfalt');
+      for (let i = 0; i < 34; i++) { const a = r(-1.05, 1.3), d = r(58, 66), x = (i % 2 ? 1 : -1) * (t.H + Math.cos(a) * d), z = Math.sin(a) * d; if (z > -52 && !(x > 60 && z > 0 && z < 58) && t.vrij(x, z, 2)) t.boom(x, z, r(7, 11), 1); } // het groen om de twee bochten
+      t.bosvak(-70, -55.5, 70, -53.5, 34, [2.5, 5], 0, 3.5); t.bosvak(-10, 84, 100, 92, 40, [9, 13], .2); t.bosvak(-112, 70, -34, 96, 60, [9, 14], .2); t.bosvak(-140, -112, 100, -92, 90, [9, 14], .2); t.ver(120);
     } },
     geldrop: { extra: [24, 0, 1], bouw(t) {
       t.jury({ w: 5.4, d: 4.3, h: 2.7, dak: 'zadel', dk: '#5b4550', rh: 1.3 }); t.starts.forEach(u => t.afdak(u, '#d5d9d5')); t.G.userData.podium = { x: t.fx - 5, z: t.R - 5.2 }; // de strook tussen het water en de reling is smal

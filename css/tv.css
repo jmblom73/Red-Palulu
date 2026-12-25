@@ -43,3 +43,5 @@
 .toetsen :is(.tk,.tm),#bediening :is(.tk,.tm){display:contents}[data-tv=knop] .tm,[data-tv=muis] .tk{display:none!important}[data-tv=muis] #hud.speel #zone{top:92px}[data-tv=muis] #bediening{left:200px;right:200px}
 [data-tv=muis] #volgtip{margin-top:9px}
 [data-tv] #uitslag h3:has(+.rij){margin-bottom:14px}
+.tvrijen{display:grid;gap:7px;margin:2px 0 10px}.tvrijen>span{display:flex;align-items:center;gap:12px;line-height:1.25}.tvrijen>span>span{flex:none;display:flex;gap:4px;align-items:center;min-width:96px;font-weight:600}.tvrijen kbd{height:30px;min-width:30px;padding:0 7px;font-size:16px}#gids p>kbd{height:28px;font-size:16px;vertical-align:middle}
+[data-tv] body:has(#gids[data-op=koers]:not([hidden])) :is(#omroep,#tvtip,#denk){visibility:hidden}[data-tv] #gids[data-op=koers]{left:46%;top:50%;transform:translate(-50%,-50%);width:560px;padding:16px 28px 22px}[data-tv] #gids[data-op=koers] .tvrijen>span>span{min-width:176px;gap:8px}

@@ -34,15 +34,17 @@ self.Tv = (() => {
   let modus = 'knop', schrijft = null, pauze = false, rij = false, rijT = 0, scherpT = 0, laatst = -1e4, terugT = -1e4, okT = -1e4, knopT = -1e4, gidsWas = '', toen = '', diep = 0, wegT = -1e4; const geheugen = {}, in_ = {}, vast = {};
   const nu = () => performance.now(), zetModus = m => { modus = m; H.dataset.tv = m; if (m === 'knop') sluitRij(); }; H.dataset.tv = modus;
 
+  // de gids legt de knoppen uit terwijl de honden al klaarstaan: dan wacht de ren tot je hem start
+  const uitleg = () => zicht('gids') && zicht('hud') && $('gids').dataset.op === 'koers'; let gewacht = false;
   // welk scherm heeft de knoppen: het boekje en alles wat je kiest ('menu'), of de besturing van een ren, de haas of een training
   function waar() {
     if (zicht('laad')) return 'laad'; if (zicht('instel') || zicht('handboek') || zicht('uitslag')) return 'menu';
-    if (zicht('hud')) { const h = $('hud'); if ($('spuitleg') || pauze) return 'menu'; if (h.className === 'speel') return 'speel'; if ($('gas')) return 'haas'; if (h.classList.contains('koers')) return rij ? 'menu' : 'koers'; }
+    if (zicht('hud')) { const h = $('hud'); if ($('spuitleg') || pauze) return 'menu'; if (h.className === 'speel') return 'speel'; if ($('gas')) return 'haas'; if (h.classList.contains('koers')) return rij || uitleg() ? 'menu' : 'koers'; }
     return 'menu';
   }
   function laag() {
     for (const i of ['instel', 'handboek', 'uitslag']) if (zicht(i)) return [$(i)]; const g = zicht('gids') ? [$('gids')] : [];
-    if (zicht('hud')) return $('spuitleg') ? [$('spuitleg')] : pauze ? [$('spk')] : [$('knoppen') || $('hud'), ...g];
+    if (uitleg()) return g; if (zicht('hud')) return $('spuitleg') ? [$('spuitleg')] : pauze ? [$('spk')] : [$('knoppen') || $('hud'), ...g];
     return ['boek', 'tand', 'hulp', 'terug', 'voorbeeld'].filter(zicht).map($).concat(g);
   }
 
@@ -80,7 +82,7 @@ self.Tv = (() => {
     if (a.matches('select') && (k === 'links' || k === 'rechts')) return kiesOptie(a, k === 'links' ? -1 : 1);
     if (k === 'links' && a.matches('.hboek')) { const h = l.find(e => e.matches('[data-naar][aria-current=true]')); if (h) return naar(h); } // terug naar het hoofdstuk dat je leest
     const v = k === 'op' || k === 'neer', weg = k === 'neer' ? 1 : -1; if (leesvak(a) && v) { naarT = -1e4; const rest = weg > 0 ? a.scrollHeight - a.clientHeight - a.scrollTop : a.scrollTop; if (rest > 3 || a.matches('.hboek')) return a.scrollBy({ top: weg * Math.min(rest, a.clientHeight * .6) }); }
-    const R = rol(a.parentElement), q = plek(a), V = R && plek(R); let r = q; if (R && !inBeeld(q, V)) r = { left: q.left, right: q.right, top: k === 'neer' ? V.top - 1 : V.bottom + 1, bottom: k === 'neer' ? V.top - 1 : V.bottom + 1 };
+    const R = rol(a.parentElement), q = plek(a), V = R && plek(R); let r = q; if (R && !inBeeld(q, V) && !v) return schuifMee(a); if (R && !inBeeld(q, V)) r = { left: q.left, right: q.right, top: k === 'neer' ? V.top - 1 : V.bottom + 1, bottom: k === 'neer' ? V.top - 1 : V.bottom + 1 };
     const buiten = l.filter(e => { const S = rol(e.parentElement); return e !== a && (R ? S !== R : true) && (!S || inBeeld(plek(e), plek(S)) || !l.some(x => rol(x.parentElement) === S && inBeeld(plek(x), plek(S)))); }), zelfde = R ? l.filter(e => e !== a && rol(e.parentElement) === R) : buiten, t = beste(r, k, r === q ? zelfde : zelfde.concat(a), 0, R ? plek : schijn);
     if (!v || !R) { if (t) return naar(t); }
     else { // staat er tekst tussen, dan schuift die eerst voorbij
@@ -154,10 +156,11 @@ self.Tv = (() => {
 
   // houdt de keuze in beeld als het boekje opnieuw getekend is, en ruimt op als een ren of training voorbij is
   function bij() {
-    const w = waar(); if (w !== 'speel' && w !== 'haas') allesLos(); if (pauze) { if (!zicht('hud') || !$('spk')) hervat(); else if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = true; } if (rij && (!zicht('hud') || !$('hud').classList.contains('koers') || (nu() - rijT > 12000 && !zicht('instel')))) sluitRij(); if (scherpT && scherpT < nu()) scherp(false);
+    const w = waar(); if (uitleg()) { gewacht = true; Toneel.pauze = true; } else if (gewacht) { gewacht = false; if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = false; }
+    if (w !== 'speel' && w !== 'haas') allesLos(); if (pauze) { if (!zicht('hud') || !$('spk')) hervat(); else if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = true; } if (rij && (!zicht('hud') || !$('hud').classList.contains('koers') || (nu() - rijT > 12000 && !zicht('instel')))) sluitRij(); if (scherpT && scherpT < nu()) scherp(false);
     if (modus !== 'knop' || w === 'laad' || schrijft) return; for (const e of document.querySelectorAll('input:not([type=range],[readonly])')) e.readOnly = true; const a = document.activeElement;
     if (w !== 'menu') { if (a && a !== document.body && zicht('hud')) a.blur(); return; }
-    const g = zicht('gids') ? $('gids').querySelector('h3')?.textContent || '' : ''; if (g !== gidsWas) { gidsWas = g; const k = $('gidsknop'), l = g && lijst(), wijs = document.querySelector('.wijs'), z = g && (k && kan(k) ? k : wijs && l.find(e => e === wijs || wijs.contains(e))); if (z && !zicht('instel') && !zicht('handboek')) return naar(z); }
+    const g = zicht('gids') ? ($('gids').querySelector('h3')?.textContent || '') + '|' + ($('gidsknop')?.textContent || '') : ''; if (g !== gidsWas) { gidsWas = g; const k = $('gidsknop'), l = g && lijst(), wijs = document.querySelector('.wijs'), d = wijs && g && l.find(e => e === wijs || wijs.contains(e)), z = g && (k && kan(k) && !(d && k.textContent === 'Overslaan') ? k : d); if (z && !zicht('instel') && !zicht('handboek')) return laagNaam() === 'uitslag' ? (z.focus({ preventScroll: true }), onthoud(z)) : naar(z); }
     if (a && a !== document.body && laag().some(l => l.contains(a)) && kan(a)) { if (nu() - naarT < 2500) schuifMee(a); /* een foto of tabel die later komt duwt de knop weg */ if (toen !== a) { toen = a; onthoud(a); } return; } if (zicht('hud') && $('hud').classList.contains('uitloop')) return; const l = lijst(), e = l.length && zoek(l); if (!e) return; if (laagNaam() === 'uitslag') { e.focus({ preventScroll: true }); onthoud(e); toen = e; } else naar(e); // de uitslag begint bovenaan, bij de finishfoto
   }
   addEventListener('DOMContentLoaded', () => setInterval(bij, 120));
