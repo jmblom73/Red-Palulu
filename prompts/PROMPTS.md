@@ -1,7 +1,7 @@
 # Gemini-prompts voor Red Palulu
 
 Kopieer één prompt per keer en lever de beelden aan in het project.
-Dezelfde 214 prompts staan met kopieerknop op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.
+Dezelfde 215 prompts staan met kopieerknop op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.
 Een ster (*) betekent: begin hiermee.
 
 ## Licentie
@@ -239,7 +239,7 @@ Full body photograph of one standing adult whippet, refined, elegant and slim. S
 Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur.
 
 ## Vachten voor op de 3D-honden
-Vierkante close-ups van alleen haar, voor elke kleur in het spel. Daarna nog ogen, neuzen en andere details.
+Vacht-zand is klaar. Het spel kleurt dat haar zelf in, dus de andere vachten hoef je niet meer te maken. Daaronder staan nog ogen, neuzen en andere details.
 
 ### 1. vacht-zand *
 Zandkleurig haar. Stijl: @rp-textuur.
@@ -247,74 +247,74 @@ Zandkleurig haar. Stijl: @rp-textuur.
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a fawn whippet. Individual fine hairs clearly visible, all lying flat in one direction from left to right, subtle natural variation from warm sand to pale cream. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge.
 Square 1:1 image.
 
-### 2. vacht-gestroomd *
-Gestroomd haar. Stijl: @rp-textuur.
+### 2. vacht-gestroomd
+Gestroomd haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short glossy coat of a brindle whippet. Irregular dark brown tiger stripes with soft broken edges on a warm reddish-gold base, fine hairs all lying flat from left to right, stripes running vertically. Perfectly even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge.
 Square 1:1 image.
 
-### 3. vacht-blauw *
-Blauw haar. Stijl: @rp-textuur.
+### 3. vacht-blauw
+Blauw haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short dense coat of a blue whippet, steel grey with a faint silver sheen, fine hairs all lying flat from left to right. Perfectly even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge.
 Square 1:1 image.
 
-### 33. vacht-creme *
-Crème haar. Stijl: @rp-textuur.
+### 33. vacht-creme
+Crème haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: pale cream to ivory, with a hint of warm gold at the hair roots. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, long fur, curls, blur.
 
-### 34. vacht-rood *
-Rood haar. Stijl: @rp-textuur.
+### 34. vacht-rood
+Rood haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: deep fox red, subtle variation from copper to russet. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, long fur, curls, blur.
 
-### 35. vacht-zwart *
-Zwart haar. Stijl: @rp-textuur.
+### 35. vacht-zwart
+Zwart haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: deep glossy black, with very faint warm brown at the hair tips. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, long fur, curls, blur.
 
-### 36. vacht-wit *
-Wit haar. Stijl: @rp-textuur.
+### 36. vacht-wit
+Wit haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: clean white, slightly warm, with a trace of pink skin showing through. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, long fur, curls, blur.
 
 ### 37. vacht-blauwzand
-Blauwzand haar. Stijl: @rp-textuur.
+Blauwzand haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: soft beige hairs with smoky blue-grey tips. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, long fur, curls, blur.
 
 ### 38. vacht-gestroomd-licht
-Licht gestroomd haar. Stijl: @rp-textuur.
+Licht gestroomd haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: pale brindle, thin irregular grey-brown stripes with soft broken edges running vertically on a light cream-gold base. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, long fur, curls, blur.
 
 ### 39. vacht-gestroomd-donker
-Donker gestroomd haar. Stijl: @rp-textuur.
+Donker gestroomd haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: very dark brindle, nearly black, with thin broken golden-red lines running vertically. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, long fur, curls, blur.
 
-### 40. vacht-blauw-gestroomd *
-Blauw gestroomd haar. Stijl: @rp-textuur.
+### 40. vacht-blauw-gestroomd
+Blauw gestroomd haar (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: blue brindle, irregular slate grey stripes with soft broken edges running vertically on a beige-silver base. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, long fur, curls, blur.
 
 ### 41. vacht-spikkels
-Spikkels op wit. Stijl: @rp-textuur.
+Spikkels op wit (niet meer nodig). Stijl: @rp-textuur.
 
 Seamless tileable texture, extreme macro photograph of the very short, dense, glossy coat of a whippet: clean white with small, irregular grey-brown ticking spots of different sizes, loosely scattered. Fine individual hairs clearly visible, all lying flat from left to right. Perfectly even flat lighting, no shadows, no highlights, no skin folds, no body shape, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, long fur, curls, blur.
 
 ### 42. vacht-overgang
-Rand van een plaat.
+Rand van een plaat (niet meer nodig).
 
 Extreme macro photograph of the very short coat of a parti-colour whippet, exactly where a black patch meets white. The border runs vertically through the middle with a slightly wavy, natural edge where black and white hairs mix over a few millimetres. Hairs lie flat from left to right. Even flat lighting, no shadows, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, vignette, long fur, blur, straight artificial edge.
@@ -819,7 +819,7 @@ Gras van de baan. Stijl: @rp-textuur.
 Seamless tileable texture, photograph from straight above of short, dense sports turf, slightly worn, a few clover leaves and dry blades, natural green. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, objects, blur, flowers, stones.
 
-### 124. grond-zand
+### 124. grond-zand *
 Zand van de baan. Stijl: @rp-textuur.
 
 Seamless tileable texture, photograph from straight above of raked race track sand, light yellow-brown, fine parallel rake lines, a few small grains and crumbs. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
@@ -830,6 +830,12 @@ Nat zand. Stijl: @rp-textuur.
 
 Seamless tileable texture, photograph from straight above of wet, dark brown race track sand, compacted, with small soft dents and tiny puddled hollows. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, objects, blur, footprints, shells.
+
+### 215. grond-bos *
+Bosgrond met blad. Stijl: @rp-textuur.
+
+Seamless tileable texture, photograph from straight above of Dutch forest floor in autumn, fallen brown oak and beech leaves lying flat, pine needles, a few tiny twigs and dark soil between them. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
+Avoid: text, watermark, seams, vignette, objects, blur, mushrooms, flowers, footprints.
 
 ### 126. grond-duin
 Stuifzand en heide. Stijl: @rp-textuur.
@@ -861,7 +867,7 @@ Schapenvacht van de haas. Stijl: @rp-textuur.
 Seamless tileable texture, macro photograph of off-white sheepskin, dense soft curly wool. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
 Avoid: text, watermark, seams, vignette, objects, blur.
 
-### 131. schors-den
+### 131. schors-den *
 Schors van een den. Stijl: @rp-textuur.
 
 Seamless tileable texture, flat front view photograph of Scots pine bark, plated, orange-brown and grey. Perfectly even flat lighting, no cast shadows, no perspective, orthographic top-down view, sharp focus edge to edge, square 1:1 image.
