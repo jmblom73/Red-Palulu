@@ -201,6 +201,18 @@ const Omgeving = (() => {
       t.hek([[-61.6, 55.6], [-88, 19.4], [-88.6, -18.6], [-72.3, -39.4], [-52, -52.4]], 1.05, '#8a7658', 3); t.hek([[70.4, -52], [71, -39.6], [88.4, -18.2], [88, 10], [87.4, 44]], 1.05, '#8a7658', 3); { const u = t.starts.find(q => q.q === t.b); t.haag(t.langs(u.m - 36, u.m - 4, t.W + 1.7, u.q), 1.5, .8, 0); } for (let i = 0; i < 5; i++) t.boom(36 + r(-2.4, 2.4), 28.5 + r(-1.8, 1.8), r(1.6, 2.6), 1);
       t.bosvak(-70, 66, 74, 104, 300, [12, 18], .12); t.bosvak(-56, -106, 58, -53.5, 330, [12, 18], .12, 5.6); t.bosvak(104, -40, 128, 18, 40, [10, 15], .2); t.bosvak(-150, -100, -122, 110, 60, [10, 16], .2); t.ver(90);
     } },
+    // Venlo, van Jeroens luchtfoto: een haag om de baan, het juryhutje aan het rechte stuk met het betonnen erepodium ertegenover, twee gebouwen linksonder, huizen aan de Louisenburgweg en grote bomen langs de weg.
+    // Waar de gebouwen voor dienden is niet bekend. De bruine streep langs het publiek is hier een lage houten afscheiding
+    venlo: { haag: [1.15, .95, .95, .75], bouw(t) {
+      t.jury({ w: 4.1, d: 3.6, h: 2.9, dak: 'zadel', dk: '#7d6b62', rh: .8, z: 47.4 }); t.podium(-3.6, 24.9); t.vlek(-3.6, 24.9, 7.5, 5, 'grind', .22);
+      t.huis({ x: 39.4, z: 58.2, w: 17, d: 7, h: 2.9, dk: '#4c4a4d', rh: 2.3, ramen: 6, deur: 2 }); t.huis({ x: 40, z: 52.4, w: 9.5, d: 3.2, h: 2.3, muur: 'hout', dak: 'les', dk: '#8d8a86', rh: .45 });
+      t.huis({ x: -47.5, z: 64.5, w: 11, d: 10, h: 3.4, ry: .48, dk: '#4a5058', rh: 3.4, ramen: 4, deur: 1 }); t.huis({ x: -41, z: 76, w: 12, d: 8, h: 3.2, ry: .48, dk: '#3f4349', rh: 3, ramen: 4, deur: 2 }); t.huis({ x: -25, z: 78, w: 14, d: 10, h: 3.3, ry: .48, dk: '#5a4350', rh: 3.4, ramen: 5, deur: 3 });
+      t.pad([[-118, 11], [-88, 27.5], [-64, 39.8], [-51, 46.9], [-38.2, 53.6], [-25.3, 60.3], [-12.9, 67.1], [-1.7, 73.5], [6, 84], [8, 104], [6, 132]], 5.2, 'asfalt'); t.pad([[8, 88], [28, 72], [46, 64.5], [55, 56], [62.5, 47], [65.5, 25], [82, 21], [112, 19]], 3.4, 'asfalt'); t.pad([[-26, 53.6], [-8, 54.6], [14, 54.8], [30, 52]], 2.2, 'grind');
+      t.hek([[-40, 51.6], [-25, 51.4], [-9.6, 51.4]], .9, '#7a5140', 2.4); t.auto(54.5, 49, 1.15, '#e9e5d8'); t.auto(59.5, 45.5, 1.3, '#8d8f92');
+      t.hek([[-60, -53.5], [-18.3, -51.2], [8.3, -54.5], [31, -58.5], [59.6, -64], [84, -70]], 1.1, '#c9c6bb', 3); t.vlek(-10, -88, 70, 24, 'grind', .12); // de wei achter de baan
+      for (const [x, z, h] of [[-60.2, 33.6, 13], [-37, 49.5, 15], [-23.9, 56, 14], [-29.5, 49.5, 12], [-6, 60.5, 15], [1.3, 58, 12], [6.2, 64.5, 13], [21.5, 64, 11], [68.6, 13.9, 14], [73.2, 3.4, 13], [64.6, -18.3, 10], [63.5, -32.8, 9], [68, 50, 12], [74, 38.5, 11], [-64.3, -33.7, 14], [-77.4, -27.4, 13], [-51, 41, 9]]) t.boom(x, z, h, 1);
+      t.bosvak(70, -30, 110, 14, 46, [8, 13], .15); t.bosvak(70, 26, 100, 60, 26, [8, 13], .2); t.bosvak(-112, -30, -78, 8, 24, [9, 14], .2); t.bosvak(-10, 92, 90, 124, 60, [9, 14], .2); t.ver(110);
+    } },
     son: { bouw(t) {
       t.podium(-8); t.huis({ x: -52, z: t.R + 16, w: 15, d: 8, h: 2.8, muur: 'hout', dk: '#6a625b', rh: 1.9, ramen: 6, deur: 3, naam: 'KANTINE' }); t.pad([[-74, t.R + 11.5], [-30, t.R + 11.4], [20, t.R + 12], [46, t.R + 9]], 3, 'grind'); t.parkeer(-34, t.R + 21, 12, 3.2); t.caravan(12, t.R + 21, .1); t.caravan(19, t.R + 21.4, -.1);
       t.woud(420, (x, z) => z > t.R * .55 && z < t.R + 28 && x > -66 && x < 60, [9, 15], 20); t.ver();

@@ -22,6 +22,8 @@ const Spel = (() => {
      Jubbega staat er geen hok op de foto: die plekken zijn afgeleid. In Den Haag geeft een ronde met de bocht rechtsonder erbij 350 m. In Versoix staan de drie hokken op ongeveer 480, 360 en 280 m.
      Afstand s loopt langs de reling vanaf het begin van het rechte stuk aan de overkant; s < 0 is de uitloper buiten de baan. De finish ligt op het rechte stuk bij het publiek. */
   // Verteld door Jeroen: Son en Breugel, Den Haag en Breda waren kleine banen, met een bocht meer om te lopen (thuis: start voor het finishrechte stuk). Rotterdam was in deze jaren als enige een zandbaan, de rest was gras (Jeroen, 25-12-2026).
+  // Venlo (Herungerberg, van Jeroens luchtfoto, 25-12-2026) is ook een kleine baan: een ronde van ongeveer 311 m langs de reling. Finish bij het juryhutje; op de foto staat een hokje op 341 tot 350 m naast de bocht. Daarom ligt de start daar in de bocht
+  // (hoek), en niet in het verlengde van het rechte stuk. De 350 m, de lange afstand en de jaren zijn een schatting.
   // De vorm van Breda en Oostenrijk is geschat, en ook de afstand in Breda en Oss. Voor internationale banen is de straal minstens 40 m.
   const BANEN = {
     denhaag: { n: 'Den Haag', L: 26, R: 40, f: .81, thuis: 1, foto: 1, grond: 'gras', bos: .6, licht: 'wolk', stad: 1 }, jubbega: { n: 'Jubbega', L: 71.3, R: 43, f: .835, hoek: 1.26, foto: 1, grond: 'gras', bos: .9, licht: 'zon' },
@@ -30,11 +32,11 @@ const Spel = (() => {
     pekela: { n: 'Oude Pekela', L: 65, R: 45, f: .8, hoek: 1.04, woud: 1, foto: 1, grond: 'gras', bos: .9, licht: 'grijs' }, geldrop: { lang: 490, n: 'Geldrop', L: 76, R: 44, f: .505, hoek: 1.33, woud: 1, foto: 1, grond: 'gras', bos: 1, licht: 'laat' },
     rijssen: { n: 'Rijssen', L: 76, R: 41.5, f: .757, hoek: 1.35, woud: 1, foto: 1, grond: 'gras', bos: 1.1, licht: 'zon' }, amsterdam: { n: 'Amsterdam', L: 76, R: 42, f: .8, hoek: 1.33, grond: 'gras', bos: .5, licht: 'zon', stad: 1 },
     rotterdam: { lang: 480, n: 'Rotterdam', L: 61.5, R: 46.7, f: .645, hoek: 1.46, foto: 1, grond: 'zand', bos: .8, licht: 'wolk', stad: 1 }, beringen: { m: 345, lang: 480, n: 'Beringen', L: 54, R: 52, f: .237, hoek: 1.34, foto: 1, grond: 'gras', bos: .9, licht: 'laat' },
-    versoix: { m: 360, lang: 480, n: 'Versoix', L: 64.4, R: 44.7, f: .673, hoek: 1.55, foto: 1, grond: 'gras', bos: .8, licht: 'zon', berg: 1 }, oostenrijk: { n: 'Oostenrijk', L: 84, R: 43, grond: 'gras', bos: 1, licht: 'laat', berg: 1 }
+    versoix: { m: 360, lang: 480, n: 'Versoix', L: 64.4, R: 44.7, f: .673, hoek: 1.55, foto: 1, grond: 'gras', bos: .8, licht: 'zon', berg: 1 }, venlo: { n: 'Venlo', L: 43.9, R: 35.5, f: .35, hoek: .45, thuis: 1, foto: 1, grond: 'gras', bos: .8, licht: 'zon' }, oostenrijk: { n: 'Oostenrijk', L: 84, R: 43, grond: 'gras', bos: 1, licht: 'laat', berg: 1 }
   };
   for (const k in BANEN) BANEN[k].id = k;
   // m0 = waar de uitloper op de ronde aansluit, sFin = afstand van de finish voor een ren over `af` meter
-  const BREED = 7, m0 = b => b.thuis ? b.L + Math.PI * b.R : -(b.hoek || 0) * b.R, kort = b => b.m || 350, lang = b => b.lang || 475;
+  const BREED = 7, m0 = b => (b.thuis ? b.L + Math.PI * b.R : 0) - (b.hoek || 0) * b.R, kort = b => b.m || 350, lang = b => b.lang || 475;
   const sFin = (b, af) => b.kort ? sFin(b.kort, af) : b.L * (1 + (b.f || .85)) + Math.PI * b.R + ((af > 420 ? 1 : 0) + (b.thuis ? 1 : 0)) * 2 * (b.L + Math.PI * b.R);
   // de lange ren op een grote baan: het hok staat in het verlengde van het finishrechte stuk, zoals op de luchtfoto's. aan = hoeveel meter ervoor, zij = hoe ver het naar buiten staat, zodat de honden er in de volgende
   // ronde langs kunnen. Komt het hok op minder dan 14 m uit, dan staat het op de baan zelf en gaat het na de start weg
@@ -54,7 +56,7 @@ const Spel = (() => {
     KAL.push({ t: dat(LANG[j][0]), baan: LANG[j][1], afstand: lang(BANEN[LANG[j][1]]), titel: 'Nederlands kampioenschap langebaan', n: LANG[j][2] });
     const nk = [2, 3, 4, 5, 6, 7].map(i => rij[(v + i) % rij.length]).find(b => b !== 'beringen' && !BANEN[b].thuis); KAL.push({ t: dat(j + '-08-30'), baan: nk, afstand: m(nk), titel: 'Nederlands kampioenschap' });
     const [d, b, n] = TITEL[j]; KAL.push({ t: dat(d), baan: b, afstand: m(b), titel: n, int: 1 });
-    KAL.push({ t: dat(j + '-10-04'), baan: rij[(v + 4) % rij.length], afstand: m(rij[(v + 4) % rij.length]) });
+    KAL.push({ t: dat(j + '-10-04'), baan: 'venlo', afstand: m('venlo') }); // het seizoen sluit in Venlo: datum en jaren zijn een schatting
     if (j < 1992) KAL.push({ t: dat(j + '-11-29'), winter: 'De laatste bekers staan op de kast. De honden liggen bij de kachel.' });
   }
   KAL.sort((a, b) => a.t - b.t);
@@ -557,7 +559,7 @@ const Spel = (() => {
     plasOp(s, lat) { if (s < m0(this.baan)) return 0; const ro = this.ronde; for (const p of this.plassen) { const x = ((s - p.s) % ro + ro * 1.5) % ro - ro / 2; if (x > -p.a && x < p.a && (x * x) / (p.a * p.a) + (lat - p.lat) ** 2 / (p.b * p.b) < 1) return p.modder ? 2 : 1; } return 0; }
     // hoeveel water en modder ligt er de komende meters op deze lijn?
     plasVoor(s, lat) { const ro = this.ronde; let m = 0; for (const p of this.plassen) { const x = ((p.s - s) % ro + ro * 1.5) % ro - ro / 2; if (x > -.5 && x < 15 && s + x >= m0(this.baan)) { const in_ = p.b + .22 - Math.abs(lat - p.lat); if (in_ > 0) m = Math.max(m, (p.modder ? 1.35 : 1) * Math.min(1, in_ / .35)); } } return m; }
-    bocht(s) { const { L, R } = this.baan, B = Math.PI * R; if (this.baan.thuis ? s < L + B : s < 0) return !this.baan.thuis && s > m0(this.baan); s = ((s % this.ronde) + this.ronde) % this.ronde; return (s >= L && s < L + B) || s >= 2 * L + B; }
+    bocht(s) { const { L, R } = this.baan, B = Math.PI * R; if (this.baan.thuis ? s < L + B : s < 0) return s > m0(this.baan); s = ((s % this.ronde) + this.ronde) % this.ronde; return (s >= L && s < L + B) || s >= 2 * L + B; }
     laatsteBocht(s) { if (!this.bocht(s)) return false; const n = s + Math.PI * this.baan.R; return n > this.sFin || !this.bocht(n) && n + this.baan.L + 5 > this.sFin; }
     // ruimte in rijbaan `lat` voor hond d, tot de eerste hond ervoor
     vrij(d, lat) { let m = 14, w = null; for (const q of this.d) if (q !== d && !q.uit) { const a = q.s - d.s; if (a > -.75 && a < m && Math.abs(q.lat - lat) < .44) { const x = Math.max(0, a - .2); const rem = q.v < d.v + .35 ? x : x + 5; if (rem < m) { m = rem; w = q; } } } return [m, w]; }
