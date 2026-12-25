@@ -119,6 +119,14 @@ float rand0(vec2 q){return max(abs(q.y)-(.93+.09*(wn(vec2(q.x*24.,q.y>0.?3.:9.))
   }
 
   /* ---------- hele renbaan ---------- */
+  // een open plek achter het publiek voor het filmpje bij aankomst: zo dicht mogelijk bij de finish, met vrij zicht voor de camera. a = de kant waar de camera staat, 0 is van de baan af
+  function zoekPlein(b, zP, fx, vrij, om) {
+    const H = b.L / 2 + 14; let w = null, s = 1e9; const open = (x, z, m) => vrij(x, z, m) && !om.tafels.some(q => Math.hypot(q[0] - x, q[1] - z) < 1.5 + m) && !om.bomen.some(q => Math.hypot(q[0] - x, q[1] - z) < 1 + m) && !om.mensen.some(q => Math.hypot(q[0] - x, q[1] - z) < .5 + m) && !om.hekken.some(l => l.some((e, i) => { if (!i) return false; const [ax, az] = l[i - 1], dx = e[0] - ax, dz = e[1] - az, t = Spel.clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), 0, 1); return Math.hypot(x - ax - t * dx, z - az - t * dz) < .5 + m; }));
+    for (let z = zP + 5.4; z < zP + 15; z += .8) for (let x = -H; x < H; x += 1.5) for (const a of [0, .5, -.5, 1, -1]) for (const ver of [6.2, 5.2]) {
+      const p = Math.abs(x - fx) * .22 + Math.abs(z - zP - 6.5) * .7 + Math.abs(a) * 6 + (ver < 6 ? 2 : 0); if (p >= s) continue; const c = Math.cos(a), n = Math.sin(a), op = (i, j, m) => open(x + c * i + n * j, z - n * i + c * j, m); let ok = true;
+      for (let i = -4.2; ok && i <= 4.2; i += 1.2) for (let j = -2.4; ok && j <= 1.3; j += 1.2) ok = op(i, j, .3); for (let j = 1.6; ok && j <= ver + .6; j += .8) for (const i of [-2.6, -1.3, 0, 1.3, 2.6]) if (!op(i * Math.max(.45, 1 - j / 9), j, .25)) { ok = false; break; } if (!ok) continue; /* liever geen muur achter de mensen */ let dicht = 0; for (const i of [-4, -2, 0, 2, 4]) for (let j = -3.2; j > -9; j -= .8) if (!vrij(x + c * i + n * j, z - n * i + c * j, .1)) { dicht += 2.2; break; } if (p + dicht < s) { s = p + dicht; w = { x, z, a, ver }; }
+    } return w;
+  }
   function maakBaan(scene, b, o) {
     const T = texturen(), G = new THREE.Group(), li = LICHT[b.licht], { L, R } = b, W = Spel.BREED, B = Math.PI * R, ronde = 2 * L + 2 * B, UITR = R + W + .75, plan = Omgeving.plan(b); rs(b.n.length * 977 + Math.round(b.L * 31)); scene.add(G);
     const gr = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), grondMat()); gr.position.y = -.02; Object.assign(gr.material, { polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8 }); gr.receiveShadow = true; G.add(gr);
@@ -164,7 +172,8 @@ float rand0(vec2 q){return max(abs(q.y)-(.93+.09*(wn(vec2(q.x*24.,q.y>0.?3.:9.))
       wit.doos(L + 60, .78, .5, -4, .39, R + W + 1.1, '#2c3a1c');
       const lp = [L / 2 - 6, L / 2 - 1, L / 2 + 4]; for (const x of lp) wit.cil(.07, .1, 7.5, x, 3.75, R - 9 + (x - lp[0]) * .3, '#6d5f4d', 8);
       const hei = []; for (let i = 0; i < 6000 + Kwaliteit.d.gras * .35; i++) { const a = r(TAU), d = Math.sqrt(r()), x = Math.cos(a) * d * (L / 2 + R - 16), z = Math.sin(a) * d * (R - 13); hei.push([x, z]); } G.add(pollen(hei, .34, '#e6b45c')); }
-    const zP = R + W + 1.4; for (let i = 0; i < 6; i++) { const x = -L / 2 + 6 + i * 9.5, z = zP + 9 + r(-1, 1); if (vrij(x, z, 1.6)) om.parasol(x, z); }
+    const zP = R + W + 1.4; G.userData.plein = zoekPlein(b, zP, fx, vrij, om); { const q = G.userData.plein; if (q) for (const [d, hw, hd] of [[-.4, 5.2, 2.6], [q.ver * .5 + 1.2, 2.6, q.ver * .5]]) bezet.push({ x: q.x + Math.sin(q.a) * d, z: q.z + Math.cos(q.a) * d, hw, hd, c: Math.cos(q.a), n: Math.sin(q.a) }); }
+    for (let i = 0; i < 6; i++) { const x = -L / 2 + 6 + i * 9.5, z = zP + 9 + r(-1, 1); if (vrij(x, z, 1.6)) om.parasol(x, z); }
     // startkist
     // naar de foto's van Jeroen: hoge smalle vakken waarvan de schotten naar achteren hellen, en een klep met de nummerborden erop die van onder naar boven openzwaait
     const kist = new THREE.Group(), kb = new Bak(), KH = 1.16; G.add(kist); { const sch = new THREE.Shape(); sch.moveTo(-.85, .03); sch.lineTo(.88, .03); sch.quadraticCurveTo(.76, .5, .72, KH); sch.lineTo(-.85, KH); sch.closePath(); for (let i = 0; i <= 6; i++) kb.zet(new THREE.ExtrudeGeometry(sch, { depth: .05, bevelEnabled: false, curveSegments: 6 }).translate(0, 0, .475 + i * .98), '#2d5a3f'); }
@@ -175,7 +184,7 @@ float rand0(vec2 q){return max(abs(q.y)-(.93+.09*(wn(vec2(q.x*24.,q.y>0.?3.:9.))
     klep.position.set(.74, KH, .5); kist.add(klep); G.userData.klep = klep;
     // bij elke start staat een gesloten hok, behalve waar de honden er later nog langs komen. Het hok van de ren zelf gaat echt open en komt op die plek te staan
     const vast = starts.filter(u => !u.leeg).map(u => { const h = kist.clone(), p = plek(u.q, u.s - 1.35, 0); h.position.set(p.x, 0, p.z); h.rotation.y = p.h; h.children[1].children.forEach(m => { if (Array.isArray(m.material)) { const v = m.material[0]; m.geometry = new THREE.PlaneGeometry(.8, .27).rotateY(Math.PI / 2).translate(.007, 0, 0); m.material = v; } }); G.add(h); const q = plek(u.q, u.s - 1.35, 3.4); bezet.push({ x: q.x, z: q.z, hw: 3, hd: 4, c: Math.cos(p.h), n: Math.sin(p.h) }); return h; });
-    G.userData.zetKist = (s, q = b) => { const p = plek(q, s, 0); kist.position.set(p.x, 0, p.z); kist.rotation.y = p.h; klep.rotation.z = 0; kist.visible = true; for (const h of vast) h.visible = h.position.distanceTo(kist.position) > 3; }; G.userData.kist = kist; G.userData.zonderHok = () => { kist.visible = false; for (const h of vast) h.visible = false; }; // bij een training is de baan vrij
+    G.userData.hokken = vast; G.userData.zetKist = (s, q = b) => { const p = plek(q, s, 0); kist.position.set(p.x, 0, p.z); kist.rotation.y = p.h; klep.rotation.z = 0; kist.visible = true; for (const h of vast) h.visible = h.position.distanceTo(kist.position) > 3; }; G.userData.kist = kist; G.userData.zonderHok = () => { kist.visible = false; for (const h of vast) h.visible = false; }; // bij een training is de baan vrij
     const wm = wit.mesh({ side: THREE.DoubleSide }); G.add(wm);
     // publiek
     const pl = [...om.mensen]; for (let i = 0; i < Kwaliteit.d.publiek; i++) { const dicht = r() < .6, x = dicht ? fx + (r() + r() - 1) * 26 : r(-L / 2 - 4, L / 2 + 7), rij = Math.floor(r(Kwaliteit.d.rijen)), z = zP + .55 + rij * .85 + r(-.15, .15); if (!vrij(x, z, .15)) continue; pl.push([x, z, Math.PI + r(-.5, .5), r() < .14 ? r(.62, .78) : r(.92, 1.06), r(.92, 1.2), dicht && rij < Kwaliteit.d.rijen - 2]); } for (let i = 0; i < 46; i++) { const x = r(-L / 2, L / 2), z = zP + r(5, 13); if (vrij(x, z, .2)) pl.push([x, z, r(TAU), r(.93, 1.05), r(.95, 1.2)]); } G.add(Natuur3D.mensen(pl));
