@@ -1247,7 +1247,7 @@ No text or logos in the picture.
 Hijgen na de ren.
 
 A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of the head and chest of a whippet standing on the grass after a race, panting with its tongue out.
-Audio: Fast, regular, breathy panting of one small dog, only breath, no voice, starting quickly and slowly calming down. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+Audio: Soft, calm panting of one small dog with its mouth open, about three breaths per second. Each breath is a warm, round "hah" of air, flowing gently into a much quieter breath in. Slightly irregular and alive, with a little moist tongue sound. Only breath, no voice, no rasping, no scraping, never like a saw. Clearly audible and close to the microphone. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
 No text or logos in the picture.
 
 ### 192. geluid-greyhound

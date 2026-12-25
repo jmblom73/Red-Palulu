@@ -26,7 +26,7 @@
     if (S) { $('kopnaam').textContent = S.kennel; const v = volgende(); $('kopdatum').textContent = Spel.datum(S.t) + (ev().baan ? `, renbaan ${BANEN[ev().baan].n}` : ', winterstop') + `. Kas ${gulden(S.kas)}`; } schik(); Rondleiding.ververs();
   }
   function teken() { if (S.nestIn) return nestScherm(); if (tab === 'kennel') kennel(); if (tab === 'fokken') fokken(); if (tab === 'ren') rennen(); if (tab === 'kast') kast(); }
-  const toon3d = id => { voorbeeld(); const h = hondje(id) || S.honden[0]; if (h) Toneel.toonHond(h, S.honden); };
+  const toon3d = id => { voorbeeld(); const h = hondje(id) || S.honden[0]; if (h) Toneel.toonHond(h, S.honden, S.t); };
 
   /* ---------- begin ---------- */
   let metGids = true, thuis = null; // thuis: je eigen kennel, zolang je in de oefenkennel bent
@@ -382,7 +382,7 @@
   addEventListener('keydown', e => { const u = $('handboek'); if (u.hidden) return; e.stopImmediatePropagation(); if (e.code === 'Escape') { e.preventDefault(); return sluitHulp(); } if (e.code === 'Tab') { const l = [...u.querySelectorAll('button,input,a,summary')].filter(x => x.offsetParent), a = document.activeElement; if (e.shiftKey ? a === l[0] : a === l[l.length - 1]) { e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus(); } } }, true);
   $('handboek').addEventListener('click', e => { if (e.target === $('handboek')) sluitHulp(); }); for (const n of ['pointerdown', 'pointermove']) $('handboek').addEventListener(n, e => e.stopPropagation());
   // terug uit de oefenkennel: naar je eigen kennel, of naar het beginscherm als je daar vandaan kwam
-  function oefenUit() { Rondleiding.stop(); start = pup = teef = reu = koopId = null; erbij = 'nest'; paden = []; S = thuis; thuis = null; for (const q of ['uitslag', 'hud']) $(q).hidden = true; Toneel.stop(); if (S) { tab = 'kennel'; gek = S.honden[S.honden.length > 1 ? 1 : 0].id; toon3d(gek); return teken(); } const o = welkom.oud; Toneel.toonHond(o ? o.spel.honden[0] : Spel.nieuw('x').honden[0], o ? o.spel.honden : []); welkom(o); }
+  function oefenUit() { Rondleiding.stop(); start = pup = teef = reu = koopId = null; erbij = 'nest'; paden = []; S = thuis; thuis = null; for (const q of ['uitslag', 'hud']) $(q).hidden = true; Toneel.stop(); if (S) { tab = 'kennel'; gek = S.honden[S.honden.length > 1 ? 1 : 0].id; toon3d(gek); return teken(); } const o = welkom.oud; Toneel.toonHond(o ? o.spel.honden[0] : Spel.nieuw('x').honden[0], o ? o.spel.honden : [], o && o.spel.t); welkom(o); }
 
   /* ---------- alles wat je aanklikt ---------- */
   let paden = []; const toon3dStart = () => Toneel.toonHond(Spel.nieuw('x').honden[0], []);
@@ -421,7 +421,7 @@
     uitloop: uitlopen, genoeg() { naUitlopen(Toneel.stapUit()); }, autoin() { naUitlopen(0); },
     pensioen() { const h = hondje(gek); if (h.pensioen && S.honden.filter(x => !x.pensioen).length >= Spel.KENNELMAX) { S.nieuws = ['De kennel zit vol.']; return teken(); } h.pensioen = h.pensioen ? 0 : 1; bewaar(); teken(); },
     erbij(w) { erbij = w; if (w === 'nest') toon3d(teef || gek); teken(); }, kopen() { paden.push(tab); erbij = 'koop'; koopId = null; tab = 'fokken'; teken(); $('boek').querySelector('.blad').scrollTop = 0; },
-    bekijk(w) { koopId = w; const h = [...Spel.markt(S).l, ...Spel.opDeBaan(S)].find(x => x.id === w); voorbeeld(); if (h) Toneel.toonHond(h, [h, ...S.honden]); teken(); $('boek').querySelector('.blad').scrollTop = 0; },
+    bekijk(w) { koopId = w; const h = [...Spel.markt(S).l, ...Spel.opDeBaan(S)].find(x => x.id === w); voorbeeld(); if (h) Toneel.toonHond(h, [h, ...S.honden], S.t); teken(); $('boek').querySelector('.blad').scrollTop = 0; },
     koop() { const h = Spel.koop(S, koopId); if (!h) return teken(); koopId = null; gek = h.id; tab = 'kennel'; S.nieuws = [`${h.naam} is van jou! Je betaalde ${gulden(h.gekocht.prijs)} aan kennel ${h.gekocht.van}. In kas blijft ${gulden(S.kas)}.`]; bewaar(); toon3d(gek); teken(); $('boek').querySelector('.blad').scrollTop = 0; },
     dek() { const t = hondje(teef), r = REUEN.find(x => x.id === reu) || hondje(reu) || Spel.baanReuen(S).find(x => x.id === reu); if (Spel.kanDekken(t, S.t) || !r) return; t.drachtig = { v: r.id, t: S.t + 63 * DAG, kopie: { id: r.id, naam: r.naam, gen: r.gen, maat: r.maat, bouw: r.bouw } }; S.nieuws = [`${t.naam} is gedekt door ${r.naam}. De pups komen rond ${Spel.datum(t.drachtig.t)}.`]; reu = null; gek = t.id; tab = 'kennel'; bewaar(); teken(); },
     speel() { $('uitslag').hidden = true; speelTraining(hondje(gek)); }, speelgo() { $('spuitleg').remove(); sp.loopt = true; Toneel.wacht(false); document.activeElement?.blur(); }, speelstop() { const h = sp.h; speelWeg(); toon3d(h.id); teken(); }, hondogen(w, b) { const a = $('beeld').classList.toggle('hondogen'); b.setAttribute('aria-pressed', a); b.blur(); },
@@ -448,8 +448,8 @@
   function op(d) {
     if (typeof THREE === 'undefined') { $('laadtekst').textContent = 'Het 3D-onderdeel kon niet worden geladen. Controleer je verbinding en laad de pagina opnieuw.'; return; }
     try { Toneel.begin($('beeld')); } catch (e) { console.error(e); $('laadtekst').textContent = 'Deze browser kan geen 3D-beeld tonen. Probeer Chrome, Edge of Safari op een ander apparaat.'; return; }
-    { const l0 = Opslag.lees(); if (l0) Spel.bij(l0.spel); } wekGeluid = true; Toneel.stil = Instel.get('rustig'); Toneel.zetCam(Instel.get('camera')); Hondspel.zetCam(Instel.get('oefcam')); Toneel.Geluid.volume(Instel.get('volume') / 100); Toneel.Geluid.honden = Instel.get('honden'); $('fps').hidden = !Instel.get('fps'); Instel.bijWissel = () => Toneel.wisselLicht(); const l = Opslag.lees(); const ster = Spel.nieuw('x').honden[0]; Toneel.toonHond(l ? l.spel.honden[0] : ster, l ? l.spel.honden : []);
-    welkom(l); if (l && d && d.speelt) DOE.verder(); Toneel.stapBeeld(.01); $('laad').hidden = true; Opslag.account(p => { if ((S || start)?.oefen) { if (!thuis) { if (p) Spel.bij(p.spel); welkom.oud = p; } return; } if (!S && !start) { if (!p) { Toneel.toonHond(ster, []); return welkom(null); } Spel.bij(p.spel); Toneel.toonHond(p.spel.honden[0], p.spel.honden); welkom(p); } });
+    { const l0 = Opslag.lees(); if (l0) Spel.bij(l0.spel); } wekGeluid = true; Toneel.stil = Instel.get('rustig'); Toneel.zetCam(Instel.get('camera')); Hondspel.zetCam(Instel.get('oefcam')); Toneel.Geluid.volume(Instel.get('volume') / 100); Toneel.Geluid.honden = Instel.get('honden'); $('fps').hidden = !Instel.get('fps'); Instel.bijWissel = () => Toneel.wisselLicht(); const l = Opslag.lees(); const ster = Spel.nieuw('x').honden[0]; Toneel.toonHond(l ? l.spel.honden[0] : ster, l ? l.spel.honden : [], l && l.spel.t);
+    welkom(l); if (l && d && d.speelt) DOE.verder(); Toneel.stapBeeld(.01); $('laad').hidden = true; Opslag.account(p => { if ((S || start)?.oefen) { if (!thuis) { if (p) Spel.bij(p.spel); welkom.oud = p; } return; } if (!S && !start) { if (!p) { Toneel.toonHond(ster, []); return welkom(null); } Spel.bij(p.spel); Toneel.toonHond(p.spel.honden[0], p.spel.honden, p.spel.t); welkom(p); } });
   }
   const heet = self.claude?.hot; heet?.snapshot?.(() => ({ speelt: !!S })); const ga = d => (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(() => op(d || {}), 30)); heet?.ready ? heet.ready(ga) : ga(heet?.data);
   self.__spel = { get S() { return S; }, get start() { return start; }, get tab() { return tab; }, DOE };

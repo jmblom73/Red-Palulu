@@ -10,7 +10,7 @@ const Hond3D = (() => {
   /* ---------- skelet in rusthouding (zijaanzicht) ---------- */
   const J0 = {
     lende: V(-.075, .455), hip: V(-.2, .405), knie: V(-.118, .272), hak: V(-.262, .142), achtervoet: V(-.247, .03),
-    schoft: V(.095, .455), schouder: V(.165, .345), elleboog: V(.095, .262), pols: V(.103, .118), voorvoet: V(.118, .022),
+    schoft: V(.095, .455), schouder: V(.165, .345), elleboog: V(.095, .262), pols: V(.103, .118), voorvoet: V(.118, .022), teen: V(.112, .031), teena: V(-.2485, .033),
     nek: V(.15, .425), kop: V(.29, .628), neus: V(.47, .592), staart: V(-.268, .4)
   };
   const ZV = .046, ZA = .05;
@@ -26,6 +26,7 @@ const Hond3D = (() => {
   const BONES = ['root', 'bekken', 'borst', 'nek', 'kop', 'st1', 'st2', 'st3', 'st4'];
   for (const s of ['L', 'R']) for (const b of ['schouder', 'boven', 'onder', 'pols', 'dij', 'scheen', 'hak']) BONES.push(b + s);
   BONES.push('kaak'); // de onderkaak hangt aan de kop en gaat open bij blaffen en janken
+  BONES.push('teenL', 'teenR', 'teenaL', 'teenaR'); // voeten: voor en achter. Zo blijven de tenen plat op de grond als de middenvoet schuin staat
   const BI = Object.fromEntries(BONES.map((b, i) => [b, i]));
 
   /* ---------- lichaamsdelen: [soort, bot, ...] ---------- */
@@ -74,7 +75,7 @@ const Hond3D = (() => {
     kegel('onder', V(.095, .262, ZV), V(.1, .19, ZV), .0185, .0118, .82, .014); bol('onder', V(.105, .228, ZV + .004), V(.0125, .032, .0105), .007, .05);
     kegel('onder', V(.1, .19, ZV), V(.103, .118, ZV), .0108, .0092, .92, .008); bol('onder', V(.103, .117, ZV), V(.0106, .0145, .0106), .009); bol('onder', V(.0935, .107, ZV), V(.004, .006, .0042), .006);
     kegel('pols', V(.103, .115, ZV), V(.113, .035, ZV), .009, .0086, 1, .008);
-    poot('pols', .121, ZV);
+    poot('teen', .121, ZV);
     bol('dij', V(-.16, .368, ZA + .001), V(.033, .076, .0245), .018, .5); bol('dij', V(-.198, .35, ZA + .0035), V(.035, .078, .0265), .016, .42);
     kegel('dij', V(-.2, .4, ZA), V(-.13, .285, ZA + .003), .043, .024, .55, .024);
     bol('dij', V(-.232, .342, ZA + .001), V(.0235, .064, .0205), .02, .36); bol('dij', V(-.119, .283, ZA + .002), V(.0155, .018, .0155), .012);
@@ -83,7 +84,7 @@ const Hond3D = (() => {
     kegel('scheen', V(-.2, .2, ZA), V(-.257, .146, ZA), .0135, .0092, .8, .012); kegel('scheen', V(-.196, .224, ZA), V(-.268, .157, ZA), .0085, .0058, .8, .014);
     bol('scheen', V(-.271, .153, ZA), V(.0105, .0135, .008), .008);
     kegel('hak', V(-.262, .14, ZA), V(-.25, .035, ZA), .0098, .0086, .92, .009);
-    poot('hak', -.241, ZA);
+    poot('teena', -.241, ZA);
     return P;
   }
   let PR = [];
@@ -386,7 +387,7 @@ const Hond3D = (() => {
       const ras = this.ras = o.ras || 'whippet', g = vormen(ras); pak(ras); this.o = o; this.fase = Math.random(); this.t = Math.random() * 9; this.groep = new THREE.Group(); this.kiep = new THREE.Group(); this.groep.add(this.kiep);
       const bones = BONES.map(n => { const b = new THREE.Bone(); b.name = n; return b; }), B = Object.fromEntries(bones.map(b => [b.name, b])); this.B = B;
       const wp = { root: J.lende, bekken: J.lende, borst: J.lende, nek: J.nek, kop: J.kop, st1: J.staart, kaak: V(.326 + RAS[ras].hals[0], .604 + RAS[ras].hals[1] + RAS[ras].poot), ...Object.fromEntries([['st2', -.305, .33], ['st3', -.325, .245], ['st4', -.318, .165]].map(([n, x, y]) => { const u = trekVorm(RAS[ras], x, y, 0); return [n, V(u[0], u[1])]; })) }, ou = { bekken: 'root', borst: 'root', nek: 'borst', kop: 'nek', kaak: 'kop', st1: 'bekken', st2: 'st1', st3: 'st2', st4: 'st3' };
-      for (const s of ['L', 'R']) { const z = s === 'L' ? -1 : 1, q = (p, d) => V(p.x, p.y, z * d); wp['schouder' + s] = q(J.schoft, ZV); wp['boven' + s] = q(J.schouder, ZV); wp['onder' + s] = q(J.elleboog, ZV); wp['pols' + s] = q(J.pols, ZV); wp['dij' + s] = q(J.hip, ZA); wp['scheen' + s] = q(J.knie, ZA); wp['hak' + s] = q(J.hak, ZA); Object.assign(ou, { ['schouder' + s]: 'borst', ['boven' + s]: 'schouder' + s, ['onder' + s]: 'boven' + s, ['pols' + s]: 'onder' + s, ['dij' + s]: 'bekken', ['scheen' + s]: 'dij' + s, ['hak' + s]: 'scheen' + s }); }
+      for (const s of ['L', 'R']) { const z = s === 'L' ? -1 : 1, q = (p, d) => V(p.x, p.y, z * d); wp['schouder' + s] = q(J.schoft, ZV); wp['boven' + s] = q(J.schouder, ZV); wp['onder' + s] = q(J.elleboog, ZV); wp['pols' + s] = q(J.pols, ZV); wp['dij' + s] = q(J.hip, ZA); wp['scheen' + s] = q(J.knie, ZA); wp['hak' + s] = q(J.hak, ZA); wp['teen' + s] = q(J.teen, ZV); wp['teena' + s] = q(J.teena, ZA); Object.assign(ou, { ['teen' + s]: 'pols' + s, ['teena' + s]: 'hak' + s, ['schouder' + s]: 'borst', ['boven' + s]: 'schouder' + s, ['onder' + s]: 'boven' + s, ['pols' + s]: 'onder' + s, ['dij' + s]: 'bekken', ['scheen' + s]: 'dij' + s, ['hak' + s]: 'scheen' + s }); }
       this.wp = wp;
       for (const n of BONES) { const p = wp[n], q = ou[n] ? wp[ou[n]] : V(0, 0); B[n].position.set(p.x - q.x, p.y - q.y, (p.z || 0) - (q.z || 0)); if (ou[n]) B[ou[n]].add(B[n]); }
       this.kiep.add(B.root); this.kiep.updateMatrixWorld(true);
@@ -413,12 +414,13 @@ const Hond3D = (() => {
     vachtDetail(px) { if (this.schil) this.schil.visible = px > 620; }
     zet(n, a) { this.B[n].rotation.z = a; }
     // D = absolute draaiing van elk bot; de lokale draaiing is het verschil met de ouder
-    poot(s, voor, tx, ty, pa, ouder, mix) {
+    // tn = draaiing van de tenen ten opzichte van de middenvoet
+    poot(s, voor, tx, ty, pa, ouder, mix, tn = 0) {
       const B = this.B, L = voor ? LV : LA, R = voor ? RV : RA, n = voor ? ['boven', 'onder', 'pols'] : ['dij', 'scheen', 'hak'], sj = voor ? J.schouder : J.hip;
       // enkel uit voet en middenvoethoek
       const ex = tx - Math.cos(pa) * L[2], ey = ty - Math.sin(pa) * L[2]; const [a1, a2] = ik(0, 0, ex, ey, L[0], L[1], voor ? -1 : 1);
       const d1 = wrap(a1 - R[0]) * mix, d2 = wrap(a2 - R[1]) * mix, d3 = wrap(pa - R[2]) * mix;
-      B[n[0] + s].rotation.z = d1 - ouder; B[n[1] + s].rotation.z = wrap(d2 - d1); B[n[2] + s].rotation.z = wrap(d3 - d2);
+      B[n[0] + s].rotation.z = d1 - ouder; B[n[1] + s].rotation.z = wrap(d2 - d1); B[n[2] + s].rotation.z = wrap(d3 - d2); B[(voor ? 'teen' : 'teena') + s].rotation.z = tn;
     }
     // start = 1 vlak na het openen van het hok: laag en met volle uitslag afzetten, korte snelle sprongen. Zakt naar 0 op kruissnelheid
     galop(dt, v, helling = 0, start = 0) {
@@ -467,14 +469,16 @@ const Hond3D = (() => {
     gespannen(dt, u = 1, roep = 0, hoog = 0) {
       this.stand(dt, 0); const t = this.t + this.zenuw, B = this.B, z = this.zenuw, diep = this.diep ?? .5 + .5 * Math.sin(z * 3.7), lig = this.ligt ??= Math.random() < .17 ? 1 : 0;
       const tr = Math.sin(t * 47) * .0022 + Math.sin(t * 31 + 1) * .0018, wieg = Math.sin(t * 3.1) * .5 + Math.sin(t * 5.3 + 2) * .5, kop = hap(roep, hoog), stoot = kop * (1 - hoog);
-      const rz = lerp(-.075 - diep * .07, .02, lig) * u + stoot * .03, bo = (-.11 - diep * .05) * u, bk = lerp(.21, .3, lig) * u, dx = (-.035 + wieg * .014 + stoot * .02) * u, dy = lerp(-.03 - diep * .03, -.2, lig) * u + (wieg * .006 + tr) * u;
+      const rz = lerp(-.075 - diep * .07, .02, lig) * u + stoot * .03, bo = (-.11 - diep * .05) * u, bk = lerp(.21, .3, lig) * u, dx = (-.035 + wieg * .014 + stoot * .02) * u, dy = lerp(-.03 - diep * .03, -.182, lig) * u + (wieg * .006 + tr) * u;
       B.root.position.x = J.lende.x + dx; B.root.position.y = J.lende.y + dy; B.root.rotation.z = rz; B.root.rotation.x = tr * 2.5 * u; B.bekken.rotation.z = bk; B.borst.rotation.z = bo; const bz = rz + bo, hz = rz + bk, sc = .2 * u;
       const om = (p, o, a) => { const x = p.x - o.x, y = p.y - o.y; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; }, sf = om(J.schoft, J.lende, bz), s2 = om(J.schouder, J.schoft, bz + sc), hp = om(J.hip, J.lende, hz), sx = J.lende.x + dx + sf[0] + s2[0], sy = J.lende.y + dy + sf[1] + s2[1], hx = J.lende.x + dx + hp[0], hy = J.lende.y + dy + hp[1];
+      // de middenvoet staat schuin (th), de tenen blijven plat op de grond
+      const tv = lerp(.62 + diep * .1, 1.15, lig) * u, ta = lerp(.1, 1.3, lig) * u, plat = (g, p, th) => g.y - (g.x - p.x) * Math.sin(th) - (g.y - p.y) * Math.cos(th);
       for (const s of 'LR') { const o = s === 'L' ? 0 : Math.PI, trap = Math.pow(Math.max(0, Math.sin(t * 9.5 + o)), 3) * clamp(Math.sin(t * 1.7 + z) * 2, 0, 1) * u * (1 - lig), w = (s === 'L' ? .5 : -.5) * (.035 + .03 * Math.sin(z * 5)); B['schouder' + s].rotation.z = sc;
-        this.poot(s, true, J.voorvoet.x + (.17 + .03 * diep + .02 * lig) * u + w - sx + trap * .02, J.voorvoet.y - .004 * u + trap * .04 - sy, RV[2] + lerp(.62 + diep * .1, 1.15, lig) * u - trap * .5, bz + sc, 1);
-        this.poot(s, false, J.achtervoet.x + (.02 + .13 * lig) * u - w * 1.2 - hx, J.achtervoet.y + .006 * u - hy, RA[2] + lerp(.1, 1.2, lig) * u, hz, 1); }
+        this.poot(s, true, J.voorvoet.x + (.17 + .03 * diep + .02 * lig) * u + w - sx + trap * .02, plat(J.teen, J.voorvoet, tv) + trap * .04 - sy, RV[2] + tv - trap * .5, bz + sc, 1, -tv);
+        this.poot(s, false, J.achtervoet.x + (.02 + .13 * lig) * u - w * 1.2 - hx, plat(J.teena, J.achtervoet, ta) - hy, RA[2] + ta, hz, 1, -ta); }
       const op = lerp(.12, .02, diep), nz = (op - .3 * (1 - kop)) * u + kop * (.16 + hoog * .3); B.nek.rotation.z = nz - bz * .8; B.kop.rotation.z = -.12 * u + kop * (.14 + hoog * .3) - bz * .2; B.nek.rotation.y = Math.sin(t * 1.9) * .07; B.kop.rotation.y = Math.sin(t * 2.3 + 1) * .1; B.kop.rotation.x = Math.sin(t * 6) * .03;
-      B.st1.rotation.z = -hz + .12 - lig * .75; B.st2.rotation.z = .1 * u; B.st3.rotation.z = .1 * u; B.st4.rotation.z = .15 * u; B.st1.rotation.x = Math.sin(t * 12) * .1 * u; this.sp.set(.7 * u, .7 * u, .95 * u, .95 * u); this.bek(kop * (hoog ? .75 : 1.1));
+      B.st1.rotation.z = -hz + lerp(.12, -.1, lig * u); B.st2.rotation.z = lerp(.1, -.54, lig) * u; B.st3.rotation.z = lerp(.1, -.58, lig) * u; B.st4.rotation.z = lerp(.15, -.67, lig) * u; /* bijna liggend: de staart ligt op de grond */ B.st1.rotation.x = Math.sin(t * 12) * .1 * u; this.sp.set(.7 * u, .7 * u, .95 * u, .95 * u); this.bek(kop * (hoog ? .75 : 1.1));
     }
     get zenuw() { return this._z ??= Math.random() * 20; }
     trek(dt) { // trekken aan de sok: schrap staan, naar achteren hangen en met de kop schudden
