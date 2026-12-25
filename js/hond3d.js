@@ -179,11 +179,11 @@ const Hond3D = (() => {
   function bouwDek(huid) {
     const p = huid.attributes.position, n = huid.attributes.normal, w = huid.attributes.skinWeight, si = huid.attributes.skinIndex, ix = huid.index.array, map = new Map(), P = [], Q = [], I = [], S = [], W = [];
     const romp = new Set([BI.root, BI.bekken, BI.borst]); // het dek zit vast op de romp: hals, schouders en poten bewegen eronder door
-    const ok = v => { const x = p.getX(v), y = p.getY(v); return x > -.165 && x < .2 && y > .23 && !/^(dij|scheen)/.test(BONES[si.array[v * 4]]); };
+    const ok = v => { const x = p.getX(v), y = p.getY(v); return x > -.165 && x < .235 && y > .22 && !/^(dij|scheen)/.test(BONES[si.array[v * 4]]); };
     const neem = v => {
-      if (map.has(v)) return map.get(v); const q = P.length / 3, x = p.getX(v), y = p.getY(v), schd = Math.exp(-((x - .1) ** 2 + (y - .4) ** 2) / .0022), dij = clamp((-.085 - x) / .04, 0, 1), schoft = clamp((x - .04) / .07, 0, 1) * clamp((y - .44) / .04, 0, 1), d = .0062 + .0085 * schoft + .005 * schd + .004 * dij + .003 * Math.max(0, Math.sin(x * 60 + y * 25)) * clamp((.44 - y) * 12, 0, 1);
+      if (map.has(v)) return map.get(v); const q = P.length / 3, x = p.getX(v), y = p.getY(v), schd = Math.exp(-((x - .1) ** 2 + (y - .4) ** 2) / .0022), dij = clamp((-.085 - x) / .04, 0, 1), schoft = clamp((x - .04) / .07, 0, 1) * clamp((y - .44) / .04, 0, 1), d = .0062 + .0085 * schoft + .005 * schd + .004 * dij + .003 * Math.max(0, Math.sin(x * 60 + y * 25)) * clamp((.44 - y) * 12, 0, 1) + .0022;
       P.push(x + n.getX(v) * d, y + n.getY(v) * d, p.getZ(v) + n.getZ(v) * d); Q.push(n.getX(v), n.getY(v), n.getZ(v));
-      let t = 0; const g = [0, 1, 2, 3].map(k => { const b = si.array[v * 4 + k], z = romp.has(b) ? w.array[v * 4 + k] : 0; t += z; return [b, z]; }); if (t < .05) { g[0] = [BI.borst, 1]; t = 1; for (let k = 1; k < 4; k++) g[k][1] = 0; }
+      let t = 0; const g = [0, 1, 2, 3].map(k => { const b = si.array[v * 4 + k], z = w.array[v * 4 + k] * (romp.has(b) ? 1 : b === BI.nek ? .6 * clamp((y - .41) / .06, 0, 1) : 0); t += z; return [b, z]; }); if (t < .05) { g[0] = [BI.borst, 1]; t = 1; for (let k = 1; k < 4; k++) g[k][1] = 0; }
       g.forEach(([b, z]) => { S.push(b); W.push(z / t); }); map.set(v, q); return q;
     };
     for (let i = 0; i < ix.length; i += 3) if (ok(ix[i]) && ok(ix[i + 1]) && ok(ix[i + 2])) I.push(neem(ix[i]), neem(ix[i + 1]), neem(ix[i + 2]));
@@ -200,10 +200,11 @@ const Hond3D = (() => {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); return g;
   }
   function korf() {
-    const L = [], r = .00125, ring = (x, y, ry, rz) => { const c = new THREE.CatmullRomCurve3([...Array(12)].map((_, i) => new THREE.Vector3(x + Math.sin(i / 12 * 6.283) * ry * .18, y + Math.sin(i / 12 * 6.283) * ry, Math.cos(i / 12 * 6.283) * rz)), true); L.push(new THREE.TubeGeometry(c, 28, r, 5, true)); };
+    const L = [], r = .00105, ring = (x, y, ry, rz) => { const c = new THREE.CatmullRomCurve3([...Array(12)].map((_, i) => new THREE.Vector3(x + Math.sin(i / 12 * 6.283) * ry * .18, y + Math.sin(i / 12 * 6.283) * ry, Math.cos(i / 12 * 6.283) * rz)), true); L.push(new THREE.TubeGeometry(c, 28, r, 5, true)); };
     ring(.355, .612, .037, .034); ring(.4, .605, .031, .029); ring(.44, .598, .028, .026); ring(.476, .592, .023, .021);
     for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, s = Math.sin(a), c = Math.cos(a); L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[.355, .612, .037, .034], [.4, .605, .031, .029], [.44, .598, .028, .026], [.476, .592, .023, .021], [.49, .589, .008, .007]].map(q => new THREE.Vector3(q[0] + s * q[2] * .18, q[1] + s * q[2], c * q[3]))), 18, r, 5)); }
     L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(.355, .616, .034), new THREE.Vector3(.3, .625, .036), new THREE.Vector3(.262, .652, .02), new THREE.Vector3(.255, .66, 0), new THREE.Vector3(.262, .652, -.02), new THREE.Vector3(.3, .625, -.036), new THREE.Vector3(.355, .616, -.034)]), 30, .0022, 5));
+    L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[.36, .648], [.343, .6655], [.315, .6805], [.284, .6815], [.258, .663]].map(q => new THREE.Vector3(q[0], q[1], 0))), 26, .0013, 5));
     return voegSamen(L);
   }
   function oor(z) { // rozenoor: een dun, gewelfd blad dat omhoog komt en naar achteren vouwt
@@ -248,12 +249,12 @@ const Hond3D = (() => {
     float romp=mix(hs(vec2(-q.x,q.z+.31)),hs(vec2(-q.x+.17*step(0.,r.z),q.y)),zij),poot=mix(hs(vec2(-q.y,q.z+.53)),hs(vec2(-q.y+.23*step(0.,r.z),q.x)),zij);
     float om=max(smoothstep(.31,.25,r.y),smoothstep(.75,.95,n.x)*step(r.y,.52));return mix(romp,poot,om)-.5;}
   `;
-  function vachtMat(vacht, sp, schil, bw, bek) {
+  function vachtMat(vacht, sp, schil, bw, bek, oor) {
     const m = new THREE.MeshPhysicalMaterial({ roughness: .5, clearcoat: .16, clearcoatRoughness: .46, sheen: .38, sheenRoughness: .4, sheenColor: new THREE.Color(vacht.basis).lerp(new THREE.Color('#fff'), .45), envMapIntensity: .75 }), git = vacht.naam === 'gitzwart'; if (git) { m.sheen = .12; m.sheenColor.set('#4b525e'); m.clearcoat = .1; m.envMapIntensity = .5; m.specularColor.set('#7f9ccc'); m.specularIntensity = .8; } // gitzwart: geen bruine gloed, wel een koele glans
     m.customProgramCacheKey = () => 'vacht' + (schil ? 's' : ''); m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader;
-      Object.assign(s.uniforms, { uHaar: HAARTEX, uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') }, uGit: { value: git ? 1 : 0 } });
+      Object.assign(s.uniforms, { uHaar: HAARTEX, uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') }, uGit: { value: git ? 1 : 0 }, uOor: { value: oor ? 1 : 0 } });
       s.vertexShader = 'varying vec3 vR;varying float vK;attribute vec3 rust;\n' + SPIER + BOUW + (schil ? HAAR + 'attribute float laag;varying float vL;\n' : '') + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;vK=step(.5893+(.45-rust.x)*.115,rust.y);transformed+=normal*spier(rust)+bouw(rust,normal);' + (schil ? 'vL=laag;{float hl=haarl(rust);vec3 km=vec3(-1.,mix(-1.3,-.3,smoothstep(.2,.4,rust.y)),0.);km=normalize(km-normal*dot(km,normal)+1e-5);transformed+=normal*hl*(laag*.8+.04)+km*hl*laag*laag*1.5;}' : ''));
-      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ,uGit;uniform vec3 uN;\n' + LIJN + RUIS + VACHTTEX + s.fragmentShader
+      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ,uGit,uOor;uniform vec3 uN;\n' + LIJN + RUIS + VACHTTEX + s.fragmentShader
         .replace('#include <color_fragment>', `
         vec3 r=vR;float az=abs(r.z);if(uBek>.06&&r.x>.353&&r.y>.55&&vK>.03&&vK<.97)discard;vec3 q=r+uZ*vec3(1.7,.9,1.3);
         vec3 col=uB;
@@ -268,7 +269,19 @@ const Hond3D = (() => {
           float d=fb(q*vec3(8.,5.,7.)+3.);                                     // hier dicht, daar bijna kaal
           float a=vn(vec3(w.x*125.+uZ*7.,w.y*15.,w.z*34.)),b=vn(vec3(w.x*235.+uZ*3.,w.y*30.+5.,w.z*62.)),e=a*.66+b*.34+(raf-.5)*.2;
           float g=mix(.62,.4,smoothstep(.28,.64,d))-(uStr-1.)*.2;float l=smoothstep(g,g+.13,e);l+=.22*smoothstep(.45,.7,d);l*=1.-.72*smoothstep(.3,.37,r.x)*step(.5,r.y);l*=1.-.55*bleek;col=mix(col,mix(uD,uB,.16),clamp(l,0.,1.)*.88);}
-        col=mix(col,uD,uMas*smoothstep(.385,.44,r.x)*smoothstep(.55,.57,r.y));
+        // masker. Vanaf .9 is het een vol masker, zoals bij Lotje op de foto van 1990: zwarte snuit tot voorbij het oog, donkere kaak, keel en oren, en een bleke schedel
+        float vol=smoothstep(.85,.95,uMas),mk=0.;col=mix(col,uD,uMas*(1.-vol)*smoothstep(.385,.44,r.x)*smoothstep(.55,.57,r.y));
+        if(vol>0.){float rf=(fb(q*55.)-.5)*.014+(vn(vec3(r.x*300.,r.y*420.,r.z*300.))-.5)*.005;
+          col=mix(col,col*.5+vec3(.38,.31,.23),vol*.62*smoothstep(.262,.3,r.x)*smoothstep(.595,.622,r.y));
+          col=mix(col,col*.6+vec3(.3,.235,.17),vol*.5*smoothstep(.3,.2,r.y));
+          vec2 ed=r.xy-vec2(.343,.6375);ed*=vec2(ed.x<0.?25.:34.,ed.y>0.?74.:62.);float oo=smoothstep(1.15,.82,length(ed)+rf*16.);
+          float sn=smoothstep(.343,.358,r.x+rf-(r.y-.615)*.3)*smoothstep(.55,.565,r.y);
+          float ka=smoothstep(.6035,.5925,r.y+rf+(r.x-.34)*.115)*smoothstep(.285,.318,r.x)*smoothstep(.55,.565,r.y);
+          vec2 kv=r.xy-vec2(.213,.515);float kd=dot(kv,vec2(.788,-.616)),kl=dot(kv,vec2(.616,.788));float ke=smoothstep(.008,.034,kd+rf)*smoothstep(-.17,.09,kl)*.86*step(.2,r.y);
+          mk=vol*min(1.,max(max(max(sn,oo),max(ka,ke)),uOor*(.72+.5*fb(q*70.))));col=mix(col,uD*(.4+.35*fb(q*30.)),mk*.95);float lf=vol*smoothstep(.3,.24,r.x);col*=mix(vec3(1.),vec3(1.,.86,.84),lf*smoothstep(.2,.34,r.y));
+          // droge, gespierde bouw: schaduw in de groeven van lende, dij en schouder, licht op de spier ernaast
+          float gr=lijn(r.xy,vec2(-.05,.434),vec2(-.165,.414),.0105)*.8+lijn(r.xy,vec2(-.075,.418),vec2(-.14,.372),.011)*.75+lijn(r.xy,vec2(-.178,.432),vec2(-.15,.335),.012)+lijn(r.xy,vec2(-.195,.405),vec2(-.152,.285),.0095)*.55+lijn(r.xy,vec2(-.23,.385),vec2(-.18,.265),.009)*.6+lijn(r.xy,vec2(.092,.452),vec2(.148,.362),.011)*.8+lijn(r.xy,vec2(.142,.345),vec2(.092,.285),.0085)*.7+lijn(r.xy,vec2(-.062,.42),vec2(-.03,.33),.011)*.6;
+          col*=1.-.27*lf*smoothstep(.02,.038,az)*min(gr,1.);}
         if(uGit>.5)col=uB*vec3(.8,.84,.92)*(.85+.3*fb(q*9.));
         // wit: voeten, borst, bles en bij bonte honden grote platen
         float f=fb(q*13.)*.05+(vn(vec3(r.x*260.+r.y*120.,r.y*500.,r.z*400.))-.5)*.006;float wt=0.;
@@ -286,7 +299,7 @@ const Hond3D = (() => {
         float ng=(r.x>-.05?smoothstep(.1425,.1445,r.x-step(.0095,abs(az-.046))*-.0065):smoothstep(-.2195,-.2175,r.x-step(.0095,abs(az-.05))*-.0065))*smoothstep(.0115,.0095,r.y);col=mix(col,vec3(.07,.055,.045),ng*.9);
         ${schil ? `{float hl=haarl(r);if(hl<.0003)discard;vec3 hp=r*vec3(820.,1000.,1000.);vec3 id=floor(hp),fc=fract(hp)-.5;float hh=h3(id+3.1);float px=length(fwidth(r))*900.;float rad=.62*(1.-vL*.82);if(vL>.25+.75*hh||length(fc)>mix(rad,.9,smoothstep(.7,1.6,px)*step(vL,.45)))discard;col*=mix(.84,1.05,vL)*(.94+.12*h3(id+9.));}` : ''}
         diffuseColor.rgb=col;`)
-        .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.44+.1*haar-hv*.25,.4,ns);')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.sheenColor*=1.-.9*mk;material.specularColor*=1.-.55*mk;material.clearcoat*=1.-.8*mk;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.44+.1*haar-hv*.25,.4,ns);')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {float rb=smoothstep(.0,.03,r.x+.055)*smoothstep(.12,.09,r.x)*smoothstep(.27,.31,r.y)*smoothstep(.43,.4,r.y);
         float hh=sin((r.x*1.-r.y*.3)*300.)*rb*(.00038-.0003*uBw.x)+haar*.00004+hv*.0002;
@@ -295,6 +308,7 @@ const Hond3D = (() => {
         float g=lijn(r.xy,vec2(.092,.452),vec2(.148,.362),.0085)*.9+lijn(r.xy,vec2(.142,.345),vec2(.092,.29),.007)+lijn(r.xy,vec2(.06,.35),vec2(.082,.278),.008)*.8
           +lijn(r.xy,vec2(-.195,.405),vec2(-.152,.292),.0095)+lijn(r.xy,vec2(-.232,.385),vec2(-.182,.275),.008)*.85+lijn(r.xy,vec2(-.155,.395),vec2(-.125,.33),.009)*.7
           +lijn(r.xy,vec2(-.23,.205),vec2(-.258,.16),.0045)*.7+lijn(r.xy,vec2(-.062,.425),vec2(-.03,.335),.009)*.6;
+        if(uMas>.9)g=g*1.25+lijn(r.xy,vec2(-.05,.437),vec2(-.165,.418),.0085)*.9+lijn(r.xy,vec2(-.075,.418),vec2(-.14,.375),.008)*.8+lijn(r.xy,vec2(-.095,.43),vec2(-.15,.4),.006)*.6+lijn(r.xy,vec2(-.175,.43),vec2(-.15,.345),.009)*.8+lijn(r.xy,vec2(-.215,.35),vec2(-.165,.235),.007)*.7+lijn(r.xy,vec2(.19,.5),vec2(.13,.44),.012)*.5;
         hh-=g*az2*df*.0016;float ad=smoothstep(.62,.7,sin(r.x*95.+sin(r.y*60.+r.x*40.)*1.6+r.y*70.))*smoothstep(.24,.2,r.y)*step(.05,r.y);hh+=ad*.0002;
         vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition);vec3 R1=cross(sY,normal),R2=cross(normal,sX);float dt=dot(sX,R1);vec3 gr=sign(dt)*(dFdx(hh)*R1+dFdy(hh)*R2);
         normal=normalize(abs(dt)*normal-gr);}`);
@@ -304,23 +318,27 @@ const Hond3D = (() => {
   const dekTex = {};
   function dekTextuur(nr) {
     if (dekTex[nr]) return dekTex[nr];
-    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), D = [['#c4161f', '#fff'], ['#164fae', '#fff'], ['#f3f1ea', '#111'], ['#17171a', '#fff'], ['#f6c80e', '#111'], ['#fff', '#c4161f']][nr];
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), D = [['#b5162a', '#f1ece2'], ['#17468f', '#f1ece2'], ['#efece3', '#131214'], ['#17171a', '#f1ece2'], ['#f0ad22', '#1a181a'], ['#fff', '#b5162a']][nr];
     g.fillStyle = D[0]; g.fillRect(0, 0, 256, 256);
     if (nr === 5) { g.fillStyle = '#17171a'; for (let i = 0; i < 9; i++) g.fillRect(i * 32, 0, 16, 256); g.fillStyle = '#fff'; g.beginPath(); g.arc(128, 128, 66, 0, 7); g.fill(); }
-    g.fillStyle = D[1]; g.font = '800 128px "Barlow Condensed","Arial Narrow",Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(nr + 1, 128, 134);
+    // cijfers van opgenaaide band, zoals op de foto van Ookmeer: de 1 is een rechte streep, de 3 heeft hoeken
+    g.strokeStyle = D[1]; g.lineWidth = 17; g.lineJoin = 'miter'; g.lineCap = 'butt'; const k = nr === 5 ? .74 : 1; g.translate(128, 130); g.scale(k, k); g.beginPath();
+    [() => { g.moveTo(0, -62); g.lineTo(0, 62); }, () => { g.moveTo(-31, -26); g.bezierCurveTo(-30, -66, 33, -66, 31, -24); g.bezierCurveTo(30, 0, -12, 22, -30, 51); g.lineTo(38, 51); }, () => { g.moveTo(-33, -34); g.lineTo(-18, -51); g.lineTo(16, -51); g.lineTo(30, -36); g.lineTo(30, -16); g.lineTo(14, -2); g.lineTo(-8, -2); g.moveTo(14, -2); g.lineTo(32, 14); g.lineTo(32, 36); g.lineTo(16, 51); g.lineTo(-18, 51); g.lineTo(-34, 34); }, () => { g.moveTo(-10, -62); g.lineTo(-32, 20); g.lineTo(40, 20); g.moveTo(17, -22); g.lineTo(17, 62); }, () => { g.moveTo(32, -51); g.lineTo(-24, -51); g.lineTo(-28, -8); g.bezierCurveTo(-6, -22, 34, -18, 33, 16); g.bezierCurveTo(32, 58, -20, 62, -34, 36); }, () => { g.moveTo(24, -56); g.bezierCurveTo(-14, -50, -32, -14, -31, 18); g.bezierCurveTo(-30, 62, 32, 62, 32, 20); g.bezierCurveTo(32, -18, -26, -16, -30, 16); }][nr](); g.stroke();
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return dekTex[nr] = t;
   }
   function dekMat(nr, bw) {
     const m = new THREE.MeshPhysicalMaterial({ roughness: .55, side: THREE.DoubleSide, sheen: .3, sheenRoughness: .5, envMapIntensity: .7 });
     m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader;
-      s.uniforms.uT = { value: dekTextuur(nr) };
+      s.uniforms.uT = { value: dekTextuur(nr) }; s.uniforms.uBand = { value: new THREE.Color(nr === 4 ? '#1c1a1b' : '#dcdad2') };
       s.uniforms.uBw = { value: bw || new THREE.Vector4() }; s.vertexShader = 'varying vec3 vR;attribute vec3 rust;\n' + BOUW + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;transformed+=bouw(rust,normal);');
-      s.fragmentShader = 'varying vec3 vR;uniform sampler2D uT;\n' + s.fragmentShader.replace('#include <color_fragment>', `
-        float ond=.292+.05*smoothstep(.06,-.1,vR.x)+.07*smoothstep(.025,.095,vR.x);
-        if(vR.y<ond||vR.x<-.115||vR.x>.128+(vR.y-.4)*-.35)discard;
-        vec2 uv=vec2((vR.x+.115)/.24,(vR.y-.27)/.2);uv=(uv-vec2(.5,.58))*vec2(1.,.84)+.5;if(vR.z<0.)uv.x=1.-uv.x;
+      s.fragmentShader = 'varying vec3 vR;uniform sampler2D uT;uniform vec3 uBand;\n' + s.fragmentShader.replace('#include <color_fragment>', `
+        // vorm van de foto: van de schoft tot voorbij de ribben, schuine voorkant, vrijwel rechte zoom met een ronde hoek achter, en elastiek onder de buik en voor de borst
+        float ha=clamp((-.036-vR.x)/.068,0.,1.),ond=.318+.016*smoothstep(.0,.16,vR.x)+.075*(1.-sqrt(max(0.,1.-ha*ha))),voor=.126+(.47-vR.y)*.34;
+        bool dk=vR.y>ond&&vR.x>-.104&&vR.x<voor;float bx=vR.x+.022+(vR.y-.32)*.4;bool band=!dk&&abs(bx)<.0085&&vR.y<=ond;
+        if(!dk&&!band)discard;
+        vec2 uv=vec2((vR.x+.115)/.24,(vR.y-.27)/.2);uv=(uv-vec2(.5,.63))*vec2(1.,.84)+.5;if(vR.z<0.)uv.x=1.-uv.x;
         vec3 dc=texture2D(uT,vec2(clamp(uv.x,.01,.99),clamp(uv.y,.01,.99))).rgb;
-        float rand=smoothstep(.006,.004,vR.y-ond)+smoothstep(.006,.004,vR.x+.115);dc=mix(dc,dc*.55,clamp(rand,0.,1.));
+        float rand=smoothstep(.0055,.0035,vR.y-ond)+smoothstep(.0055,.0035,vR.x+.104)+smoothstep(.0055,.0035,voor-vR.x);dc=mix(dc,dc*.66,clamp(rand,0.,1.)*(dk?1.:0.));if(band)dc=uBand*(.86+.14*sin(vR.x*2400.));
         float wf=sin(vR.x*2600.)*sin(vR.y*2600.);dc*=.97+.05*wf;diffuseColor.rgb=dc;`).replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;');
     };
     m.customProgramCacheKey = () => 'dek'; return m;
@@ -330,10 +348,10 @@ const Hond3D = (() => {
   // honden krijgen alpha 0: daaraan herkent de nabewerking ze, zodat ze scherp blijven
   const maskeer = m => { const eigen = Object.hasOwn(m, 'onBeforeCompile'), oud = m.onBeforeCompile, sl = eigen ? m.customProgramCacheKey() : ''; m.onBeforeCompile = s => { if (eigen) oud(s); s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;'); }; m.customProgramCacheKey = () => 'hondmasker' + sl; return m; };
   function oogMat() { // donkerbruine iris met pupil; de oogbol kijkt schuin naar voren
-    const m = new THREE.MeshPhysicalMaterial({ color: '#fff', roughness: .08, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.5 });
+    const m = new THREE.MeshPhysicalMaterial({ color: '#fff', roughness: .08, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .8 });
     m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.vertexShader = 'varying vec3 vO;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=normalize(position);');
       s.fragmentShader = 'uniform float uMasker;varying vec3 vO;\n' + RUIS + s.fragmentShader.replace('#include <color_fragment>', `float a=acos(clamp(dot(normalize(vO),normalize(vec3(.5,.05,.86))),-1.,1.));float st=vn(normalize(vO)*38.);vec3 ir=mix(vec3(.12,.045,.014),vec3(.04,.015,.006),smoothstep(.3,.78,a))*(.7+.6*st);
-        vec3 oc=mix(vec3(.004),ir,smoothstep(.46,.54,a));oc=mix(oc,vec3(.01,.006,.005),smoothstep(.76,.86,a));oc=mix(oc,vec3(.33,.24,.2),smoothstep(.98,1.12,a));diffuseColor.rgb=oc;`).replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;'); };
+        vec3 oc=mix(vec3(.004),ir,smoothstep(.46,.54,a));oc=mix(oc,vec3(.01,.006,.005),smoothstep(.76,.86,a));oc=mix(oc,vec3(.13,.085,.07),smoothstep(1.02,1.16,a));diffuseColor.rgb=oc;`).replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;'); };
     m.customProgramCacheKey = () => 'oog'; return m;
   }
   let bekM = null, bekG = null; // gedeeld door alle honden
@@ -397,7 +415,7 @@ const Hond3D = (() => {
       this.huid = mk(g.huid, mat); if (g.schil) { this.schil = mk(g.schil, vachtMat(o.vacht, sp, 1, bw, bekU)); this.schil.castShadow = false; this.schil.visible = false; }
       if (o.dek != null) this.dek = mk(g.dek, dekMat(o.dek, bw));
       const aanKop = (geo, m, x = 0, y = 0, z = 0) => { const s = new THREE.Mesh(geo, m); s.position.set(x - J.kop.x, y - J.kop.y, z); s.castShadow = true; B.kop.add(s); return s; };
-      this.oren = aanKop(g.oren, mat); const oog = oogMat(); for (const z of [-1, 1]) { const e = aanKop(g.oog, oog, .3373 + RAS[ras].hals[0], .639 + RAS[ras].hals[1] + RAS[ras].poot, z * .0212); e.scale.z = z; e.castShadow = false; }
+      this.oren = aanKop(g.oren, vachtMat(o.vacht, sp, 0, bw, bekU, 1)); const oog = oogMat(); for (const z of [-1, 1]) { const e = aanKop(g.oog, oog, .3373 + RAS[ras].hals[0], .639 + RAS[ras].hals[1] + RAS[ras].poot, z * .0212); e.scale.z = z; e.castShadow = false; }
       { // binnenkant van de bek: gehemelte, keel, tanden en tong. Alleen te zien als de bek open is
         const hx = RAS[ras].hals[0], hy = RAS[ras].hals[1] + RAS[ras].poot, m = bekMat(), b = bekVorm(), aan = (geo, mt, bot) => { const s = new THREE.Mesh(geo, mt), j = bot === 'kop' ? J.kop : wp.kaak; s.position.set(hx - j.x, hy - j.y, 0); s.visible = false; B[bot].add(s); return s; };
         this.bekDelen = [aan(b.boven, m.rood, 'kop'), aan(b.tandB, m.tand, 'kop'), aan(b.onder, m.rood, 'kaak'), aan(b.tandO, m.tand, 'kaak'), aan(b.tong, m.tong, 'kaak')]; }
@@ -433,7 +451,7 @@ const Hond3D = (() => {
       B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0) - .04 * start - .045 * rem; B.root.rotation.z = Math.sin(T * (f - .02)) * .022 * amp - .07 * start + .12 * rem;
       const rz = B.root.rotation.z; B.bekken.rotation.z = (.16 - strek * (strek < 0 ? .46 : .12)) * amp + .16 * rem; B.borst.rotation.z = bo - .02;
       const bz = rz + B.borst.rotation.z, hz = rz + B.bekken.rotation.z;
-      B.nek.rotation.z = (-.58 - .2 * strek) * amp * (1 - .6 * rem) - bz * .85 + .05 * strek - .1 * start; const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .07 * amp + .04 * strek; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
+      const lg = (this.o.laag || 0) * amp * (1 - rem); B.nek.rotation.z = (-.58 - .2 * strek) * amp * (1 - .6 * rem) - bz * .85 + .05 * strek - .1 * start - .13 * lg; const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .07 * amp + .04 * strek - .17 * lg; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
       const ry = B.root.position.y, zak = (p, q, a) => (p.x - q.x) * Math.sin(a) + (p.y - q.y) * Math.cos(a), lager = J.hip.y - ry - zak(J.hip, J.lende, hz);
       const F = { voorL: f - .55, voorR: f - .45, achterL: f, achterR: f - .07 };
       for (const s of 'LR') {
@@ -442,7 +460,7 @@ const Hond3D = (() => {
         this.poot(s, true, lerp(J.voorvoet.x - J.schouder.x, q[0], ax) + .1 * rem, lerp(J.voorvoet.y - J.schouder.y, q[1] - RAS[this.ras].poot, amp) + lagerV, lerp(RV[2], q[2], amp), sc, 1);
         const a = baan(BA, F['achter' + s]); this.poot(s, false, lerp(J.achtervoet.x - J.hip.x, a[0], ax) + .13 * rem, lerp(J.achtervoet.y - J.hip.y, a[1] - RAS[this.ras].poot, amp) + lager, lerp(RA[2], a[2], amp), hz, 1);
       }
-      const st = -.92 * amp + .18 * Math.sin(T * (f - .1)) * amp; this.zet('st1', st - hz * .6); this.zet('st2', -.18 * amp + .16 * Math.sin(T * (f - .22)) * amp); this.zet('st3', -.12 * amp + .2 * Math.sin(T * (f - .34)) * amp); this.zet('st4', -.62 * amp + .22 * Math.sin(T * (f - .46)) * amp);
+      this.orenPlat(.9 * amp); const st = -.92 * amp + .18 * Math.sin(T * (f - .1)) * amp; this.zet('st1', st - hz * .6); this.zet('st2', -.18 * amp + .16 * Math.sin(T * (f - .22)) * amp); this.zet('st3', -.12 * amp + .2 * Math.sin(T * (f - .34)) * amp); this.zet('st4', -.62 * amp + .22 * Math.sin(T * (f - .46)) * amp);
       this.kiep.rotation.x = helling; const af = (g, u) => Math.pow(Math.max(0, Math.cos(T * (g - u))), 2) * amp; this.sp.set(af(F.voorL, .1), af(F.voorR, .1), af(F.achterL, .08), af(F.achterR, .08));
     }
     // schrap in het zand: alle vier de poten staan vast en het lijf komt erboven tot stilstand. x = hoeveel meter het lijf nog doorveert, k = 0..1 hoe diep de hond zit
@@ -456,7 +474,7 @@ const Hond3D = (() => {
     onthoud() { this.oud = {}; for (const n in this.B) { const b = this.B[n]; this.oud[n] = [b.rotation.x, b.rotation.y, b.rotation.z, b.position.x, b.position.y]; } }
     meng(u) { if (!this.oud) return; if (u <= 0) { this.oud = null; return; } for (const n in this.oud) { const b = this.B[n], o = this.oud[n], r = b.rotation; r.set(lerp(r.x, o[0], u), lerp(r.y, o[1], u), lerp(r.z, o[2], u)); if (n === 'root') { b.position.x = lerp(b.position.x, o[3], u); b.position.y = lerp(b.position.y, o[4], u); } } }
     stand(dt, wind = 1) { // rustig staan: ademen, rondkijken, staart
-      pak(this.ras);
+      pak(this.ras); if (this.oorU) this.orenPlat(0);
       this.t += dt; this.sp.set(0, 0, 0, 0); const t = this.t, B = this.B; for (const n of BONES) B[n].rotation.set(0, 0, 0); B.root.position.y = J.lende.y; B.root.position.x = J.lende.x;
       const ad = Math.sin(t * 2.1) * .006; B.borst.rotation.z = ad; for (const s of 'LR') { B['schouder' + s].rotation.z = -ad; }
       const k = Math.sin(t * .37) * .5 + Math.sin(t * .83 + 1) * .35, kn = Math.sin(t * .29 + 2) * .5; B.nek.rotation.y = -k * .3 * wind; B.kop.rotation.y = -k * .5 * wind; B.nek.rotation.z = .1 + kn * .07; B.kop.rotation.z = -.29 - kn * .06; B.kop.rotation.x = Math.sin(t * .5) * .06;
@@ -468,7 +486,7 @@ const Hond3D = (() => {
     // bek open: 0 is dicht, 1 is voluit blaffen. Met een korf om kan de bek maar een stukje open
     bek(u) { const v = clamp(u, 0, 1) * (this.o.korf ? .3 : .52); this.bekU.value = v; this.B.kaak.rotation.z = -v; const z = v > .06; if (z !== this.bekZ) { this.bekZ = z; this.bekDelen.forEach(m => { m.visible = z; }); } }
     // de oren plat naar achteren: 0 is gewoon, 1 is helemaal plat. Ze draaien om hun aanzet op de schedel
-    orenPlat(u) { pak(this.ras); const m = this.oren, q = m.geometry; if (!q.boundingBox) q.computeBoundingBox(); const b = q.boundingBox, x = b.max.x - .006, y = lerp(b.min.y, b.max.y, .62), a = .34 * u, c = Math.cos(a), s = Math.sin(a), z = 1 - .16 * u; m.rotation.z = a; m.scale.z = z; m.position.set(x * (1 - c) + y * s - J.kop.x, y * (1 - c) - x * s - J.kop.y, 0); }
+    orenPlat(u) { this.oorU = u; pak(this.ras); const m = this.oren, q = m.geometry; if (!q.boundingBox) q.computeBoundingBox(); const b = q.boundingBox, x = b.max.x - .006, y = lerp(b.min.y, b.max.y, .62), a = .34 * u, c = Math.cos(a), s = Math.sin(a), z = 1 - .16 * u; m.rotation.z = a; m.scale.z = z; m.position.set(x * (1 - c) + y * s - J.kop.x, y * (1 - c) - x * s - J.kop.y, 0); }
     // punten op de echte vacht, die met elke beweging van de hond meegaan. rij: lijst [x] voor de bovenlijn, of [x, y, z] voor het punt dat daar het dichtst bij ligt
     vachtPunten(rij) { const a = this.huid.geometry.attributes.position; return rij.map(q => { let j = 0, m = -1e9; for (let i = 0; i < a.count; i++) { const x = a.getX(i) - q[0], y = a.getY(i), z = a.getZ(i); const w = q.length > 1 ? -Math.hypot(x, y - q[1], z - q[2]) : Math.abs(x) < .008 && Math.abs(z) < .012 ? y : -1e8; if (w > m) { m = w; j = i; } } return j; }); }
     vachtPunt(i, v = new THREE.Vector3()) { return this.huid.localToWorld(this.huid.getVertexPosition(i, v)); }
