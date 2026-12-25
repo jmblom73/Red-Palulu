@@ -526,7 +526,7 @@ const Hond3D = (() => {
       const bz = rz + B.borst.rotation.z, hz = rz + B.bekken.rotation.z;
       const lg = (this.o.laag || 0) * amp * (1 - rem); B.nek.rotation.z = (-.58 - .2 * strek) * amp * (1 - .6 * rem) - bz * .85 + .05 * strek - .1 * start - .13 * lg; const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .07 * amp + .04 * strek - .17 * lg; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
       const ry = B.root.position.y, zak = (p, q, a) => (p.x - q.x) * Math.sin(a) + (p.y - q.y) * Math.cos(a), lager = J.hip.y - ry - zak(J.hip, J.lende, hz);
-      const F = { voorL: f - .55, voorR: f - .45, achterL: f, achterR: f - .07 };
+      const F = this.links ? { voorL: f - .45, voorR: f - .55, achterL: f - .07, achterR: f } : { voorL: f - .55, voorR: f - .45, achterL: f, achterR: f - .07 }; // links: na een galopwissel leidt het andere voorbeen
       for (const s of 'LR') {
         const q = baan(BV, F['voor' + s]), sw = clamp(q[0], -.3, .33) * .95 * ax + .08 * rem, sc = bz * .5 + sw * .75; B['schouder' + s].rotation.z = sc - bz;
         const lagerV = J.schouder.y - ry - zak(J.schoft, J.lende, bz) - zak(J.schouder, J.schoft, sc);
@@ -568,6 +568,18 @@ const Hond3D = (() => {
     loop(dt, v) { // stappen: elke poot apart, romp stil en kop licht knikkend
       this.stand(dt, .1); this.waai(dt, .3); this.stapF = ((this.stapF || 0) + dt * v / .62) % 1; const B = this.B, L = .15, z = B.root.position; z.y -= .008; for (const [s, voor, o] of [['L', 1, 0], ['R', 1, .5], ['L', 0, .75], ['R', 0, .25]]) { const f = (this.stapF + o) % 1, st = f < .62, u = st ? f / .62 : (f - .62) / .38, x = st ? L - 2 * L * u : -L + 2 * L * (u * u * (3 - 2 * u)), h = st ? 0 : Math.sin(u * Math.PI) * .055, j = voor ? J.schouder : J.hip, p = voor ? J.voorvoet : J.achtervoet; this.poot(s, !!voor, p.x - j.x + x * .8, p.y - j.y + .008 + h, (voor ? RV : RA)[2] - x * 1.1 - h * 7, 0, 1); }
       B.nek.rotation.z += Math.sin(this.stapF * 12.566) * .04 - .06;
+    }
+    // draf: de poten gaan kruislings, linksvoor met rechtsachter en rechtsvoor met linksachter, met een korte zweef tussen elke wissel. De rug blijft vlak en de kop rustig (wens van Jeroen: naast de fiets draaft een hond)
+    draf(dt, v, helling = 0) {
+      this.stand(dt, 0); const B = this.B, T = 6.28318531, S = this.S, D = .37, fr = Math.max(1.1, 1.62 + .25 * v / Math.sqrt(S)), f0 = this.fase = (this.fase + dt * (v < .3 ? 0 : fr)) % 1, kr = clamp(v / 2.4, 0, 1), W = Math.min(.31, v * D / fr / 2 / S), op = .021 * Math.cos(T * 2 * (f0 - .5 * D - .25)) * kr, rz = .012 * Math.sin(T * 2 * (f0 - .1)) * kr, bk = .06, sch = Math.cos(T * f0); this.waai(dt, .35);
+      const ry = J.lende.y - .012 * kr + op; B.root.position.y = ry; B.root.rotation.z = rz; B.bekken.rotation.z = bk; B.borst.rotation.z = -.01; B.bekken.rotation.y = .035 * sch * kr; B.borst.rotation.y = -.03 * sch * kr; const bz = rz - .01, hz = rz + bk;
+      const om = (p, o, a) => { const c = p.x - o.x, y = p.y - o.y; return [c * Math.cos(a) - y * Math.sin(a), c * Math.sin(a) + y * Math.cos(a)]; }, a3 = om(J.hip, J.lende, hz), hx = J.lende.x + a3[0], hy = ry + a3[1], last = {};
+      for (const [s, voor, o] of [['L', 1, 0], ['R', 0, .02], ['R', 1, .5], ['L', 0, .52]]) {
+        const f = (f0 + o) % 1, st = f < D, u = st ? f / D : (f - D) / (1 - D), m = -2 * W / D * (1 - D), u2 = u * u, u3 = u2 * u, x = st ? W - 2 * W * u : -W * (2 * u3 - 3 * u2 + 1) + m * (u3 - 2 * u2 + u) + W * (3 * u2 - 2 * u3) + m * (u3 - u2), til = st ? 0 : Math.sin(Math.PI * Math.pow(u, .82)) * kr, plooi = st ? 0 : Math.sin(Math.PI * Math.pow(u, .7)) * kr; last[(voor ? 'v' : 'a') + s] = st ? Math.sin(Math.PI * u) * kr : 0;
+        if (voor) { const sc = clamp(x, -.3, .3) * .55, a1 = om(J.schoft, J.lende, bz), a2 = om(J.schouder, J.schoft, bz + sc); B['schouder' + s].rotation.z = sc; this.poot(s, true, J.voorvoet.x + .015 + x * .96 - J.lende.x - a1[0] - a2[0], J.voorvoet.y + .105 * til - ry - a1[1] - a2[1], RV[2] - x * 1.25 - 1.35 * plooi, bz + sc, 1, .25 * plooi); }
+        else this.poot(s, false, J.hip.x - .015 + x * .96 - hx, J.achtervoet.y + .085 * til - hy, RA[2] - x * 1.05 - .62 * plooi, hz, 1, .2 * plooi);
+      }
+      B.nek.rotation.z = -.16 - bz * .8 + .025 * Math.sin(T * 2 * (f0 - .2)) * kr; B.kop.rotation.z = -.1 - .03 * Math.sin(T * 2 * (f0 - .2)) * kr; B.nek.rotation.y = this.kijk * .4; B.kop.rotation.y = this.kijk * .5; B.kop.rotation.x = 0; this.orenPlat(.4 * kr); B.st1.rotation.z = -.2 - hz * .5; B.st1.rotation.x = .1 * sch * kr; B.st2.rotation.x = .1 * sch * kr; this.kiep.rotation.x = helling; this.sp.set(last.vL || 0, last.vR || 0, last.aL || 0, last.aR || 0);
     }
     // de starthouding (naar Jeroens eigen beelden): voorpoten ver naar voren, borst laag, achterhand hoog en geladen, rug bol, hals gestrekt, staart laag.
     // u = spanning 0..1, roep = 0..1 tijdens een blaf of jank, hoog = 1 bij een jank. Elke hond doet het anders: diep, minder diep of bijna liggend

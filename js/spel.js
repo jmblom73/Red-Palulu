@@ -147,6 +147,8 @@ const Spel = (() => {
     vertrouwen: { n: 'Zelfvertrouwen', goed: 1, d: 28, x: 'na een gewonnen finale, iets sneller', v: .035, weg: 'deuk' },
     duinbenen: { n: 'Duinbenen', goed: 1, d: 28, x: 'na goed baltrainen, vaker een superstart', mom: { superstart: 1.8 } },
     longen: { n: 'Grote longen', goed: 1, d: 28, x: 'na goed fietsen, vaker een eindboost', mom: { eindboost: 1.8, pijpleeg: .5 } },
+    bochtvast: { n: 'Vast in de bocht', goed: 1, d: 28, x: 'na goed bochten lopen, vaker een superbocht', mom: { superbocht: 1.8, wijdebocht: .5 } },
+    gatzoeker: { n: 'Gatenzoeker', goed: 1, d: 28, x: 'na goed koersen in de groep, laat zich niet afleiden en maakt minder fouten', mom: { afgeleid: .3, wijdebocht: .7 }, v: .008 },
     haasdol: { n: 'Dol op de haas', goed: 1, d: 28, x: 'na goed trekken aan de sok, niet af te leiden', mom: { afgeleid: 0 }, v: .015 },
     los: { n: 'Lekker los', goed: 1, d: 14, x: 'na rust en massage, minder kans op blessures', mom: { slechtestart: .6 }, bles: .5, weg: 'stram' },
     tank: { n: 'Volle tank', goed: 1, d: 14, x: 'door extra rijst en pasta, minder snel leeg', mom: { eindboost: 1.3, pijpleeg: .5 } },
@@ -191,13 +193,13 @@ const Spel = (() => {
   const rijp = (h, t) => { if (!h.k || !h.geb) return; const p = plafond(h.gen), q = rijpheid(maanden(h, t) - (maanden(h, t) > 8 ? rijpType(h) * .7 : 0)); for (const e of EK) h.k[e] = Math.max(h.k[e], p[e] * q); };
 
   /* ---------- training ---------- */
-  const TRAINING = { // e: wat het traint, moe: hoe zwaar het is, eet: hoeveel het verbrandt
+  const TRAINING = { // e: wat het traint, moe: hoe zwaar het is, eet: hoeveel het verbrandt, w: vanaf hoeveel maanden je zelf mee kunt spelen
     mix: { n: 'Afwisselend', x: 'Van alles een beetje.', e: { start: .5, top: .5, duur: .5, bocht: .5, inzicht: .5, hart: .3, fel: .3, sterk: .5 }, moe: 9, eet: 2 },
-    fiets: { n: 'Fietsen met de hond', x: 'Voor uithouding.', e: { duur: 1.65, hart: .15 }, moe: 13, eet: 2.7, w: 1 },
-    bal: { n: 'Tennisbal in de Drunense Duinen', x: 'Voor startsnelheid.', e: { start: 1.65, top: .75, sterk: .3 }, moe: 15, eet: 2.5, w: 1 },
-    sok: { n: 'Trekken aan een sok', x: 'Voor haasvastheid, felheid en kracht.', e: { hart: 1.4, fel: 1.4, sterk: 1.4 }, moe: 7, eet: 1.7, w: 1 },
-    bocht: { n: 'Bochten lopen', x: 'Voor de korte, lastige binnenbocht.', e: { bocht: 1.6, inzicht: .3, top: .3 }, moe: 11, eet: 2 },
-    samen: { n: 'Koersen in de groep', x: 'Leert kijken, kiezen en van anderen afblijven.', e: { inzicht: 1.5, bocht: .3, start: .2 }, moe: 11, eet: 2.2 },
+    fiets: { n: 'Fietsen met de hond', x: 'Voor uithouding.', e: { duur: 1.65, hart: .15 }, moe: 13, eet: 2.7, w: 5 },
+    bal: { n: 'Tennisbal in de Drunense Duinen', x: 'Voor startsnelheid.', e: { start: 1.65, top: .75, sterk: .3 }, moe: 15, eet: 2.5, w: 5 },
+    sok: { n: 'Trekken aan een sok', x: 'Voor haasvastheid, felheid en kracht.', e: { hart: 1.4, fel: 1.4, sterk: 1.4 }, moe: 7, eet: 1.7, w: 5 },
+    bocht: { n: 'Bochten lopen', x: 'Voor de korte, lastige binnenbocht.', e: { bocht: 1.6, inzicht: .3, top: .3 }, moe: 11, eet: 2, w: 8 },
+    samen: { n: 'Koersen in de groep', x: 'Leert kijken, kiezen en van anderen afblijven.', e: { inzicht: 1.5, bocht: .3, start: .2 }, moe: 11, eet: 2.2, w: 12 },
     rust: { n: 'Rust en massage', x: 'Moe? Dan is dit beter dan trainen.', e: {}, moe: -45, eet: 1 }
   };
   const VOEDING = { // e: hoeveel beter training aanslaat, kcal: tegenover wat de training verbrandt
@@ -208,8 +210,9 @@ const Spel = (() => {
     klein: { n: 'Kleine portie', x: 'Voor een hond die te zwaar is.', e: {}, a: .75, kcal: .4 }
   };
   // zelf trainen door de ogen van de hond: een goede score maakt de gekozen training tot 60% beter. Slecht spelen kost niets.
-  const speelWinst = h => .6 * ((h.spel || {})[h.training] || 0);
-  function train(h, dagen, t) { const extra = 1 + speelWinst(h); h.spel = null;
+  // bij de tennisbal telt elke worp de zandheuvel op nog eens tot 20% extra mee, voor hooguit twee worpen
+  const speelWinst = h => .6 * ((h.spel || {})[h.training] || 0) + (h.training === 'bal' ? .2 * Math.min(2, h.heuvel || 0) : 0);
+  function train(h, dagen, t) { const extra = 1 + speelWinst(h); h.spel = null; h.heuvel = 0;
     if (h.rondjes && h.training === 'samen') h.rondjes--; // verwerkt de tijd tussen twee kalenderdagen
     const m = maanden(h, t), f = Math.min(3.2, dagen / 14), T = TRAINING[h.training] || TRAINING.mix, E = VOEDING[h.voeding] || VOEDING.brok, p = plafond(h.gen), win = {};
     h.moe = clamp(h.moe - 26 * f * maal(h, t, 'herstel'), 0, 100); if (h.training === 'rust') krijgt(h, 'los', t); if (h.voeding === 'pasta') krijgt(h, 'tank', t); if (h.blessure > 0) { h.blessure = Math.max(0, h.blessure - dagen * maal(h, t, 'herstel')); if (!h.blessure) krijgt(h, 'herstel', t); h.moe = 0; h.vorm = clamp(h.vorm - 6 * f, 20, 100); return win; }

@@ -13,7 +13,7 @@ self.Rondleiding = (() => {
   const heat = h => { const T = toer(h), i = T ? T.h.findIndex(r => r.l.includes(h.id)) : -1; return i < 0 ? null : { r: T.h[i], w: `${T.key}:${i}` }; };
   const voorbij = () => S().i > 0; // de eerste wedstrijddag is achter de rug
   const gelopen = () => voorbij() || loper().uitslagen.length > 0;
-  const zwak = h => { const p = Spel.plafond(h.gen); return [['duur', 'fiets', 'Fietsen met de hond'], ['start', 'bal', 'Tennisbal in de Drunense Duinen'], ['hart', 'sok', 'Trekken aan een sok']].sort((a, b) => (p[b[0]] - h.k[b[0]]) - (p[a[0]] - h.k[a[0]]))[0]; };
+  const zwak = h => { const p = Spel.plafond(h.gen); return [['duur', 'fiets', 'Fietsen met de hond'], ['start', 'bal', 'Tennisbal in de Drunense Duinen'], ['hart', 'sok', 'Trekken aan een sok'], ['bocht', 'bocht', 'Bochten lopen']].filter(z => Spel.maanden(h, S().t) >= Spel.TRAINING[z[1]].w).sort((a, b) => (p[b[0]] - h.k[b[0]]) - (p[a[0]] - h.k[a[0]]))[0]; };
 
   // op een tv: dezelfde stappen, maar met de knoppen van de afstandsbediening. Geeft de tv een aanwijzer (Tv.knop is dan onwaar), dan staat dat er
   const TV = !!self.Tv?.aan, knopTv = () => TV && Tv.knop, tk = x => Handleiding.tk(x), rijen = l => `<span class="tvrijen">${l.map(([a, b]) => `<span><span>${a}</span>${b}</span>`).join('')}</span>`, klik = (pc, tv) => TV ? tv : pc;

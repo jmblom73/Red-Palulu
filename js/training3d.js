@@ -6,20 +6,30 @@ const Training3D = (() => {
   const buis = (a, b, d, m, d2 = d) => { const l = a.distanceTo(b), q = new THREE.Mesh(new THREE.CylinderGeometry(d2, d, l, 14), m); q.position.copy(a).lerp(b, .5); q.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); q.castShadow = true; return q; };
   const legBuis = (q, a, b) => { q.scale.y = a.distanceTo(b); q.position.copy(a).lerp(b, .5); q.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); };
 
-  /* ---------- Drunense Duinen: vlakke strook in het midden, duinen erachter, hei en berken ---------- */
-  const duinH = (x, z) => { const m = zacht(-5, -17, z) * zacht(-70, -40, z) + zacht(11, 24, z) * .7; if (m <= 0) return 0; const a = Math.sin(x * .071 + z * .05) * .5 + .5, b = Math.sin(x * .163 - z * .11 + 2) * .5 + .5, c = Math.sin(x * .047 + 1.3) * .5 + .5; return m * (a * 2.6 + b * 1.1 + c * c * 2.4 + .3); };
+  /* ---------- Drunense Duinen: midden in het open, glooiende stuifzand (wens van Jeroen, 25-12-2026), met een hoge zandheuvel, hei, losse dennen en bos in de verte ---------- */
+  const HEUVEL = { x: 34, z: -6, a: 7.4, s: 10.2 }, DEN = [[-31, -27], [6, 27], [-44, 13], [12, -33], [56, 24], [-12, 42]]; // de vorm en de plekken zijn verzonnen
+  const duinH = (x, z) => {
+    const d = Math.hypot(x - 4, z), v = zacht(36, 84, d), q = (x - HEUVEL.x) ** 2 + (z - HEUVEL.z) ** 2; let y = Math.sin(x * .11 + z * .05) * .55 + Math.sin(x * .06 - z * .13 + 1) * .6 + Math.sin(x * .21 + z * .17 + 2) * .16;
+    if (v > 0) { const a = Math.sin(x * .071 + z * .05) * .5 + .5, b = Math.sin(x * .143 - z * .11 + 2) * .5 + .5, c = Math.sin(x * .047 - z * .061 + 1.3) * .5 + .5; y += v * (a * 2.9 + b * 1.3 + c * c * 3.4 + .8); } return y + HEUVEL.a * Math.exp(-q / (2 * HEUVEL.s * HEUVEL.s)); };
   function maakDuin(scene) {
     z0 = 99; const G = new THREE.Group(), li = { ...Baan3D.LICHT.laat, h: .42, a: 1.05 }; scene.add(G);
-    const g = new THREE.PlaneGeometry(420, 260, 420, 260).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, duinH(p.getX(i), p.getZ(i))); g.computeVertexNormals();
-    const m = new THREE.MeshStandardMaterial({ roughness: 1, color: '#fff' }), RU = 'float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.;a*=.5;}return s;}\n';
-    m.onBeforeCompile = s => { s.vertexShader = 'varying vec3 wP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nwP=position;');
-      s.fragmentShader = 'varying vec3 wP;\n' + RU + s.fragmentShader.replace('#include <map_fragment>', `vec2 g=wP.xz;float v=length(wP-cameraPosition);float n1=fm(g*.11),n2=fm(g*.9);vec3 zd=mix(vec3(.60,.46,.29),vec3(.74,.61,.42),n1);zd*=(.86+.24*n2)*vec3(1.04,.97,.82);float ko=hs(floor(g*260.));zd*=1.+(ko-.5)*.22*smoothstep(9.,2.,v);
-        float hei=smoothstep(.5,.62,fm(g*.055+3.)+smoothstep(-14.,-40.,g.y)*.22+smoothstep(9.,18.,g.y)*.2-smoothstep(9.,3.,abs(g.y))*.5);vec3 hk=mix(vec3(.17,.15,.08),vec3(.30,.19,.20),fm(g*1.7));hk*=.6+.8*ns(g*7.);zd=mix(zd,hk,hei);
-        float pad=smoothstep(1.35,1.15,abs(g.y+2.6+sin(g.x*.05)*.0));vec3 sch=mix(vec3(.43,.36,.26),vec3(.62,.54,.42),hs(floor(g*70.)));sch*=.85+.25*fm(g*2.);zd=mix(zd,sch,pad*(.75+.25*n2));diffuseColor.rgb=zd;`)
-        .replace('#include <normal_fragment_maps>', `{float v2=length(vViewPosition);float hh=(sin(wP.x*17.+fm(wP.xz*1.3)*9.+wP.z*4.)*.006+fm(wP.xz*9.)*.02)*smoothstep(30.,4.,v2);vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition);vec3 R1=cross(sY,normal),R2=cross(normal,sX);float dt=dot(sX,R1);normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(hh)*R1+dFdy(hh)*R2));}`); };
+    const g = new THREE.PlaneGeometry(400, 400, 360, 360).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = c => c * (.55 + .45 * Math.abs(c) / 200), x = k(p.getX(i)), z = k(p.getZ(i)); p.setXYZ(i, x, duinH(x, z), z); } g.computeVertexNormals(); // in het midden is het net fijner
+    const m = new THREE.MeshStandardMaterial({ roughness: 1, color: '#fff' });
+    m.onBeforeCompile = s => { s.vertexShader = 'varying vec3 wP;varying vec3 wN;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nwP=position;wN=normal;');
+      s.fragmentShader = 'varying vec3 wP;varying vec3 wN;\n' + Baan3D.RUIS + s.fragmentShader.replace('#include <map_fragment>', `vec2 g=wP.xz;float v=length(wP-cameraPosition),n1=fm(g*.11),n2=fm(g*.9),steil=1.-normalize(wN).y;vec3 zd=mix(vec3(.63,.49,.31),vec3(.80,.67,.47),n1);zd*=(.86+.24*n2)*vec3(1.04,.97,.82);float ko=hs(floor(g*260.));zd*=1.+(ko-.5)*.22*smoothstep(9.,2.,v);
+        // op de kop licht, los stuifzand; in de laagte wat donkerder en grauwer
+        zd*=.93+.05*clamp(wP.y,-1.4,2.);zd=mix(zd,vec3(.80,.68,.49),smoothstep(.02,.09,steil)*.35);
+        // hei, mos en dood gras in plukken; de zandheuvel zelf is kaal
+        float d=length(g-vec2(4.,0.)),kaal=smoothstep(20.,13.,length(g-vec2(${HEUVEL.x}.,${HEUVEL.z}.))),pl=fm(g*.085+3.)+smoothstep(30.,78.,d)*.24-kaal*.4;float hei=smoothstep(.55,.63,pl+(n2-.5)*.13);
+        vec3 hk=mix(vec3(.16,.145,.075),vec3(.29,.185,.19),fm(g*1.7));hk*=.6+.8*ns(g*7.);vec3 mos=mix(vec3(.25,.25,.10),vec3(.47,.41,.21),fm(g*2.6));zd=mix(zd,mos,smoothstep(.47,.57,pl+(n2-.5)*.16)*.75);zd=mix(zd,hk,hei);
+        // losse sporen van honden en wandelaars, kriskras en nergens een pad
+        float sp=smoothstep(.7,.86,ns(g*3.1))*smoothstep(.5,.7,fm(g*.17+30.))*(1.-hei);zd*=1.-.2*sp*smoothstep(16.,4.,v);diffuseColor.rgb=zd;`)
+        .replace('#include <normal_fragment_maps>', `{float v2=length(vViewPosition);float hh=((sin(wP.x*15.+fm(wP.xz*1.1)*11.+wP.z*5.)*.0075+fm(wP.xz*9.)*.02)*(1.-hei)+hei*fm(wP.xz*14.)*.09-sp*.02)*smoothstep(30.,4.,v2);vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition);vec3 R1=cross(sY,normal),R2=cross(normal,sX);float dt=dot(sX,R1);normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(hh)*R1+dFdy(hh)*R2));}`); };
     const gr = new THREE.Mesh(g, m); gr.receiveShadow = true; gr.castShadow = true; G.add(gr);
-    const bl = []; for (let i = 0; i < 190; i++) { const x = r(-190, 190), z = r(-122, -62); bl.push([x, z, r(9, 17), r() < .45 ? 2 : 1]); } for (let i = 0; i < 16; i++) { const x = -90 + i * 12 + r(-4, 4), z = r(-9, -6.2); if (Math.abs(x) > 6) bl.push([x, z, r(4, 8), 2]); } for (let i = 0; i < 40; i++) bl.push([r(-150, 150), r(40, 90), r(8, 15), 1]); G.add(Natuur3D.bomen(bl));
-    const po = [], n = Math.round(Kwaliteit.d.erf * .4); for (let i = 0; i < n * 3 && po.length < n; i++) { const x = r(-108, 108), z = r() < .55 ? r(-26, -4.2) : r(1.7, 12), d = Math.sin(x * .31 + z * .4) + Math.sin(x * .13 - z * .27) + Math.sin(x * .71) * .4; if (d < .25 + r(.8)) continue; po.push([x, z, duinH(x, z) - .02]); } G.add(Baan3D.pollen(po, .26, '#ffd98c'));
+    // bos rondom, een enkele den of berk in het zand
+    const bl = [], b1 = (x, z, h, s) => bl.push([x, z, h, s, duinH(x, z) - .05]); for (let i = 0; i < 330; i++) { const a = r(6.283), d = 82 + Math.pow(r(), .8) * 78; b1(4 + Math.cos(a) * d, Math.sin(a) * d, r(8, 16), r() < .3 ? 2 : 1); } for (let i = 0; i < 26; i++) { const a = r(6.283), d = r(56, 80); b1(4 + Math.cos(a) * d, Math.sin(a) * d, r(3.5, 7.5), r() < .6 ? 2 : 1); } for (const [x, z] of DEN) { b1(x, z, r(4.5, 7), 2); if (r() < .6) b1(x + r(1.2, 2.2), z + r(-1.5, 1.5), r(3, 4.5), 2); } G.add(Natuur3D.bomen(bl)); G.add(Baan3D.bosrand(178, 14));
+    // helmgras en hei: hoge plukken op de duinen, nooit midden op de zandheuvel
+    const po = [], he = [], n = Math.round(Kwaliteit.d.erf * .4); for (let i = 0; i < n * 5 && po.length < n; i++) { const a = r(6.283), e = Math.sqrt(r()) * 66, x = 4 + Math.cos(a) * e, z = Math.sin(a) * e, d = Math.sin(x * .31 + z * .4) + Math.sin(x * .13 - z * .27) + Math.sin(x * .71 + z * .53) * .5; if (d < .75 + r(.8) || Math.hypot(x - HEUVEL.x, z - HEUVEL.z) < 15 + r(5)) continue; (r() < .2 ? he : po).push([x, z, duinH(x, z) - .02]); } G.add(Baan3D.pollen(po, .26, '#ffd98c'), Baan3D.pollen(he, .2, '#a9788c'));
     G.userData.licht = li; return G;
   }
 
@@ -64,5 +74,5 @@ const Training3D = (() => {
     g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); g.computeVertexNormals(); return g;
   }
 
-  return { vanger, persoon, maakDuin, duinH, fiets, sokMat, sokNet };
+  return { vanger, persoon, maakDuin, duinH, HEUVEL, DEN, fiets, sokMat, sokNet };
 })();
