@@ -30,7 +30,7 @@ const Hondspel = (() => {
     const zeg = (s, n = 1.1) => { H.zeg = s; zegT = n; };
     return { soort: 'fiets', G, baas: () => [V3(bx + 3.3, 1.15, bz + 1.75), V3(lerp(bx, x, .6), .62, lerp(bz, z, .6)), 50], duur: DUUR, H, stap(dt, inv) {
       t += dt; zegT -= dt; wissel -= dt; if (wissel <= 0) { const oud = doelV; doelV = [4.4, 5.4, 6.6, 7.8][Math.random() * 4 | 0]; if (Math.abs(oud - doelV) < .6) doelV = oud > 6 ? 4.6 : 7.4; wissel = rnd(3.4, 5.6); zeg(doelV > oud ? 'De fietser trapt door!' : 'De fietser houdt in.', 1.3); }
-      bv += clamp(doelV - bv, -1.7 * dt, 1.7 * dt); bx += bv * dt; const adem = 1; v += (inv.gas ? 5.2 * adem : inv.rem ? -6.5 : -2.1) * dt; v = clamp(v, 1.2, 10.5);
+      bv += clamp(doelV - bv, -1.7 * dt, 1.7 * dt); bx += bv * dt; const adem = 1; v += (inv.gas ? 5.2 * adem : inv.rem ? -6.5 : inv.houd ? 0 : -2.1) * dt; /* houd: op de tv blijft het tempo gelijk als je niets indrukt */ v = clamp(v, 1.2, 10.5);
       // konijn: de hond wil erheen, jij houdt hem recht
       let lok = 0; volgKon -= dt; if (volgKon <= 0 && !kt && t < DUUR - 5) { kt = 2.6; kon.position.set(x + 13, 0, z + 2.2); zeg('Konijn! Blijf bij de fiets.', 2); H.geluid = 'piep'; } if (kt) { kt = Math.max(0, kt - dt); kon.visible = true; kon.rotation.y = -.75; kon.position.x += 6.6 * dt; kon.position.z += 3.4 * dt; kon.position.y = Training3D.duinH(kon.position.x, kon.position.z) + Math.abs(Math.sin(t * 11)) * .16; lok = 1.15 * Math.sin(Math.min(1, (2.6 - kt) * 2) * Math.PI / 2); if (!kt) { kon.visible = false; volgKon = rnd(7, 11); } }
       vz = naar(vz, inv.x * 2.5 + lok + Math.sin(t * 1.3) * .16, 7, dt); z = clamp(z + vz * dt, bz + .34, bz + 4.4); x += v * dt;
@@ -64,7 +64,7 @@ const Hondspel = (() => {
       if (st === 'na' && b.userData.r) { g.updateMatrixWorld(true); b.position.copy(d.mond(.475, .585)); }
       { const ver = Math.hypot(b.position.x - x, b.position.z - z); pijl.visible = st === 'los' && ver > 4; pijl.scale.setScalar(ver * .045); b.scale.setScalar(Math.max(1, st === 'los' ? ver * .2 : 1)); pijl.position.copy(b.position); pijl.position.y += ver * .05 + Math.abs(Math.sin(tot * 6)) * ver * .012; }
       wie.userData.stap(0, 0, st === 'wacht' ? 0 : .25, st === 'wacht' ? 0 : 1); if (wie.userData.gooi) wie.userData.gooi(st === 'wacht' ? 1 : 0, wie.worldToLocal(b.position.clone().add(V3(0, -.06, 0))));
-      H.score = punten.length ? punten.reduce((a, q) => a + q, 0) / punten.length : 0; H.deel = Math.min(1, (nr + (st === 'na' ? 1 : 0)) / N); H.nr = `Worp ${Math.min(N, nr + 1)} van ${N}`; H.goed = st !== 'wacht';
+      H.score = punten.length ? punten.reduce((a, q) => a + q, 0) / punten.length : 0; H.deel = Math.min(1, (nr + (st === 'na' ? 1 : 0)) / N); H.nr = `Worp ${Math.min(N, nr + 1)} van ${N}`; H.goed = st !== 'wacht'; H.los = st === 'los';
       const hk = Math.atan2(-(b.position.z - z), b.position.x - x); let dr = hk - r; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); const afb = Math.hypot(b.position.x - mx, b.position.z - mz); H.auto = { x: clamp(-dr * 2.6, -1, 1), gas: st === 'los' && t > .28 && !(afb < 2 && Math.abs(dr) > .6), hap: afb < 1 };
       const kd = st === 'wacht' ? clamp(dr, -.5, .5) * .55 : clamp(dr, -.4, .4) * .35, c = oog(dt, r + kd, st === 'wacht' ? .25 : -.5, hapT > .2 ? -.12 : 0, inv.x * .05 * Math.min(1, v / 6)); c.sprong = sprongen; sprongen = false; return c; } };
   }

@@ -10,7 +10,7 @@ const Toneel = (() => {
     let sx = null; canvas.addEventListener('pointerdown', () => { if (koers && !op.haas && koers.wacht > 1.7) koers.wacht = 1.6; }); canvas.addEventListener('pointerdown', e => { sx = e.clientX; }); addEventListener('pointermove', e => { if (sx != null && soort === 'erf') { draai -= (e.clientX - sx) * .008; draaiV = 0; sx = e.clientX; } }); addEventListener('pointerup', () => { sx = null; });
     if (Kwaliteit.d.film) film = new Film(R); addEventListener('resize', maat); maat(); requestAnimationFrame(lus);
   }
-  function maat() { W = innerWidth; H = innerHeight; R.setPixelRatio(Math.min(Math.max(devicePixelRatio || 1, Kwaliteit.d.dpr[0]), Kwaliteit.d.dpr[1]) * kwal); R.setSize(W, H, false); cam.aspect = W / H; schuif(ver.dx, ver.dy); }
+  function maat() { W = innerWidth; H = innerHeight; R.setPixelRatio(Math.min(Math.max(Kwaliteit.d.start || devicePixelRatio || 1, Kwaliteit.d.dpr[0]), Kwaliteit.d.dpr[1]) * kwal); R.setSize(W, H, false); cam.aspect = W / H; schuif(ver.dx, ver.dy); }
   // schuift het beeldmidden weg van het paneel
   function schuif(dx, dy) { ver = { dx, dy }; if (dx || dy) cam.setViewOffset(W, H, dx, dy, W, H); else cam.clearViewOffset(); cam.updateProjectionMatrix(); }
   function licht(li) {
@@ -324,10 +324,12 @@ const Toneel = (() => {
     const bk = plek3.userData.bak, p = h.groep.position, x = p.x - bk.x - .55, z = p.z - bk.z - .15, k = 1 + 1.7 * clamp(1 - Math.hypot(x, z) / 14, 0, 1); return { x: p.x + x * (k - 1), z: p.z + z * (k - 1) };
   }
   const _v = V3(); function naarScherm(i) { if (i === 'haas') { _v.copy(haas.position); _v.y = .55; _v.project(cam); return _v.z < 1 ? [(_v.x + 1) / 2 * W, (1 - _v.y) / 2 * H] : null; } const h = honden[i]; if (!h) return null; _v.copy(h.groep.position); _v.y = .95 * h.S; if (!h.na) { const p = Baan3D.plek(koers.baan, h.d.s - .3, h.d.lat); _v.x = p.x; _v.z = p.z; } _v.project(cam); return _v.z < 1 ? [(_v.x + 1) / 2 * W, (1 - _v.y) / 2 * H] : null; }
-  function meet(dt) { if (dt > .5 || rem) return; metingen++; traag += dt; if (metingen === 75) { const g = traag / 75; fps = Math.round(1 / g); metingen = 0; traag = 0;
+  let vlot = 0; function meet(dt) { if (dt > .5 || rem) return; metingen++; traag += dt; if (metingen === 75) { const g = traag / 75; fps = Math.round(1 / g); metingen = 0; traag = 0;
     if (Kwaliteit.d.film) { // doel: 60 per seconde. Is er ruimte over, dan wordt het beeld scherper; is het te zwaar, dan juist minder scherp
       if (g > 1 / 54) { plafond = Math.min(plafond, kwal * .95); kwal *= Math.max(.75, Math.sqrt(1 / 62 / g)); if (kwal < .55) { kwal = 1; plafond = 9; pasToe(Kwaliteit.k === 'max' ? 'ultra' : 'hoog', false); } else maat(); }
       else if (g < 1 / 78) { const dpr = R.getPixelRatio(), top = Math.min(plafond, kwal * Kwaliteit.d.dpr[1] / dpr), n = Math.min(top, kwal * 1.1); if (n > kwal * 1.02) { kwal = n; maat(); } }
+    } else if (Kwaliteit.d.start) { // tv: zakt onder de 45 beelden per seconde, en wordt na een paar rustige metingen weer scherper
+      const d = Kwaliteit.d; if (g > 1 / 45) { vlot = 0; plafond = Math.min(plafond, kwal * .95); const n = Math.max(d.dpr[0] / d.start, kwal * .85); if (n < kwal * .99) { kwal = n; maat(); } } else if (g < 1 / 56 && ++vlot > 3) { vlot = 0; const n = Math.min(plafond, kwal * 1.13, d.dpr[1] / d.start); if (n > kwal * 1.03) { kwal = n; maat(); } }
     } else if (g > .03 && kwal > .5) { kwal *= .8; maat(); } } }
   // beeldstand wisselen: nabewerking en schaduw meteen, de vormen bij het volgende tafereel
   function pasToe(k, bewaar = true) { Kwaliteit.zet(k, bewaar); if (bewaar) { kwal = 1; plafond = 9; } metingen = traag = 0; if (Kwaliteit.d.film && !film) film = new Film(R); if (!Kwaliteit.d.film && film) { film.weg(); film = null; } const z = Kwaliteit.d.schaduw; if (zon.shadow.mapSize.x !== z) { zon.shadow.mapSize.set(z, z); if (zon.shadow.map) { zon.shadow.map.dispose(); zon.shadow.map = null; } } maat(); herbouw = true; }
