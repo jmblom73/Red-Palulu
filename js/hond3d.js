@@ -316,15 +316,16 @@ const Hond3D = (() => {
     return m;
   }
   const dekTex = {};
-  function dekTextuur(nr) {
-    if (dekTex[nr]) return dekTex[nr];
-    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), D = [['#b5162a', '#f1ece2'], ['#17468f', '#f1ece2'], ['#efece3', '#131214'], ['#17171a', '#f1ece2'], ['#f0ad22', '#1a181a'], ['#fff', '#b5162a']][nr];
-    g.fillStyle = D[0]; g.fillRect(0, 0, 256, 256);
-    if (nr === 5) { g.fillStyle = '#17171a'; for (let i = 0; i < 9; i++) g.fillRect(i * 32, 0, 16, 256); g.fillStyle = '#fff'; g.beginPath(); g.arc(128, 128, 66, 0, 7); g.fill(); }
+  function dekTextuur(nr, br = 256) { // br: breedte, voor de brede nummerborden op het starthok
+    const id = nr + '-' + br; if (dekTex[id]) return dekTex[id];
+    const c = document.createElement('canvas'), bord = br > 256; c.width = br; c.height = 256; const g = c.getContext('2d'), D = [['#b5162a', '#f1ece2'], ['#17468f', '#f1ece2'], ['#efece3', '#131214'], ['#17171a', '#f1ece2'], ['#f0ad22', '#1a181a'], ['#f4f1ea', '#c4141f']][nr];
+    g.fillStyle = D[0]; g.fillRect(0, 0, br, 256);
+    // dek 6: verticaal zwart-wit gestreept (verteld door Jeroen). De strepen liggen gelijk om het midden, zodat ze over de rug doorlopen
+    if (nr === 5) { g.fillStyle = '#17171a'; const s = bord ? br / 17 : 64 / 3; for (let x = br / 2 - s / 2 - 2 * s * Math.ceil(br / 4 / s); x < br; x += 2 * s) g.fillRect(x, 0, s, 256); }
     // cijfers van opgenaaide band, zoals op de foto van Ookmeer: de 1 is een rechte streep, de 3 heeft hoeken
-    g.strokeStyle = D[1]; g.lineWidth = 17; g.lineJoin = 'miter'; g.lineCap = 'butt'; const k = nr === 5 ? .74 : 1; g.translate(128, 130); g.scale(k, k); g.beginPath();
-    [() => { g.moveTo(0, -62); g.lineTo(0, 62); }, () => { g.moveTo(-31, -26); g.bezierCurveTo(-30, -66, 33, -66, 31, -24); g.bezierCurveTo(30, 0, -12, 22, -30, 51); g.lineTo(38, 51); }, () => { g.moveTo(-33, -34); g.lineTo(-18, -51); g.lineTo(16, -51); g.lineTo(30, -36); g.lineTo(30, -16); g.lineTo(14, -2); g.lineTo(-8, -2); g.moveTo(14, -2); g.lineTo(32, 14); g.lineTo(32, 36); g.lineTo(16, 51); g.lineTo(-18, 51); g.lineTo(-34, 34); }, () => { g.moveTo(-10, -62); g.lineTo(-32, 20); g.lineTo(40, 20); g.moveTo(17, -22); g.lineTo(17, 62); }, () => { g.moveTo(32, -51); g.lineTo(-24, -51); g.lineTo(-28, -8); g.bezierCurveTo(-6, -22, 34, -18, 33, 16); g.bezierCurveTo(32, 58, -20, 62, -34, 36); }, () => { g.moveTo(24, -56); g.bezierCurveTo(-14, -50, -32, -14, -31, 18); g.bezierCurveTo(-30, 62, 32, 62, 32, 20); g.bezierCurveTo(32, -18, -26, -16, -30, 16); }][nr](); g.stroke();
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return dekTex[nr] = t;
+    g.strokeStyle = D[1]; g.lineWidth = 17; g.lineJoin = 'miter'; g.lineCap = 'butt'; g.translate(br / 2, bord ? 128 : 130); if (bord) g.scale(1.4, 1.4); g.beginPath();
+    [() => { g.moveTo(0, -62); g.lineTo(0, 62); }, () => { g.moveTo(-31, -26); g.bezierCurveTo(-30, -66, 33, -66, 31, -24); g.bezierCurveTo(30, 0, -12, 22, -30, 51); g.lineTo(38, 51); }, () => { g.moveTo(-33, -34); g.lineTo(-18, -51); g.lineTo(16, -51); g.lineTo(30, -36); g.lineTo(30, -16); g.lineTo(14, -2); g.lineTo(-8, -2); g.moveTo(14, -2); g.lineTo(32, 14); g.lineTo(32, 36); g.lineTo(16, 51); g.lineTo(-18, 51); g.lineTo(-34, 34); }, () => { g.moveTo(-10, -62); g.lineTo(-32, 20); g.lineTo(40, 20); g.moveTo(17, -22); g.lineTo(17, 62); }, () => { g.moveTo(32, -51); g.lineTo(-24, -51); g.lineTo(-28, -8); g.bezierCurveTo(-6, -22, 34, -18, 33, 16); g.bezierCurveTo(32, 58, -20, 62, -34, 36); }, () => { g.moveTo(24, -56); g.bezierCurveTo(-14, -50, -32, -14, -31, 18); g.bezierCurveTo(-30, 62, 32, 62, 32, 20); g.bezierCurveTo(32, -18, -26, -16, -30, 16); }][nr](); if (nr === 5) { g.strokeStyle = D[0]; g.lineWidth = 34; g.lineJoin = 'round'; g.stroke(); g.strokeStyle = D[1]; g.lineWidth = 17; } g.stroke();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; return dekTex[id] = t;
   }
   function dekMat(nr, bw) {
     const m = new THREE.MeshPhysicalMaterial({ roughness: .55, side: THREE.DoubleSide, sheen: .3, sheenRoughness: .5, envMapIntensity: .7 });
@@ -337,7 +338,7 @@ const Hond3D = (() => {
         bool dk=vR.y>ond&&vR.x>-.104&&vR.x<voor;float bx=vR.x+.022+(vR.y-.32)*.4;bool band=!dk&&abs(bx)<.0085&&vR.y<=ond;
         if(!dk&&!band)discard;
         vec2 uv=vec2((vR.x+.115)/.24,(vR.y-.27)/.2);uv=(uv-vec2(.5,.63))*vec2(1.,.84)+.5;if(vR.z<0.)uv.x=1.-uv.x;
-        vec3 dc=texture2D(uT,vec2(clamp(uv.x,.01,.99),clamp(uv.y,.01,.99))).rgb;
+        vec3 dc=texture2D(uT,vec2(uv.x,clamp(uv.y,.01,.99))).rgb;
         float rand=smoothstep(.0055,.0035,vR.y-ond)+smoothstep(.0055,.0035,vR.x+.104)+smoothstep(.0055,.0035,voor-vR.x);dc=mix(dc,dc*.66,clamp(rand,0.,1.)*(dk?1.:0.));if(band)dc=uBand*(.86+.14*sin(vR.x*2400.));
         float wf=sin(vR.x*2600.)*sin(vR.y*2600.);dc*=.97+.05*wf;diffuseColor.rgb=dc;`).replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;');
     };
