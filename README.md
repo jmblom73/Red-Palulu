@@ -56,4 +56,4 @@ De volledige lijst staat in het spel bij de prijzenkast.
 
 ## Rechten
 
-Er is nog geen licentie gekozen. Vraag toestemming voordat je code of teksten hergebruikt. In deze repo staan geen foto's van echte honden of mensen.
+Er is nog geen licentie gekozen. Vraag toestemming voordat je code of teksten hergebruikt. De twee foto's in `img/lotje/` zijn van Cees van Arkel en staan hier met zijn toestemming. Gebruik ze niet opnieuw zonder het hem te vragen. Verder staan er geen foto's van echte honden of mensen in deze repo.
