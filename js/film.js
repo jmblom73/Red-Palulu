@@ -86,8 +86,11 @@ class Band {
         float x=u.x*r.x/lh,z=1.2-.62*Y;Y+=((ruis(x*.78+h1(f)*97.,l+f*61.)-.5)*.17+(ruis(x*.24+h1(f+7.)*53.,l+f*37.)-.5)*.1)*z*s;
         float l2=floor(l*.5);k+=(vec2(ruis(x*.075+h1(f+1.)*31.,l2+f*17.),ruis(x*.075+h1(f+2.)*29.,l2+f*23.+300.))-.5)*.085*z*s;
         // uitval: korte witte streepjes, meer in de strook en in de rafelrand
-        if(vs>.5&&h2(vec2(l,f*3.+11.))<.0024*s*ru+sp*.13+kw*.1){float q=(u.x-h2(vec2(l,f+77.))*1.1+.05)/(.02+.17*h2(vec2(l,f+5.)));if(q>0.&&q<1.)Y=mix(Y,1.05,(1.-q)*(.55+.45*ruis(x*.5,l+f)));}
-        float sn=ruis(x*.42+h1(f)*41.,l+f*29.),gat=smoothstep(.3,.6,vl(y*150.+f*1.7));Y=mix(Y,Y*.55+sn*.75,sp*gat*.62);Y=mix(Y,Y*.7+sn*.34,kw*.6);k*=(1.-sp*.6)*(1.-kw*.5);
+        if(vs>.5&&h2(vec2(l,f*3.+11.))<.0042*s*ru+sp*.2+kw*.1){float q=(u.x-h2(vec2(l,f+77.))*1.1+.05)/(.02+.17*h2(vec2(l,f+5.)));if(q>0.&&q<1.)Y=mix(Y,1.05,(1.-q)*(.55+.45*ruis(x*.5,l+f)));}
+        float sn=ruis(x*.42+h1(f)*41.,l+f*29.),gat=smoothstep(.3,.6,vl(y*150.+f*1.7));Y=mix(Y,Y*.4+sn*1.15,sp*gat*.85);
+        // witte ruis (wens van Jeroen, 25-12-2026): sneeuw over het hele beeld, die aanzwelt in banen en in de storingsstrook bijna alles bedekt
+        if(vs>.5){float nx=floor(x*.62),sg=smoothstep(.45,.95,vl(y*5.-f*.21+60.)*.7+vl(f*.09+31.)*.42),dk2=(.016+.075*sg+.42*sp)*ru,wr=h2(vec2(nx+h1(f+5.)*907.,l+f*83.)),wl=.5+.5*h2(vec2(nx+f,l+13.));Y=mix(Y,1.02,step(1.-dk2,wr)*(.5+.5*wl));k*=1.-step(1.-dk2,wr)*.8;Y+=(h2(vec2(floor(x*1.1)+f*17.,l+f*29.))-.5)*(.07+.12*sg)*ru;}
+        Y=mix(Y,Y*.7+sn*.34,kw*.6);k*=(1.-sp*.6)*(1.-kw*.5);
         Y=.05*s+Y*(1.-.07*s);Y-=max(0.,Y-.8)*.35*s;k=k*(1.-.08*s)+vec2(.005,.004)*s;
         vec3 c=vec3(Y+1.402*k.y,Y-.344*k.x-.714*k.y,Y+1.772*k.x);c*=1.-.1*s*mix(.3,1.,vs)*mod(l,2.);c*=1.-smoothstep(.45,.95,length((u-.5)*vec2(1.,.92)))*.34*s;
         gl_FragColor=vec4(c,1.);}` });
