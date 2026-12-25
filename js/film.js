@@ -16,8 +16,8 @@ class Film {
     this.mVaag = M(DIEP + `uniform sampler2D t;uniform vec2 r;void main(){float z=zl(u),s=0.,w=0.;for(int i=-4;i<=4;i++){vec2 q=u+r*float(i);float k=exp(-float(i*i)*.1)*exp(-abs(zl(q)-z)*9./(1.+z*.12));s+=texture2D(t,q).r*k;w+=k;}gl_FragColor=vec4(vec3(s/w),1.);}`, { t: null, tD: null, n: 1, f: 1, r: new THREE.Vector2() });
     this.mDof = M(DIEP + `uniform sampler2D t,tA;uniform vec2 px;uniform float fo,ap,mx;
       float co(vec2 p,float a){float z=zl(p);return a<.5?0.:clamp(abs(z-fo)/z*ap-1.2,0.,mx);}
-      void main(){vec4 c=texture2D(t,u);c.rgb*=texture2D(tA,u).r;float z=zl(u),k=co(u,c.a);vec3 s=c.rgb;float w=1.;float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;
-        for(int i=0;i<48;i++){float q=sqrt((float(i)+.5)/48.)*mx,a=g+float(i)*2.39996;vec2 p=u+vec2(cos(a),sin(a))*q*px;vec4 e=texture2D(t,p);float ze=zl(p),ke=co(p,e.a);float kk=ze>z?min(ke,k*2.):ke;float m=smoothstep(q-1.2,q+1.2,kk);vec3 ec=min(e.rgb*texture2D(tA,p).r,vec3(6.));float hl=1.+dot(ec,vec3(.33))*.35;s+=ec*m*hl;w+=m*hl;}
+      void main(){vec4 c=texture2D(t,u);c.rgb=clamp(c.rgb,0.,60.)*texture2D(tA,u).r;float z=zl(u),k=co(u,c.a);vec3 s=c.rgb;float w=1.;float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;
+        for(int i=0;i<48;i++){float q=sqrt((float(i)+.5)/48.)*mx,a=g+float(i)*2.39996;vec2 p=u+vec2(cos(a),sin(a))*q*px;vec4 e=texture2D(t,p);float ze=zl(p),ke=co(p,e.a);float kk=ze>z?min(ke,k*2.):ke;float m=smoothstep(q-1.2,q+1.2,kk);vec3 ec=clamp(e.rgb*texture2D(tA,p).r,0.,6.);float hl=1.+dot(ec,vec3(.33))*.35;s+=ec*m*hl;w+=m*hl;}
         gl_FragColor=vec4(s/w,c.a);}`, { t: null, tA: null, tD: null, n: 1, f: 1, px: new THREE.Vector2(), fo: 5, ap: 1, mx: 12 });
     this.mBew = M(DIEP + `uniform sampler2D t;uniform mat4 iv,vv;uniform float st;uniform vec2 px;
       void main(){vec4 c=texture2D(t,u);float d=texture2D(tD,u).r;vec4 p=iv*vec4(vec3(u,d)*2.-1.,1.);p/=p.w;vec4 q=vv*p;vec2 v=(u-(q.xy/q.w*.5+.5))*st;v=clamp(v,vec2(-.055),vec2(.055))*step(.5,c.a);

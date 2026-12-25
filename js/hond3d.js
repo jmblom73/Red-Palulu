@@ -249,11 +249,11 @@ const Hond3D = (() => {
     float om=max(smoothstep(.31,.25,r.y),smoothstep(.75,.95,n.x)*step(r.y,.52));return mix(romp,poot,om)-.5;}
   `;
   function vachtMat(vacht, sp, schil, bw, bek) {
-    const m = new THREE.MeshPhysicalMaterial({ roughness: .5, clearcoat: .16, clearcoatRoughness: .46, sheen: .38, sheenRoughness: .4, sheenColor: new THREE.Color(vacht.basis).lerp(new THREE.Color('#fff'), .45), envMapIntensity: .75 });
+    const m = new THREE.MeshPhysicalMaterial({ roughness: .5, clearcoat: .16, clearcoatRoughness: .46, sheen: .38, sheenRoughness: .4, sheenColor: new THREE.Color(vacht.basis).lerp(new THREE.Color('#fff'), .45), envMapIntensity: .75 }), git = vacht.naam === 'gitzwart'; if (git) { m.sheen = .12; m.sheenColor.set('#4b525e'); m.clearcoat = .1; m.envMapIntensity = .5; m.specularColor.set('#7f9ccc'); m.specularIntensity = .8; } // gitzwart: geen bruine gloed, wel een koele glans
     m.customProgramCacheKey = () => 'vacht' + (schil ? 's' : ''); m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader;
-      Object.assign(s.uniforms, { uHaar: HAARTEX, uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') } });
+      Object.assign(s.uniforms, { uHaar: HAARTEX, uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') }, uGit: { value: git ? 1 : 0 } });
       s.vertexShader = 'varying vec3 vR;varying float vK;attribute vec3 rust;\n' + SPIER + BOUW + (schil ? HAAR + 'attribute float laag;varying float vL;\n' : '') + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;vK=step(.5893+(.45-rust.x)*.115,rust.y);transformed+=normal*spier(rust)+bouw(rust,normal);' + (schil ? 'vL=laag;{float hl=haarl(rust);vec3 km=vec3(-1.,mix(-1.3,-.3,smoothstep(.2,.4,rust.y)),0.);km=normalize(km-normal*dot(km,normal)+1e-5);transformed+=normal*hl*(laag*.8+.04)+km*hl*laag*laag*1.5;}' : ''));
-      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ;uniform vec3 uN;\n' + LIJN + RUIS + VACHTTEX + s.fragmentShader
+      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ,uGit;uniform vec3 uN;\n' + LIJN + RUIS + VACHTTEX + s.fragmentShader
         .replace('#include <color_fragment>', `
         vec3 r=vR;float az=abs(r.z);if(uBek>.06&&r.x>.353&&r.y>.55&&vK>.03&&vK<.97)discard;vec3 q=r+uZ*vec3(1.7,.9,1.3);
         vec3 col=uB;
@@ -269,6 +269,7 @@ const Hond3D = (() => {
           float a=vn(vec3(w.x*125.+uZ*7.,w.y*15.,w.z*34.)),b=vn(vec3(w.x*235.+uZ*3.,w.y*30.+5.,w.z*62.)),e=a*.66+b*.34+(raf-.5)*.2;
           float g=mix(.62,.4,smoothstep(.28,.64,d))-(uStr-1.)*.2;float l=smoothstep(g,g+.13,e);l+=.22*smoothstep(.45,.7,d);l*=1.-.72*smoothstep(.3,.37,r.x)*step(.5,r.y);l*=1.-.55*bleek;col=mix(col,mix(uD,uB,.16),clamp(l,0.,1.)*.88);}
         col=mix(col,uD,uMas*smoothstep(.385,.44,r.x)*smoothstep(.55,.57,r.y));
+        if(uGit>.5)col=uB*vec3(.8,.84,.92)*(.85+.3*fb(q*9.));
         // wit: voeten, borst, bles en bij bonte honden grote platen
         float f=fb(q*13.)*.05+(vn(vec3(r.x*260.+r.y*120.,r.y*500.,r.z*400.))-.5)*.006;float wt=0.;
         if(uWit>.05){float so=.03+.24*min(uWit,.55);wt=max(wt,smoothstep(so+f,so-.012+f,r.y));wt=max(wt,smoothstep(.012,-.004,az-.02-f*.6)*smoothstep(.17,.2,r.x)*smoothstep(.55,.45,r.y));wt=max(wt,smoothstep(.13,.14,-r.x-.18+f)*smoothstep(.15,.13,r.y));}
@@ -396,7 +397,7 @@ const Hond3D = (() => {
       this.huid = mk(g.huid, mat); if (g.schil) { this.schil = mk(g.schil, vachtMat(o.vacht, sp, 1, bw, bekU)); this.schil.castShadow = false; this.schil.visible = false; }
       if (o.dek != null) this.dek = mk(g.dek, dekMat(o.dek, bw));
       const aanKop = (geo, m, x = 0, y = 0, z = 0) => { const s = new THREE.Mesh(geo, m); s.position.set(x - J.kop.x, y - J.kop.y, z); s.castShadow = true; B.kop.add(s); return s; };
-      aanKop(g.oren, mat); const oog = oogMat(); for (const z of [-1, 1]) { const e = aanKop(g.oog, oog, .3373 + RAS[ras].hals[0], .639 + RAS[ras].hals[1] + RAS[ras].poot, z * .0212); e.scale.z = z; e.castShadow = false; }
+      this.oren = aanKop(g.oren, mat); const oog = oogMat(); for (const z of [-1, 1]) { const e = aanKop(g.oog, oog, .3373 + RAS[ras].hals[0], .639 + RAS[ras].hals[1] + RAS[ras].poot, z * .0212); e.scale.z = z; e.castShadow = false; }
       { // binnenkant van de bek: gehemelte, keel, tanden en tong. Alleen te zien als de bek open is
         const hx = RAS[ras].hals[0], hy = RAS[ras].hals[1] + RAS[ras].poot, m = bekMat(), b = bekVorm(), aan = (geo, mt, bot) => { const s = new THREE.Mesh(geo, mt), j = bot === 'kop' ? J.kop : wp.kaak; s.position.set(hx - j.x, hy - j.y, 0); s.visible = false; B[bot].add(s); return s; };
         this.bekDelen = [aan(b.boven, m.rood, 'kop'), aan(b.tandB, m.tand, 'kop'), aan(b.onder, m.rood, 'kaak'), aan(b.tandO, m.tand, 'kaak'), aan(b.tong, m.tong, 'kaak')]; }
@@ -423,25 +424,33 @@ const Hond3D = (() => {
       B[n[0] + s].rotation.z = d1 - ouder; B[n[1] + s].rotation.z = wrap(d2 - d1); B[n[2] + s].rotation.z = wrap(d3 - d2); B[(voor ? 'teen' : 'teena') + s].rotation.z = tn;
     }
     // start = 1 vlak na het openen van het hok: laag en met volle uitslag afzetten, korte snelle sprongen. Zakt naar 0 op kruissnelheid
-    galop(dt, v, helling = 0, start = 0) {
+    // rem = 0..1 bij het afremmen in het zand: korte sprongen met de poten ver naar voren en de achterhand laag. Een poot die draagt, blijft op zijn plek staan
+    galop(dt, v, helling = 0, start = 0, rem = 0) {
       pak(this.ras);
-      const amp = Math.max(clamp(v / 10, 0, 1), start), pas = 1.05 + .27 * v; this.fase = (this.fase + dt * Math.max(v / pas, start * 3.1)) % 1; this.t += dt; const f = this.fase, T = 6.28318531;
+      const amp = Math.max(clamp(v / 10, 0, 1), start, rem * .72), pas = 1.05 + .27 * v, fr = lerp(v / pas, 3.2, rem), ax = lerp(amp, clamp(v / this.S / (2.35 * fr), 0, 1), rem); this.fase = (this.fase + dt * Math.max(fr, start * 3.1)) % 1; this.t += dt; const f = this.fase, T = 6.28318531;
       const strek = Math.cos(T * (f - .33)) * amp, B = this.B; // +1 gestrekt, -1 gebogen
       const bo = .02 + strek * (strek > 0 ? .015 : .22) - .03 * amp + .05 * Math.sin(T * (f - .1)) * amp;
-      B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0) - .04 * start; B.root.rotation.z = Math.sin(T * (f - .02)) * .022 * amp - .07 * start;
-      const rz = B.root.rotation.z; B.bekken.rotation.z = (.16 - strek * (strek < 0 ? .46 : .12)) * amp; B.borst.rotation.z = bo - .02;
+      B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0) - .04 * start - .045 * rem; B.root.rotation.z = Math.sin(T * (f - .02)) * .022 * amp - .07 * start + .12 * rem;
+      const rz = B.root.rotation.z; B.bekken.rotation.z = (.16 - strek * (strek < 0 ? .46 : .12)) * amp + .16 * rem; B.borst.rotation.z = bo - .02;
       const bz = rz + B.borst.rotation.z, hz = rz + B.bekken.rotation.z;
-      B.nek.rotation.z = (-.58 - .2 * strek) * amp - bz * .85 + .05 * strek - .1 * start; const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .07 * amp + .04 * strek; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
+      B.nek.rotation.z = (-.58 - .2 * strek) * amp * (1 - .6 * rem) - bz * .85 + .05 * strek - .1 * start; const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .07 * amp + .04 * strek; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
       const ry = B.root.position.y, zak = (p, q, a) => (p.x - q.x) * Math.sin(a) + (p.y - q.y) * Math.cos(a), lager = J.hip.y - ry - zak(J.hip, J.lende, hz);
       const F = { voorL: f - .55, voorR: f - .45, achterL: f, achterR: f - .07 };
       for (const s of 'LR') {
-        const q = baan(BV, F['voor' + s]), sw = clamp(q[0], -.3, .33) * .95 * amp, sc = bz * .5 + sw * .75; B['schouder' + s].rotation.z = sc - bz;
+        const q = baan(BV, F['voor' + s]), sw = clamp(q[0], -.3, .33) * .95 * ax + .08 * rem, sc = bz * .5 + sw * .75; B['schouder' + s].rotation.z = sc - bz;
         const lagerV = J.schouder.y - ry - zak(J.schoft, J.lende, bz) - zak(J.schouder, J.schoft, sc);
-        this.poot(s, true, lerp(J.voorvoet.x - J.schouder.x, q[0], amp), lerp(J.voorvoet.y - J.schouder.y, q[1] - RAS[this.ras].poot, amp) + lagerV, lerp(RV[2], q[2], amp), sc, 1);
-        const a = baan(BA, F['achter' + s]); this.poot(s, false, lerp(J.achtervoet.x - J.hip.x, a[0], amp), lerp(J.achtervoet.y - J.hip.y, a[1] - RAS[this.ras].poot, amp) + lager, lerp(RA[2], a[2], amp), hz, 1);
+        this.poot(s, true, lerp(J.voorvoet.x - J.schouder.x, q[0], ax) + .1 * rem, lerp(J.voorvoet.y - J.schouder.y, q[1] - RAS[this.ras].poot, amp) + lagerV, lerp(RV[2], q[2], amp), sc, 1);
+        const a = baan(BA, F['achter' + s]); this.poot(s, false, lerp(J.achtervoet.x - J.hip.x, a[0], ax) + .13 * rem, lerp(J.achtervoet.y - J.hip.y, a[1] - RAS[this.ras].poot, amp) + lager, lerp(RA[2], a[2], amp), hz, 1);
       }
       const st = -.92 * amp + .18 * Math.sin(T * (f - .1)) * amp; this.zet('st1', st - hz * .6); this.zet('st2', -.18 * amp + .16 * Math.sin(T * (f - .22)) * amp); this.zet('st3', -.12 * amp + .2 * Math.sin(T * (f - .34)) * amp); this.zet('st4', -.62 * amp + .22 * Math.sin(T * (f - .46)) * amp);
       this.kiep.rotation.x = helling; const af = (g, u) => Math.pow(Math.max(0, Math.cos(T * (g - u))), 2) * amp; this.sp.set(af(F.voorL, .1), af(F.voorR, .1), af(F.achterL, .08), af(F.achterR, .08));
+    }
+    // schrap in het zand: alle vier de poten staan vast en het lijf komt erboven tot stilstand. x = hoeveel meter het lijf nog doorveert, k = 0..1 hoe diep de hond zit
+    schrap(dt, x, k) {
+      this.stand(dt, 0); const B = this.B, rz = .15 * k, bo = -.06 * k, bk = .07 + .36 * k, bz = rz + bo, hz = rz + bk, sc = .12 * k, ry = J.lende.y - .07 * k, X = x / this.S; B.root.position.y = ry; B.root.rotation.z = rz; B.borst.rotation.z = bo; B.bekken.rotation.z = bk;
+      const om = (p, o, a) => { const c = p.x - o.x, y = p.y - o.y; return [c * Math.cos(a) - y * Math.sin(a), c * Math.sin(a) + y * Math.cos(a)]; }, a1 = om(J.schoft, J.lende, bz), a2 = om(J.schouder, J.schoft, bz + sc), a3 = om(J.hip, J.lende, hz), sx = J.lende.x + a1[0] + a2[0], sy = ry + a1[1] + a2[1], hx = J.lende.x + a3[0], hy = ry + a3[1];
+      for (const s of 'LR') { const w = (s === 'L' ? .05 : -.05) * k; B['schouder' + s].rotation.z = sc; this.poot(s, true, J.voorvoet.x + X + .06 * k + w - sx, J.voorvoet.y - sy, RV[2] + .3 * k, bz + sc, 1, -.3 * k); this.poot(s, false, J.achtervoet.x + X * .9 + .09 * k - w - hx, J.achtervoet.y - hy, RA[2], hz, 1); }
+      B.nek.rotation.z = .12 - bz * .8 + .1 * k; B.kop.rotation.z = -.3 - .05 * k; B.st1.rotation.z = -hz * .6 - .35 * k; B.st2.rotation.z = -.2 * k; this.sp.set(.9 * k, .9 * k, .8 * k, .8 * k);
     }
     // vloeiend van de ene houding in de andere: bewaar de stand van alle botten en meng die er nog even doorheen
     onthoud() { this.oud = {}; for (const n in this.B) { const b = this.B[n]; this.oud[n] = [b.rotation.x, b.rotation.y, b.rotation.z, b.position.x, b.position.y]; } }
@@ -458,6 +467,11 @@ const Hond3D = (() => {
     }
     // bek open: 0 is dicht, 1 is voluit blaffen. Met een korf om kan de bek maar een stukje open
     bek(u) { const v = clamp(u, 0, 1) * (this.o.korf ? .3 : .52); this.bekU.value = v; this.B.kaak.rotation.z = -v; const z = v > .06; if (z !== this.bekZ) { this.bekZ = z; this.bekDelen.forEach(m => { m.visible = z; }); } }
+    // de oren plat naar achteren: 0 is gewoon, 1 is helemaal plat. Ze draaien om hun aanzet op de schedel
+    orenPlat(u) { pak(this.ras); const m = this.oren, q = m.geometry; if (!q.boundingBox) q.computeBoundingBox(); const b = q.boundingBox, x = b.max.x - .006, y = lerp(b.min.y, b.max.y, .62), a = .34 * u, c = Math.cos(a), s = Math.sin(a), z = 1 - .16 * u; m.rotation.z = a; m.scale.z = z; m.position.set(x * (1 - c) + y * s - J.kop.x, y * (1 - c) - x * s - J.kop.y, 0); }
+    // punten op de echte vacht, die met elke beweging van de hond meegaan. rij: lijst [x] voor de bovenlijn, of [x, y, z] voor het punt dat daar het dichtst bij ligt
+    vachtPunten(rij) { const a = this.huid.geometry.attributes.position; return rij.map(q => { let j = 0, m = -1e9; for (let i = 0; i < a.count; i++) { const x = a.getX(i) - q[0], y = a.getY(i), z = a.getZ(i); const w = q.length > 1 ? -Math.hypot(x, y - q[1], z - q[2]) : Math.abs(x) < .008 && Math.abs(z) < .012 ? y : -1e8; if (w > m) { m = w; j = i; } } return j; }); }
+    vachtPunt(i, v = new THREE.Vector3()) { return this.huid.localToWorld(this.huid.getVertexPosition(i, v)); }
     // een punt van de kop of hals (in rustmaten) in de wereld
     mond(x, y) { pak(this.ras); const M = RAS[this.ras], u = trekVorm(M, x, y, 0), nek = x < .25, j = nek ? J.nek : J.kop; return this.B[nek ? 'nek' : 'kop'].localToWorld(new THREE.Vector3((nek ? u[0] : x + M.hals[0]) - j.x, (nek ? u[1] : y + M.hals[1] + M.poot) - j.y, 0)); }
     loop(dt, v) { // stappen: elke poot apart, romp stil en kop licht knikkend

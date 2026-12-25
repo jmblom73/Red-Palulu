@@ -132,7 +132,7 @@ button.breed{width:100%}
 .heat .opstart:not(:has(:disabled)){position:sticky;bottom:-26px;z-index:2}.opstart{margin:12px -14px 0;padding:10px 14px;background:var(--vak)}.opstart .hok{display:flex;gap:14px;align-items:center;justify-content:center;min-height:72px;font-size:26px}.opstart .hok[hidden]{display:none}.opstart .hok svg{flex:none}
 .skip{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;margin:14px 0 0;font-size:15px}.skip button{min-height:32px;padding:4px 2px;border:0;background:none;font:inherit;text-decoration:underline;color:inherit}.skip button:disabled{text-decoration:none}
 @media(max-width:760px){.heat .opstart:not(:has(:disabled)){bottom:-20px}.skip button{min-height:44px}.opstart .hok{font-size:22px;min-height:64px}}
-#opzij{position:absolute;right:18px;bottom:298px;width:250px;display:grid;grid-template-columns:1fr 1fr;gap:6px}#opzij[hidden]{display:none}#opzij small{grid-column:1/-1;font:600 15px/1.2 Barlow,Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#opzij button{min-height:48px;padding-inline:6px;white-space:nowrap;text-shadow:none;color:var(--zwart);background:rgb(255 253 246/.93);touch-action:manipulation}#opzij button:disabled{opacity:.55}#opzij button.nu{background:var(--geel);color:var(--zwart);outline:3px solid #fff}
+#opzij{position:absolute;right:18px;bottom:298px;width:250px}#hud #opzij[hidden]{display:none}#opzij small{grid-column:1/-1;font:600 15px/1.2 Barlow,Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#opzij button{min-height:48px;padding-inline:6px;white-space:nowrap;text-shadow:none;color:var(--zwart);background:rgb(255 253 246/.93);touch-action:manipulation}#opzij button:disabled{opacity:.55}#opzij button.nu{background:var(--geel);color:var(--zwart);outline:3px solid #fff}
 @media(min-width:761px) and (max-width:1180px){#opzij{bottom:348px}}
 @media(max-width:760px){#opzij{right:auto;left:12px;bottom:236px;width:190px}#opzij button{font-size:16px}#opzij small{white-space:normal}}
 /* inlopen: voordeel, nadeel en de kans om te laat te zijn staan op elk kaartje op dezelfde hoogte */
@@ -144,5 +144,24 @@ button.breed{width:100%}
 .moes{display:grid;gap:4px;padding:5px 0 3px;font:400 14px/1.2 Barlow,Arial}.moebalk{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}.moebalk i{flex:1 1 0;min-width:3px}
 .moeuitleg{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:0}.moeuitleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.moestand{display:inline-flex;gap:2px;vertical-align:baseline;margin-left:3px}.moestand i{width:15px;height:8px}.moestand i:first-child{border-radius:4px 0 0 4px}.moestand i:last-child{border-radius:0 4px 4px 0}
 .gids .wint{opacity:1}.gids .wint span,.keus .wint span{white-space:nowrap}
-#boost.weg{padding:7px 14px;min-height:0}#boost.weg b{font-size:18px}#opzij.weg button{display:none}#opzij.weg small{padding:7px 14px;background:rgb(26 23 18/.82);color:#d8d2c2;border-radius:4px;white-space:normal;text-align:left}#opzij.weg small b{display:block;font-size:18px;color:#efe8d8}
+#boost.weg{padding:7px 14px;min-height:0}#boost.weg b{font-size:18px}
 .buf.super{border-color:var(--zwart);background:var(--geel);color:#1a1712}small.super{display:inline-block;background:var(--geel);color:#1a1712!important;font-weight:600;padding:1px 6px;border-radius:3px;opacity:1!important}
+/* opzij: een stapje (licht, elke ren) en een grote stap (donker met gele rand, één keer per wedstrijddag) */
+#opzij{display:grid;grid-template-columns:1fr;gap:8px}#opzij .stap{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px}#opzij .stap[hidden]{visibility:hidden}#opzij button{display:flex;gap:7px;align-items:center;justify-content:center}#opzij i{font-style:normal;letter-spacing:-.12em;margin-right:.12em}
+#hud #opzij .groot button{background:rgb(26 23 18/.86);color:var(--geel);border-color:var(--geel)}#hud #opzij .groot button.nu{background:var(--geel);color:var(--zwart)}#opzij .weg button{display:none}#opzij .weg small{padding:7px 12px;background:rgb(26 23 18/.82);color:#d8d2c2;border-radius:4px;white-space:normal}
+@media(max-width:760px){#opzij .groot button{font-size:15px;gap:5px}#opzij .groot i{font-size:12px}#opzij .stap{gap:3px 5px}#opzij small{font-size:14px}}
+.kost{margin-top:12px}.kosten{display:flex;flex-wrap:wrap;gap:4px 16px}.kosten span{white-space:nowrap}
+#tiktip{display:none}
+/* telefoon in liggende stand (wens van Jeroen): tijdens de ren alleen de knoppen voor opzij en boost, links en rechts bij de duimen. Een tik op het beeld laat de rest even zien (klasse toon) */
+@media(orientation:landscape) and (max-height:520px) and (pointer:coarse){
+#hud.koers:not(.toon)>:not(#boost,#opzij,#tiktip),#hud.koers>:is(#mijn,#denk,#volgtip,#rec),#hud.koers #opzij small,#hud.koers #boost.weg,#hud.koers #boost small{display:none!important}
+#hud.koers #opzij{left:max(12px,env(safe-area-inset-left));right:auto;bottom:max(12px,env(safe-area-inset-bottom));width:184px;gap:10px}
+#hud.koers #opzij button{min-height:66px;font-size:17px;flex-direction:column;gap:1px;padding:4px;background:rgb(255 253 246/.8)}#hud.koers #opzij button:last-of-type{flex-direction:column-reverse}#hud.koers #opzij i{font-size:24px;line-height:1}
+#hud.koers #opzij .groot button{min-height:52px;background:rgb(26 23 18/.72)}#hud.koers #opzij .groot span{font-size:15px}#hud.koers #opzij button:disabled{opacity:.45}#hud.koers #opzij button.nu{background:var(--geel)}
+#hud.koers #boost{left:auto;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:132px;min-height:92px;padding:6px;text-align:center;opacity:.92}#hud.koers #boost:disabled{opacity:.6}#hud.koers #boost b{font-size:25px}
+#hud.koers #tiktip{display:block;position:absolute;left:50%;transform:translateX(-50%);bottom:14px;max-width:44vw;padding:6px 14px;border-radius:4px;background:rgb(26 23 18/.72);color:#fff;font:600 16px/1.25 Barlow,Arial;text-align:center;text-shadow:none}
+#hud.koers.toon #tiktip{display:none}#hud.koers #stand{left:max(12px,env(safe-area-inset-left));top:10px;font-size:15px}#hud.koers #meter{right:max(12px,env(safe-area-inset-right));top:8px}#hud.koers #meter b{font-size:32px}#hud.koers #kaart{width:118px;height:66px}
+#hud.koers #omroep{bottom:66px;max-width:46vw;font-size:17px;padding:6px 12px}#hud.koers #moment{top:8%}#hud.koers #moment b{font-size:25px}
+#hud.koers #knoppen{left:206px;right:154px;bottom:12px;padding:0;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;pointer-events:auto}#hud.koers #knoppen button{flex:none;font-size:15px;padding:4px 10px;min-height:44px;white-space:nowrap}
+#hud.koers.herhaal #knoppen{left:12px;right:12px;flex-direction:column;gap:5px}#hud.koers.herhaal #knoppen>div{flex-wrap:nowrap;overflow-x:auto;justify-content:center}#hud.koers.herhaal #omroep{bottom:112px}
+}
