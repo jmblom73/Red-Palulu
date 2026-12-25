@@ -283,12 +283,13 @@ const Hond3D = (() => {
     float romp=mix(hs(vec2(-q.x,q.z+.31)),hs(vec2(-q.x+.17*step(0.,r.z),q.y)),zij),poot=mix(hs(vec2(-q.y,q.z+.53)),hs(vec2(-q.y+.23*step(0.,r.z),q.x)),zij);
     float om=max(smoothstep(.31,.25,r.y),smoothstep(.75,.95,n.x)*step(r.y,.52));return mix(romp,poot,om)-.5;}
   `;
+  const vuilVan = bw => bw ? bw.vuil ||= { value: new THREE.Vector2() } : { value: new THREE.Vector2() }; // x: modder, y: hoe nat
   function vachtMat(vacht, sp, schil, bw, bek, oor) {
     const m = new THREE.MeshPhysicalMaterial({ roughness: .5, clearcoat: .16, clearcoatRoughness: .46, sheen: .38, sheenRoughness: .4, sheenColor: new THREE.Color(vacht.basis).lerp(new THREE.Color('#fff'), .45), envMapIntensity: .75 }), git = vacht.naam === 'gitzwart'; if (git) { m.sheen = .12; m.sheenColor.set('#4b525e'); m.clearcoat = .1; m.envMapIntensity = .5; m.specularColor.set('#7f9ccc'); m.specularIntensity = .8; } // gitzwart: geen bruine gloed, wel een koele glans
     m.customProgramCacheKey = () => 'vacht' + (schil ? 's' : ''); m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader;
-      Object.assign(s.uniforms, { uHaar: HAARTEX, uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') }, uGit: { value: git ? 1 : 0 }, uOor: { value: oor ? 1 + (vacht.oor || 0) : 0 }, uDroog: { value: vacht.droog || 0 } });
+      Object.assign(s.uniforms, { uVuil: vuilVan(bw), uHaar: HAARTEX, uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') }, uGit: { value: git ? 1 : 0 }, uOor: { value: oor ? 1 + (vacht.oor || 0) : 0 }, uDroog: { value: vacht.droog || 0 } });
       s.vertexShader = 'varying vec3 vR;varying float vK;attribute vec3 rust;\n' + SPIER + BOUW + (schil ? HAAR + 'attribute float laag;varying float vL;\n' : '') + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;vK=step(.5893+(.45-rust.x)*.115,rust.y);transformed+=normal*spier(rust)+bouw(rust,normal);' + (schil ? 'vL=laag;{float hl=haarl(rust);vec3 km=vec3(-1.,mix(-1.3,-.3,smoothstep(.2,.4,rust.y)),0.);km=normalize(km-normal*dot(km,normal)+1e-5);transformed+=normal*hl*(laag*.8+.04)+km*hl*laag*laag*1.5;}' : ''));
-      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ,uGit,uOor,uDroog;uniform vec3 uN;\n' + LIJN + RUIS + VACHTTEX + s.fragmentShader
+      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ,uGit,uOor,uDroog;uniform vec3 uN;uniform vec2 uVuil;\n' + LIJN + RUIS + VACHTTEX + s.fragmentShader
         .replace('#include <color_fragment>', `
         vec3 r=vR;float az=abs(r.z);if(uBek>.06&&r.x>.353&&r.y>.55&&vK>.03&&vK<.97)discard;vec3 q=r+uZ*vec3(1.7,.9,1.3);
         vec3 col=uB;
@@ -333,9 +334,13 @@ const Hond3D = (() => {
         // neus: nat leer met korrel; nagels; binnenkant van de oren iets roze
         float ns=smoothstep(.4585,.4605,r.x-(r.y-.6035)*.18)*smoothstep(.589,.592,r.y);col=mix(col,uN*(.75+.5*vn(r*2600.)),ns);
         float ng=(r.x>-.05?smoothstep(.1425,.1445,r.x-step(.0095,abs(az-.046))*-.0065):smoothstep(-.2195,-.2175,r.x-step(.0095,abs(az-.05))*-.0065))*smoothstep(.0115,.0095,r.y);col=mix(col,vec3(.07,.055,.045),ng*.9);
+        // natte vacht is donkerder, en modder zit eerst aan de poten en spat dan op buik, borst en broek (wens van Jeroen, 25-12-2026)
+        float mod=0.;if(uVuil.x+uVuil.y>.004){float vg=fb(q*15.+4.),vf=fb(q*62.),ho=mix(.03,.27,uVuil.x);mod=smoothstep(ho+.05,ho-.05,r.y+(vg-.5)*.17+(vf-.5)*.05)*min(1.,uVuil.x*4.)*.86;
+          float dr1=vn(r*165.+uZ),dr2=vn(r*390.+7.),gr0=.93-.3*uVuil.x+.55*smoothstep(.3,.6,r.y);mod=max(mod,max(smoothstep(gr0,gr0+.05,dr1+.2*(vg-.5)),smoothstep(gr0+.02,gr0+.07,dr2+.2*(vg-.5)))*.85*step(.02,uVuil.x));
+          col*=1.-.3*uVuil.y;col=mix(col,vec3(.115,.078,.046)*(.65+.75*vf),mod);}
         ${schil ? `{float hl=haarl(r);if(hl<.0003)discard;vec3 hp=r*vec3(820.,1000.,1000.);vec3 id=floor(hp),fc=fract(hp)-.5;float hh=h3(id+3.1);float px=length(fwidth(r))*900.;float rad=.62*(1.-vL*.82);if(vL>.25+.75*hh||length(fc)>mix(rad,.9,smoothstep(.7,1.6,px)*step(vL,.45)))discard;col*=mix(.84,1.05,vL)*(.94+.12*h3(id+9.));}` : ''}
         diffuseColor.rgb=col;`)
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.sheenColor*=1.-.9*mk;material.specularColor*=1.-.55*mk;material.clearcoat*=1.-.8*mk;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.44+.1*haar-hv*.25,.4,ns);')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.sheenColor*=1.-.9*mk;material.specularColor*=1.-.55*mk;material.clearcoat*=1.-.8*mk;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.44+.1*haar-hv*.25,.4,ns);roughnessFactor=mix(mix(roughnessFactor,.27,uVuil.y*.7),.62,mod);')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {float rb=smoothstep(.0,.03,r.x+.055)*smoothstep(.12,.09,r.x)*smoothstep(.27,.31,r.y)*smoothstep(.43,.4,r.y);
         float hh=sin((r.x*1.-r.y*.3)*300.)*rb*(.00038-.0003*uBw.x)+haar*.00004+hv*.0002;
@@ -384,12 +389,12 @@ const Hond3D = (() => {
   function dekMat(nr, bw, wap) {
     const m = new THREE.MeshPhysicalMaterial({ roughness: .62, side: THREE.DoubleSide, sheen: .3, sheenRoughness: .5, envMapIntensity: .7 });
     m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader;
-      s.uniforms.uT = { value: dekTextuur(nr) }; s.uniforms.uBand = { value: new THREE.Color(nr === 4 ? '#1c1a1b' : '#dcdad2') }; s.uniforms.uZoom = { value: new THREE.Color(['#d98590', '#8fb0dc', '#a9a69c', '#f1ece2', '#8a5a08', '#8d8b86'][nr]) }; s.uniforms.uBies = { value: nr === 3 ? 1 : 0 }; s.uniforms.uBw = { value: bw || new THREE.Vector4() }; s.uniforms.uWap = wap || { value: new THREE.Vector4() };
+      s.uniforms.uT = { value: dekTextuur(nr) }; s.uniforms.uBand = { value: new THREE.Color(nr === 4 ? '#1c1a1b' : '#dcdad2') }; s.uniforms.uZoom = { value: new THREE.Color(['#d98590', '#8fb0dc', '#a9a69c', '#f1ece2', '#8a5a08', '#8d8b86'][nr]) }; s.uniforms.uBies = { value: nr === 3 ? 1 : 0 }; s.uniforms.uBw = { value: bw || new THREE.Vector4() }; s.uniforms.uWap = wap || { value: new THREE.Vector4() }; s.uniforms.uVuil = vuilVan(bw);
       s.vertexShader = 'varying vec3 vR;varying vec2 vPl;attribute vec3 rust;\n' + BOUW + STOF + s.vertexShader.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
         float kant=rust.z<0.?-1.:1.,vrij=1.-lint,l0=los(rust,kant)*vrij;vPl=vec2(plooi,lint);
         if(lint<.5){vec3 n=normalize(normal),u=normalize(cross(vec3(0.,1.,.01),n)),w=cross(n,u);const float E=.004;objectNormal=normalize(n-u*(los(rust+u*E,kant)-l0)/E-w*(los(rust+w*E,kant)-l0)/E);} // de helling van de stof geeft licht en schaduw in de plooien`)
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;transformed+=bouw(rust,normal)+(normalize(normal)+uWap.y*vec3(-.25,.6*smoothstep(.45,.33,rust.y),0.))*l0;transformed.z-=kant*hang*(1.-trekt(rust))*vrij;');
-      s.fragmentShader = 'varying vec3 vR;varying vec2 vPl;uniform sampler2D uT;uniform vec3 uBand,uZoom;uniform float uBies;\n' + s.fragmentShader.replace('#include <color_fragment>', `
+      s.fragmentShader = 'varying vec3 vR;varying vec2 vPl;uniform sampler2D uT;uniform vec3 uBand,uZoom;uniform float uBies;uniform vec2 uVuil;float vh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(vh(i),vh(i+vec2(1,0)),f.x),mix(vh(i+vec2(0,1)),vh(i+1.),f.x),f.y);}\n' + s.fragmentShader.replace('#include <color_fragment>', `
         // vorm van de foto: van de schoft tot voorbij de ribben, schuine voorkant, vrijwel rechte zoom met een ronde hoek achter, en elastiek onder de buik en voor de borst
         float ha=clamp((-.026-vR.x)/.078,0.,1.),ond=.318+.016*smoothstep(.0,.16,vR.x)+.092*(1.-sqrt(max(0.,1.-ha*ha))),voor=.126+(.47-vR.y)*.34;vec3 dc;
         float helt=ha>0.?.092*ha/sqrt(max(.02,1.-ha*ha))/.078:0.,zd=min((vR.y-ond)/sqrt(1.+helt*helt),min(vR.x+.104,(voor-vR.x)*.947)),zf=smoothstep(.0075,.0025,fwidth(zd)); /* zd = afstand tot de rand van het dek; van veraf vervagen naad en geul */
@@ -401,7 +406,7 @@ const Hond3D = (() => {
         float lp=abs(vR.y-ond)<.02&&vR.x>-.09?vR.x:abs(voor-vR.x)<.014||vR.x<-.09?length(vec2(vR.y,vR.z)):vR.x,st=smoothstep(.0011+fz*.5,.0004,abs(zd-${ZOOM.n}))*smoothstep(.2,.3,abs(fract(lp*165.)-.5)*1.25);
         dc=mix(dc,mix(uZoom,uZoom*.72,uBies),st*zf*.6); // de steken
         dc*=mix(vec3(.6,.63,.7),vec3(1.),clamp(vPl.x,0.,1.));if(!gl_FrontFacing)dc*=.6;}
-        float wf=sin(vR.x*2600.)*sin(vR.y*2600.);dc*=.97+.05*wf;diffuseColor.rgb=dc;`).replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;')
+        float wf=sin(vR.x*2600.)*sin(vR.y*2600.);dc*=.97+.05*wf;if(uVuil.x+uVuil.y>.004){vec2 vp=vR.xy+vec2(vR.z*.6,vR.z);float kl=vz(vp*24.),gv=.99-.27*uVuil.x+.5*smoothstep(.34,.5,vR.y);dc*=1.-.24*uVuil.y;dc=mix(dc,vec3(.13,.09,.055)*(.7+.6*kl),max(smoothstep(gv,gv+.05,vz(vp*150.)+.3*(kl-.5)),smoothstep(gv+.02,gv+.07,vz(vp*330.+9.)+.3*(kl-.5)))*.85*step(.02,uVuil.x));}diffuseColor.rgb=dc;`).replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;')
         // de omgevouwen rand is dikker en rond, met een geul waar de naad de stof aantrekt
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         if(vPl.y<.5&&zf>.02){float hz=.0011*(smoothstep(-.0005,.0022,zd)-smoothstep(${ZOOM.b}-.0012,${ZOOM.b}+.0016,zd)-.55*smoothstep(.0016,.0002,abs(zd-${ZOOM.n})));
@@ -598,6 +603,14 @@ const Hond3D = (() => {
       B.st1.rotation.z = -hz + lerp(.12, -.1, lig * u); B.st2.rotation.z = lerp(.1, -.54, lig) * u; B.st3.rotation.z = lerp(.1, -.58, lig) * u; B.st4.rotation.z = lerp(.15, -.67, lig) * u; /* bijna liggend: de staart ligt op de grond */ B.st1.rotation.x = Math.sin(t * 12) * .1 * u; this.sp.set(.7 * u, .7 * u, .95 * u, .95 * u); this.bek(kop * (hoog ? .75 : 1.1));
     }
     get zenuw() { return this._z ??= Math.random() * 20; }
+    // modder 0..1 en natte vacht 0..1
+    natVuil(v, n) { vuilVan(this.bw).value.set(clamp(v || 0, 0, 1), clamp(n || 0, 0, 1)); }
+    // uitschudden: de rol begint bij de kop en loopt door naar de staart, de poten blijven staan. u loopt van 0 naar 1
+    schud(dt, u) {
+      this.stand(dt, 0); const B = this.B, f = u * 6.283 * 5.5, k = o => { const x = clamp((u - o * .16) / (1 - .16), 0, 1); return Math.sin(f - o * 2.6) * Math.min(1, x * 5, (1 - x) * 4) * (x > 0 && x < 1 ? 1 : 0); }, kop = k(0), borst = k(.45), bek = k(.8), st = k(1);
+      B.kop.rotation.x = kop * .75; B.nek.rotation.x = kop * .3 - borst * .15; B.nek.rotation.z -= .22 * Math.sin(Math.PI * u); B.kop.rotation.z += .1; B.kop.rotation.y = B.nek.rotation.y = 0;
+      B.borst.rotation.x = borst * .24; B.bekken.rotation.x = bek * .22; for (const s of 'LR') { B['schouder' + s].rotation.x = -borst * .24; B['dij' + s].rotation.x = -bek * .22; } B.st1.rotation.x = st * .8; B.st2.rotation.x = st * .5; B.st1.rotation.z += .25; this.orenPlat(.5 + .5 * Math.abs(kop)); this.sp.set(.4, .4, .4, .4);
+    }
     trek(dt) { // trekken aan de sok: schrap staan, naar achteren hangen en met de kop schudden
       this.stand(dt, 0); const t = this.t, B = this.B, k = Math.sin(t * 9) * (.5 + .5 * Math.sin(t * 1.3)), rz = -.03 + k * .008, dx = -.055 + k * .008, dy = -.04 - Math.abs(k) * .006; B.root.position.x = J.lende.x + dx; B.root.position.y = J.lende.y + dy; B.root.rotation.z = rz; B.bekken.rotation.z = .16; B.borst.rotation.z = -.05;
       const hz = rz + .16, bz = rz - .05; for (const s of 'LR') { const w = s === 'L' ? .03 : -.02; B['schouder' + s].rotation.z = .1; const sx = B['schouder' + s]; this.poot(s, true, J.voorvoet.x - J.schouder.x + .075 + w, J.voorvoet.y - J.schouder.y + .052, RV[2] + .2, bz + .1, 1); this.poot(s, false, J.achtervoet.x - J.hip.x + .07 - w, J.achtervoet.y - J.hip.y + .052, RA[2] + .1, hz, 1); void sx; }
