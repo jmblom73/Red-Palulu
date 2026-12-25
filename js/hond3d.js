@@ -175,21 +175,37 @@ const Hond3D = (() => {
   }
   const EDGES = []; for (let a = 0; a < 8; a++) for (const b of [1, 2, 4]) if (!(a & b)) EDGES.push([a, a | b]);
 
-  /* ---------- dekje: het rompvlak, iets naar buiten geduwd ---------- */
-  function bouwDek(huid) {
-    const p = huid.attributes.position, n = huid.attributes.normal, w = huid.attributes.skinWeight, si = huid.attributes.skinIndex, ix = huid.index.array, map = new Map(), P = [], Q = [], I = [], S = [], W = [];
-    const romp = new Set([BI.root, BI.bekken, BI.borst]); // het dek zit vast op de romp: hals, schouders en poten bewegen eronder door
-    const ok = v => { const x = p.getX(v), y = p.getY(v); return x > -.165 && x < .235 && y > .22 && !/^(dij|scheen)/.test(BONES[si.array[v * 4]]); };
-    const neem = v => {
-      if (map.has(v)) return map.get(v); const q = P.length / 3, x = p.getX(v), y = p.getY(v), schd = Math.exp(-((x - .1) ** 2 + (y - .4) ** 2) / .0022), dij = clamp((-.085 - x) / .04, 0, 1), schoft = clamp((x - .04) / .07, 0, 1) * clamp((y - .44) / .04, 0, 1), d = .0062 + .0085 * schoft + .005 * schd + .004 * dij + .003 * Math.max(0, Math.sin(x * 60 + y * 25)) * clamp((.44 - y) * 12, 0, 1) + .0022;
-      P.push(x + n.getX(v) * d, y + n.getY(v) * d, p.getZ(v) + n.getZ(v) * d); Q.push(n.getX(v), n.getY(v), n.getZ(v));
-      let t = 0; const g = [0, 1, 2, 3].map(k => { const b = si.array[v * 4 + k], z = w.array[v * 4 + k] * (romp.has(b) ? 1 : b === BI.nek ? .6 * clamp((y - .41) / .06, 0, 1) : 0); t += z; return [b, z]; }); if (t < .05) { g[0] = [BI.borst, 1]; t = 1; for (let k = 1; k < 4; k++) g[k][1] = 0; }
-      g.forEach(([b, z]) => { S.push(b); W.push(z / t); }); map.set(v, q); return q;
-    };
-    for (let i = 0; i < ix.length; i += 3) if (ok(ix[i]) && ok(ix[i + 1]) && ok(ix[i + 2])) I.push(neem(ix[i]), neem(ix[i + 1]), neem(ix[i + 2]));
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Q, 3));
-    g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(S, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(W, 4)); g.setIndex(I); return g;
+  /* ---------- dekje: een eigen lap stof die over de rug hangt ----------
+     Elke kolom loopt van zoom tot zoom over de rug. De stof volgt het lijf tot de breedste rib en hangt daarna recht omlaag (wens van Jeroen, 25-12-2026: geen tweede huid).
+     hang: hoe ver de stof daar van het lijf hangt, lint: 1 voor het elastiek onder de buik en voor de borst. */
+  const zoomY = x => { const ha = clamp((-.026 - x) / .078, 0, 1), q = clamp(x / .16, 0, 1); return .318 + .016 * q * q * (3 - 2 * q) + .092 * (1 - Math.sqrt(Math.max(0, 1 - ha * ha))); }, voorX = y => .126 + (.47 - y) * .34;
+  function bouwDek(fijn) {
+    const romp = new Set([BI.root, BI.bekken, BI.borst]), lijf = PR.filter(p => !p.uit && /^(root|bekken|borst|nek|schouder|boven|dij)/.test(BONES[p.bot])), kaal = PR.filter(p => !p.uit && /^(root|bekken|borst|schouder)/.test(BONES[p.bot]));
+    const raak = (l, ox, oy, dx, dy, dz, ver) => { let a = ver, b = -1; for (let r = ver; r > 0; r -= .007) { if (veld(ox + dx * r, oy + dy * r, dz * r, l) < 0) { b = r; break; } a = r; } if (b < 0) return 0; for (let i = 0; i < 9; i++) { const m = (a + b) / 2; if (veld(ox + dx * m, oy + dy * m, dz * m, l) < 0) b = m; else a = m; } return b; }; // de buitenste rand van het lijf langs een lijn
+    const NU = fijn ? 40 : 28, NV = fijn ? 24 : 17, P = [], H = [], L = [], I = [], huidP = [], K = 44, m = 2 * NV + 1;
+    for (let i = 0; i <= NU; i++) {
+      const u = i / NU, X = y => lerp(-.104, voorX(y), u); let top = .44; for (let q = 0; q < 4; q++) { const x = X(top); top = .36 + raak(lijf, x, .36, 0, 1, 0, .16); }
+      let hem = .33; for (let q = 0; q < 5; q++) hem = zoomY(X(hem));
+      const lijn = [[top + .0045, 0, 0]]; let zm = 0; for (let k = 1; k <= K; k++) { const w = k / K, y = lerp(top, hem, w * w * .75 + w * .25), z = raak(lijf, X(y), y, 0, 0, 1, .11); zm = Math.max(zm, z + .0035); lijn.push([y + .0045 * (1 - w), zm, Math.max(0, zm - z - .0035)]); }
+      const len = [0]; for (let k = 1; k <= K; k++) len.push(len[k - 1] + Math.hypot(lijn[k][0] - lijn[k - 1][0], lijn[k][1] - lijn[k - 1][1]));
+      const kol = []; for (let j = 0; j <= NV; j++) { const d = len[K] * j / NV; let k = 1; while (k < K && len[k] < d) k++; const f = clamp((d - len[k - 1]) / Math.max(1e-6, len[k] - len[k - 1]), 0, 1); kol.push([0, 1, 2].map(c => lerp(lijn[k - 1][c], lijn[k][c], f))); }
+      for (let r = 0; r < 3; r++) for (let j = 1; j < NV; j++) kol[j][1] = Math.max(kol[j][1], (kol[j - 1][1] + kol[j + 1][1]) / 2); // geen knik waar de stof van het lijf komt
+      for (let v = -NV; v <= NV; v++) { const [y, z, h] = kol[Math.abs(v)], zij = v < 0 ? -1 : 1; P.push(X(y), y, z * zij); H.push(h); L.push(0); }
+    }
+    { const T = P.slice(); for (let r = 0; r < 3; r++) for (let i = 1; i < NU; i++) for (let j = 0; j < m; j++) { const v = (i * m + j) * 3; for (const c of [1, 2]) { const g = (P[v - m * 3 + c] + P[v + m * 3 + c]) / 2, zij = c === 2 && T[v + 2] < 0 ? -1 : 1; P[v + c] = zij * Math.max(zij * P[v + c], zij * g * .5 + zij * P[v + c] * .5); } } } // en glad van voor naar achter, over de kuilen tussen de spieren heen
+    for (let i = 0; i < NU; i++) for (let j = 0; j < m - 1; j++) { const a = i * m + j, b = a + m; I.push(a, a + 1, b, b, a + 1, b + 1); }
+    // de zoom (wens van Jeroen, 25-12-2026): de rand is naar binnen omgevouwen, dus de stof houdt niet op als een vel papier. De naad zelf tekent dekMat
+    { const rand = []; for (let j = 0; j < m; j++) rand.push(j); for (let i = 1; i <= NU; i++) rand.push(i * m + m - 1); for (let j = m - 2; j >= 0; j--) rand.push(NU * m + j); for (let i = NU - 1; i > 0; i--) rand.push(i * m); const o = P.length / 3, n = rand.length;
+      rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2], l = Math.hypot(y - .4, z) || 1; P.push(x + Math.sign(.03 - x) * (v < m || v >= NU * m ? .0012 : 0), y - (y - .4) / l * .0032, z - z / l * .0032); H.push(H[v]); L.push(0); }); for (let k = 0; k < n; k++) { const a = rand[k], b = rand[(k + 1) % n], c = o + k, d = o + (k + 1) % n; I.push(a, c, b, b, c, d); } }
+    // het elastiek: onder de buik door, en voor de borst langs
+    const lint = (n, punt, dik) => { const o = P.length / 3; for (let i = 0; i <= n; i++) for (const s of [-1, 0, 1]) { P.push(...punt(i / n * 2 - 1, s * .0085, dik)); H.push(0); L.push(1); } for (let i = 0; i < n; i++) for (let k = 0; k < 2; k++) { const a = o + i * 3 + k; I.push(a, a + 1, a + 3, a + 3, a + 1, a + 4); } };
+    const N1 = fijn ? 44 : 28; const buik = (a, s, d) => { const sn = Math.sin(a), cs = -Math.cos(a), yc = .385; let y = .33, x = 0, r = 0; for (let q = 0; q < 4; q++) { x = -.022 - (y - .32) * .4 + s; r = raak(kaal, x, yc, 0, cs, sn, .15) + d; y = yc + cs * r; } return [x, y, sn * r]; }; let aM = 1.2; while (aM < 2.6) { const [x, y] = buik(aM, 0, .0028); if (y > zoomY(x) + .003) break; aM += .02; } lint(N1, (t, s, d) => buik(t * aM, s, d), .0028);
+    lint(N1, (t, s, d) => { const a = t * 1.5, cs = Math.cos(a), sn = Math.sin(a), y = lerp(.41, .345, Math.pow(Math.abs(t), .8)) + s * .95, r = raak(kaal, .13, y, cs, 0, sn, .15) + d; return [.13 + cs * r, y, sn * r]; }, .003);
+    const g0 = huidAf(P.slice(), []), si = g0.attributes.skinIndex.array, sw = g0.attributes.skinWeight.array, n = P.length / 3; let W = new Float32Array(n * 3); // alleen de romp trekt aan de stof: poten en hals bewegen eronder door
+    for (let v = 0; v < n; v++) { const x = P[v * 3], q = [0, 0, 0]; for (let k = 0; k < 4; k++) { const b = si[v * 4 + k]; if (romp.has(b)) q[b === BI.root ? 0 : b === BI.bekken ? 1 : 2] += sw[v * 4 + k]; } const t = q[0] + q[1] + q[2]; if (t < .08) { const a = clamp((.03 - x) / .13, 0, 1); q[1] = a; q[2] = 1 - a; q[0] = 0; } const T = q[0] + q[1] + q[2]; W.set(q.map(z => z / T), v * 3); }
+    for (let r = 0; r < 5; r++) { const N = W.slice(); for (let i = 0; i <= NU; i++) for (let j = 0; j < m; j++) { const v = i * m + j; for (let c = 0; c < 3; c++) { let s = W[v * 3 + c] * 2, k = 2; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (i + di >= 0 && i + di <= NU && j + dj >= 0 && j + dj < m) { s += W[((i + di) * m + j + dj) * 3 + c]; k++; } N[v * 3 + c] = s / k; } } W = N; }
+    const g = new THREE.BufferGeometry(), S = [], w4 = []; for (let v = 0; v < n; v++) { S.push(BI.root, BI.bekken, BI.borst, 0); w4.push(W[v * 3], W[v * 3 + 1], W[v * 3 + 2], 0); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('hang', new THREE.Float32BufferAttribute(H, 1)); g.setAttribute('lint', new THREE.Float32BufferAttribute(L, 1)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(S, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(w4, 4)); g.setIndex(I); g.computeVertexNormals(); return g;
   }
 
   /* ---------- halsband: een riem op het huidvlak van de hals ----------
@@ -347,20 +363,49 @@ const Hond3D = (() => {
     [() => { g.moveTo(0, -62); g.lineTo(0, 62); }, () => { g.moveTo(-31, -26); g.bezierCurveTo(-30, -66, 33, -66, 31, -24); g.bezierCurveTo(30, 0, -12, 22, -30, 51); g.lineTo(38, 51); }, () => { g.moveTo(-33, -34); g.lineTo(-18, -51); g.lineTo(16, -51); g.lineTo(30, -36); g.lineTo(30, -16); g.lineTo(14, -2); g.lineTo(-8, -2); g.moveTo(14, -2); g.lineTo(32, 14); g.lineTo(32, 36); g.lineTo(16, 51); g.lineTo(-18, 51); g.lineTo(-34, 34); }, () => { g.moveTo(-10, -62); g.lineTo(-32, 20); g.lineTo(40, 20); g.moveTo(17, -22); g.lineTo(17, 62); }, () => { g.moveTo(32, -51); g.lineTo(-24, -51); g.lineTo(-28, -8); g.bezierCurveTo(-6, -22, 34, -18, 33, 16); g.bezierCurveTo(32, 58, -20, 62, -34, 36); }, () => { g.moveTo(24, -56); g.bezierCurveTo(-14, -50, -32, -14, -31, 18); g.bezierCurveTo(-30, 62, 32, 62, 32, 20); g.bezierCurveTo(32, -18, -26, -16, -30, 16); }][nr](); if (nr === 5) { g.strokeStyle = D[0]; g.lineWidth = 34; g.lineJoin = 'round'; g.stroke(); g.strokeStyle = D[1]; g.lineWidth = 17; } g.stroke();
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; return dekTex[id] = t;
   }
-  function dekMat(nr, bw) {
-    const m = new THREE.MeshPhysicalMaterial({ roughness: .55, side: THREE.DoubleSide, sheen: .3, sheenRoughness: .5, envMapIntensity: .7 });
+  // De stof ligt los op de rug en wappert mee (wens van Jeroen, 25-12-2026; op zijn foto's zie je plooien bij het elastiek en een losse zoom).
+  // uWap: tijd, hoe hard het waait (0..1), op en neer door de galop (-1..1), eigen toeval. Alles gaat van het lijf af, dus de stof zakt niet in de vacht.
+  const STOF = `uniform vec4 uWap;attribute float hang,lint;
+  float trekt(vec3 p){float bx=p.x+.022+(p.y-.32)*.4,cx=p.x-.172,cy=p.y-.338;return (1.-.82*exp(-bx*bx/.0011)*smoothstep(.4,.325,p.y))*(1.-.75*exp(-(cx*cx+cy*cy)/.001));} // bij het elastiek zit de stof strak
+  float plooi=0.;
+  float los(vec3 p,float kant){
+    float t=smoothstep(.47,.34,p.y),a=smoothstep(.03,-.105,p.x),v=smoothstep(.08,.17,p.x),e=trekt(p),s=uWap.y*.3,T=uWap.x,k=uWap.w*6.28+kant*1.7; // .3: hij wappert maar een klein beetje (wens van Jeroen, 25-12-2026)
+    float d=.001+e*(t*.004+a*(.002+.005*t)+v*.003*t);
+    vec2 q=p.xy-vec2(-.022,.312),r=p.xy-vec2(.17,.334);float lq=length(q),lr=length(r); // plooien waaieren uit vanaf het elastiek
+    float p1=.5+.5*sin(atan(q.x,q.y)*7.+k+s*sin(T*9.)),w1=t*smoothstep(.016,.066,lq)*smoothstep(.17,.06,lq),p2=.5+.5*sin(atan(r.x,r.y)*8.+k*2.+s*sin(T*7.+1.)),w2=t*smoothstep(.012,.05,lr)*smoothstep(.14,.05,lr);
+    d+=w1*.0062*p1+w2*.0055*p2;
+    d+=s*.004*a+uWap.y*(1.-t)*(.0035*smoothstep(.16,.02,p.x)+.0065*smoothstep(.05,.105,p.x)); // de wind komt er van voren onder en bolt hem op, ook waar de schoft in de galop omhoog komt
+    float g=.5+.5*sin(p.x*62.+p.y*16.+T*41.+k),h=.5+.5*sin(p.x*37.-p.y*48.+T*27.+k*1.7),w3=.0025+.026*a*(.3+.7*t)+.0125*t,gh=.62*g+.38*h;
+    d+=s*e*w3*gh;plooi=1.-w1*(1.-p1)*.7-w2*(1.-p2)*.6-s*e*w3*45.*(1.-gh);
+    return d+s*t*(.0055*e+.016*a)*(.5+.5*uWap.z);} // komt de achterpoot naar voren, dan duwt de dij de zoom omhoog
+  `;
+  // de zoom langs de hele rand: b = hoe breed de omgevouwen stof is, n = waar de naad zit. Dek 4 heeft een witte bies, zoals op de foto van Ookmeer; de andere dekken een zoom in hun eigen kleur
+  const ZOOM = { b: '.0115', n: '.0092' };
+  function dekMat(nr, bw, wap) {
+    const m = new THREE.MeshPhysicalMaterial({ roughness: .62, side: THREE.DoubleSide, sheen: .3, sheenRoughness: .5, envMapIntensity: .7 });
     m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader;
-      s.uniforms.uT = { value: dekTextuur(nr) }; s.uniforms.uBand = { value: new THREE.Color(nr === 4 ? '#1c1a1b' : '#dcdad2') };
-      s.uniforms.uBw = { value: bw || new THREE.Vector4() }; s.vertexShader = 'varying vec3 vR;attribute vec3 rust;\n' + BOUW + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;transformed+=bouw(rust,normal);');
-      s.fragmentShader = 'varying vec3 vR;uniform sampler2D uT;uniform vec3 uBand;\n' + s.fragmentShader.replace('#include <color_fragment>', `
+      s.uniforms.uT = { value: dekTextuur(nr) }; s.uniforms.uBand = { value: new THREE.Color(nr === 4 ? '#1c1a1b' : '#dcdad2') }; s.uniforms.uZoom = { value: new THREE.Color(['#d98590', '#8fb0dc', '#a9a69c', '#f1ece2', '#8a5a08', '#8d8b86'][nr]) }; s.uniforms.uBies = { value: nr === 3 ? 1 : 0 }; s.uniforms.uBw = { value: bw || new THREE.Vector4() }; s.uniforms.uWap = wap || { value: new THREE.Vector4() };
+      s.vertexShader = 'varying vec3 vR;varying vec2 vPl;attribute vec3 rust;\n' + BOUW + STOF + s.vertexShader.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+        float kant=rust.z<0.?-1.:1.,vrij=1.-lint,l0=los(rust,kant)*vrij;vPl=vec2(plooi,lint);
+        if(lint<.5){vec3 n=normalize(normal),u=normalize(cross(vec3(0.,1.,.01),n)),w=cross(n,u);const float E=.004;objectNormal=normalize(n-u*(los(rust+u*E,kant)-l0)/E-w*(los(rust+w*E,kant)-l0)/E);} // de helling van de stof geeft licht en schaduw in de plooien`)
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;transformed+=bouw(rust,normal)+(normalize(normal)+uWap.y*vec3(-.25,.6*smoothstep(.45,.33,rust.y),0.))*l0;transformed.z-=kant*hang*(1.-trekt(rust))*vrij;');
+      s.fragmentShader = 'varying vec3 vR;varying vec2 vPl;uniform sampler2D uT;uniform vec3 uBand,uZoom;uniform float uBies;\n' + s.fragmentShader.replace('#include <color_fragment>', `
         // vorm van de foto: van de schoft tot voorbij de ribben, schuine voorkant, vrijwel rechte zoom met een ronde hoek achter, en elastiek onder de buik en voor de borst
-        float ha=clamp((-.036-vR.x)/.068,0.,1.),ond=.318+.016*smoothstep(.0,.16,vR.x)+.075*(1.-sqrt(max(0.,1.-ha*ha))),voor=.126+(.47-vR.y)*.34;
-        bool dk=vR.y>ond&&vR.x>-.104&&vR.x<voor;float bx=vR.x+.022+(vR.y-.32)*.4;bool band=!dk&&abs(bx)<.0085&&vR.y<=ond;
-        if(!dk&&!band)discard;
+        float ha=clamp((-.026-vR.x)/.078,0.,1.),ond=.318+.016*smoothstep(.0,.16,vR.x)+.092*(1.-sqrt(max(0.,1.-ha*ha))),voor=.126+(.47-vR.y)*.34;vec3 dc;
+        float helt=ha>0.?.092*ha/sqrt(max(.02,1.-ha*ha))/.078:0.,zd=min((vR.y-ond)/sqrt(1.+helt*helt),min(vR.x+.104,(voor-vR.x)*.947)),zf=smoothstep(.0075,.0025,fwidth(zd)); /* zd = afstand tot de rand van het dek; van veraf vervagen naad en geul */
+        if(vPl.y>.5)dc=uBand*(.86+.14*sin(vR.x*2400.));else{
         vec2 uv=vec2((vR.x+.115)/.24,(vR.y-.27)/.2);uv=(uv-vec2(.5,.63))*vec2(1.,.84)+.5;if(vR.z<0.)uv.x=1.-uv.x;
-        vec3 dc=texture2D(uT,vec2(uv.x,clamp(uv.y,.01,.99))).rgb;
-        float rand=smoothstep(.0055,.0035,vR.y-ond)+smoothstep(.0055,.0035,vR.x+.104)+smoothstep(.0055,.0035,voor-vR.x);dc=mix(dc,dc*.66,clamp(rand,0.,1.)*(dk?1.:0.));if(band)dc=uBand*(.86+.14*sin(vR.x*2400.));
-        float wf=sin(vR.x*2600.)*sin(vR.y*2600.);dc*=.97+.05*wf;diffuseColor.rgb=dc;`).replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;');
+        dc=texture2D(uT,vec2(uv.x,clamp(uv.y,.01,.99))).rgb;
+        float fz=max(fwidth(zd),.0003),in1=smoothstep(${ZOOM.b}+fz,${ZOOM.b}-fz,zd);
+        dc=mix(dc,mix(dc*.8,uZoom,uBies),in1);dc*=1.-.42*smoothstep(.0016+fz,.0002,abs(zd-${ZOOM.b}-.0008)); // net naast de zoom ligt een schaduwrandje
+        float lp=abs(vR.y-ond)<.02&&vR.x>-.09?vR.x:abs(voor-vR.x)<.014||vR.x<-.09?length(vec2(vR.y,vR.z)):vR.x,st=smoothstep(.0011+fz*.5,.0004,abs(zd-${ZOOM.n}))*smoothstep(.2,.3,abs(fract(lp*165.)-.5)*1.25);
+        dc=mix(dc,mix(uZoom,uZoom*.72,uBies),st*zf*.6); // de steken
+        dc*=mix(vec3(.6,.63,.7),vec3(1.),clamp(vPl.x,0.,1.));if(!gl_FrontFacing)dc*=.6;}
+        float wf=sin(vR.x*2600.)*sin(vR.y*2600.);dc*=.97+.05*wf;diffuseColor.rgb=dc;`).replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;')
+        // de omgevouwen rand is dikker en rond, met een geul waar de naad de stof aantrekt
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        if(vPl.y<.5&&zf>.02){float hz=.0011*(smoothstep(-.0005,.0022,zd)-smoothstep(${ZOOM.b}-.0012,${ZOOM.b}+.0016,zd)-.55*smoothstep(.0016,.0002,abs(zd-${ZOOM.n})));
+        vec3 pz=-vViewPosition,vx=dFdx(pz),vy=dFdy(pz),r1=cross(vy,normal),r2=cross(normal,vx);float dt=dot(vx,r1)*faceDirection;vec3 gr=sign(dt)*(dFdx(hz)*r1+dFdy(hz)*r2);normal=normalize(mix(normal,normalize(abs(dt)*normal-gr*1.6),zf));}`);
     };
     m.customProgramCacheKey = () => 'dek'; return m;
   }
@@ -397,7 +442,7 @@ const Hond3D = (() => {
   }
   const opKop = (g, M) => { const [hx, hy] = [M.hals[0], M.hals[1] + M.poot]; g.setAttribute('rust', g.attributes.position.clone()); g.translate(hx, hy, 0); return g; };
   function vormen(ras = 'whippet') {
-    if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; PR = delen(ras); const huid = bouwHuid(q.hond, q.fijn), dek = inVorm(bouwDek(huid), M); inVorm(huid, M); let schil = null;
+    if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; PR = delen(ras); const huid = bouwHuid(q.hond, q.fijn), dek = inVorm(bouwDek(q.hond < .006), M); inVorm(huid, M); let schil = null;
     if (q.schil) { const b = inVorm(bouwHuid(q.schilnet, .0034), M); schil = new THREE.InstancedBufferGeometry(); for (const k in b.attributes) schil.setAttribute(k, b.attributes[k]); schil.setIndex(b.index); schil.setAttribute('laag', new THREE.InstancedBufferAttribute(new Float32Array([...Array(q.schil)].map((_, i) => (i + 1) / q.schil)), 1)); schil.instanceCount = q.schil; }
     const [band, ring] = bouwBand(M, q.fijn ? 72 : 44); return G[ras] = { huid, schil, dek, band, ring, korf: opKop(korf(), M), oren: opKop(voegSamen([oor(1), oor(-1)]), M), oog: new THREE.SphereGeometry(.0107, 32, 24) };
   }
@@ -436,10 +481,10 @@ const Hond3D = (() => {
       this.wp = wp;
       for (const n of BONES) { const p = wp[n], q = ou[n] ? wp[ou[n]] : V(0, 0); B[n].position.set(p.x - q.x, p.y - q.y, (p.z || 0) - (q.z || 0)); if (ou[n]) B[ou[n]].add(B[n]); }
       this.kiep.add(B.root); this.kiep.updateMatrixWorld(true);
-      const sk = new THREE.Skeleton(bones), sp = this.sp = new THREE.Vector4(), bw = this.bw = new THREE.Vector4(...(o.bouw || [0, 0, 0, 0])), bekU = this.bekU = { value: 0 }, mat = vachtMat(o.vacht, sp, 0, bw, bekU); this.mat = mat;
+      this.wap = { value: new THREE.Vector4(Math.random() * 20, 0, 0, Math.random()) }; const sk = new THREE.Skeleton(bones), sp = this.sp = new THREE.Vector4(), bw = this.bw = new THREE.Vector4(...(o.bouw || [0, 0, 0, 0])), bekU = this.bekU = { value: 0 }, mat = vachtMat(o.vacht, sp, 0, bw, bekU); this.mat = mat;
       const mk = (geo, m) => { const s = new THREE.SkinnedMesh(geo, m); s.bind(sk, new THREE.Matrix4()); s.castShadow = true; s.receiveShadow = true; s.frustumCulled = false; this.kiep.add(s); return s; };
       this.huid = mk(g.huid, mat); if (g.schil) { this.schil = mk(g.schil, vachtMat(o.vacht, sp, 1, bw, bekU)); this.schil.castShadow = false; this.schil.visible = false; }
-      if (o.dek != null) this.dek = mk(g.dek, dekMat(o.dek, bw));
+      if (o.dek != null) this.dek = mk(g.dek, dekMat(o.dek, bw, this.wap));
       const aanKop = (geo, m, x = 0, y = 0, z = 0) => { const s = new THREE.Mesh(geo, m); s.position.set(x - J.kop.x, y - J.kop.y, z); s.castShadow = true; B.kop.add(s); return s; };
       this.oren = aanKop(g.oren, vachtMat(o.vacht, sp, 0, bw, bekU, 1)); const oog = oogMat(); for (const z of [-1, 1]) { const e = aanKop(g.oog, oog, .3373 + RAS[ras].hals[0], .639 + RAS[ras].hals[1] + RAS[ras].poot, z * .0212); e.scale.z = z; e.castShadow = false; }
       { // binnenkant van de bek: gehemelte, keel, tanden en tong. Alleen te zien als de bek open is
@@ -456,6 +501,8 @@ const Hond3D = (() => {
       const B = this.B; this.kopMaat(1 + .42 * p); B.nek.scale.setScalar(1 + .05 * p); for (const s of 'LR') { for (const b of ['boven', 'dij']) B[b + s].scale.set(1, 1 - .0 * p, 1); for (const b of ['pols', 'hak']) B[b + s].scale.setScalar(1 + .3 * p); } this.pup = p;
     }
     // hoeveel beeldpunten een meter hond krijgt: van dichtbij komen de losse haren erbij
+    // het dek: hoe harder de hond loopt, hoe meer het wappert
+    waai(dt, doel, op = 0) { const u = this.wap.value; u.y = lerp(u.y, doel, Math.min(1, dt * 5)); u.x = (u.x + dt * (.12 + .88 * u.y)) % 6283; u.z = op; }
     vachtDetail(px) { if (this.schil) this.schil.visible = px > 620; }
     zet(n, a) { this.B[n].rotation.z = a; }
     // D = absolute draaiing van elk bot; de lokale draaiing is het verschil met de ouder
@@ -471,7 +518,7 @@ const Hond3D = (() => {
     // rem = 0..1 bij het afremmen in het zand: korte sprongen met de poten ver naar voren en de achterhand laag. Een poot die draagt, blijft op zijn plek staan
     galop(dt, v, helling = 0, start = 0, rem = 0) {
       pak(this.ras);
-      const amp = Math.max(clamp(v / 10, 0, 1), start, rem * .72), pas = 1.05 + .27 * v, fr = lerp(v / pas, 3.2, rem), ax = lerp(amp, clamp(v / this.S / (2.35 * fr), 0, 1), rem); this.fase = (this.fase + dt * Math.max(fr, start * 3.1)) % 1; this.t += dt; const f = this.fase, T = 6.28318531;
+      const amp = Math.max(clamp(v / 10, 0, 1), start, rem * .72), pas = 1.05 + .27 * v, fr = lerp(v / pas, 3.2, rem), ax = lerp(amp, clamp(v / this.S / (2.35 * fr), 0, 1), rem); this.fase = (this.fase + dt * Math.max(fr, start * 3.1)) % 1; this.t += dt; const f = this.fase, T = 6.28318531; this.waai(dt, clamp(v / 13, 0, 1), Math.cos(T * (f - .75)));
       const strek = Math.cos(T * (f - .33)) * amp, B = this.B; // +1 gestrekt, -1 gebogen
       const bo = .02 + strek * (strek > 0 ? .015 : .22) - .03 * amp + .05 * Math.sin(T * (f - .1)) * amp;
       B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0) - .04 * start - .045 * rem; B.root.rotation.z = Math.sin(T * (f - .02)) * .022 * amp - .07 * start + .12 * rem;
@@ -501,7 +548,7 @@ const Hond3D = (() => {
     meng(u) { if (!this.oud) return; if (u <= 0) { this.oud = null; return; } for (const n in this.oud) { const b = this.B[n], o = this.oud[n], r = b.rotation; r.set(lerp(r.x, o[0], u), lerp(r.y, o[1], u), lerp(r.z, o[2], u)); if (n === 'root') { b.position.x = lerp(b.position.x, o[3], u); b.position.y = lerp(b.position.y, o[4], u); } } }
     stand(dt, wind = 1) { // rustig staan: ademen, rondkijken, staart
       pak(this.ras); if (this.oorU) this.orenPlat(0);
-      this.t += dt; this.sp.set(0, 0, 0, 0); const t = this.t, B = this.B; for (const n of BONES) B[n].rotation.set(0, 0, 0); B.root.position.y = J.lende.y; B.root.position.x = J.lende.x;
+      this.t += dt; this.waai(dt, .1); this.sp.set(0, 0, 0, 0); const t = this.t, B = this.B; for (const n of BONES) B[n].rotation.set(0, 0, 0); B.root.position.y = J.lende.y; B.root.position.x = J.lende.x;
       const ad = Math.sin(t * 2.1) * .006; B.borst.rotation.z = ad; for (const s of 'LR') { B['schouder' + s].rotation.z = -ad; }
       const k = Math.sin(t * .37) * .5 + Math.sin(t * .83 + 1) * .35, kn = Math.sin(t * .29 + 2) * .5; B.nek.rotation.y = -k * .3 * wind; B.kop.rotation.y = -k * .5 * wind; B.nek.rotation.z = .1 + kn * .07; B.kop.rotation.z = -.29 - kn * .06; B.kop.rotation.x = Math.sin(t * .5) * .06;
       if (!this.pup) { B.bekken.rotation.z = .07; for (const [s, d] of [['L', -.008], ['R', -.05]]) this.poot(s, false, J.achtervoet.x - J.hip.x - .05 + d + .02, J.achtervoet.y - J.hip.y + .003, RA[2] + .06, .07, 1); for (const [s, d] of [['L', .006], ['R', -.012]]) this.poot(s, true, J.voorvoet.x - J.schouder.x - .012 + d, J.voorvoet.y - J.schouder.y, RV[2], 0, 1); }
@@ -519,7 +566,7 @@ const Hond3D = (() => {
     // een punt van de kop of hals (in rustmaten) in de wereld
     mond(x, y) { pak(this.ras); const M = RAS[this.ras], u = trekVorm(M, x, y, 0), nek = x < .25, j = nek ? J.nek : J.kop; return this.B[nek ? 'nek' : 'kop'].localToWorld(new THREE.Vector3((nek ? u[0] : x + M.hals[0]) - j.x, (nek ? u[1] : y + M.hals[1] + M.poot) - j.y, 0)); }
     loop(dt, v) { // stappen: elke poot apart, romp stil en kop licht knikkend
-      this.stand(dt, .1); this.stapF = ((this.stapF || 0) + dt * v / .62) % 1; const B = this.B, L = .15, z = B.root.position; z.y -= .008; for (const [s, voor, o] of [['L', 1, 0], ['R', 1, .5], ['L', 0, .75], ['R', 0, .25]]) { const f = (this.stapF + o) % 1, st = f < .62, u = st ? f / .62 : (f - .62) / .38, x = st ? L - 2 * L * u : -L + 2 * L * (u * u * (3 - 2 * u)), h = st ? 0 : Math.sin(u * Math.PI) * .055, j = voor ? J.schouder : J.hip, p = voor ? J.voorvoet : J.achtervoet; this.poot(s, !!voor, p.x - j.x + x * .8, p.y - j.y + .008 + h, (voor ? RV : RA)[2] - x * 1.1 - h * 7, 0, 1); }
+      this.stand(dt, .1); this.waai(dt, .3); this.stapF = ((this.stapF || 0) + dt * v / .62) % 1; const B = this.B, L = .15, z = B.root.position; z.y -= .008; for (const [s, voor, o] of [['L', 1, 0], ['R', 1, .5], ['L', 0, .75], ['R', 0, .25]]) { const f = (this.stapF + o) % 1, st = f < .62, u = st ? f / .62 : (f - .62) / .38, x = st ? L - 2 * L * u : -L + 2 * L * (u * u * (3 - 2 * u)), h = st ? 0 : Math.sin(u * Math.PI) * .055, j = voor ? J.schouder : J.hip, p = voor ? J.voorvoet : J.achtervoet; this.poot(s, !!voor, p.x - j.x + x * .8, p.y - j.y + .008 + h, (voor ? RV : RA)[2] - x * 1.1 - h * 7, 0, 1); }
       B.nek.rotation.z += Math.sin(this.stapF * 12.566) * .04 - .06;
     }
     // de starthouding (naar Jeroens eigen beelden): voorpoten ver naar voren, borst laag, achterhand hoog en geladen, rug bol, hals gestrekt, staart laag.
