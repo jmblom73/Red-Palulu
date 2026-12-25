@@ -7,7 +7,7 @@ const Kant = (() => {
   function stem() { let n = 0, t = 0, rust = Math.random() * .8; const f = (dt, kans, reeks = 5) => { rust -= dt; if (n > 0) { t -= dt; if (t <= 0) { n--; t = .24 + Math.random() * .3; if (!n) rust = .5 + Math.random() * .9; return true; } return false; } if (rust <= 0 && Math.random() < dt * kans) { n = 1 + Math.floor(Math.random() * reeks); t = 0; } return false; }; f.stil = s => { n = 0; rust = s + .3 + Math.random() * .7; }; return f; }
   // plaatsen in volgorde van belang; het publiek staat al langs het finishrechte stuk
   function plekken(K) {
-    const b = K.baan, B = Math.PI * b.R, W = Spel.BREED, bak = K.bak, m = ((K.s0 % K.ronde) + K.ronde) % K.ronde, thuis = b.thuis || (K.s0 > 0 && m > b.L && m < b.L + B + b.L && m >= b.L + B - 6), L = b.L, uit = [];
+    const b = K.baan, B = Math.PI * b.R, W = Spel.BREED, bak = K.bak, m = ((K.s0 % K.ronde) + K.ronde) % K.ronde, thuis = (b.thuis && !b.kort) || (K.s0 > 0 && m > b.L && m < b.L + B + b.L && m >= b.L + B - 6), L = b.L, uit = [];
     uit.push(thuis ? { s: K.s0 + 1.6, lat: -1.9 } : { s: K.s0 + .6, lat: W + 1.75 });
     if (bak) uit.push({ x: bak.x + 3.4, z: bak.z - 4.1, kijk: [bak.x + .55, bak.z] });
     for (const s of [L + B * .52, L * .5, L + B * .86, L * .16, L + B * .2]) uit.push({ s: s < K.s0 + 6 || b.thuis ? s + K.ronde : s, lat: W + 1.75 }); return uit;
@@ -20,7 +20,7 @@ const Kant = (() => {
     return (x, z) => l.every(([a, c, m]) => { const dx = c.x - a.x, dz = c.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1); return Math.hypot(x - a.x - t * dx, z - a.z - t * dz) >= m; });
   }
   function maak(S, K, maakHond, klank) {
-    const vrij = vrijeRuimte(K), ruim = (x, z) => vrij(x, z) && [0, 1, 2, 3].every(i => vrij(x + Math.cos(i * Math.PI / 2) * .72, z + Math.sin(i * Math.PI / 2) * .72)); // ook de baas naast de hond staat vrij
+    const vrij = vrijeRuimte(K), ruim = (x, z) => vrij(x, z) && (!K.vrijePlek || K.vrijePlek(x, z, .8)) && [0, 1, 2, 3].every(i => vrij(x + Math.cos(i * Math.PI / 2) * .72, z + Math.sin(i * Math.PI / 2) * .72)); // ook de baas naast de hond staat vrij
     const b = K.baan, lijst = [], pr = new THREE.Frustum(), pm = new THREE.Matrix4(), bol = new THREE.Sphere(V3(), 1.6), grey = K.ras === 'greyhound';
     plekken(K).slice(0, AANTAL[Kwaliteit.k] || 4).forEach((q, i) => {
       // sla plaatsen over waar de koers niet komt

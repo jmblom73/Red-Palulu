@@ -13,39 +13,45 @@ const Spel = (() => {
     KENNELMAX = 8;
 
   /* ---------- banen ----------
-     De namen zijn echt. Lelystad is opgemeten van drie luchtfoto's (Google Maps en twee zonder jaartal): binnenrand 157 x 97 m, uitloper
-     schuin op de bocht, finish op 70% van het rechte stuk. Oude Pekela en Rijssen: recente luchtfoto's van Google; vorm, finish en 475 m-start
-     kloppen met de foto, het 350 m-hok in Oude Pekela is aangewezen door Jeroen, dat in Rijssen is afgeleid (schaduw).
-     Son en Breugel (luchtfoto): kleine baan van ruim 310 m; het hok staat in het verlengde van het finishrechte stuk (thuis), 365 m (afstand van Jeroen) is dus één ronde en een stuk. f = plek van de finish, hoek = hoeveel bocht (radialen) er nog volgt na de uitloper. De andere maten zijn gekozen binnen de regels voor
-     internationale banen: straal minstens 40 m, en minstens 40 m recht voor de starthokken. Afstand s loopt vanaf het begin van het rechte stuk
-     aan de overkant; s < 0 is de uitloper buiten de baan waar de 350 meter start. De finish ligt op het rechte stuk bij het publiek. */
-  // Verteld door Jeroen: Son en Breugel, Den Haag en Breda waren kleine banen, met een bocht meer om te lopen (thuis: start voor het finishrechte stuk).
-  // De maten en de ondergrond van Breda, Den Haag en Jubbega zijn schattingen, de afstand in Den Haag ook.
+     De namen zijn echt. Elf banen zijn op 25-12-2026 opgemeten op de luchtfoto's van Jeroen, met de schaalbalk op de foto (afwijking ongeveer 2%, in Versoix 3 tot 4%): Lelystad, Oude Pekela, Rijssen,
+     Son en Breugel, Beringen, Amsterdam, Geldrop, Rotterdam, Den Haag, Jubbega en Versoix. Oss is opgemeten op de kaart van 1998. De meeste foto's zijn van later: of elke baan er rond 1990 ook zo bij lag, weten we niet.
+     L = lengte van het rechte stuk, R = straal van de reling. De afstand wordt gemeten op 1 m van de binnenrand (VDH-reglement). f = plek van de finish op het rechte stuk: haaks op het juryhuisje.
+     hoek = hoeveel bocht (radialen) er nog volgt na de uitloper, waar het hok van de korte ren staat. m = afstand van de whippets, lang = de lange afstand.
+     Son is 365 m (verteld door Jeroen), Oude Pekela 350 m (ook). De andere afstanden kloppen op de foto met de hokken en met uitslagen van 2014 tot en met 2025: Lelystad, Oude Pekela en Rijssen 350 en 475,
+     Jubbega ook 350 en 475 (in Lelystad staan ze ook op de site van de club), Geldrop 350 en 490, Rotterdam 350 en 480, Beringen 345 en 480. Amsterdam (350 en 475) is alleen gemeten, en op die foto staat zo goed als zeker de nieuwe baan in Spaarndam: de baan van 1965 tot 2003 lag in Ookmeer (wrvamsterdam.nl). In Rijssen ligt het hok van de korte ren in de schaduw, en in Den Haag en
+     Jubbega staat er geen hok op de foto: die plekken zijn afgeleid. In Den Haag geeft een ronde met de bocht rechtsonder erbij 350 m. In Versoix staan de drie hokken op ongeveer 480, 360 en 280 m.
+     Afstand s loopt langs de reling vanaf het begin van het rechte stuk aan de overkant; s < 0 is de uitloper buiten de baan. De finish ligt op het rechte stuk bij het publiek. */
+  // Verteld door Jeroen: Son en Breugel, Den Haag en Breda waren kleine banen, met een bocht meer om te lopen (thuis: start voor het finishrechte stuk). Oss was gras, Rotterdam en Amsterdam zand.
+  // De vorm van Breda en Oostenrijk is geschat, en ook de afstand in Breda en Oss. Voor internationale banen is de straal minstens 40 m.
   const BANEN = {
-    denhaag: { n: 'Den Haag', L: 30, R: 40, f: .2, thuis: 1, grond: 'gras', bos: .6, licht: 'wolk', stad: 1 }, jubbega: { n: 'Jubbega', L: 74, R: 45, grond: 'gras', bos: .9, licht: 'zon' },
-    son: { m: 365, n: 'Son en Breugel', L: 30, R: 40, f: .13, thuis: 1, hei: 1, woud: 1, grond: 'gras', bos: 1, licht: 'zon' }, oss: { m: 360, n: 'Oss', L: 94, R: 41, grond: 'zand', bos: .7, licht: 'wolk' },
-    breda: { m: 360, n: 'Breda', L: 34, R: 40, f: .18, thuis: 1, grond: 'zand', bos: .9, licht: 'laat' }, lelystad: { n: 'Lelystad', L: 60, R: 48.5, f: .7, hoek: .995, woud: 1, grond: 'gras', bos: 1.1, licht: 'wolk' },
-    pekela: { n: 'Oude Pekela', L: 65, R: 45, f: .79, hoek: 1.08, woud: 1, grond: 'gras', bos: .9, licht: 'grijs' }, geldrop: { n: 'Geldrop', L: 88, R: 42.5, grond: 'gras', bos: 1, licht: 'laat' },
-    rijssen: { m: 360, n: 'Rijssen', L: 69, R: 46, f: .775, hoek: .96, woud: 1, grond: 'gras', bos: 1.1, licht: 'zon' }, amsterdam: { n: 'Amsterdam', L: 86, R: 43, grond: 'gras', bos: .6, licht: 'zon', stad: 1 },
-    rotterdam: { m: 360, n: 'Rotterdam', L: 84, R: 43.5, grond: 'zand', bos: .5, licht: 'wolk', stad: 1 }, beringen: { m: 360, n: 'Beringen', L: 90, R: 42, grond: 'zand', bos: .9, licht: 'laat' },
-    versoix: { n: 'Versoix', L: 86, R: 43, grond: 'gras', bos: .8, licht: 'zon', berg: 1 }, oostenrijk: { n: 'Oostenrijk', L: 84, R: 43, grond: 'zand', bos: 1, licht: 'laat', berg: 1 }
+    denhaag: { n: 'Den Haag', L: 26, R: 40, f: .81, thuis: 1, foto: 1, grond: 'gras', bos: .6, licht: 'wolk', stad: 1 }, jubbega: { n: 'Jubbega', L: 71.3, R: 43, f: .835, hoek: 1.26, foto: 1, grond: 'gras', bos: .9, licht: 'zon' },
+    son: { m: 365, n: 'Son en Breugel', L: 32, R: 38, f: .34, thuis: 1, hei: 1, woud: 1, foto: 1, grond: 'gras', bos: 1, licht: 'zon' }, oss: { m: 360, n: 'Oss', L: 90, R: 44, lint: 1, grond: 'gras', bos: .7, licht: 'wolk' },
+    breda: { m: 360, n: 'Breda', L: 34, R: 40, f: .18, thuis: 1, grond: 'zand', bos: .9, licht: 'laat' }, lelystad: { n: 'Lelystad', L: 63, R: 47, f: .57, hoek: .99, woud: 1, foto: 1, grond: 'gras', bos: 1.1, licht: 'wolk' },
+    pekela: { n: 'Oude Pekela', L: 65, R: 45, f: .8, hoek: 1.04, woud: 1, foto: 1, grond: 'gras', bos: .9, licht: 'grijs' }, geldrop: { lang: 490, n: 'Geldrop', L: 76, R: 44, f: .505, hoek: 1.33, woud: 1, foto: 1, grond: 'zand', bos: 1, licht: 'laat' },
+    rijssen: { n: 'Rijssen', L: 76, R: 41.5, f: .757, hoek: 1.35, woud: 1, foto: 1, grond: 'gras', bos: 1.1, licht: 'zon' }, amsterdam: { n: 'Amsterdam', L: 59.5, R: 46.5, f: .708, hoek: 1.25, foto: 1, grond: 'zand', bos: .4, licht: 'zon', stad: 1 },
+    rotterdam: { lang: 480, n: 'Rotterdam', L: 61.5, R: 46.7, f: .645, hoek: 1.46, foto: 1, grond: 'zand', bos: .8, licht: 'wolk', stad: 1 }, beringen: { m: 345, lang: 480, n: 'Beringen', L: 54, R: 52, f: .237, hoek: 1.34, foto: 1, grond: 'gras', bos: .9, licht: 'laat' },
+    versoix: { m: 360, lang: 480, n: 'Versoix', L: 64.4, R: 44.7, f: .673, hoek: 1.55, foto: 1, grond: 'gras', bos: .8, licht: 'zon', berg: 1 }, oostenrijk: { n: 'Oostenrijk', L: 84, R: 43, grond: 'zand', bos: 1, licht: 'laat', berg: 1 }
   };
+  for (const k in BANEN) BANEN[k].id = k;
   // m0 = waar de uitloper op de ronde aansluit, sFin = afstand van de finish voor een ren over `af` meter
-  const m0 = b => b.thuis ? b.L + Math.PI * b.R : -(b.hoek || 0) * b.R;
-  const sFin = (b, af) => b.L * (1 + (b.f || .85)) + Math.PI * b.R + ((af > 420 ? 1 : 0) + (b.thuis ? 1 : 0)) * 2 * (b.L + Math.PI * b.R);
+  const BREED = 7, m0 = b => b.thuis ? b.L + Math.PI * b.R : -(b.hoek || 0) * b.R, kort = b => b.m || 350, lang = b => b.lang || 475;
+  const sFin = (b, af) => b.kort ? sFin(b.kort, af) : b.L * (1 + (b.f || .85)) + Math.PI * b.R + ((af > 420 ? 1 : 0) + (b.thuis ? 1 : 0)) * 2 * (b.L + Math.PI * b.R);
+  // de lange ren op een grote baan: het hok staat in het verlengde van het finishrechte stuk, zoals op de luchtfoto's. aan = hoeveel meter ervoor, zij = hoe ver het naar buiten staat, zodat de honden er in de volgende
+  // ronde langs kunnen. Komt het hok op minder dan 14 m uit, dan staat het op de baan zelf en gaat het na de start weg
+  const LANGS = new Map(), langs = b => { if (b.thuis) return b; let q = LANGS.get(b); if (!q) { const B = b.L + Math.PI * b.R, aan = B - sFin(b, lang(b)) + lang(b); LANGS.set(b, q = aan < 14 ? b : { ...b, thuis: 1, kort: b, aan, zij: Math.max(0, Math.sqrt((b.R + BREED) ** 2 - aan * aan) - b.R + .1) }); } return q; };
   const TITEL = { 1987: ['1987-09-12', 'amsterdam', 'UICL-titelrennen'], 1988: ['1988-09-10', 'beringen', 'UICL-titelrennen'], 1989: ['1989-09-09', 'versoix', 'UICL-titelrennen'], 1990: ['1990-09-08', 'beringen', 'UICL-titelrennen'], 1991: ['1991-09-14', 'lelystad', 'Kampioensrennen'], 1992: ['1992-09-12', 'oostenrijk', 'Wereldkampioenschap'] };
   /* Seizoen: nationale en internationale wedstrijden, het Nederlands kampioenschap en de titelrennen. Datums en verdeling zijn verzonnen, behalve de plaats van de titelrennen in 1987-1990 en 1992.
      ev.int = internationaal, ev.titel = kampioenschap (alleen klasse A) */
-  // Langebaankampioenschap over 475 meter: 1 keer per jaar, rouleert over de grote banen en Geldrop hoorde daarbij (verteld door Jeroen).
+  // Langebaankampioenschap over ongeveer 475 meter: 1 keer per jaar, rouleert over de grote banen en Geldrop hoorde daarbij (verteld door Jeroen). In Geldrop staat het hok op 490 m.
   // Jubbega, de datum en het aantal honden in 1987 en 1992 komen uit de krant (Delpher). De banen, data en aantallen van 1988 tot en met 1991 zijn verzonnen.
   const LANG = { 1987: ['1987-08-09', 'jubbega', 91], 1988: ['1988-08-09', 'amsterdam', 86], 1989: ['1989-08-09', 'pekela', 88], 1990: ['1990-08-09', 'geldrop', 94], 1991: ['1991-08-09', 'rijssen', 84], 1992: ['1992-08-02', 'jubbega', 80] };
   const KAL = [];
   for (let j = 1987; j <= 1992; j++) {
     const rij = ['son', 'oss', 'breda', 'lelystad', 'pekela', 'geldrop', 'rijssen', 'amsterdam', 'beringen', 'jubbega', 'denhaag'].concat(j > 1987 ? ['rotterdam'] : []);
-    let t = dat(j + '-04-05'); const v = (j * 3) % rij.length, m = b => BANEN[b].m || 350;
+    let t = dat(j + '-04-05'); const v = (j * 3) % rij.length, m = b => kort(BANEN[b]);
     if (j > 1987) KAL.push({ t: dat(j + '-02-08'), winter: 'De baan ligt onder het zeil. Tijd voor conditie, en voor een nest.' });
     for (let i = 0; i < 10; i++) { const b = rij[(i + v) % rij.length]; KAL.push({ t: j === 1992 && i === 8 ? t + 7 * DAG : t, baan: b, afstand: m(b), ...(b === 'beringen' || i === 3 || i === 8 ? { int: 1 } : {}) }); t += (i === 4 ? 21 : 14) * DAG; }
-    KAL.push({ t: dat(LANG[j][0]), baan: LANG[j][1], afstand: 475, titel: 'Nederlands kampioenschap langebaan', n: LANG[j][2] });
+    KAL.push({ t: dat(LANG[j][0]), baan: LANG[j][1], afstand: lang(BANEN[LANG[j][1]]), titel: 'Nederlands kampioenschap langebaan', n: LANG[j][2] });
     const nk = [2, 3, 4, 5, 6, 7].map(i => rij[(v + i) % rij.length]).find(b => b !== 'beringen' && !BANEN[b].thuis); KAL.push({ t: dat(j + '-08-30'), baan: nk, afstand: m(nk), titel: 'Nederlands kampioenschap' });
     const [d, b, n] = TITEL[j]; KAL.push({ t: dat(d), baan: b, afstand: m(b), titel: n, int: 1 });
     KAL.push({ t: dat(j + '-10-04'), baan: rij[(v + 4) % rij.length], afstand: m(rij[(v + 4) % rij.length]) });
@@ -101,7 +107,7 @@ const Spel = (() => {
   // Lotje, verteld door Jeroen: een van de snelsten, sterk vergeleken met andere teven, hele goede start, uithouding en koersinzicht, in de laatste bocht minder strak langs de reling (ruim). De cijfers zelf zijn verzonnen
   const LOTJEPERK = ['kanon', 'diesel', 'kijker', 'zandbak']; // verteld door Jeroen: start, uithoudingsvermogen, een goede race-indeling op 475 meter (dan spaart ze eerst), koersinzicht en uitwaaieren
   // Lotje loopt met dezelfde regels en dezelfde som als elke andere hond, zonder extra snelheid (wens van Jeroen, 25-12-2026). Haar eigenschappen zijn zo gekozen dat ze gemiddeld ongeveer 53% van haar rennen wint
-  const LOTJE = { start: [84, 80], top: [79, 75], duur: [83, 78], bocht: [61, 55], inzicht: [86, 82], hart: [84, 79], fel: [71, 66], sterk: [81, 76] }, LOTJEMAAT = 3;
+  const LOTJE = { start: [84.25, 80.25], top: [79.25, 75.25], duur: [83.25, 78.25], bocht: [61, 55], inzicht: [86.25, 82.25], hart: [84.25, 79.25], fel: [71.25, 66.25], sterk: [81.25, 76.25] }, LOTJEMAAT = 4;
   // haar bochten (wens van Jeroen, 25-12-2026): de bocht is haar zwakke punt en dus haar laagste cijfer. Ze loopt de laatste bocht strakker dan eerst, maar niet super, en waaiert daarna nog wel uit, minder ver en minder opvallend.
   // lijn = haar plek in de laatste bocht (was 1,82 m), uit = hoe hard ze naar buiten zakt, kans = hoe vaak ze uitwaaiert, ver en max = hoe ver (was 1,5 en 4,4 m). Alle maten zijn verzonnen
   const RUIM = { lijn: 1.4, uit: [.05, .09], kans: .65, ver: .85, max: 3.2 };
@@ -430,7 +436,7 @@ const Spel = (() => {
   const inzetbaar = (h, t, wat) => (wat === 'boost' ? kanBoost(h, t) : kanOpzij(h)) ? 2 : wat === 'boost' && toeval(`${h.id}|${Math.round(t / DAG)}|boost`) < miniKans(h) ? 1 : 0;
   // wat een hond vandaag al heeft ingezet, staat bij de hond zelf
   const gebruikt = (h, t, wat) => !!h.inzet && h.inzet.t === t && !!h.inzet[wat], zetIn = (h, t, wat) => { h.inzet = { ...(h.inzet && h.inzet.t === t ? h.inzet : {}), t, [wat]: 1 }; };
-  const BREED = 7, STAP = 1 / 60;
+  const STAP = 1 / 60;
   // ongelukken (wens van Jeroen): elke hond heeft per ren 1% kans om te vallen, en 3% (INLOPEN.geen) op een spierscheuring zonder inlopen. De rusttijden zijn verzonnen
   const VALKANS = .01, RAMP = { val: { n: 'Gevallen' }, scheur: { n: 'Spierscheuring' }, boost: { n: 'Boost', goed: 1 } }, rustNa = d => d.hink ? 42 : 28;
   // binnenbocht (verteld door Jeroen): minder meters, maar moeilijker. KRAP = tempoverlies zonder bochtenwerk, BUITEN = hoe zwaar extra meters tellen
@@ -446,7 +452,7 @@ const Spel = (() => {
   const BAND = ['s', 'lat', 'v', 'vl', 'e', 'denk', 'f', 'v0f', 'latF', 'momOp', 'momT', 'stoot', 'wijd', 'stoort', 'hinder', 'storen', 'gehinderd', 'ingesloten', 'uitgevlogen', 'top', 'ontsnapt', 'tijd', 'val', 'uit', 'hink', 'boostT', 'boostOp', 'boostS', 'boostX', 'opzijT', 'opzijOp', 'lichtOp', 'opzijK', 'opzijX', 'opzijLat', 'opzijNut', 'opzijRaak', 'loert'], VLOEI = 4;
   class Koers {
     constructor(veld, baan, afstand, t, o = {}) {
-      this.baan = baan; this.afstand = afstand; this.dag = t; this.t = 0; this.ras = o.ras || 'whippet'; const { L, R } = baan; this.ronde = 2 * L + 2 * Math.PI * R; this.sFin = sFin(baan, afstand); this.s0 = this.sFin - afstand; this.log = []; this.klaar = []; this.haasHand = !!o.haasHand;
+      if (afstand > 420) baan = langs(baan); this.baan = baan; this.afstand = afstand; this.dag = t; this.t = 0; this.ras = o.ras || 'whippet'; const { L, R } = baan; this.ronde = 2 * L + 2 * Math.PI * R; this.sFin = sFin(baan, afstand); this.s0 = this.sFin - afstand; this.log = []; this.klaar = []; this.haasHand = !!o.haasHand;
       const grey = this.ras === 'greyhound'; this.gapDoel = grey ? 22 : 17.5; this.haas = { s: this.s0 + 11, v: 11 }; this.gapGoed = 0; this.gapTijd = 0;
       this.d = veld.map((h, i) => {
         const W = INLOPEN[h.warm] || INLOPEN.rustig, k = kracht(h, t), l = h.leer, kiesUit = o2 => { const e = Object.entries(o2); if (Math.random() < .5 / (1 + l.n * .18)) return kies(e)[0]; return e.sort((a, b) => (b[1][0] + Math.random() * .05) - (a[1][0] + Math.random() * .05))[0][0]; };
@@ -599,6 +605,6 @@ const Spel = (() => {
     for (const h of S.honden) if (h.drachtig && S.t >= h.drachtig.t) { const v = REUEN.find(r => r.id === h.drachtig.v) || S.honden.find(x => x.id === h.drachtig.v) || h.drachtig.kopie; S.nestIn = { kleur: 1, moeder: h.id, pups: nest(v, h, h.drachtig.t, S.honden.map(x => x.naam)) }; h.nesten = (h.nesten || 0) + 1; h.laatsteNest = h.drachtig.t; h.zoogt = h.drachtig.t + 56 * DAG; h.lc = { t0: h.drachtig.t + rnd(120, 170) * DAG, c: cyclus(h).c }; h.drachtig = null; n.push(`${h.naam} heeft een nest!${S.nestIn.pups.some(p => superVan(p).length) ? ' Eén pup valt meteen op.' : ''}`); }
     S.nieuws = n; return n;
   }
-  return { NEST, nestVal, nestF, kanNu, LICHT, RUIM, MADS, PRIJS, prijzengeld, markt, opDeBaan, magKopen, koop, PERKS, TIJDELIJK, buffs, krijgt, perksVan, momentSaldo, MOMENT, RAMP, BOOST, kanBoost, OPZIJ, kanOpzij, MINI, miniKans, inzetbaar, gebruikt, wint, SUPER, superVan, VALKANS, rustNa, momentKansen, ontwikkeling, dagvorm, VORMMAAT, RONDE, PRO, DEG, soortWedstrijd, deelnemers, groep, begin, veldVan, vind, verder, speelDoor, rating, plaatsLijst, LIJST, toptijd, toptijden, kansen, quote, kleurSoort: soort, baanReuen, loops, weinig, cm, lijf, bouwNaam: h => (b => b < -.35 ? 'fijn en licht gebouwd' : b > .35 ? 'stevig en gespierd gebouwd' : 'gemiddeld gebouwd')(h.bouw || 0), m0, sFin, speelWinst, ECHTRECORD, VOEDING, ideaal, over, neiging, bij, EIG, EK, KLASSEN, PROMO, INLOPEN, UITLOOP, warmVoor, inlopen, trekMaat, trekKansen, moeStand, MOE, naRen, stand, KENNELMAX, BANEN, KAL, FEITEN, TRAINING, REUEN, NAMEN, NIV, BREED, FLEUR, DAG, Koers, vacht, plafond, maakGen, kruis, hond, nest, verwant, kanDekken, maanden, leeftijd, leeftijdFactor, kracht, totaal, train, haasTraining, maakVeld, rivaal, verwerk, magStarten, nieuw, vooruit, datum, dat, clamp, rnd, kies };
+  return { NEST, nestVal, nestF, kanNu, LICHT, RUIM, MADS, PRIJS, prijzengeld, markt, opDeBaan, magKopen, koop, PERKS, TIJDELIJK, buffs, krijgt, perksVan, momentSaldo, MOMENT, RAMP, BOOST, kanBoost, OPZIJ, kanOpzij, MINI, miniKans, inzetbaar, gebruikt, wint, SUPER, superVan, VALKANS, rustNa, momentKansen, ontwikkeling, dagvorm, VORMMAAT, RONDE, PRO, DEG, soortWedstrijd, deelnemers, groep, begin, veldVan, vind, verder, speelDoor, rating, plaatsLijst, LIJST, toptijd, toptijden, kansen, quote, kleurSoort: soort, baanReuen, loops, weinig, cm, lijf, bouwNaam: h => (b => b < -.35 ? 'fijn en licht gebouwd' : b > .35 ? 'stevig en gespierd gebouwd' : 'gemiddeld gebouwd')(h.bouw || 0), m0, sFin, kort, lang, langs, speelWinst, ECHTRECORD, VOEDING, ideaal, over, neiging, bij, EIG, EK, KLASSEN, PROMO, INLOPEN, UITLOOP, warmVoor, inlopen, trekMaat, trekKansen, moeStand, MOE, naRen, stand, KENNELMAX, BANEN, KAL, FEITEN, TRAINING, REUEN, NAMEN, NIV, BREED, FLEUR, DAG, Koers, vacht, plafond, maakGen, kruis, hond, nest, verwant, kanDekken, maanden, leeftijd, leeftijdFactor, kracht, totaal, train, haasTraining, maakVeld, rivaal, verwerk, magStarten, nieuw, vooruit, datum, dat, clamp, rnd, kies };
 })();
 if (typeof module !== 'undefined') module.exports = Spel;
