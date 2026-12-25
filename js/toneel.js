@@ -25,10 +25,12 @@ const Toneel = (() => {
   function ververs() { if (herbouw) { herbouw = false; leeg(); verlaat(); [erfG, duinG, bosG].forEach(Baan3D.ruimOp); erfG = duinG = bosG = bosB = null; plek3 = null; baanNu = null; soort = ''; Hond3D.opnieuw(); Natuur3D.opnieuw(); } }
   // het erf en de duinen blijven in het geheugen, een renbaan wordt telkens opnieuw gebouwd
   function verlaat() { if (plek3 && (plek3 === erfG || plek3 === duinG || plek3 === bosG)) S.remove(plek3); else Baan3D.ruimOp(plek3); if (stof) { S.remove(stof.m); stof.m.traverse(o => { o.geometry.dispose(); o.material.dispose(); o.dispose && o.dispose(); }); stof = null; } baanNu = null; }
-  // in de donkere modus is het avond op het erf
+  // in de donkere modus is het avond op het erf, in de grijze modus een bewolkte dag
   const AVOND = { h: .2, zon: '#ffcfa6', kracht: 1.75, hemel: '#7f93c8', grond: '#3b3a34', hs: 1.05, boven: '#1b2747', onder: '#c98563', mist: '#5b5a70', wolk: .5, wolkLicht: .32 };
-  function wisselLicht() { if (soort === 'erf') licht(Instel.donker() ? { ...erfG.userData.licht, ...AVOND } : erfG.userData.licht); }
-  function erf() { ververs(); leeg(); camSprong = true; if (soort !== 'erf') { verlaat(); if (erfG) S.add(erfG); else erfG = Baan3D.maakErf(S); plek3 = erfG; licht(Instel.donker() ? { ...plek3.userData.licht, ...AVOND } : plek3.userData.licht); soort = 'erf'; } schaduw(V3(0, 0, -1), 7.5); }
+  const BEWOLKT = { h: .9, zon: '#dfe4ea', kracht: .8, hemel: '#cfd5dc', grond: '#77766f', hs: 1.75, boven: '#7f8b98', onder: '#c9ced2', mist: '#b9bfc4', wolk: 1, wolkLicht: .78 };
+  const erfLicht = () => ({ ...erfG.userData.licht, ...{ donker: AVOND, grijs: BEWOLKT }[Instel.kleur()] });
+  function wisselLicht() { if (soort === 'erf') licht(erfLicht()); }
+  function erf() { ververs(); leeg(); camSprong = true; if (soort !== 'erf') { verlaat(); if (erfG) S.add(erfG); else erfG = Baan3D.maakErf(S); plek3 = erfG; licht(erfLicht()); soort = 'erf'; } schaduw(V3(0, 0, -1), 7.5); }
   let bosG = null, bosB = null; // het bospaadje blijft bewaard zolang je op dezelfde renbaan bent
   function bos(b) { ververs(); leeg(); camSprong = true; if (soort === 'bos' && bosB === b) return; verlaat(); if (bosB !== b) { Baan3D.ruimOp(bosG); bosG = Baan3D.maakBos(S, b); bosB = b; } else S.add(bosG); plek3 = bosG; licht(plek3.userData.licht); soort = 'bos'; stof = new Baan3D.Stof(); stof.m.material.color.set('#b9a27c'); S.add(stof.m); }
   function duin() { ververs(); leeg(); camSprong = true; if (soort !== 'duin') { verlaat(); if (duinG) S.add(duinG); else duinG = Training3D.maakDuin(S); plek3 = duinG; licht(plek3.userData.licht); soort = 'duin'; stof = new Baan3D.Stof(); stof.m.material.color.set('#ecd9b4'); S.add(stof.m); } }

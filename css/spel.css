@@ -1,6 +1,6 @@
 /* Het programmaboekje van de renbaan: sponsorbordgeel, zwart drukwerk, dekjesrood als accent. */
 :root{color-scheme:light;--geel:#f5c918;--zwart:#1a1712;--papier:#fffdf6;--rood:#c4161f;--grijs:#6a6356;--lijn:#d9d2bf;--groen:#2f6b46;--inkt:#1a1712;--vak:#fff;--fel:#fff3b8;--spoor:#ebe5d3;--deel:#f3d968;--ster:#c4161f;--leeg:#e9e4d5;--kop:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}::placeholder{color:var(--grijs);opacity:1}[hidden]{display:none!important}
 html,body{height:100%}body{margin:0;overflow:hidden;background:#59683c;color:var(--inkt);font:16px/1.45 Barlow,Arial,sans-serif}
 #beeld{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 h1,h2,h3{font-family:var(--kop);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(38px,5vw,52px)}h2{font-size:32px}h3{font-size:22px}
@@ -69,8 +69,11 @@ section{padding-top:16px;margin-top:16px;border-top:2px solid var(--inkt)}
 
 /* donkere modus: het boekje bij avondlicht */
 [data-kleur=donker]{color-scheme:dark;--papier:#1f1b15;--inkt:#efe8d8;--zwart:#0f0d0a;--grijs:#b5ab96;--lijn:#463f32;--groen:#5fae7f;--vak:#29241c;--fel:#4a3f17;--spoor:#3a3429;--deel:#8a7422;--ster:#ff7a70;--leeg:#3a3429}
-[data-kleur=donker] :focus-visible{outline-color:#8fb8ff}[data-kleur=donker] button[aria-pressed=true]:not(nav *){border-color:var(--geel)}[data-kleur=donker] .kl{border:1px solid var(--lijn)}[data-kleur=donker] .dk{border-color:#6a6356}[data-kleur=donker] .dk.leeg{color:#cfc5ae}[data-kleur=donker] #hud button:not(#gas,#hapknop){background:rgb(31 27 21/.93);color:var(--inkt)}[data-kleur=donker] #hud button[aria-pressed=true]:not(#gas){color:var(--geel)}[data-kleur=donker] #spuitleg .groot{background:var(--rood)!important;color:#fff!important}
-[data-kleur=donker] #uitslag{background:rgb(8 7 5/.72)}
+/* grijze modus (wens van Jeroen): tussen licht en donker in, een bewolkte dag */
+[data-kleur=grijs]{color-scheme:dark;--papier:#4b4e53;--inkt:#f7f6f2;--zwart:#1c1e21;--grijs:#d2d5d9;--lijn:#73777e;--groen:#93dcb0;--vak:#565a60;--fel:#5c5733;--spoor:#36393d;--deel:#a08520;--ster:#ffaca4;--leeg:#40434a}
+:is([data-kleur=donker],[data-kleur=grijs]) :focus-visible{outline-color:#8fb8ff}:is([data-kleur=donker],[data-kleur=grijs]) button[aria-pressed=true]:not(nav *){border-color:var(--geel)}:is([data-kleur=donker],[data-kleur=grijs]) .kl{border:1px solid var(--lijn)}:is([data-kleur=donker],[data-kleur=grijs]) .dk{border-color:#6a6356}:is([data-kleur=donker],[data-kleur=grijs]) .dk.leeg{color:#cfc5ae}:is([data-kleur=donker],[data-kleur=grijs]) #hud button:not(#gas,#hapknop){background:rgb(31 27 21/.93);color:var(--inkt)}:is([data-kleur=donker],[data-kleur=grijs]) #hud button[aria-pressed=true]:not(#gas){color:var(--geel)}:is([data-kleur=donker],[data-kleur=grijs]) #spuitleg .groot{background:var(--rood)!important;color:#fff!important}
+[data-kleur=grijs] #hud button:not(#gas,#hapknop){background:rgb(75 78 83/.94)}[data-kleur=grijs] #hud #stand button:not(#gas,#hapknop){background:rgb(28 30 33/.6)}[data-kleur=grijs] #hud button[aria-pressed=true]:not(#gas){background:var(--zwart)}
+:is([data-kleur=donker],[data-kleur=grijs]) #uitslag{background:rgb(8 7 5/.72)}
 /* tekstgrootte */
 [data-tekst=groot] :is(.blad,.voet,#uitslag .in,#spuitleg>div,#instel>div,#omroep,#denk){zoom:1.14}[data-tekst=extra] :is(.blad,.voet,#uitslag .in,#spuitleg>div,#instel>div,#omroep,#denk){zoom:1.28}
 [data-omroep=uit] #omroep,[data-denk=uit] #denk{display:none}
@@ -84,7 +87,7 @@ section{padding-top:16px;margin-top:16px;border-top:2px solid var(--inkt)}
 .sorteer{display:flex;align-items:center;gap:12px;margin:10px 0}.sorteer select{flex:1;min-height:44px;padding:6px 10px;border:2px solid var(--inkt);border-radius:4px;background:var(--papier);color:var(--inkt);font:600 18px var(--kop)}
 #spk{z-index:3}
 [data-tekst=groot] #instel>div{max-height:80vh}[data-tekst=extra] #instel>div{max-height:71vh}
-button.gevaar{background:var(--rood);border-color:var(--rood);color:#fff}button.gevaar:hover:not(:disabled){background:#a00f17}#resetklaar{background:var(--fel);color:#1a1712;border-left:5px solid var(--geel);padding:8px 12px}[data-kleur=donker] #resetklaar{background:#3a3420;color:#fff3c4}
+button.gevaar{background:var(--rood);border-color:var(--rood);color:#fff}button.gevaar:hover:not(:disabled){background:#a00f17}#resetklaar{background:var(--fel);color:#1a1712;border-left:5px solid var(--geel);padding:8px 12px}:is([data-kleur=donker],[data-kleur=grijs]) #resetklaar{background:#3a3420;color:#fff3c4}
 
 /* terugknop, toetsen en het voorbeeld van een training */
 #terug{position:fixed;top:14px;right:calc(min(460px,46vw) + 70px);height:46px;padding:0 14px 0 8px;z-index:2;display:flex;align-items:center;gap:6px}#terug[hidden]{display:none}#terug svg{width:20px;height:20px}
@@ -145,7 +148,7 @@ button.breed{width:100%}
 .train.drie button{align-content:start;grid-template-rows:auto auto auto auto auto}.train.drie small{overflow-wrap:anywhere;display:grid;grid-template-columns:16px 1fr;gap:0 4px;opacity:1}.train.drie small i{font:700 18px/.95 var(--kop);text-align:center}.train.drie .plus i{color:var(--groen)}.train.drie .min i{color:#d3323b}.train.drie .tijd{color:var(--grijs);border-top:1px solid var(--lijn);padding-top:5px;margin-top:2px;align-items:center}
 @supports(grid-template-rows:subgrid){@media(min-width:761px){.train.drie{row-gap:0}.train.drie button{grid-row:span 5;grid-template-rows:subgrid;row-gap:3px}}}
 /* moe van het trekken: vijf standen. Niet moe is de lichte baan, daarna één kleur die donkerder wordt (in het donker juist lichter) */
-:root{--moe1:#e2a06a;--moe2:#c97236;--moe3:#9f4a18;--moe4:#642708}[data-kleur=donker]{--moe1:#8a4a20;--moe2:#b96a33;--moe3:#e2965a;--moe4:#ffcfa3}
+:root{--moe1:#e2a06a;--moe2:#c97236;--moe3:#9f4a18;--moe4:#642708}:is([data-kleur=donker],[data-kleur=grijs]){--moe1:#8a4a20;--moe2:#b96a33;--moe3:#e2965a;--moe4:#ffcfa3}
 .m0{background:var(--leeg)}.m1{background:var(--moe1)}.m2{background:var(--moe2)}.m3{background:var(--moe3)}.m4{background:var(--moe4)}
 .moes{display:grid;gap:4px;padding:5px 0 3px;font:400 14px/1.2 Barlow,Arial}.moebalk{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}.moebalk i{flex:1 1 0;min-width:3px}
 .moeuitleg{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:0}.moeuitleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.moestand{display:inline-flex;gap:2px;vertical-align:baseline;margin-left:3px}.moestand i{width:15px;height:8px}.moestand i:first-child{border-radius:4px 0 0 4px}.moestand i:last-child{border-radius:0 4px 4px 0}
