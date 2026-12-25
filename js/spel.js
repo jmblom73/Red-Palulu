@@ -64,10 +64,12 @@ const Spel = (() => {
   // honden op een wedstrijddag (verteld door Jeroen): nationaal 60-100, internationaal 80-140, kampioenschappen 150-160.
   // Bij gewone wedstrijden zijn dat in het spel alleen whippets, zodat de starthokken vol zijn (wens van Jeroen). De kranten uit die tijd telden alle rassen samen. Bij een kampioenschap telt het spel ook alle rassen; een kwart loopt in jouw groep
   const GROEPEN = ['reuB', 'teefB', 'reuA', 'teefA', 'reuC', 'teefC'], lot = (e, n) => { const x = Math.sin(e.t / DAG * 7.13 + n * 31.7 + 3) * 43758.5453; return x - Math.floor(x); }, inschrijving = new Map();
-  // hoeveel honden er per groep starten: 12 of 24, want dan zijn ook de herkansingen vol. Alleen op sommige nationale wedstrijden (ongeveer één op de zes) komen er in één klasse zo weinig dat reuen en teven gemengd lopen (verteld door Jeroen). De verdeling is verzonnen
+  // hoeveel honden er per groep starten: rond de 12, want dan zijn ook de herkansingen vol en komt het uit met de vaste groep van 90 Nederlandse honden (POULE). Internationaal soms 24, met de rest uit het buitenland. Alleen op sommige nationale wedstrijden (ongeveer één op de zes) komen er in één klasse zo weinig dat reuen en teven gemengd lopen (verteld door Jeroen). De verdeling is verzonnen
   function indeling(e) {
     if (inschrijving.has(e.t)) return inschrijving.get(e.t); const mix = !e.int && lot(e, 1) < .17 ? lot(e, 2) < .6 ? 'C' : lot(e, 2) < .8 ? 'B' : 'A' : '', G = Object.fromEntries(GROEPEN.filter(k => k.slice(-1) !== mix).map(k => [k, 12])); if (mix) G['mix' + mix] = 12;
-    const l = GROEPEN.filter(k => G[k]), [a, b] = e.int ? [84, 132] : mix ? [60, 72] : [72, 96], doel = a + Math.floor(lot(e, 0) * ((b - a) / 12 + 1)) * 12, som = () => Object.values(G).reduce((x, y) => x + y, 0); for (let i = Math.floor(lot(e, 3) * l.length); som() < doel; i++) G[l[i % l.length]] += 12;
+    const l = GROEPEN.filter(k => G[k]), [a, b] = e.int ? [84, 132] : [0, 0], doel = a + Math.floor(lot(e, 0) * ((b - a) / 12 + 1)) * 12, som = () => Object.values(G).reduce((x, y) => x + y, 0); for (let i = Math.floor(lot(e, 3) * l.length); som() < doel; i++) G[l[i % l.length]] += 12;
+    // per wedstrijd wisselt het aantal een beetje (wens van Jeroen, 25-12-2026): soms meldt er iemand af, en ongeveer één op de drie nationale wedstrijden trekt duidelijk minder honden
+    const klein = !e.int && !mix && lot(e, 4) < .35; Object.keys(G).forEach((k, i) => { const x = lot(e, 10 + i); G[k] -= klein ? 1 + Math.floor(x * 3) : x < .3 ? 1 : 0; });
     inschrijving.set(e.t, G); return G;
   }
   const deelnemers = e => e.n || (e.titel ? 150 + Math.floor(lot(e, 0) * 11) : Object.values(indeling(e)).reduce((x, y) => x + y, 0));
@@ -108,7 +110,7 @@ const Spel = (() => {
   // Lotje, verteld door Jeroen: een van de snelsten, sterk vergeleken met andere teven, hele goede start, uithouding en koersinzicht, in de laatste bocht minder strak langs de reling (ruim). De cijfers zelf zijn verzonnen
   const LOTJEPERK = ['kanon', 'diesel', 'kijker', 'zandbak']; // verteld door Jeroen: start, uithoudingsvermogen, een goede race-indeling op 475 meter (dan spaart ze eerst), koersinzicht en uitwaaieren
   // Lotje loopt met dezelfde regels en dezelfde som als elke andere hond, zonder extra snelheid (wens van Jeroen, 25-12-2026). Haar eigenschappen zijn zo gekozen dat ze gemiddeld ongeveer 53% van haar rennen wint
-  const LOTJE = { start: [85, 81], top: [80, 76], duur: [84, 79], bocht: [61, 55], inzicht: [87, 83], hart: [85, 80], fel: [72, 67], sterk: [82, 77] }, LOTJEMAAT = 5;
+  const LOTJE = { start: [84.4, 80.4], top: [79.4, 75.4], duur: [83.4, 78.4], bocht: [61, 55], inzicht: [87, 83], hart: [84.4, 79.4], fel: [71.4, 66.4], sterk: [81.4, 76.4] }, LOTJEMAAT = 6;
   // haar bochten (wens van Jeroen, 25-12-2026): de bocht is haar zwakke punt en dus haar laagste cijfer. Ze loopt de laatste bocht strakker dan eerst, maar niet super, en waaiert daarna nog wel uit, minder ver en minder opvallend.
   // lijn = haar plek in de laatste bocht (was 1,82 m), uit = hoe hard ze naar buiten zakt, kans = hoe vaak ze uitwaaiert, ver en max = hoe ver (was 1,5 en 4,4 m). Alle maten zijn verzonnen
   const RUIM = { lijn: 1.4, uit: [.05, .09], kans: .65, ver: .85, max: 3.2 };
@@ -269,7 +271,7 @@ const Spel = (() => {
   const weinig = (ev, kl) => !ev.titel && 'mix' + kl in indeling(ev);
   const schud = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   function maakVeld(S, h, ev) { // één los veld van zes honden: jij en vijf rivalen uit dezelfde klasse
-    const v = schud(stel(S, h.klasse, h.sekse, 5, ev.titel)).slice(0, 5); v.splice(Math.floor(rnd(6)), 0, h); return v;
+    const v = schud(stel(S, h.klasse, h.sekse, 5, ev.titel)).slice(0, 5); v.push(...gasten(S, h.klasse, h.sekse, 5 - v.length)); v.splice(Math.floor(rnd(6)), 0, h); return v;
   }
 
   /* ---------- de wedstrijddag (verteld door Jeroen) ----------
@@ -281,9 +283,9 @@ const Spel = (() => {
   const veldVan = (S, T, r) => { const v = r.l.map(id => vind(S, T, id)); v.geloot = r.geloot; return v; };
   const inRennen = (T, r, l, n, spreid) => { const u = Array.from({ length: n }, () => []); l.forEach((id, i) => { const k = spreid ? (Math.floor(i / n) % 2 ? n - 1 - i % n : i % n) : i % n; u[k].push(id); }); T.r = r; T.h = u.map(x => ({ l: schud(x) })); };
   function begin(S, ev, key, eigen) {
-    const kl = key.slice(-1), mix = key.startsWith('mix'), T = { key, kl, mijn: eigen.map(h => h.id), op: S.t, r: 0, h: [], oud: [], moe: {} }, n = Math.max(12, eigen.length, ev.titel ? Math.round(deelnemers(ev) / 48) * 12 : indeling(ev)[key] || 12); // 12, 24 en 36 geven volle series en herkansingen
-    const land = ev.int ? Math.round(n * (ev.titel ? .6 : .35)) : 0, vrij = n - eigen.length, buiten = Math.min(vrij, land), binnen = vrij - buiten, sx = mix ? ['reu', 'teef'] : [key.slice(0, -1)]; let l = [];
-    sx.forEach((sekse, i) => { const q = x => sx.length === 1 ? x : i ? Math.floor(x / 2) : Math.ceil(x / 2); l.push(...stel(S, kl, sekse, q(binnen), ev.titel), ...stel(S, kl, sekse, q(buiten), ev.titel, 1)); });
+    const kl = key.slice(-1), mix = key.startsWith('mix'), T = { key, kl, mijn: eigen.map(h => h.id), op: S.t, r: 0, h: [], oud: [], moe: {} }, n = Math.max(6, eigen.length, ev.titel ? ev.int ? 36 : 24 : indeling(ev)[key] || 12); // 12, 24 en 36 geven volle series en herkansingen
+    const land = ev.int ? ev.titel ? Math.round(n * .6) : Math.max(Math.round(n * .35), n - 12) : 0, vrij = n - eigen.length, buiten = Math.min(vrij, land), binnen = vrij - buiten, sx = mix ? ['reu', 'teef'] : [key.slice(0, -1)]; let l = [];
+    sx.forEach((sekse, i) => { const q = x => sx.length === 1 ? x : i ? Math.floor(x / 2) : Math.ceil(x / 2); const nl = stel(S, kl, sekse, q(binnen), ev.titel); l.push(...nl, ...gasten(S, kl, sekse, q(buiten) + q(binnen) - nl.length, ev.int, ev.titel)); });
     const series = Math.ceil(n / 6); inRennen(T, 0, [...schud(eigen.map(h => h.id)), ...schud(l.map(h => h.id))], series); T.n = n; T.series = series; (S.toer = S.toer || {})[key] = T; return T;
   }
   // de uitslag van één ren: tijden, ervaring, rating en straffen. De punten komen pas als de hele wedstrijd klaar is
@@ -312,7 +314,7 @@ const Spel = (() => {
     // een gediskwalificeerde of geblesseerde hond gaat naar huis
     const fit = l => l.filter(id => { const h = eigen(id) && vind(S, T, id); return !h || !(h.blessure > 0); });
     if (T.r === 0) { T.direct = fit(ids(rij.filter(u => u.p < 4))); const her = fit(ids(rij.filter(u => u.p > 3))); if (her.length > 2) { inRennen(T, 1, her, Math.ceil(her.length / 6), 1); return T; } T.direct.push(...her); T.h = []; T.r = 1; T.oud.push({ r: 1, h: [] }); }
-    if (T.r === 1) { const H = Math.floor(T.series * 3 / 6) + 1, her = fit(ids(opRij(T.h))); T.via = her.slice(0, Math.max(0, Math.min(H * 6 - T.direct.length, Math.max(4, Math.ceil(her.length / 2))))); inRennen(T, 2, [...T.direct, ...T.via], H, 1); return T; }
+    if (T.r === 1) { const H = Math.floor(T.series * 3 / 6) + 1, her = fit(ids(opRij(T.h))); T.via = her.slice(0, Math.max(0, Math.min(H * 6 - T.direct.length, Math.max(her.length > 5 ? 4 : 0, Math.ceil(her.length / 2))))); inRennen(T, 2, [...T.direct, ...T.via], H, 1); return T; }
     if (T.r === 2) { inRennen(T, 3, fit(ids(rij)).slice(0, 6), 1); return T; }
     sluit(S, T, ev); return T;
   }
@@ -353,7 +355,7 @@ const Spel = (() => {
       S.gelopen[h.id] = res; }
   }
   // rennen waar geen hond van jou in loopt, rekent het spel zelf door; met alles = 1 ook die van jou
-  function speelDoor(S, T, ev, alles) { let n = 0; while (!T.eind && n++ < 8) { for (const r of T.h) if (!r.uit) { const mijn = S.honden.filter(h => r.l.includes(h.id)); if (!alles && mijn.length) continue; mijn.forEach(h => inlopen(S, h, T.r)); const K = new Koers(veldVan(S, T, r), BANEN[ev.baan], ev.afstand, S.t); K.uit(); verwerk(S, T, r, K, ev); if (T.r < 3) mijn.forEach(h => naRen(h, .5, S.t)); } if (T.h.some(r => !r.uit)) return T; verder(S, T, ev); } return T; }
+  function speelDoor(S, T, ev, alles, tot = 9) { let n = 0; while (!T.eind && T.r < tot && n++ < 8) { for (const r of T.h) if (!r.uit) { const mijn = S.honden.filter(h => r.l.includes(h.id)); if (!alles && mijn.length) continue; mijn.forEach(h => inlopen(S, h, T.r)); const K = new Koers(veldVan(S, T, r), BANEN[ev.baan], ev.afstand, S.t); K.uit(); verwerk(S, T, r, K, ev); if (T.r < 3) mijn.forEach(h => naRen(h, .5, S.t)); } if (T.h.some(r => !r.uit)) return T; verder(S, T, ev); } return T; }
 
   /* ---------- dagvorm en rondevorm (wens van Jeroen: soms een topdag, soms niet, en in de serie soms heel anders dan later). De maten zijn verzonnen ---------- */
   const VORMMAAT = { dag: .12, ronde: .09 };
@@ -381,9 +383,9 @@ const Spel = (() => {
   const dagvorm = (h, t) => { const z = `${h.id}|${h.naam}|${Math.round(t / DAG)}`, a = toeval(z + 'a'), b = toeval(z + 'b'), v = toeval(z + 'c') + toeval(z + 'd') - 1; return a < .1 ? 1.4 + b * .8 : a < .2 ? -1.4 - b * .8 : v; };
   const rondevorm = () => Math.random() < .14 ? (Math.random() < .4 ? 1 : -1) * rnd(1.4, 2.4) : gauss() * .6;
   /* ---------- voorbeschouwing: toptijden, landelijke rating en kansen ---------- */
-  // rating: iedereen begint bij een schatting op kracht; daarna tellen de uitslagen. Zo'n 120 renwhippets in Nederland: verteld door Jeroen. De ratings zelf zijn verzonnen.
-  const LIJST = 120, rating = h => h.elo ??= Math.round(1000 + (totaal(h.k) - 50) * 11 + (vlek(h.zaad, 9) - .5) * 60), phi = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .39894 * Math.exp(-z * z / 2) * t * (.31938 + t * (-.35656 + t * (1.78148 + t * (-1.82126 + t * 1.33027)))); return z > 0 ? d : 1 - d; }; // phi: deel dat hoger staat
-  const plaatsLijst = e => 1 + Math.floor(LIJST * phi((e - 1000) / 115));
+  // rating: iedereen begint bij een schatting op kracht; daarna tellen de uitslagen. De plaats is die op de lijst van alle Nederlandse honden in dit spel. De ratings zelf zijn verzonnen.
+  const rating = h => h.elo ??= Math.round(1000 + (totaal(h.k) - 50) * 11 + (vlek(h.zaad, 9) - .5) * 60);
+  const ranglijst = S => [...KLASSEN.flatMap(kl => ['reu', 'teef'].flatMap(s => (S.riv || {})[s + kl] || [])), ...S.honden.filter(h => !h.pensioen && (h.echt || h.uitslagen.length))].sort((a, b) => rating(b) - rating(a)), plaatsLijst = (S, h) => ranglijst(S).indexOf(h) + 1; // 0 voor een buitenlandse hond
   function telRating(orde, zwaar) { const e = orde.map(h => rating(h)); orde.forEach((h, i) => { let d = 0; e.forEach((q, j) => { if (i !== j) d += (i < j ? 1 : 0) - 1 / (1 + Math.pow(10, (q - e[i]) / 400)); }); h.elo = Math.round(e[i] + d * 9 * zwaar); }); }
   const toptijd = (h, b, a) => { const l = (h.uitslagen || []).filter(u => u.b === b && u.a === a && !u.dis && !u.val).map(u => u.s), x = (h.tt || {})[b + a]; if (x) l.push(x); return l.length ? Math.min(...l) : 0; };
   // tegenstanders hebben hier meestal al gelopen: hun toptijd komt uit rennen die het spel zelf doorrekent
@@ -393,11 +395,55 @@ const Spel = (() => {
   function kansen(S, veld, afstand = 350) { // op 475 meter telt uithouding drie keer zo zwaar (geijkt)
     const s = veld.map((h, i) => { const k = kracht(h, S.t), n = h.inl && h.inl.t === S.t ? h.inl : null; return EK.reduce((a, e) => a + k[e] * (e === 'duur' && afstand > 400 ? .058 : WG[e]), 0) + cm(h) * .1708 + plus(h, S.t, 'v') * 5.5 + momentSaldo(k, h, S.t) * MSW + (veld.geloot ? (i ? 0 : .2) : 0) + (n ? (WARM[n.k] || 0) - .9 * trekLast(n.trek) : 0); }), m = Math.max(...s), e = s.map(x => Math.exp(x - m)), t = e.reduce((a, b) => a + b, 0); return e.map(x => x / t); }
   const VERH = [[1, 10], [1, 5], [1, 3], [1, 2], [2, 3], [1, 1], [3, 2], [2, 1], [5, 2], [3, 1], [4, 1], [5, 1], [6, 1], [8, 1], [10, 1], [14, 1], [20, 1], [33, 1], [50, 1], [100, 1]], quote = p => { const o = Math.log((1 - p) / p); return VERH.reduce((a, b) => Math.abs(Math.log(b[0] / b[1]) - o) < Math.abs(Math.log(a[0] / a[1]) - o) ? b : a).join(':'); };
-  function stel(S, kl, sekse, n, titel, buiten) { // n startklare rivalen; loopse teven blijven thuis. Een kampioenschap wordt aangevuld met de beste honden uit klasse B
-    if (n <= 0) return []; const key = (buiten ? 'int' : '') + sekse + kl; S.riv = S.riv || {}; const l = S.riv[key] = S.riv[key] || [], bezet = new Set([...Object.values(S.riv).flat(), ...S.honden].map(r => r.naam)), klaar = q => q.filter(r => loops(r, S.t).fase !== 'loops' && !(r.rust > S.t));
-    for (const [q, id, maak] of [['reuA', 'mads', madsHond], ['teefA', 'rivale', rivale]]) if (key === q && !l.some(r => r.id === id)) l.push(maak()); for (let i = l.length - 1; i >= 0; i--) if (!l[i].vast && maanden(l[i], S.t) > (kl === 'B' ? 44 : 66)) l.splice(i, 1); const max = titel && !buiten ? 18 : n; let g = 0; while (klaar(l).length < Math.min(n, max) && g++ < 90) l.push(rivaal(sekse, kl, S.t, bezet, buiten ? kies(Object.keys(LANDEN)) : 0));
-    let v = klaar(l); if (titel) v.sort((a, b) => totaal(b.k) - totaal(a.k)); else schud(v); { const i = v.findIndex(r => r.vast); if (i >= 0 && !titel) { const [m] = v.splice(i, 1); if (toeval(`${m.id}|${Math.round(S.t / DAG)}`) < (m.komt || MADSKOMT) || v.length < n) v.unshift(m); } } v = v.slice(0, n); if (v.length < n) v.push(...stel(S, 'B', sekse, n - v.length + 4).sort((a, b) => totaal(b.k) - totaal(a.k)).slice(0, n - v.length)); return v;
+  /* ---------- de vaste groep (wens van Jeroen, 25-12-2026): ongeveer 90 Nederlandse honden, 30 per klasse, die je steeds weer tegenkomt ----------
+     Iets meer teven dan reuen, want er is altijd wel een teef loops. Wie te oud wordt, stopt. In klasse A schuift dan de beste hond uit B door, in klasse C komt een oudere hond uit B, en in B komt er een jonge hond bij. Zo blijven het er 90. De maten zijn verzonnen. */
+  const POULE = { reu: 14, teef: 16 }, STOPT = { A: 66, B: 44, C: 66 };
+  function poule(S) {
+    S.riv = S.riv || {}; const V = S.riv, n = [], bezig = new Set(Object.values(S.toer || {}).flatMap(T => [...T.h, ...T.oud.flatMap(o => o.h)].flatMap(r => r.l))), bezet = new Set([...Object.values(V).flat(), ...S.honden].map(h => h.naam)), eerste = !(V.reuA && V.reuB && V.reuC); // tijdens een wedstrijddag gaat er niemand weg die nog loopt
+    for (const kl of ['A', 'C', 'B']) for (const sekse of ['reu', 'teef']) {
+      const key = sekse + kl, max = POULE[sekse]; let l = (V[key] || []).filter(h => h.vast || bezig.has(h.id) || maanden(h, S.t) <= STOPT[kl]); for (const [q, id, maak] of [['reuA', 'mads', madsHond], ['teefA', 'rivale', rivale]]) if (key === q && !l.some(r => r.id === id)) l.unshift(maak());
+      if (l.length > max) { const weg = new Set(l.filter(h => !h.vast && !bezig.has(h.id)).sort((a, b) => (a.gezien || 0) - (b.gezien || 0)).slice(0, l.length - max)); l = l.filter(h => !weg.has(h)); } // een oudere kennel kende er soms meer: wie je al tegenkwam, blijft
+      while (l.length < max) { let h = 0; if (kl !== 'B' && !eerste) { const B = (V[sekse + 'B'] || []).filter(x => !bezig.has(x.id) && maanden(x, S.t) > (kl === 'A' ? 24 : 34)).sort((a, b) => (kl === 'A' ? 1 : -1) * (totaal(b.k) - totaal(a.k))); h = B[0]; }
+        if (h) { V[sekse + 'B'] = V[sekse + 'B'].filter(x => x !== h); const d = NIV[kl] + gauss() * 3.4 - totaal(h.k); for (const e of EK) { h.k[e] = clamp(h.k[e] + d, 12, 95); h.gen[e] = h.gen[e].map(x => clamp(x + d, 10, 95)); } rating(h); h.elo = Math.round(h.elo + d * 11); h.klasse = kl; if (h.gezien) n.push(`${h.naam} loopt voortaan in klasse ${kl}.`); } else h = rivaal(sekse, kl, S.t, bezet); l.push(h); }
+      V[key] = l; } return n;
   }
+  const startklaar = (S, l) => l.filter(r => loops(r, S.t).fase !== 'loops' && !(r.rust > S.t)), sterkst = (a, b) => totaal(b.k) - totaal(a.k);
+  // honden uit het buitenland: bij een internationale wedstrijd uit allerlei landen, en anders een gast van net over de grens als er thuis te veel honden loops of geblesseerd zijn
+  function gasten(S, kl, sekse, n, int, titel) {
+    if (n <= 0) return []; const key = 'int' + sekse + kl, uit = int ? Object.keys(LANDEN) : ['B', 'D'], l = S.riv[key] = (S.riv[key] || []).filter(h => maanden(h, S.t) <= STOPT[kl]), kan = () => startklaar(S, l).filter(h => uit.includes(h.land)), bezet = new Set([...Object.values(S.riv).flat(), ...S.honden].map(r => r.naam)); let g = 0; while (kan().length < n && g++ < 90) l.push(rivaal(sekse, kl, S.t, bezet, kies(uit)));
+    return (titel ? kan().sort(sterkst) : schud(kan())).slice(0, n);
+  }
+  function stel(S, kl, sekse, n, titel) { // n startklare honden uit de vaste groep, of minder als er meer niet zijn. Loopse teven blijven thuis. Een kampioenschap wordt aangevuld met de beste honden uit klasse B
+    if (n <= 0) return []; if (!S.riv?.[sekse + kl]) poule(S);
+    let v = startklaar(S, S.riv[sekse + kl]); if (titel) v.sort(sterkst); else schud(v); { const i = v.findIndex(r => r.vast); if (i >= 0 && !titel) { const [m] = v.splice(i, 1); if (toeval(`${m.id}|${Math.round(S.t / DAG)}`) < (m.komt || MADSKOMT) || v.length < n) v.unshift(m); } } v = v.slice(0, n); if (titel && v.length < n && kl !== 'C') v.push(...stel(S, kl === 'A' ? 'B' : 'C', sekse, n - v.length, titel)); return v;
+  }
+  // welke groepen er vandaag lopen
+  const groepen = ev => ev.titel ? ['reuA', 'teefA'] : Object.keys(indeling(ev)).filter(k => indeling(ev)[k]);
+  // de groepen waar je niet bij was, lopen ook: zo veranderen hun rating en winpercentage mee. De volgorde wordt geloot naar de winstkansen, zonder de hele ren door te rekenen
+  function overigen(S, ev) {
+    for (const key of groepen(ev)) { if (S.toer?.[key]) continue; const T = begin(S, ev, key, []), ren = l => { const v = l.map(id => vind(S, T, id)), k = kansen(S, v, ev.afstand), o = v.map((h, i) => [h, Math.log(k[i] + 1e-9) - Math.log(-Math.log(Math.random() || .5))]).sort((a, b) => b[1] - a[1]).map(x => x[0]); o.forEach((h, i) => telRen(h, !i)); telRating(o, ev.titel ? .9 : .6); return o.map(h => h.id); };
+      const deel = (l, n) => Array.from({ length: n }, (_, i) => l.filter((_, j) => j % n === i)).filter(x => x.length > 1).map(ren), kop = (u, a, b) => u.flatMap(x => x.slice(a, b)), s = T.h.map(r => ren(r.l)), her = deel(kop(s, 3, 6), T.series / 2), H = T.series / 2 + 1, half = deel([...kop(s, 0, 3), ...kop(her, 0, 3)].slice(0, H * 6), H); deel(kop(half, 0, Math.ceil(6 / H)).slice(0, 6), 1); }
+  }
+
+  /* ---------- Greyhounds (wens van Jeroen, 25-12-2026): een vaste groep reuen die elke wedstrijddag een volledig programma loopt, met series, herkansing en halve finales op de achtergrond. De speler ziet alleen de finale, na de finales van de whippets. Aantallen, namen en cijfers zijn verzonnen ----------
+     Paapie is een spelnaam voor een Greyhound die echt bestond en net iets anders heette. Verteld door Jeroen: groot, fawn, start nooit snel en is vaak (niet altijd) als laatste weg, een turbodiesel met de hoogste topsnelheid van iedereen. Dat hij hier vaak wint, is het spel en geen uitslag van toen */
+  const GREY = { n: 26, niv: 60, top: 82, stopt: 62, komt: .85 }, TURBO = { laag: .04, m: 210, op: .62, plus: .5, los: [0, 1.1], vlug: .09 };
+  const GREYS = ['Koning Keizer', 'Donderdag Gehaktdag', 'Zilveren Pijl', 'Lange Leo', 'Vliegende Vlaming', 'Baron Bliksem', 'Rinus Rechtdoor', 'Natte Krant', 'Volle Bak', 'Meneer Pardon', 'Hollandse Nieuwe', 'Ome Cor', 'Windkracht Tien', 'Kapitein Kordaat', 'Laatste Ronde', 'Blauwe Maandag', 'Stille Willem', 'Doctor Draf', 'Boter bij de Vis', 'Goeie Genade', 'Halve Zool', 'Flinke Jongen', 'Zondagskind', 'Tempo Teun', 'Prins Pantoffel', 'Rooie Rakker', 'Volgende Patiënt', 'Spoor Vijf', 'Dikke Mist', 'Gouden Gerrit', 'Koude Kermis', 'Vrije Trap', 'Groot Licht', 'Harde Wind', 'Vaste Klant', 'Sterke Koffie'];
+  const paapie = () => Object.assign(hond({ id: 'paapie', naam: 'Paapie', sekse: 'reu', geb: dat('1985-05-20'), zaad: 3.1, klasse: 'A', klaar: .98, vorm: 90, maat: 1.12, bouw: .45, karakter: 'Stille kracht', perks: [], gen: { start: [22, 22], top: [99, 99], duur: [97, 95], bocht: [82, 78], inzicht: [88, 84], hart: [86, 82], fel: [66, 62], sterk: [88, 84], stoor: [0, 0], K: ['y', 'y'], D: ['D', 'D'], S: ['S', 'S'], M: ['M', 'm'], tint: [.5, .56] } }), { vast: 1, turbo: 1, leer: { lijn: { binnen: [0, 0], midden: [.2, 5], buiten: [.6, 5] }, tempo: { voluit: [.6, 5], sparen: [0, 0] }, n: 20 } }); /* hij haalt buitenom in */
+  function greys(S) {
+    const eerste = !S.greys, l = S.greys = (S.greys || []).filter(h => h.vast || maanden(h, S.t) <= GREY.stopt), bezet = new Set(l.map(h => h.naam)); if (!l.some(h => h.turbo)) l.unshift(paapie());
+    while (l.length < GREY.n) { const vrij = GREYS.filter(n => !bezet.has(n)), naam = kies(vrij.length ? vrij : GREYS.map(n => n + ' II')), gen = maakGen(clamp(GREY.niv + gauss() * 5, 44, 74), 8); bezet.add(naam); gen.top = gen.top.map(x => Math.min(x, GREY.top)); /* niemand haalt de topsnelheid van Paapie */ l.push(hond({ naam, sekse: 'reu', geb: S.t - rnd(20, eerste ? 56 : 27) * 30.44 * DAG, gen, klaar: .95, vorm: rnd(70, 95), maat: rnd(.95, 1.05), perks: [] })); } return l;
+  }
+  const greyN = ev => ev.titel || ev.int ? 24 : 12, greyVeld = (S, l) => l.map(id => S.greys.find(h => h.id === id)).filter(Boolean), greyKoers = (S, ev, l) => new Koers(greyVeld(S, l), BANEN[ev.baan], lang(BANEN[ev.baan]), S.t, { ras: 'greyhound' });
+  // telt een ren: wie won, wie moet rusten, en de tijden met de hoogste snelheid in km/u
+  const greyTel = (S, K) => K.uitslag().map((d, i) => { telRen(d.h, !i); if (d.val || d.hink) d.h.rust = S.t + rustNa(d) * DAG; return { id: d.h.id, f: d.val ? 0 : +d.f.toFixed(2), km: Math.round(d.top * 36) / 10, ...(d.hink ? { hink: 1 } : {}) }; });
+  function greyDag(S, ev) {
+    if (S.greyDag?.t === S.t) return S.greyDag; const kan = schud(greys(S).filter(h => !(h.rust > S.t))), n = greyN(ev), P = kan.find(h => h.turbo); if (P) { kan.splice(kan.indexOf(P), 1); if (ev.titel || Math.random() < GREY.komt) kan.unshift(P); }
+    const ren = l => { const K = greyKoers(S, ev, schud(l)); K.uit(); return greyTel(S, K); }, deel = (l, k) => { const s = schud(l); return Array.from({ length: k }, (_, i) => s.filter((_, j) => j % k === i)).filter(x => x.length > 1).map(ren); }, fit = l => l.filter(u => u.f && !u.hink).map(u => u.id), kop = (r, a, b) => r.flatMap(x => fit(x).slice(a, b));
+    const serie = deel(kan.slice(0, n).map(h => h.id), n / 6), her = deel(kop(serie, 3, 6), n / 12), H = n / 12 + 1, half = deel([...kop(serie, 0, 3), ...kop(her, 0, 3)], H), fin = kop(half, 0, 6 / H); fin.push(...half.flat().filter(u => u.f && !u.hink && !fin.includes(u.id)).sort((a, b) => a.f - b.f).map(u => u.id).slice(0, 6 - fin.length));
+    return S.greyDag = { t: S.t, n, ronden: [serie, her, half], fin: schud(fin), uit: null };
+  }
+  const greyFinale = (S, K) => { const D = S.greyDag, u = greyTel(S, K), w = S.greys.find(h => h.id === u[0].id); if (u[0].f) w.fin = (w.fin || 0) + 1; return D.uit = u; };
 
   // niet inlopen kost duidelijk snelheid bij de start (keuze van Jeroen, 24-12-2026): een gewone hond wint dan ongeveer 16% in plaats van 27%
   const INLOPEN = {
@@ -420,7 +466,7 @@ const Spel = (() => {
     h.moe = clamp(h.moe + TREK.moe * trekLast(h.inl.trek), 0, 100); return h.inl;
   }
   // na elke ren uitlopen (wens van Jeroen): een filmpje dat de speler tijd kost. u = welk deel je uitkeek, 0..1. Wie overslaat kan meteen verder, maar de hond herstelt niet goed. De maten zijn verzonnen
-  const UITLOOP = { duur: 20, stijf: .4 };
+  const UITLOOP = { duur: 20, stijf: .4, moe: .65 }; // moe: vanaf hier is de ergste vermoeidheid voorbij (wens van Jeroen, 25-12-2026). Daar heeft je hond vier vijfde van het herstel binnen, want de eerste minuten helpen het meest
   function naRen(h, u, t = 0, laatste = false) {
     if (h.blessure > 0) return ''; // een geblesseerde hond loopt niet uit, die gaat naar de dierenarts
     u = clamp(+u, 0, 1); const stijf = u < UITLOOP.stijf; h.uitl = { t, u }; u = Math.sqrt(u); /* de eerste minuten helpen het meest */ if (!laatste) { h.moe = clamp(h.moe + 6 - 11 * u, 0, 100); if (stijf) krijgt(h, 'stijf', t); return ''; }
@@ -444,7 +490,7 @@ const Spel = (() => {
   const gebruikt = (h, t, wat) => !!h.inzet && h.inzet.t === t && !!h.inzet[wat], zetIn = (h, t, wat) => { h.inzet = { ...(h.inzet && h.inzet.t === t ? h.inzet : {}), t, [wat]: 1 }; };
   const STAP = 1 / 60;
   // ongelukken (wens van Jeroen): elke hond heeft per ren 1% kans om te vallen, en 3% (INLOPEN.geen) op een spierscheuring zonder inlopen. De rusttijden zijn verzonnen
-  const VALKANS = .01, RAMP = { val: { n: 'Gevallen' }, scheur: { n: 'Spierscheuring' }, boost: { n: 'Boost', goed: 1 } }, rustNa = d => d.hink ? 42 : 28;
+  const VALKANS = .01, RAMP = { val: { n: 'Gevallen' }, scheur: { n: 'Spierscheuring' }, boost: { n: 'Boost', goed: 1 }, turbo: { n: 'De turbo', goed: 1 } }, rustNa = d => d.hink ? 42 : 28;
   // binnenbocht (verteld door Jeroen): minder meters, maar moeilijker. KRAP = tempoverlies zonder bochtenwerk, BUITEN = hoe zwaar extra meters tellen
   const KRAP = .062, BUITEN = .8;
   // het veld blijft bij elkaar (wens van Jeroen): wie achterligt jaagt harder, wie op kop loopt vangt de wind
@@ -463,9 +509,9 @@ const Spel = (() => {
       this.d = veld.map((h, i) => {
         const W = INLOPEN[h.warm] || INLOPEN.rustig, k = kracht(h, t), l = h.leer, dom = !!h.eigenwijs && !this.haasHand && Math.random() < h.eigenwijs, kiesUit = o2 => { const e = Object.entries(o2); if (Math.random() < .5 / (1 + l.n * .18)) return kies(e)[0]; return e.sort((a, b) => (b[1][0] + Math.random() * .05) - (a[1][0] + Math.random() * .05))[0][0]; };
         if (dom) k.inzicht *= .35; const dag = dagvorm(h, t), ren = rondevorm(), vv = dag * VORMMAAT.dag + ren * VORMMAAT.ronde + plus(h, t, 'v');
-        const mom = this.haasHand ? '' : kiesMoment(k, h, t);
-        const vm = (grey ? 17 : 14.5) + .0225 * k.top + (grey ? 0 : clamp(cm(h) - 49.5, -4, 4) * .028) + gauss() * .09 + vv;
-        return { h, i, k, naam: h.naam, s: this.s0 - 1.1, v: 0, lat: 1.0 + i * .98, latD: 1.0 + i * .98, vl: 0, e: W.e * (1 - (1 - TREK.e) * (h.inl && h.inl.t === t ? trekLast(h.inl.trek) : 0)), vm: vm * W.v * .9895, dag, ren, mom, momS: this.s0 + 45 + rnd(afstand * .5), momT: 0, reactie: W.traag + clamp(.3 - k.start * .0021 + gauss() * .035 - ren * .02, .06, .5) + (mom === 'superstart' ? -.055 : mom === 'slechtestart' ? .17 : 0), acc: ((grey ? 4.9 : 4.6) + k.start * .028) * W.acc, dom, lijn: dom ? 'binnen' : kiesUit(l.lijn), tempo: h.echt && afstand > 400 ? 'sparen' : kiesUit(l.tempo), denk: 'wacht', waaier: h.ruim && Math.random() < RUIM.kans, nx: rnd(.1), rem: 1, stoot: 0, tijd: 0, top: 0, ingesloten: 0, neiging: grey ? 0 : neiging(h), stoort: 0, loert: 0, hinder: 0, storen: 0, gehinderd: 0 };
+        const mom0 = this.haasHand ? '' : kiesMoment(k, h, t), mom = h.turbo && /start$/.test(mom0) ? '' : mom0, sloom = h.turbo ? rnd(...TURBO.los) : 0; /* de ene keer komt de turbo vlotter los dan de andere */
+        const vm = (grey ? 17 : 14.5) + .0225 * k.top + (grey ? 0 : clamp(cm(h) - 49.5, -4, 4) * .028) + gauss() * .09 + vv + (h.turbo ? TURBO.plus : 0);
+        return { h, i, k, naam: h.naam, s: this.s0 - 1.1, v: 0, lat: 1.0 + i * .98, latD: 1.0 + i * .98, vl: 0, e: W.e * (1 - (1 - TREK.e) * (h.inl && h.inl.t === t ? trekLast(h.inl.trek) : 0)), vm: vm * W.v * .9895, dag, ren, mom, momS: this.s0 + 45 + rnd(afstand * .5), momT: 0, reactie: W.traag + clamp(.3 - k.start * .0021 + gauss() * .035 - ren * .02, .06, .5) + (mom === 'superstart' ? -.055 : mom === 'slechtestart' ? .17 : 0) - (h.turbo ? TURBO.vlug * Math.max(0, 1 - sloom) : 0), acc: ((grey ? 4.9 : 4.6) + k.start * .028 + (h.turbo ? Math.max(0, 1 - sloom) * .5 : 0)) * W.acc, sloom, dom, lijn: dom ? 'binnen' : kiesUit(l.lijn), tempo: h.echt && afstand > 400 ? 'sparen' : kiesUit(l.tempo), denk: 'wacht', waaier: h.ruim && Math.random() < RUIM.kans, nx: rnd(.1), rem: 1, stoot: 0, tijd: 0, top: 0, ingesloten: 0, neiging: grey ? 0 : neiging(h), stoort: 0, loert: 0, hinder: 0, storen: 0, gehinderd: 0 };
       });
       if (o.hand) for (const d of this.d) if (o.hand(d.h)) { // de speler stuurt: wat kan deze hond vandaag, en wat is er al op
         const b = inzetbaar(d.h, t, 'boost'), z = inzetbaar(d.h, t, 'opzij'); if (b) { if (gebruikt(d.h, t, 'boost')) d.boostWeg = b; else { d.kanBoost = b; d.boostT = 0; } } d.kanLicht = 1; d.opzijT = 0; d.stappen = []; if (z) { if (gebruikt(d.h, t, 'opzij')) d.opzijWeg = z; else d.kanOpzij = z; }
@@ -530,7 +576,7 @@ const Spel = (() => {
         if (!d.ontsnapt && d.s > this.s0 + 1.4) d.ontsnapt = 1;
         // tempo: sparen kost eerst wat, geeft aan het eind over
         let eff = d.tempo === 'sparen' && rest > 120 ? .982 : 1; const moeF = d.e > .22 ? 1 : .885 + .115 * Math.max(0, d.e) / .22;
-        let v = d.vm * eff * moeF * (trek + (1 - trek) * k.hart / 260); { const ach = kop - d.s; v *= WIND + (d.duw > 1 || d.gehinderd || d.storen || d.mom === 'slechtestart' ? Math.min(JAAGMAX, ach * JAAG) : Math.min(JAAGNAMAX, ach * JAAGNA)); } if (rest < 90) v *= 1 + (k.hart - 50) * .00016 + (k.fel - 50) * .00018;
+        let v = d.vm * eff * moeF * (trek + (1 - trek) * k.hart / 260); if (d.h.turbo) { const x = clamp((d.s - this.s0) / TURBO.m, 0, 1); v *= 1 - TURBO.laag * d.sloom * (1 - x); if (x > TURBO.op && !d.turboOp && !d.hink) { d.turboOp = 1; this.log.push({ t: this.t, i: d.i, denk: 'turbo', moment: 1 }); } } /* komt langzaam op toeren */ { const ach = kop - d.s; v *= WIND + (d.duw > 1 || d.gehinderd || d.storen || d.mom === 'slechtestart' ? Math.min(JAAGMAX, ach * JAAG) : Math.min(JAAGNAMAX, ach * JAAGNA)); } if (rest < 90) v *= 1 + (k.hart - 50) * .00016 + (k.fel - 50) * .00018;
         const krap = inB ? clamp(1 - (d.lat - .4) / 3.2, 0, 1) : 0; if (inB) v *= .998 + .015 * k.bocht / 100 - krap * (1 - k.bocht / 100) * KRAP; if (d.wijd > 0) { d.wijd -= dt; v *= .95; }
         if (d.mom) { const M = MOMENT[d.mom]; if (!d.momOp && !d.f && (M.bij === 'start' || M.bij === 'bocht' && inB && this.laatsteBocht(d.s) || M.bij === 'eind' && rest < 82 || d.s > d.momS && (M.bij === 'los' || !inB && rest > 40))) { d.momOp = 1; d.momT = M.duur; this.log.push({ t: this.t, i: d.i, denk: d.mom, moment: 1 }); if (d.mom === 'wijdebocht') { d.wijd = .9; d.nx = 0; } if (d.mom === 'misstap') d.stoot = Math.max(d.stoot, .5); } if (d.momT > 0) { d.momT -= dt; v *= M.v; } }
         if (d.opzijT > 0) { d.opzijT -= dt; d.latD = d.opzijLat; if (d.opzijNut) v *= 1 + (OPZIJ.v - 1) * d.opzijX; }
@@ -577,7 +623,7 @@ const Spel = (() => {
   function nieuw(kennel) {
     const S = { hoogte: 2, kv: 3, v: 1, toer: {}, kennel, t: T0, i: 0, roem: 0, kas: 0, geld: 2, honden: [], bekers: [], records: {}, riv: {}, gelopen: {}, haas: 0, haasBest: 0, feit: 0, nestIn: null, nieuws: [] };
     // Echt: naam, geboortedatum, kleur, ouders, maat. Verzonnen: alle eigenschappen en haar klasse in het spel.
-    S.honden.push(hond({ id: 'insulotje', naam: "Hattrick's Insulotje", sekse: 'teef', geb: dat('1984-12-16'), zaad: 4.2, echt: 1, klasse: 'A', klaar: .97, vorm: 85, maat: 48.5 / CM, bouw: 0, ruim: 1, kg: 12.4, karakter: 'Slimmerik', perks: [...LOTJEPERK], vader: 'Permit the Grashopper', moeder: 'Aspasia van het Jaagpad', gen: { ...JSON.parse(JSON.stringify(LOTJE)), stoor: [0, 0], K: ['y', 'y'], D: ['D', 'D'], S: ['S', 'S'], M: ['M', 'm'], tint: [.42, .46] } })); S.honden[S.honden.length - 1].ren124 = 1; S.honden[S.honden.length - 1].lc = { ...LOTJELOOPS }; S.honden[S.honden.length - 1].lotje = LOTJEMAAT; return S;
+    S.honden.push(hond({ id: 'insulotje', naam: "Hattrick's Insulotje", sekse: 'teef', geb: dat('1984-12-16'), zaad: 4.2, echt: 1, klasse: 'A', klaar: .97, vorm: 85, maat: 48.5 / CM, bouw: 0, ruim: 1, kg: 12.4, karakter: 'Slimmerik', perks: [...LOTJEPERK], vader: 'Permit the Grashopper', moeder: 'Aspasia van het Jaagpad', gen: { ...JSON.parse(JSON.stringify(LOTJE)), stoor: [0, 0], K: ['y', 'y'], D: ['D', 'D'], S: ['S', 'S'], M: ['M', 'm'], tint: [.42, .46] } })); S.honden[S.honden.length - 1].ren124 = 1; S.honden[S.honden.length - 1].lc = { ...LOTJELOOPS }; S.honden[S.honden.length - 1].lotje = LOTJEMAAT; poule(S); return S;
   }
   const FLEUR = { id: 'fleur', naam: 'Fleur', sekse: 'teef', gen: { start: [56, 62], top: [64, 58], duur: [60, 64], bocht: [58, 66], inzicht: [62, 56], hart: [68, 60], fel: [58, 62], sterk: [54, 60], stoor: [6, 34], K: ['b', 'y'], D: ['D', 'd'], S: ['S', 's'], tint: [.12, .82] } };
   // een oude kennel bijwerken naar de regels van nu
@@ -603,15 +649,15 @@ const Spel = (() => {
     if (S.nestIn && !S.nestIn.kleur) { S.nestIn.kleur = 1; const m = S.honden.find(h => h.id === S.nestIn.moeder), v = REUEN.concat(S.honden, baanReuen(S)).find(r => r.id === (S.nestIn.pups[0] || { pid: [] }).pid[0]); if (m && v) kleurNest(S.nestIn.pups, v.gen, m.gen); }
     // reuen waren eerst 48-53 cm en zijn nu 47-52 cm: bestaande reuen schuiven één keer een centimeter mee, met hetzelfde over- of ondergewicht
     if (S.hoogte !== 2) { S.hoogte = 2; const [a, b] = HOOG.reu, lager = h => { if (!h || h.sekse !== 'reu' || !h.maat) return; const vet = h.kg ? h.kg / ideaal(h) : 0; h.maat = clamp(cm(h) - 1, a, b) / CM; if (vet) h.kg = ideaal(h) * vet; }; for (const h of [...S.honden, ...Object.values(S.riv || {}).flat(), ...(S.nestIn ? S.nestIn.pups : [])]) lager(h); for (const h of S.honden) if (h.drachtig && h.drachtig.kopie && h.drachtig.kopie.maat) h.drachtig.kopie.maat = clamp(cm(h.drachtig.kopie) - 1, a, b) / CM; }
-    return S;
+    poule(S); return S; // de vaste groep van 90
   }
   function vooruit(S) { // naar de volgende kalenderdag
-    for (const T of Object.values(S.toer || {})) speelDoor(S, T, KAL[S.i], 1); S.toer = {}; for (const k in S.riv) if (/^int.*[BC]$/.test(k)) delete S.riv[k];
-    const nu = S.t; S.i++; if (S.i >= KAL.length) { S.einde = 1; S.i = KAL.length - 1; return []; } S.t = KAL[S.i].t; S.gelopen = {}; S.haas = 0; const dg = (S.t - nu) / DAG, n = [];
+    for (const T of Object.values(S.toer || {})) speelDoor(S, T, KAL[S.i], 1); if (KAL[S.i].baan) { overigen(S, KAL[S.i]); const D = greyDag(S, KAL[S.i]); if (!D.uit) { const K = greyKoers(S, KAL[S.i], D.fin); K.uit(); greyFinale(S, K); } } delete S.greyDag; S.toer = {}; for (const k in S.riv) if (/^int.*[BC]$/.test(k)) delete S.riv[k];
+    const nu = S.t; S.i++; if (S.i >= KAL.length) { S.einde = 1; S.i = KAL.length - 1; return []; } S.t = KAL[S.i].t; S.gelopen = {}; S.haas = 0; const dg = (S.t - nu) / DAG, n = [], baan = poule(S);
     for (const h of S.honden) { if (h.pensioen) continue; const oudM = maanden(h, nu), w = train(h, dg, S.t); if (w.blessure) n.push(`${h.naam} is overtraind en geblesseerd: drie weken rust.`); if (oudM < 15 && maanden(h, S.t) >= 15) n.push(`${h.naam} is 15 maanden en mag starten in klasse ${h.klasse}!`); const b = Object.keys(w).filter(e => EIG[e]).sort((a, c) => w[c] - w[a])[0]; h.winst = b ? [b, w[b]] : null; const lf = loops(h, S.t), vf = loops(h, nu).fase; if (lf.fase === 'loops') n.push(`${h.naam} is loops en mag tot ${datum(lf.tot)} niet racen.`); else if (lf.fase === 'na' && vf !== 'na') n.push(`${h.naam} is niet meer loops. Ze mag weer starten, maar is tot ongeveer ${datum(lf.tot)} minder snel.`); }
     for (const h of S.honden) if (h.drachtig && S.t >= h.drachtig.t) { const v = REUEN.find(r => r.id === h.drachtig.v) || S.honden.find(x => x.id === h.drachtig.v) || h.drachtig.kopie; S.nestIn = { kleur: 1, moeder: h.id, pups: nest(v, h, h.drachtig.t, S.honden.map(x => x.naam)) }; h.nesten = (h.nesten || 0) + 1; h.laatsteNest = h.drachtig.t; h.zoogt = h.drachtig.t + 56 * DAG; h.lc = { t0: h.drachtig.t + rnd(120, 170) * DAG, c: cyclus(h).c }; h.drachtig = null; n.push(`${h.naam} heeft een nest!${S.nestIn.pups.some(p => superVan(p).length) ? ' Eén pup valt meteen op.' : ''}`); }
-    S.nieuws = n; return n;
+    if (baan.length) n.push(kies(baan)); S.nieuws = n; return n;
   }
-  return { NEST, nestVal, nestF, kanNu, LICHT, RUIM, MADS, RIVALE, rivale, PRIJS, prijzengeld, markt, opDeBaan, magKopen, koop, PERKS, TIJDELIJK, buffs, krijgt, perksVan, momentSaldo, MOMENT, RAMP, BOOST, kanBoost, OPZIJ, kanOpzij, MINI, miniKans, inzetbaar, gebruikt, wint, SUPER, superVan, VALKANS, rustNa, momentKansen, ontwikkeling, dagvorm, VORMMAAT, RONDE, PRO, DEG, soortWedstrijd, deelnemers, groep, begin, veldVan, vind, verder, speelDoor, rating, plaatsLijst, LIJST, toptijd, toptijden, kansen, quote, kleurSoort: soort, baanReuen, loops, weinig, cm, lijf, bouwNaam: h => (b => b < -.35 ? 'fijn en licht gebouwd' : b > .35 ? 'stevig en gespierd gebouwd' : 'gemiddeld gebouwd')(h.bouw || 0), m0, sFin, kort, lang, langs, speelWinst, ECHTRECORD, VOEDING, ideaal, over, neiging, bij, EIG, EK, KLASSEN, PROMO, INLOPEN, UITLOOP, warmVoor, inlopen, trekMaat, trekKansen, trekLast, moeStand, MOE, naRen, stand, KENNELMAX, BANEN, KAL, FEITEN, TRAINING, REUEN, NAMEN, NIV, BREED, FLEUR, DAG, Koers, vacht, plafond, maakGen, kruis, hond, nest, verwant, kanDekken, maanden, leeftijd, leeftijdFactor, kracht, totaal, train, haasTraining, maakVeld, rivaal, verwerk, magStarten, nieuw, vooruit, datum, dat, clamp, rnd, kies };
+  return { GREY, greys, greyN, greyDag, greyVeld, greyKoers, greyFinale, NEST, nestVal, nestF, kanNu, LICHT, RUIM, MADS, RIVALE, rivale, PRIJS, prijzengeld, markt, opDeBaan, magKopen, koop, PERKS, TIJDELIJK, buffs, krijgt, perksVan, momentSaldo, MOMENT, RAMP, BOOST, kanBoost, OPZIJ, kanOpzij, MINI, miniKans, inzetbaar, gebruikt, wint, SUPER, superVan, VALKANS, rustNa, momentKansen, ontwikkeling, dagvorm, VORMMAAT, RONDE, PRO, DEG, soortWedstrijd, deelnemers, groep, begin, veldVan, vind, verder, speelDoor, rating, plaatsLijst, ranglijst, groepen, poule, POULE, toptijd, toptijden, kansen, quote, kleurSoort: soort, baanReuen, loops, weinig, cm, lijf, bouwNaam: h => (b => b < -.35 ? 'fijn en licht gebouwd' : b > .35 ? 'stevig en gespierd gebouwd' : 'gemiddeld gebouwd')(h.bouw || 0), m0, sFin, kort, lang, langs, speelWinst, ECHTRECORD, VOEDING, ideaal, over, neiging, bij, EIG, EK, KLASSEN, PROMO, INLOPEN, UITLOOP, warmVoor, inlopen, trekMaat, trekKansen, trekLast, moeStand, MOE, naRen, stand, KENNELMAX, BANEN, KAL, FEITEN, TRAINING, REUEN, NAMEN, NIV, BREED, FLEUR, DAG, Koers, vacht, plafond, maakGen, kruis, hond, nest, verwant, kanDekken, maanden, leeftijd, leeftijdFactor, kracht, totaal, train, haasTraining, maakVeld, rivaal, verwerk, magStarten, nieuw, vooruit, datum, dat, clamp, rnd, kies };
 })();
 if (typeof module !== 'undefined') module.exports = Spel;

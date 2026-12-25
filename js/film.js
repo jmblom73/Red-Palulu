@@ -58,8 +58,8 @@ class Film {
 class Band {
   constructor(R) {
     this.R = R; this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.sc = new THREE.Scene(); this.maat = new THREE.Vector2(); this.t = 0; this.tr = -1; this.ta = 0; this.duur = 0; this.wacht = 9; this.beurt = 0;
-    const N = () => ({ value: 0 }); this.un = { t: { value: null }, tv: { value: null }, r: { value: new THREE.Vector2(1, 1) }, lh: N(), f: N(), s: N(), tr: N(), ta: N(), st: N(), ru: N() };
-    this.m = new THREE.ShaderMaterial({ uniforms: this.un, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D t,tv;uniform vec2 r;uniform float lh,f,s,tr,ta,st,ru;
+    const N = () => ({ value: 0 }); this.un = { t: { value: null }, tv: { value: null }, r: { value: new THREE.Vector2(1, 1) }, lh: N(), f: N(), s: N(), tr: N(), ta: N(), st: N(), ru: N(), vs: N() };
+    this.m = new THREE.ShaderMaterial({ uniforms: this.un, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D t,tv;uniform vec2 r;uniform float lh,f,s,tr,ta,st,ru,vs; // vs: 0 voor een goede band, zonder strepen, uitval en rafelrand; 1 voor een versleten band
       float h1(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
       float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
       float vl(float p){float i=floor(p),x=fract(p);x=x*x*(3.-2.*x);return mix(h1(i),h1(i+1.),x);}
@@ -67,35 +67,41 @@ class Band {
       vec3 yuv(vec3 c){float y=dot(c,vec3(.299,.587,.114));return vec3(y,(c.b-y)*.564,(c.r-y)*.713);}
       vec3 g(vec2 p,float od){vec3 c=texture2D(t,p).rgb;return yuv(od>.5?mix(c,texture2D(tv,p).rgb,.32):c);} // in de oneven lijnen zit nog iets van het vorige halfbeeld: in beweging zie je een zweem
       void main(){
-        float px=lh/r.x,n=r.y/lh,l=floor((1.-u.y)*n),y=(l+.5)/n,od=mod(l,2.)*step(st,.5);
+        float px=lh/r.x,n=r.y/lh,l=floor((1.-u.y)*n),y=(l+.5)/n,od=mod(l,2.)*step(st,.5)*vs;
         // tijdfouten: elke lijn begint net iets te vroeg of te laat, en bovenaan staat het beeld scheef
         float dx=((h2(vec2(l,f))-.5)*.5+(vl(y*26.+f*.37)-.5)*1.5+sin(y*5.+f*.11)*.4)*ru+exp(-y*36.)*(1.5+2.5*sin(f*.23))*ru;
         // storingsstrook, en onderaan de rafelrand waar de koppen wisselen
-        float sp=smoothstep(.062,.022,abs(y-tr-.012*sin(f*.9)))*ta,kw=smoothstep(.9775,.982,y);
+        float sp=smoothstep(.062,.022,abs(y-tr-.012*sin(f*.9)))*ta,kw=smoothstep(.9775,.982,y)*vs;
         dx+=sp*((h2(vec2(l,f+3.))-.5)*22.+(vl(y*60.+f)-.5)*34.)+kw*(5.+(y-.98)*620.+(h2(vec2(l,f+9.))-.5)*16.)*mix(.4,1.,ru);
         vec2 p=vec2(u.x+dx*px*s,1.-mix(1.-u.y,y,.8)+st*(mod(f,2.)-.5)*1.1/n),a=vec2(px*.72*mix(.55,1.,s),0.);
-        vec3 c0=g(p,od);float y1=g(p-a,od).x,y2=g(p+a,od).x,y3=g(p-a*2.,od).x,y4=g(p+a*2.,od).x,Y=c0.x*.34+(y1+y2)*.22+(y3+y4)*.11;
+        vec3 c0=g(p,od);float y1=g(p-a,od).x,y2=g(p+a,od).x,y3=g(p-a*2.,od).x,y4=g(p+a*2.,od).x,Y=mix(c0.x,c0.x*.34+(y1+y2)*.22+(y3+y4)*.11,.55+.45*vs);
         Y+=(Y-(y3+y4)*.5)*.6*s+(Y-g(p-vec2(px*4.6,0.),od).x)*.1*s; // de recorder scherpt na: een licht of donker randje rechts van elke rand
-        vec2 k=vec2(0.);float w=0.;for(int i=0;i<7;i++){float o=float(i)-4.3,q=1.-abs(o+1.3)*.24;q=max(q,.08);k+=g(p+vec2(o*2.3*px*s,1./n),0.).yz*q;w+=q;}k/=w; // kleur: grof, en naar rechts uitgelopen
+        // op een versleten band verspringt en trekt de kleur (wens van Jeroen, 25-12-2026): hij schuift per strook lijnen opzij, loopt soms ver uit, en springt af en toe een tel weg
+        float bl=floor(f/7.),spr=vs*step(.8,h1(bl+3.))*(h1(bl+19.)-.5)*step(vl(y*3.+bl*5.),.62),dk=vs*ru*((vl(y*8.+f*.19)-.5)*15.+(vl(f*.07+3.)-.5)*11.+spr*40.)*px,tk=1.+vs*ru*3.2*smoothstep(.55,.85,vl(y*13.+f*.23+20.));
+        vec2 k=vec2(0.);float w=0.;for(int i=0;i<7;i++){float o=float(i)-4.3,q=1.-abs(o+1.3)*.24;q=max(q,.08);k+=g(p+vec2(dk+o*2.3*tk*px*s,1./n),0.).yz*q;w+=q;}k/=w; // kleur: grof, en naar rechts uitgelopen
+        float an=vs*ru*((vl(y*4.+f*.13+50.)-.5)*.5+spr*.7);k=mat2(cos(an),-sin(an),sin(an),cos(an))*k*(1.-vs*ru*.45*smoothstep(.72,.95,vl(y*9.-f*.11+80.))); // de tint zwalkt, en hier en daar valt de kleur bijna weg
+        // paarse en groene banen (wens van Jeroen, 25-12-2026): zwemen die traag over het beeld trekken, en een baan die een tel lang helemaal verspringt. Nooit vaker dan ongeveer twee keer per seconde, en nooit het hele beeld
+        float v1=vl(y*4.2-f*.055+120.)-.5,b2=floor(f/12.),yb=h1(b2+41.)*.85,hb=.05+.2*h1(b2+57.),lg=floor(l/3.),kr=(h2(vec2(lg,b2))-.5)*.055,sb=step(.36,h1(b2+73.))*smoothstep(.0,.05,y+kr-yb)*smoothstep(.0,.07,yb+hb-y+kr)*smoothstep(.2,.62,vl(u.x*3.4+h1(b2+5.)*40.+h2(vec2(lg,b2+9.))*.5)+.12),rk=h1(b2+91.)>.5?1.:-1.;
+        float zw=sign(v1)*smoothstep(.17,.4,abs(v1))*.095+rk*sb*(.1+.05*h1(b2+13.))*(.55+.7*h2(vec2(lg,b2+27.)));k=mix(k,k*.55,min(1.,abs(zw)*5.)*vs*ru)+vec2(.95,.8)*zw*vs*ru*(.45+.75*min(1.,c0.x*1.6));
         float x=u.x*r.x/lh,z=1.2-.62*Y;Y+=((ruis(x*.78+h1(f)*97.,l+f*61.)-.5)*.17+(ruis(x*.24+h1(f+7.)*53.,l+f*37.)-.5)*.1)*z*s;
         float l2=floor(l*.5);k+=(vec2(ruis(x*.075+h1(f+1.)*31.,l2+f*17.),ruis(x*.075+h1(f+2.)*29.,l2+f*23.+300.))-.5)*.085*z*s;
         // uitval: korte witte streepjes, meer in de strook en in de rafelrand
-        if(h2(vec2(l,f*3.+11.))<.0014*s*ru+sp*.13+kw*.1){float q=(u.x-h2(vec2(l,f+77.))*1.1+.05)/(.02+.17*h2(vec2(l,f+5.)));if(q>0.&&q<1.)Y=mix(Y,1.05,(1.-q)*(.55+.45*ruis(x*.5,l+f)));}
+        if(vs>.5&&h2(vec2(l,f*3.+11.))<.0024*s*ru+sp*.13+kw*.1){float q=(u.x-h2(vec2(l,f+77.))*1.1+.05)/(.02+.17*h2(vec2(l,f+5.)));if(q>0.&&q<1.)Y=mix(Y,1.05,(1.-q)*(.55+.45*ruis(x*.5,l+f)));}
         float sn=ruis(x*.42+h1(f)*41.,l+f*29.),gat=smoothstep(.3,.6,vl(y*150.+f*1.7));Y=mix(Y,Y*.55+sn*.75,sp*gat*.62);Y=mix(Y,Y*.7+sn*.34,kw*.6);k*=(1.-sp*.6)*(1.-kw*.5);
         Y=.05*s+Y*(1.-.07*s);Y-=max(0.,Y-.8)*.35*s;k=k*(1.-.08*s)+vec2(.005,.004)*s;
-        vec3 c=vec3(Y+1.402*k.y,Y-.344*k.x-.714*k.y,Y+1.772*k.x);c*=1.-.1*s*mod(l,2.);c*=1.-smoothstep(.45,.95,length((u-.5)*vec2(1.,.92)))*.34*s;
+        vec3 c=vec3(Y+1.402*k.y,Y-.344*k.x-.714*k.y,Y+1.772*k.x);c*=1.-.1*s*mix(.3,1.,vs)*mod(l,2.);c*=1.-smoothstep(.45,.95,length((u-.5)*vec2(1.,.92)))*.34*s;
         gl_FragColor=vec4(c,1.);}` });
     const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.m); q.frustumCulled = false; this.sc.add(q);
   }
   weg() { if (this.b) this.b.forEach(t => t.dispose()); this.b = null; }
   stoot(d = 1) { this.duur = this.d0 = d; this.tr = .15 + Math.random() * .7; } // de band schrikt even: bij het begin van een opname
-  // s: hoe versleten; o: { sprong, tempo, rustig, kalm }
+  // s: hoe sterk. Een goede band (onder .7) is de tussenstap (wens van Jeroen, 25-12-2026): zachte kleuren en lichte korrel, maar geen storingen. Boven .7 is hij versleten; o: { sprong, tempo, rustig, kalm }
   teken(s, dt, o) {
     const R = this.R, m = R.getDrawingBufferSize(new THREE.Vector2()), U = this.un; if (!this.b || !m.equals(this.maat)) { this.weg(); this.maat.copy(m); this.b = [0, 1].map(() => { const t = new THREE.FramebufferTexture(m.x, m.y); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; }); o.sprong = true; }
     this.beurt ^= 1; const nu = this.b[this.beurt], oud = this.b[1 - this.beurt]; R.copyFramebufferToTexture(new THREE.Vector2(0, 0), nu); this.t += Math.min(dt, .1);
-    const traag = o.tempo < 1; if (o.rustig) this.ta = 0; else if (o.tempo === 0) { this.tr = .78 + .02 * Math.sin(this.t * .7); this.ta = .95; } else if (traag) { this.tr -= dt * .2; if (this.tr < -.1 || this.ta < .1) this.tr = 1.1; this.ta = .8; }
-    else { if (this.duur > 0) { this.duur -= dt; this.tr -= dt * .16; this.ta = Math.min(1, this.duur * 3, (this.d0 - this.duur) * 6 + .3) * (.65 + .35 * s); } else this.ta = 0; this.wacht -= dt; if (this.wacht < 0) { this.wacht = 8 + Math.random() * 15; if (!o.kalm) this.stoot(.7 + Math.random() * 1.6); } }
-    U.t.value = nu; U.tv.value = o.sprong ? nu : oud; U.r.value.copy(m); { const z = Math.min(m.x, m.y); U.lh.value = z < 560 ? 1 : Math.max(2, Math.round(z / 500)); } U.f.value = Math.floor(this.t * (o.rustig ? 8 : 25)) % 250; U.s.value = s; U.tr.value = this.tr; U.ta.value = Math.max(0, this.ta); U.st.value = o.tempo === 0 && !o.rustig ? 1 : 0; U.ru.value = o.rustig ? .15 : 1;
+    const traag = o.tempo < 1, vs = s > .7 ? 1 : 0; if (o.rustig || !vs) this.ta = 0; else if (o.tempo === 0) { this.tr = .78 + .02 * Math.sin(this.t * .7); this.ta = .95; } else if (traag) { this.tr -= dt * .2; if (this.tr < -.1 || this.ta < .1) this.tr = 1.1; this.ta = .8; }
+    else { if (this.duur > 0) { this.duur -= dt; this.tr -= dt * .16; this.ta = Math.min(1, this.duur * 3, (this.d0 - this.duur) * 6 + .3) * (.65 + .35 * s); } else this.ta = 0; this.wacht -= dt; if (this.wacht < 0) { this.wacht = 2 + Math.random() * 4.5; if (!o.kalm) this.stoot(Math.random() < .4 ? .3 + Math.random() * .3 : .8 + Math.random() * 1.7); /* een versleten band hapert vaak (wens van Jeroen): soms een korte tik, soms een strook die voorbijtrekt */ } }
+    U.t.value = nu; U.tv.value = o.sprong ? nu : oud; U.r.value.copy(m); { const z = Math.min(m.x, m.y); U.lh.value = z < 560 ? 1 : Math.max(2, Math.round(z / 500)); } U.f.value = Math.floor(this.t * (o.rustig ? 8 : 25)) % 250; U.s.value = s; U.tr.value = this.tr; U.ta.value = Math.max(0, this.ta); U.st.value = o.tempo === 0 && !o.rustig ? 1 : 0; U.ru.value = o.rustig ? .15 : vs ? 1 : .4; U.vs.value = vs;
     const a = R.autoClear; R.autoClear = false; R.setRenderTarget(null); R.render(this.sc, this.cam); R.autoClear = a;
   }
 }
