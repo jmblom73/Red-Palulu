@@ -1233,7 +1233,7 @@ No text or logos in the picture.
 Blaffen met een muilkorf.
 
 A 10 second realistic video, one continuous shot, static camera, natural daylight. Close view of a whippet wearing a light wire racing muzzle, crouched and barking.
-Audio: Six short, sharp barks of one small sighthound inside an open wire muzzle, with a tiny metallic rattle of the wire after each bark. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
+Audio: Six short, sharp barks of one small sighthound inside a light, open wire muzzle. The muzzle has no loose parts and makes no sound of its own: no rattle, no metallic noise. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Clear pauses of silence between the sounds, so that each one can be cut out separately. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
 No text or logos in the picture.
 
 ### 190. geluid-grom

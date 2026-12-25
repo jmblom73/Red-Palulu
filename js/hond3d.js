@@ -4,6 +4,8 @@
 const Hond3D = (() => {
   const V = (x, y, z = 0) => ({ x, y, z });
   const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  // hoe ver de bek open is tijdens een geluid; roep loopt van 1 naar 0. Een blaf is een hap, bij janken blijft de bek open staan
+  const hap = (roep, hoog) => { const s = Math.sin(clamp(roep, 0, 1) * Math.PI); return hoog ? 1 - Math.pow(1 - s, 5) : s; };
 
   /* ---------- skelet in rusthouding (zijaanzicht) ---------- */
   const J0 = {
@@ -464,7 +466,7 @@ const Hond3D = (() => {
     // u = spanning 0..1, roep = 0..1 tijdens een blaf of jank, hoog = 1 bij een jank. Elke hond doet het anders: diep, minder diep of bijna liggend
     gespannen(dt, u = 1, roep = 0, hoog = 0) {
       this.stand(dt, 0); const t = this.t + this.zenuw, B = this.B, z = this.zenuw, diep = this.diep ?? .5 + .5 * Math.sin(z * 3.7), lig = this.ligt ??= Math.random() < .17 ? 1 : 0;
-      const tr = Math.sin(t * 47) * .0022 + Math.sin(t * 31 + 1) * .0018, wieg = Math.sin(t * 3.1) * .5 + Math.sin(t * 5.3 + 2) * .5, kop = Math.sin(roep * Math.PI), stoot = kop * (1 - hoog);
+      const tr = Math.sin(t * 47) * .0022 + Math.sin(t * 31 + 1) * .0018, wieg = Math.sin(t * 3.1) * .5 + Math.sin(t * 5.3 + 2) * .5, kop = hap(roep, hoog), stoot = kop * (1 - hoog);
       const rz = lerp(-.075 - diep * .07, .02, lig) * u + stoot * .03, bo = (-.11 - diep * .05) * u, bk = lerp(.21, .3, lig) * u, dx = (-.035 + wieg * .014 + stoot * .02) * u, dy = lerp(-.03 - diep * .03, -.2, lig) * u + (wieg * .006 + tr) * u;
       B.root.position.x = J.lende.x + dx; B.root.position.y = J.lende.y + dy; B.root.rotation.z = rz; B.root.rotation.x = tr * 2.5 * u; B.bekken.rotation.z = bk; B.borst.rotation.z = bo; const bz = rz + bo, hz = rz + bk, sc = .2 * u;
       const om = (p, o, a) => { const x = p.x - o.x, y = p.y - o.y; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; }, sf = om(J.schoft, J.lende, bz), s2 = om(J.schouder, J.schoft, bz + sc), hp = om(J.hip, J.lende, hz), sx = J.lende.x + dx + sf[0] + s2[0], sy = J.lende.y + dy + sf[1] + s2[1], hx = J.lende.x + dx + hp[0], hy = J.lende.y + dy + hp[1];
@@ -483,5 +485,5 @@ const Hond3D = (() => {
     // kan de eigen materialen weggooien; de vormen worden gedeeld
     weg() { this.groep.parent && this.groep.parent.remove(this.groep); this.groep.traverse(m => { m.material && m.material.dispose && m.material.dispose(); m.skeleton && m.skeleton.dispose(); m.geometry && m.geometry.type === 'TorusGeometry' && m.geometry.dispose(); }); } // de andere vormen delen alle honden
   }
-  return { maskeer, opnieuw() { for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } }, Hond, vormen, dekTextuur, BONES };
+  return { hap, maskeer, opnieuw() { for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } }, Hond, vormen, dekTextuur, BONES };
 })();
