@@ -65,7 +65,7 @@ class Band {
       float vl(float p){float i=floor(p),x=fract(p);x=x*x*(3.-2.*x);return mix(h1(i),h1(i+1.),x);}
       float ruis(float x,float l){float i=floor(x),k=fract(x);k=k*k*(3.-2.*k);return mix(h2(vec2(i,l)),h2(vec2(i+1.,l)),k);} // korrel die langs de lijn is uitgerekt
       vec3 yuv(vec3 c){float y=dot(c,vec3(.299,.587,.114));return vec3(y,(c.b-y)*.564,(c.r-y)*.713);}
-      vec3 g(vec2 p,float od){vec3 c=texture2D(t,p).rgb;return yuv(od>.5?mix(c,texture2D(tv,p).rgb,.32):c);} // in de oneven lijnen zit nog iets van het vorige halfbeeld: in beweging zie je een zweem
+      vec3 g(vec2 p,float od){vec3 c=texture2D(t,p).rgb;return yuv(od>.5?mix(c,texture2D(tv,p).rgb,.24):c);} // in de oneven lijnen zit nog iets van het vorige halfbeeld: in beweging zie je een zweem
       void main(){
         float px=lh/r.x,n=r.y/lh,l=floor((1.-u.y)*n),y=(l+.5)/n,od=mod(l,2.)*step(st,.5)*vs;
         // tijdfouten: elke lijn begint net iets te vroeg of te laat, en bovenaan staat het beeld scheef
@@ -74,7 +74,8 @@ class Band {
         float sp=smoothstep(.062,.022,abs(y-tr-.012*sin(f*.9)))*ta,kw=smoothstep(.9775,.982,y)*vs;
         dx+=sp*((h2(vec2(l,f+3.))-.5)*22.+(vl(y*60.+f)-.5)*34.)+kw*(5.+(y-.98)*620.+(h2(vec2(l,f+9.))-.5)*16.)*mix(.4,1.,ru);
         vec2 p=vec2(u.x+dx*px*s,1.-mix(1.-u.y,y,.8)+st*(mod(f,2.)-.5)*1.1/n),a=vec2(px*.72*mix(.55,1.,s),0.);
-        vec3 c0=g(p,od);float y1=g(p-a,od).x,y2=g(p+a,od).x,y3=g(p-a*2.,od).x,y4=g(p+a*2.,od).x,Y=mix(c0.x,c0.x*.34+(y1+y2)*.22+(y3+y4)*.11,.55+.45*vs);
+        vec3 c0=g(p,od);float y1=g(p-a,od).x,y2=g(p+a,od).x,y3=g(p-a*2.,od).x,y4=g(p+a*2.,od).x,Y=mix(c0.x,c0.x*.34+(y1+y2)*.22+(y3+y4)*.11,.55+.17*vs); // ietsje scherper (wens van Jeroen, 25-12-2026)
+       
         Y+=(Y-(y3+y4)*.5)*.6*s+(Y-g(p-vec2(px*4.6,0.),od).x)*.1*s; // de recorder scherpt na: een licht of donker randje rechts van elke rand
         // op een versleten band verspringt en trekt de kleur (wens van Jeroen, 25-12-2026): hij schuift per strook lijnen opzij, loopt soms ver uit, en springt af en toe een tel weg
         float bl=floor(f/7.),spr=vs*step(.8,h1(bl+3.))*(h1(bl+19.)-.5)*step(vl(y*3.+bl*5.),.62),dk=vs*ru*((vl(y*8.+f*.19)-.5)*15.+(vl(f*.07+3.)-.5)*11.+spr*40.)*px,tk=1.+vs*ru*3.2*smoothstep(.55,.85,vl(y*13.+f*.23+20.));
@@ -83,13 +84,13 @@ class Band {
         // paarse en groene banen (wens van Jeroen, 25-12-2026): zwemen die traag over het beeld trekken, en een baan die een tel lang helemaal verspringt. Nooit vaker dan ongeveer twee keer per seconde, en nooit het hele beeld
         float v1=vl(y*4.2-f*.055+120.)-.5,b2=floor(f/12.),yb=h1(b2+41.)*.85,hb=.05+.2*h1(b2+57.),lg=floor(l/3.),kr=(h2(vec2(lg,b2))-.5)*.055,sb=step(.36,h1(b2+73.))*smoothstep(.0,.05,y+kr-yb)*smoothstep(.0,.07,yb+hb-y+kr)*smoothstep(.2,.62,vl(u.x*3.4+h1(b2+5.)*40.+h2(vec2(lg,b2+9.))*.5)+.12),rk=h1(b2+91.)>.5?1.:-1.;
         float zw=sign(v1)*smoothstep(.17,.4,abs(v1))*.095+rk*sb*(.1+.05*h1(b2+13.))*(.55+.7*h2(vec2(lg,b2+27.)));k=mix(k,k*.55,min(1.,abs(zw)*5.)*vs*ru)+vec2(.95,.8)*zw*vs*ru*(.45+.75*min(1.,c0.x*1.6));
-        float x=u.x*r.x/lh,z=1.2-.62*Y;Y+=((ruis(x*.78+h1(f)*97.,l+f*61.)-.5)*.17+(ruis(x*.24+h1(f+7.)*53.,l+f*37.)-.5)*.1)*z*s;
-        float l2=floor(l*.5);k+=(vec2(ruis(x*.075+h1(f+1.)*31.,l2+f*17.),ruis(x*.075+h1(f+2.)*29.,l2+f*23.+300.))-.5)*.085*z*s;
+        float x=u.x*r.x/lh,z=1.2-.62*Y;Y+=((ruis(x*.78+h1(f)*97.,l+f*61.)-.5)*.17+(ruis(x*.24+h1(f+7.)*53.,l+f*37.)-.5)*.1)*z*s*(1.-.24*vs);
+        float l2=floor(l*.5);k+=(vec2(ruis(x*.075+h1(f+1.)*31.,l2+f*17.),ruis(x*.075+h1(f+2.)*29.,l2+f*23.+300.))-.5)*.085*z*s*(1.-.2*vs);
         // uitval: korte witte streepjes, meer in de strook en in de rafelrand
-        if(vs>.5&&h2(vec2(l,f*3.+11.))<.0042*s*ru+sp*.2+kw*.1){float q=(u.x-h2(vec2(l,f+77.))*1.1+.05)/(.02+.17*h2(vec2(l,f+5.)));if(q>0.&&q<1.)Y=mix(Y,1.05,(1.-q)*(.55+.45*ruis(x*.5,l+f)));}
+        if(vs>.5&&h2(vec2(l,f*3.+11.))<.003*s*ru+sp*.2+kw*.1){float q=(u.x-h2(vec2(l,f+77.))*1.1+.05)/(.02+.17*h2(vec2(l,f+5.)));if(q>0.&&q<1.)Y=mix(Y,1.05,(1.-q)*(.55+.45*ruis(x*.5,l+f)));}
         float sn=ruis(x*.42+h1(f)*41.,l+f*29.),gat=smoothstep(.3,.6,vl(y*150.+f*1.7));Y=mix(Y,Y*.4+sn*1.15,sp*gat*.85);
         // witte ruis (wens van Jeroen, 25-12-2026): sneeuw over het hele beeld, die aanzwelt in banen en in de storingsstrook bijna alles bedekt
-        if(vs>.5){float nx=floor(x*.62),sg=smoothstep(.45,.95,vl(y*5.-f*.21+60.)*.7+vl(f*.09+31.)*.42),dk2=(.016+.075*sg+.42*sp)*ru,wr=h2(vec2(nx+h1(f+5.)*907.,l+f*83.)),wl=.5+.5*h2(vec2(nx+f,l+13.));Y=mix(Y,1.02,step(1.-dk2,wr)*(.5+.5*wl));k*=1.-step(1.-dk2,wr)*.8;Y+=(h2(vec2(floor(x*1.1)+f*17.,l+f*29.))-.5)*(.07+.12*sg)*ru;}
+        if(vs>.5){float nx=floor(x*.62),sg=smoothstep(.45,.95,vl(y*5.-f*.21+60.)*.7+vl(f*.09+31.)*.42),dk2=(.009+.052*sg+.4*sp)*ru,wr=h2(vec2(nx+h1(f+5.)*907.,l+f*83.)),wl=.5+.5*h2(vec2(nx+f,l+13.));Y=mix(Y,1.02,step(1.-dk2,wr)*(.5+.5*wl));k*=1.-step(1.-dk2,wr)*.8;Y+=(h2(vec2(floor(x*1.1)+f*17.,l+f*29.))-.5)*(.045+.085*sg)*ru;}
         Y=mix(Y,Y*.7+sn*.34,kw*.6);k*=(1.-sp*.6)*(1.-kw*.5);
         Y=.05*s+Y*(1.-.07*s);Y-=max(0.,Y-.8)*.35*s;k=k*(1.-.08*s)+vec2(.005,.004)*s;
         vec3 c=vec3(Y+1.402*k.y,Y-.344*k.x-.714*k.y,Y+1.772*k.x);c*=1.-.1*s*mix(.3,1.,vs)*mod(l,2.);c*=1.-smoothstep(.45,.95,length((u-.5)*vec2(1.,.92)))*.34*s;

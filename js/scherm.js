@@ -355,7 +355,7 @@
   }
 
   /* ---------- Greyhounds, reuen (wens van Jeroen, 25-12-2026): ze lopen een volledig programma op de achtergrond, en jij ziet de finale, na de finales van de whippets ---------- */
-  const paapieTip = '<p><b>Let op Paapie:</b> de grote zandkleurige. Hij is vaak als laatste weg, maar het is een turbodiesel. Eenmaal op gang is er geen hond zo snel.</p>';
+  const paapieTip = '<p><b>Let op Paapie:</b> de grote zandkleurige, zonder zwarte snoet. Hij is vaak als laatste weg, maar het is een loeisterke turbodiesel. Eenmaal op gang is er geen hond zo snel.</p>';
   function greyBlok(e, bezig) {
     const m = Spel.lang(BANEN[e.baan]), kop = '<section id="greys"><h3>Greyhounds, reuen</h3>', wint = h => { const [w, n] = Spel.wint(h); return `wint ${Math.round(w / Math.max(1, n) * 100)}%${h.fin ? `, ${h.fin} ${h.fin === 1 ? 'finale' : 'finales'} gewonnen` : ''}`; };
     if (bezig || Object.values(S.toer || {}).some(T => !T.eind)) return `${kop}<p>Vandaag lopen ${Spel.greyN(e)} Greyhounds hun eigen programma over ${m} meter, met series, een herkansing en halve finales. Hun finale is na de finales van de whippets. Die kun je bekijken.</p></section>`;
