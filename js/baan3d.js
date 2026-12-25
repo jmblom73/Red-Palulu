@@ -127,6 +127,14 @@ float rand0(vec2 q){return max(abs(q.y)-(.93+.09*(wn(vec2(q.x*24.,q.y>0.?3.:9.))
       for (let i = -4.2; ok && i <= 4.2; i += 1.2) for (let j = -2.4; ok && j <= 1.3; j += 1.2) ok = op(i, j, .3); for (let j = 1.6; ok && j <= ver + .6; j += .8) for (const i of [-2.6, -1.3, 0, 1.3, 2.6]) if (!op(i * Math.max(.45, 1 - j / 9), j, .25)) { ok = false; break; } if (!ok) continue; /* liever geen muur achter de mensen */ let dicht = 0; for (const i of [-4, -2, 0, 2, 4]) for (let j = -3.2; j > -9; j -= .8) if (!vrij(x + c * i + n * j, z - n * i + c * j, .1)) { dicht += 2.2; break; } if (p + dicht < s) { s = p + dicht; w = { x, z, a, ver }; }
     } return w;
   }
+  // de plek voor de eigen auto en de buren: ruim achter het publiek, met de neus naar de baan en vrij zicht voor de camera erachter
+  function zoekParkeer(b, zP, fx, vrij, om) {
+    const los = [...om.tafels.map(q => [q[0], q[1], 1.5]), ...om.bomen.map(q => [q[0], q[1], 1.4]), ...om.mensen.map(q => [q[0], q[1], .5])], hek = om.hekken.flatMap(l => l.slice(1).map((e, i) => [l[i], e])), ruim = (x, z, m) => vrij(x, z, m) && !los.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + m) && !hek.some(([p, e]) => { const dx = e[0] - p[0], dz = e[1] - p[1], t = Spel.clamp(((x - p[0]) * dx + (z - p[1]) * dz) / (dx * dx + dz * dz || 1), 0, 1); return Math.hypot(x - p[0] - t * dx, z - p[1] - t * dz) < .4 + m; });
+    let w = null, s = 1e9; const H = b.L / 2 + b.R + 20; for (let z = zP + 13; z < zP + 60; z += 1.5) for (let x = -H; x < H; x += 2) for (const a of [0, .3, -.3, .7, -.7]) for (const br of [7.2, 5]) {
+      const p = Math.abs(x - fx) * .2 + Math.abs(z - zP - 17) * .5 + Math.abs(a) * 5 + (br < 7 ? 14 : 0); if (p >= s) continue; const c = Math.cos(a), n = Math.sin(a), op = (i, j, m) => ruim(x + c * i + n * j, z - n * i + c * j, m); let ok = true;
+      for (let i = -br; ok && i <= br; i += 1.2) for (let j = -5; ok && j <= 2.4; j += 1.2) ok = op(i, j, .4); for (let j = 3; ok && j <= 8.6; j += 1) for (const i of [-3, -1.5, 0, 1.5, 3]) if (!op(i, j, .3)) { ok = false; break; } if (ok) { s = p; w = { x, z, a, br }; }
+    } return w;
+  }
   function maakBaan(scene, b, o) {
     const T = texturen(), G = new THREE.Group(), li = LICHT[b.licht], { L, R } = b, W = Spel.BREED, B = Math.PI * R, ronde = 2 * L + 2 * B, UITR = R + W + .75, plan = Omgeving.plan(b); rs(b.n.length * 977 + Math.round(b.L * 31)); scene.add(G);
     const gr = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), grondMat()); gr.position.y = -.02; Object.assign(gr.material, { polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 8 }); gr.receiveShadow = true; G.add(gr);
@@ -173,6 +181,7 @@ float rand0(vec2 q){return max(abs(q.y)-(.93+.09*(wn(vec2(q.x*24.,q.y>0.?3.:9.))
       const lp = [L / 2 - 6, L / 2 - 1, L / 2 + 4]; for (const x of lp) wit.cil(.07, .1, 7.5, x, 3.75, R - 9 + (x - lp[0]) * .3, '#6d5f4d', 8);
       const hei = []; for (let i = 0; i < 6000 + Kwaliteit.d.gras * .35; i++) { const a = r(TAU), d = Math.sqrt(r()), x = Math.cos(a) * d * (L / 2 + R - 16), z = Math.sin(a) * d * (R - 13); hei.push([x, z]); } G.add(pollen(hei, .34, '#e6b45c')); }
     const zP = R + W + 1.4; G.userData.plein = zoekPlein(b, zP, fx, vrij, om); { const q = G.userData.plein; if (q) for (const [d, hw, hd] of [[-.4, 5.2, 2.6], [q.ver * .5 + 1.2, 2.6, q.ver * .5]]) bezet.push({ x: q.x + Math.sin(q.a) * d, z: q.z + Math.cos(q.a) * d, hw, hd, c: Math.cos(q.a), n: Math.sin(q.a) }); }
+    { const q = G.userData.parkeer = zoekParkeer(b, zP, fx, vrij, om); if (q) for (const [d, hw, hd] of [[-1.4, q.br + .6, 4.2], [5.6, 3.4, 3.6]]) bezet.push({ x: q.x + Math.sin(q.a) * d, z: q.z + Math.cos(q.a) * d, hw, hd, c: Math.cos(q.a), n: Math.sin(q.a) }); }
     for (let i = 0; i < 6; i++) { const x = -L / 2 + 6 + i * 9.5, z = zP + 9 + r(-1, 1); if (vrij(x, z, 1.6)) om.parasol(x, z); }
     // startkist
     // naar de foto's van Jeroen: hoge smalle vakken waarvan de schotten naar achteren hellen, en een klep met de nummerborden erop die van onder naar boven openzwaait

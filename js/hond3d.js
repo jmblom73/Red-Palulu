@@ -602,6 +602,15 @@ const Hond3D = (() => {
       const op = lerp(.12, .02, diep), nz = (op - .3 * (1 - kop)) * u + kop * (.16 + hoog * .3); B.nek.rotation.z = nz - bz * .8; B.kop.rotation.z = -.12 * u + kop * (.14 + hoog * .3) - bz * .2; B.nek.rotation.y = Math.sin(t * 1.9) * .07; B.kop.rotation.y = Math.sin(t * 2.3 + 1) * .1; B.kop.rotation.x = Math.sin(t * 6) * .03;
       B.st1.rotation.z = -hz + lerp(.12, -.1, lig * u); B.st2.rotation.z = lerp(.1, -.54, lig) * u; B.st3.rotation.z = lerp(.1, -.58, lig) * u; B.st4.rotation.z = lerp(.15, -.67, lig) * u; /* bijna liggend: de staart ligt op de grond */ B.st1.rotation.x = Math.sin(t * 12) * .1 * u; this.sp.set(.7 * u, .7 * u, .95 * u, .95 * u); this.bek(kop * (hoog ? .75 : 1.1));
     }
+    // liggen en rusten: de borst op de grond, de voorpoten naar voren en de kop omhoog. nr: elke hond kijkt een andere kant op
+    rust(dt, nr = 0) {
+      this.stand(dt, 0); const t = this.t * .8 + this.zenuw + nr * 2.1, B = this.B, ad = Math.sin(t * 1.7) * .004, rz = .02, bo = -.1, bk = .3, dx = -.035, dy = -.205; if (this.oorU) this.orenPlat(0);
+      B.root.position.x = J.lende.x + dx; B.root.position.y = J.lende.y + dy + ad; B.root.rotation.z = rz; B.bekken.rotation.z = bk; B.borst.rotation.z = bo; const bz = rz + bo, hz = rz + bk, sc = .2;
+      const om = (p, o, a) => { const x = p.x - o.x, y = p.y - o.y; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; }, sf = om(J.schoft, J.lende, bz), s2 = om(J.schouder, J.schoft, bz + sc), hp = om(J.hip, J.lende, hz), sx = J.lende.x + dx + sf[0] + s2[0], sy = J.lende.y + dy + ad + sf[1] + s2[1], hx = J.lende.x + dx + hp[0], hy = J.lende.y + dy + ad + hp[1], tv = 1.15, ta = 1.3, plat = (g, p, th) => g.y - (g.x - p.x) * Math.sin(th) - (g.y - p.y) * Math.cos(th);
+      for (const s of 'LR') { const w = s === 'L' ? .02 : -.02; B['schouder' + s].rotation.z = sc; this.poot(s, true, J.voorvoet.x + .19 + w - sx, plat(J.teen, J.voorvoet, tv) - sy, RV[2] + tv, bz + sc, 1, -tv); this.poot(s, false, J.achtervoet.x + .15 - w - hx, plat(J.teena, J.achtervoet, ta) - hy, RA[2] + ta, hz, 1, -ta); }
+      const k = Math.sin(t * .23) + .6 * Math.sin(t * .41 + 2), moe = clamp(Math.sin(t * .17 + nr) * 1.6, 0, 1); B.nek.rotation.z = .16 - moe * .2 - bz * .8; B.kop.rotation.z = -.3 - moe * .08 - bz * .2; B.nek.rotation.y = k * .22; B.kop.rotation.y = k * .3; B.kop.rotation.x = .05 * Math.sin(t * .37);
+      B.st1.rotation.z = -hz - .1; B.st2.rotation.z = -.54; B.st3.rotation.z = -.58; B.st4.rotation.z = -.67; B.st1.rotation.x = Math.max(0, Math.sin(t * .31)) * Math.sin(t * 7) * .12;
+    }
     get zenuw() { return this._z ??= Math.random() * 20; }
     // modder 0..1 en natte vacht 0..1
     natVuil(v, n) { vuilVan(this.bw).value.set(clamp(v || 0, 0, 1), clamp(n || 0, 0, 1)); }
