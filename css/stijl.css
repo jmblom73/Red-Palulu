@@ -253,3 +253,5 @@ kbd{grid-auto-flow:column}[data-menu=reling] .opstart{background:var(--fel)}
 @media(min-width:761px) and (min-height:521px){:is([data-tekst=groot],[data-tekst=extra]):is([data-hud=renbaan],[data-hud=televisie]):not([data-tv]) #hud.koers:not(.herhaal) #denk{bottom:20px}}
 [data-tekst=extra] .hkop>.namen{flex:1 1 100%}
 :root:not([data-menu=gewoon]) #gemini .honden img{max-height:var(--hoog,78vh)}
+/* staande telefoon met de reling: een lange zin van de omroeper loopt over twee regels, de gedachte van je hond staat daar altijd onder */
+@media(max-width:760px) and (orientation:portrait){[data-hud=reling]:not([data-tv]) #hud.koers #omroep{width:fit-content;max-width:calc(100vw - 20px);right:auto}[data-hud=reling]:not([data-tv]) #hud.koers #denk{top:122px}[data-hud=reling]:not([data-tv]) #hud #moment{top:236px}[data-hud=reling][data-tekst=groot]:not([data-tv]) #hud.koers #omroep{max-width:calc((100vw - 28px)/1.14)}[data-hud=reling][data-tekst=extra]:not([data-tv]) #hud.koers #omroep{max-width:calc((100vw - 28px)/1.28)}}
