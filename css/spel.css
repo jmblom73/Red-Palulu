@@ -271,3 +271,10 @@ button.breed{width:100%}
 .gids.kort li{grid-template-columns:28px minmax(0,1fr) 54px}.train .prijs{display:block;font:600 15px/1.3 var(--lees)}.train:not(.drie) :is(.plus,.min){display:grid;grid-template-columns:14px 1fr;gap:0 4px;opacity:1}.train:not(.drie) :is(.plus,.min) i{font:700 17px/1 var(--kop);text-align:center}.train:not(.drie) .plus i{color:var(--groen)}.train:not(.drie) .min i{color:var(--rood)}.train:not(.drie) [aria-pressed=true] :is(.plus,.min) i{color:inherit}
 @media(max-width:760px){.vouw>summary{min-height:48px}#boek .klapr button.klap{min-height:44px}}
 [data-tv] .vouw>summary{font-size:20px;min-height:56px}[data-tv] .vouw>summary span,[data-tv] #boek .klapr button.klap{font-size:17px}
+
+/* de hond groot op zijn kaart, met de feiten en de vorm ernaast (wens van Jeroen, 26-12-2026) */
+.held{display:grid;grid-template-columns:minmax(0,2fr) minmax(108px,1fr);gap:0 16px;align-items:center}.held .naam{grid-column:1/-1;margin:0}.held .naam h2{margin:0}
+.portret{position:relative;padding:4px 0 6px}.portret::before{content:"";position:absolute;left:12%;right:10%;bottom:2px;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.34),transparent)}
+.portret .vacht.foto{position:relative;display:block;width:100%;max-width:400px;margin:auto}.held.zonder{grid-template-columns:auto minmax(0,1fr)}.zonder .portret::before{content:none}
+.feit p{margin:0 0 8px;line-height:1.32}.feit .twee{grid-template-columns:1fr;gap:6px}
+.onder{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.onder p{flex:1 1 150px;margin:0;font-size:15px;line-height:1.3}.onder .stil{flex:none;margin:0}
