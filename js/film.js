@@ -61,6 +61,50 @@ class Film {
   }
 }
 
+/* Wijd: het gezichtsveld van een windhond, bij Hondenkleuren (wens van Jeroen, 26-12-2026). De ogen staan opzij van de kop, dus een windhond ziet tot ongeveer 270 graden om zich heen
+   (nationalpurebreddogday.com: Greyhounds tot 270 graden, een gemiddelde hond ongeveer 250). Zo breed past niet door één lens. Daarom tekent het spel drie beelden, links, voor en rechts,
+   en legt ze naast elkaar in één panorama. Voor de neus blijft bijna alles even groot als anders; hoe verder opzij, hoe meer het wordt samengedrukt. De horizon blijft recht.
+   x en y lopen van -1 tot 1 over het scherm. hoek(x) = a x + b x^3 is de kijkrichting opzij, hoog(x) hoe ver je daar omhoog en omlaag ziet. */
+class Wijd {
+  constructor(R) {
+    this.R = R; this.maat = new THREE.Vector2(); this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.sc = new THREE.Scene(); this.cams = [0, 1, 2].map(() => new THREE.PerspectiveCamera()); this.r = []; this.p = { a: 1.5, b: .856, k: .84, m: .35 }; this.op = 0; this.rol = 0; this.f = new THREE.Vector3(); this.l = new THREE.Vector3();
+    this.un = { t0: { value: null }, t1: { value: null }, t2: { value: null }, p: { value: new THREE.Vector4() }, op: { value: 0 }, rol: { value: 0 }, lo: { value: new THREE.Vector3() }, hi: { value: new THREE.Vector3() }, gr: { value: 0 } };
+    this.m = new THREE.ShaderMaterial({ uniforms: this.un, depthTest: false, depthWrite: false, toneMapped: true, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D t0,t1,t2;uniform vec4 p;uniform float op,rol,gr;uniform vec3 lo,hi;
+      void main(){float x=u.x*2.-1.,y=u.y*2.-1.,h=p.x*x+p.y*x*x*x,k=p.z*(1.+p.w*3.*p.y*x*x/p.x),v=y*k+op+rol*sin(h);float i=h<-.7854?0.:h>.7854?2.:1.,al=h-(i-1.)*1.5708;vec2 q=vec2(tan(al)/${Wijd.T.toFixed(4)}*.5+.5,v/cos(al));vec3 c;
+        if(i<.5)c=texture2D(t0,vec2(q.x,(q.y-lo.x)/(hi.x-lo.x))).rgb;else if(i<1.5)c=texture2D(t1,vec2(q.x,(q.y-lo.y)/(hi.y-lo.y))).rgb;else c=texture2D(t2,vec2(q.x,(q.y-lo.z)/(hi.z-lo.z))).rgb;
+        c*=1.-smoothstep(.9,1.,abs(x))*.55;gl_FragColor=vec4(c,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        if(gr>.5){vec3 g=gl_FragColor.rgb;float l=dot(g,vec3(.3,.59,.11));g=mix(vec3(l),g,1.07);g=mix(g,g*g*(3.-2.*g),.2);gl_FragColor=vec4(g,1.);}}` });
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.m); q.frustumCulled = false; this.sc.add(q);
+  }
+  hoek(x) { return this.p.a * x + this.p.b * x * x * x; }
+  hoog(x) { const { a, b, k, m } = this.p; return k * (1 + m * 3 * b * x * x / a); }
+  zetMaat() {
+    const m = this.R.getDrawingBufferSize(new THREE.Vector2()); if (this.r.length && m.equals(this.maat)) return; this.weg(); this.maat.copy(m); const asp = m.x / m.y, smal = Math.min(1, asp / 1.6), a = Math.min(1.5, 1.15 * asp), rand = 1.15 + (2.356 - 1.15) * smal; this.p = { a, b: rand - a, k: a / asp, m: .35 }; // op een staand scherm past 270 graden niet: dan ziet de hond minder ver opzij
+    const hoogst = Math.max(8, this.R.capabilities.maxTextureSize), RT = (w, h) => new THREE.WebGLRenderTarget(Math.min(hoogst, Math.max(16, w | 0)), Math.min(hoogst, Math.max(16, h | 0)), { type: THREE.HalfFloatType, samples: Kwaliteit.d.film ? 4 : 2 }), d = m.x / 2 / a, v = Math.min(1.4, this.hoog(.47) / .7), z = Math.min(1.95, Math.max(v, this.hoog(1) / .7));
+    this.r = [RT(2 * Wijd.T * d * .5, 2 * z * d * .5), RT(2 * Wijd.T * d * .88, 2 * v * d * .88), RT(2 * Wijd.T * d * .5, 2 * z * d * .5)];
+  }
+  weg() { this.r.forEach(r => r.dispose()); this.r = []; }
+  // de kijkrichting van de gewone hondencamera: vlak vooruit, met apart hoe ver omhoog of omlaag en hoe scheef
+  richt(cam) {
+    cam.updateMatrixWorld(); const e = cam.matrixWorld.elements, f = this.f.set(-e[8], 0, -e[10]), n = f.length() || 1; this.op = Math.max(-1, Math.min(1, -e[9] / n)); this.rol = e[1]; f.divideScalar(n); this.pos = cam.position;
+    const lo = [9, 9, 9], hi = [-9, -9, -9]; for (let j = -24; j <= 24; j++) { const x = j / 24, h = this.hoek(x), k = this.hoog(x), v = this.op + this.rol * Math.sin(h); for (let i = 0; i < 3; i++) { const al = h - (i - 1) * Math.PI / 2; if (Math.abs(al) > .87) continue; const c = Math.max(.69, Math.cos(al)); lo[i] = Math.min(lo[i], (v - k) / c, v - k); hi[i] = Math.max(hi[i], (v + k) / c, v + k); } }
+    this.cams.forEach((c, i) => { if (lo[i] > hi[i]) { lo[i] = -1; hi[i] = 1; } lo[i] -= .03; hi[i] += .03; const s = Math.sin((i - 1) * Math.PI / 2), co = Math.cos((i - 1) * Math.PI / 2); c.position.copy(cam.position); c.up.set(0, 1, 0); c.lookAt(this.l.set(cam.position.x + f.x * co - f.z * s, cam.position.y, cam.position.z + f.z * co + f.x * s)); const nr = c.near = cam.near; c.far = cam.far; c.projectionMatrix.makePerspective(-Wijd.T * nr, Wijd.T * nr, hi[i] * nr, lo[i] * nr, nr, c.far); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld(); });
+    this.un.lo.value.fromArray(lo); this.un.hi.value.fromArray(hi);
+  }
+  teken(S, cam, schift, mooi) {
+    this.zetMaat(); this.richt(cam); const R = this.R, sp = R.shadowMap.autoUpdate, u = this.un; [1, 0, 2].forEach((i, n) => { schift(this.cams[i], this.r[i].height); R.shadowMap.autoUpdate = sp && !n; R.setRenderTarget(this.r[i]); R.render(S, this.cams[i]); }); R.shadowMap.autoUpdate = sp; R.setRenderTarget(null);
+    u.t0.value = this.r[0].texture; u.t1.value = this.r[1].texture; u.t2.value = this.r[2].texture; u.p.value.set(this.p.a, this.p.b, this.p.k, this.p.m); u.op.value = this.op; u.rol.value = this.rol; u.gr.value = mooi ? 1 : 0; R.render(this.sc, this.cam);
+  }
+  // waar een punt in de wereld op het scherm staat, van -1 tot 1
+  plek(v) {
+    const dx = v.x - this.pos.x, dy = v.y - this.pos.y, dz = v.z - this.pos.z, f = this.f, voor = dx * f.x + dz * f.z, zij = dx * -f.z + dz * f.x, h = Math.atan2(zij, voor); let x = h / this.hoek(1); for (let i = 0; i < 8; i++) x -= (this.hoek(x) - h) / (this.p.a + 3 * this.p.b * x * x);
+    return Math.abs(x) > 1 ? null : [x, (dy / Math.max(.05, Math.hypot(voor, zij)) - this.op - this.rol * Math.sin(h)) / this.hoog(x)];
+  }
+}
+Wijd.T = Math.tan(.8);
+
 /* Band: het beeld van een videoband uit de jaren tachtig, over het hele beeld van de baan en het bospad (wens van Jeroen: korrelig, met strepen).
    Zoals op VHS: de helderheid is een beetje zacht met een randje naast elke rand, de kleur is grof en loopt naar rechts uit, elke beeldlijn begint net te vroeg of te laat,
    er zit korrel in, af en toe een wit streepje waar de band versleten is, onderaan een rafelrand van de koppen, en soms trekt er een storingsstrook voorbij.
