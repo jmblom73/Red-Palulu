@@ -252,7 +252,7 @@ const Spel = (() => {
   /* Lotje begint onder haar top. Jeroen, 26-12-2026: "in 1987 was lotje minder aan potentieel dan nu in de game staat", "Ze was geboren in 1984 en begon pas relatief laat met rennen", en daarna de winst per jaar zonder nesten: 1987 42%, 1988 53%, 1989 57%, 1990 59%.
      Haar snelheid heeft ze dus al, de ervaring nog niet: koersinzicht, start en bochten komen er per jaar bij. Per regel: leeftijd in maanden (april 1987, 1988, 1989, 1990), wat er van alles afgaat, en wat er van start en bocht nog extra afgaat (koersinzicht anderhalf keer zo veel).
      De maten zijn geijkt op die percentages. Alleen in een nieuwe kennel (h.groeit); een Lotje die al verder was, houdt wat ze kan */
-  const LOTJEGROEI = [[27.5, -.004, .14], [39.5, -.003, .012], [51.5, .017, .002], [63.5, -.008, 0]], LAAT = { start: .3, bocht: 1, inzicht: 1.5 };
+  const LOTJEGROEI = [[27.5, -.004, .14], [39.5, -.003, .012], [51.5, .024, .002], [63.5, -.001, 0]], LAAT = { start: .3, bocht: 1, inzicht: 1.5 };
   const groeiDeel = (h, t, e) => { if (!h.groeit) return 1; const m = maanden(h, t), G = LOTJEGROEI; let i = 1; while (i < G.length - 1 && m > G[i][0]) i++; const a = G[i - 1], b = G[i], u = clamp((m - a[0]) / (b[0] - a[0]), 0, 1); return 1 - (a[1] + (b[1] - a[1]) * u) - (LAAT[e] || 0) * (a[2] + (b[2] - a[2]) * u); };
   // waar de training nu naartoe kan werken
   const doel = (h, t) => { const p = plafond(h.gen); return h.groeit ? Object.fromEntries(EK.map(e => [e, p[e] * groeiDeel(h, t, e)])) : p; };
@@ -514,8 +514,8 @@ const Spel = (() => {
   const goedK = (v, m) => m * Math.pow(clamp(v, 0, 100) / 100, 3), slechtK = (v, m) => m * Math.pow(1 - clamp(v, 0, 100) / 100, 1.5);
   const MOMENT = { // n = naam, goed = meevaller, kans uit de kracht k van de hond, v = snelheid zolang het duurt (seconden), bij = waar het gebeurt
     superstart: { n: 'Superstart', goed: 1, kans: k => goedK(k.start, .17), bij: 'start', v: 1.015, duur: 1.6 },
-    slechtestart: { n: 'Superslechte start', kans: k => slechtK(k.start, .15), bij: 'start', v: .985, duur: 1.4 },
-    tevroeg: { n: 'Te vroeg', kans: k => goedK(k.start, .17) * (.65 + .005 * k.fel), bij: 'start', v: .992, duur: 1 },
+    slechtestart: { n: 'Superslechte start', kans: k => slechtK(k.start, .225) /* misstarts bij elke hond anderhalf keer zo vaak (Jeroen, 26-12-2026: "maak een kans op misstart bij elke hond wat hoger") */, bij: 'start', v: .985, duur: 1.4 },
+    tevroeg: { n: 'Te vroeg', kans: k => goedK(k.start, .255) * (.65 + .005 * k.fel), bij: 'start', v: .992, duur: 1 },
     vleugels: { n: 'Vleugels', goed: 1, kans: k => goedK(k.top, .13), bij: 'recht', v: 1.026, duur: 2.6 },
     superbocht: { n: 'Superbocht', goed: 1, kans: k => goedK(k.bocht, .17), bij: 'bocht', v: 1.024, duur: 3.2 },
     wijdebocht: { n: 'Uit de bocht', kans: k => slechtK(k.bocht, .14), bij: 'bocht', v: .985, duur: 1.6 },
@@ -532,13 +532,13 @@ const Spel = (() => {
   /* de start (wens van Jeroen, 26-12-2026): van ren tot ren meer verschil, bij alle honden. En een snelle, felle starter wil soms te vroeg weg: dan springt hij tegen de dichte klep en is hij juist later weg.
      traag = reactie in seconden bij 0 punten, punt = winst per punt, spreid = hoe ver het uiteen loopt, trek = verschil in optrekken, vroeg = zoveel seconden kwijt bij een te vroege sprong. De maten zijn verzonnen */
   // Lotjes start lukt vaker (wens van Jeroen, 26-12-2026: "maak de kans groter dat haar goeie start wel lukt"): haar start wisselt half zo veel en mislukt half zo vaak. Ze had na 30 m in 21% van haar rennen de vierde plaats of lager, nu in ongeveer 10%. Haar winst per jaar bleef gelijk, want de rest van LOTJEGROEI is iets verlaagd
-  const LOTJESTART = { spreid: .5, mis: .5 };
+  const LOTJESTART = { spreid: .5, mis: .62 }; // Jeroen, 26-12-2026: "nog steeds kan zij, en andere honden ook, een misstart hebben af en toe"
   // Jeroen, 26-12-2026: "de honden iets sneller uit het hok". Ze staan dichter voor de tralies (hok = afstand tot de startplek), reageren eerder en zetten zich de eerste meters harder af (sprong). rem houdt de eindtijden gelijk
   // een duw (Jeroen, 26-12-2026: "Laat een klein duwtje krijgen niet zoveel consequenties hebben, maar een flinke duw wel"). Hoe hard hij is, volgt uit de snelheid opzij en het verschil in kracht. Vanaf `flink` raakt een hond uit de pas, zoals eerst bij elke duw. Daaronder is het een tik: hij houdt even in met een kwart van dat verlies
   const DUW = { flink: 1.5, kracht: .012, tik: .3, deel: .25, stap: 14 /* bij een stapje opzij: verschil in kracht waarbij het een flinke duw is, bij de grote stap is hij dat altijd */ };
   // de klep van het starthok. Jeroen, 26-12-2026: "het starthok moet echt de helft langzamer open. De animatie bedoel ik" (was .54 s) en "de honden starten nooit sneller dan het starthok opengaat": een hond vertrekt op zijn vroegst als de klep "30 procent open" is
   const KLEP = { duur: 1.08, deel: .3, open: t => { const u = clamp(t / KLEP.duur, 0, 1); return u * u * (3 - 2 * u); } }; KLEP.weg = (() => { let t = 0; while (KLEP.open(t) < KLEP.deel) t += .001; return +t.toFixed(3); })();
-  const START = { traag: .27, punt: .0021, spreid: .058, trek: .3, vroeg: [.13, .26], hok: .85, sprong: 1.8, rem: 1.0102, klep: KLEP.weg - .012 /* de tijd start als de klep losgaat */ };
+  const START = { traag: .467, punt: .005 /* het startcijfer telt zwaarder bij de eerste sprong (Jeroen, 26-12-2026: "ja"), bij alle honden; was .27 en .0021, bij een start van 68 blijft de reactie gelijk */, spreid: .058, trek: .3, vroeg: [.13, .26], hok: .85, sprong: 1.8, rem: 1.0102, klep: KLEP.weg - .012 /* de tijd start als de klep losgaat */ };
   const MSW = .6; // geijkt op 5.900 rennen
   const toeval = tekst => { let x = 2166136261; for (let i = 0; i < tekst.length; i++) x = Math.imul(x ^ tekst.charCodeAt(i), 16777619); x ^= x >>> 15; x = Math.imul(x, 2246822507); x ^= x >>> 13; x = Math.imul(x, 3266489909); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
   // zelfde hond en dag geeft steeds dezelfde dagvorm: ongeveer -1 tot 1, op een echte topdag of slechte dag tot 2,2
