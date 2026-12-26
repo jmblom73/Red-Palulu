@@ -16,3 +16,15 @@ const Opslag = (() => {
     }
   };
 })();
+
+/* Fotos: het album van kiekjes uit het spel. Ze staan alleen in deze browser, want voor het account zijn ze te groot. Is er geen plek meer, dan gaat de oudste foto weg. */
+const Fotos = (() => {
+  const LIJST = 'red-palulu-fotos-1', MAX = 60, sleutel = id => `red-palulu-foto-${id}`; let los = {};
+  const lijst = () => { try { return JSON.parse(localStorage.getItem(LIJST) || '[]'); } catch (e) { return []; } }, zetLijst = l => { try { localStorage.setItem(LIJST, JSON.stringify(l)); } catch (e) {} };
+  const weg = id => { delete los[id]; try { localStorage.removeItem(sleutel(id)); } catch (e) {} };
+  return {
+    zet(u) { if (!u) return ''; const id = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); let l = lijst(); while (l.length >= MAX) weg(l.shift()); for (;;) { try { localStorage.setItem(sleutel(id), u); break; } catch (e) { if (!l.length) { los[id] = u; break; } weg(l.shift()); } } zetLijst([...l, id]); return id; },
+    haal(id) { if (!id) return ''; try { return los[id] || localStorage.getItem(sleutel(id)) || ''; } catch (e) { return los[id] || ''; } },
+    wis() { for (const id of lijst()) weg(id); zetLijst([]); los = {}; }
+  };
+})();
