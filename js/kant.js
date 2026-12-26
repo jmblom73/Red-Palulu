@@ -7,7 +7,7 @@ const Kant = (() => {
   function stem() { let n = 0, t = 0, rust = Math.random() * .8; const f = (dt, kans, reeks = 5) => { rust -= dt; if (n > 0) { t -= dt; if (t <= 0) { n--; t = .24 + Math.random() * .3; if (!n) rust = .5 + Math.random() * .9; return true; } return false; } if (rust <= 0 && Math.random() < dt * kans) { n = 1 + Math.floor(Math.random() * reeks); t = 0; } return false; }; f.stil = s => { n = 0; rust = s + .3 + Math.random() * .7; }; return f; }
   // plaatsen in volgorde van belang; het publiek staat al langs het finishrechte stuk
   function plekken(K) {
-    const b = K.baan, B = Math.PI * b.R, W = Spel.BREED, bak = K.bak, m = ((K.s0 % K.ronde) + K.ronde) % K.ronde, thuis = (b.thuis && !b.kort) || (K.s0 > 0 && m > b.L && m < b.L + B + b.L && m >= b.L + B - 6), L = b.L, uit = [];
+    const b = K.baan, B = Math.PI * b.R, W = Spel.BREED, bak = K.bak, m = ((K.s0 % K.ronde) + K.ronde) % K.ronde, thuis = b.naast ? b.naast.zij < 0 : (b.thuis && !b.kort) || (K.s0 > 0 && m > b.L && m < b.L + B + b.L && m >= b.L + B - 6), L = b.L, uit = [];
     uit.push(thuis ? { s: K.s0 + 1.6, lat: -1.9 } : { s: K.s0 + .6, lat: W + 1.75 });
     if (bak) uit.push({ x: bak.x + 3.4, z: bak.z - 4.1, kijk: [bak.x + .55, bak.z] });
     for (const s of [L + B * .52, L * .5, L + B * .86, L * .16, L + B * .2]) uit.push({ s: s < K.s0 + 6 || b.thuis ? s + K.ronde : s, lat: W + 1.75 }); return uit;
@@ -15,7 +15,7 @@ const Kant = (() => {
   // de renstrook met de uitloper, het starthok en de weg naar de zandbak: daar mag niemand staan
   function vrijeRuimte(K) {
     const b = K.baan, W = Spel.BREED, l = [], seg = (s, a, c, m) => l.push([Baan3D.plek(b, s, a), Baan3D.plek(b, s, c), m]);
-    for (let s = K.s0 - 6; s < K.sFin; s += .8) seg(s, 0, W, .9); const v = Math.max(K.s0, 0) + (b.thuis ? K.ronde : 0); for (let i = 0; i < K.ronde; i += .8) seg(v + i, 0, W, .9);
+    for (let s = K.s0 - 6; s < K.sFin; s += .8) seg(s, 0, W, .9); const v = Math.max(K.s0, 0) + (b.thuis || b.naast ? K.ronde : 0); for (let i = 0; i < K.ronde; i += .8) seg(v + i, 0, W, .9);
     if (K.bak) { const e = Baan3D.plek(b, K.sFin, 0); for (let i = 0; i <= 30; i++) { const x = lerp(e.x, K.bak.x + 1.5, i / 30); l.push([{ x, z: K.bak.z - 2.4 }, { x, z: K.bak.z + 2.4 }, .5]); } }
     return (x, z) => l.every(([a, c, m]) => { const dx = c.x - a.x, dz = c.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1); return Math.hypot(x - a.x - t * dx, z - a.z - t * dz) >= m; });
   }
