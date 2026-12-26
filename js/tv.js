@@ -108,7 +108,7 @@ self.Tv = (() => {
 
   /* ---------- tijdens het spelen ---------- */
   const stuur = (soort, code, shiftKey = false) => { const e = new KeyboardEvent(soort, { code, key: code, shiftKey, bubbles: true, cancelable: true }); e.vanTv = true; (document.activeElement || document.body).dispatchEvent(e); };
-  let opGezien = false; const houd = (k, code) => { const t = opGezien ? 0 : setTimeout(() => los(k), 700); /* een tv die loslaten nooit meldt */ if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = t; return; } vast[k] = { code, t }; stuur('keydown', code); }, los = k => { const v = vast[k]; if (!v) return; clearTimeout(v.t); delete vast[k]; stuur('keyup', v.code); }, allesLos = () => Object.keys(vast).forEach(los);
+  let opGezien = false; const losT = {}, houd = (k, code) => { const t = opGezien ? 0 : setTimeout(() => los(k), 700); /* een tv die loslaten nooit meldt */ if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = t; return; } vast[k] = { code, t }; stuur('keydown', code); }, los = k => { const v = vast[k]; if (!v) return; clearTimeout(v.t); delete vast[k]; stuur('keyup', v.code); }, allesLos = () => Object.keys(vast).forEach(los);
   const groteStap = () => { const r = document.querySelector('#opzij:not([hidden]) .groot'); return r && !r.hidden && !r.classList.contains('weg') ? r : null; }, scherp = a => { scherpT = a ? nu() + 3500 : 0; document.querySelector('#opzij .groot')?.classList.toggle('scherp', a); };
   function openRij() { rij = true; rijT = nu(); H.dataset.tvrij = '1'; const l = lijst(); naar(l.find(e => e.matches('[data-doe=cam][aria-pressed=true]')) || l.find(e => e.matches('[data-doe=tempo][aria-pressed=true]')) || l[0]); }
   function sluitRij() { if (!rij) return; rij = false; delete H.dataset.tvrij; if ($('hud')?.contains(document.activeElement)) document.activeElement.blur(); }
@@ -142,14 +142,14 @@ self.Tv = (() => {
     if (k !== 'terug') stapel(); if (schrijft) { if (k === 'links' || k === 'rechts') return false; if (her) return true; klaar(); if (k === 'ok' || k === 'terug') return true; }
     if (document.documentElement.classList.contains('bloot')) { if (!her) { spel().DOE.bloot(); setTimeout(bij, 0); } return true; }
     const w = waar(); if (w === 'laad') return true; if (rij) rijT = t;
-    if (w === 'speel') { if (k === 'terug') { if (!her) terug(); } else if (SPEEL[k]) { los(ANDERS[k]); houd(k, SPEEL[k]); } else if (k === 'ok' && $('hud').dataset.oef === 'sok') houd(k, 'Space'); /* bij de sok is elke druk een ruk, en vasthouden mag ook */ else if (!her) { stuur('keydown', 'Space'); stuur('keyup', 'Space'); } return true; }
+    if (w === 'speel') { if (k === 'terug') { if (!her) terug(); } else if (SPEEL[k]) { los(ANDERS[k]); houd(k, SPEEL[k]); } else if (k === 'ok' && $('hud').dataset.oef === 'sok') { if (vast[k] && !e.repeat && t - (losT[k] || t) >= 45) los(k); losT[k] = 0; houd(k, 'Space'); } /* bij de sok is elke druk een ruk, ook als je snel achter elkaar drukt (een tv die bij vasthouden los en in stuurt, doet dat binnen 45 ms). Vasthouden is trekken */ else if (!her) { stuur('keydown', 'Space'); stuur('keyup', 'Space'); } return true; }
     if (w === 'haas') { if (k === 'terug') { if (!her) { allesLos(); terug(); } } else if (k === 'ok' || k === 'op') houd(k, 'Space'); return true; }
     if (k === 'terug') { if (!her) terug(); return true; } if (w === 'koers') { koers(k, her); return true; }
     if (k === 'ok') { if (!her && t - okT > 180) { okT = t; druk(); } return true; } if (!SPEEL[k]) { if (!her && zicht('hud') && $('hud').classList.contains('herhaal')) stuur('keydown', 'Space'); return true; }
     if (rij && k === 'op') { const a = document.activeElement; if (!a || !beste(plek(a), 'op', lijst().filter(x => x !== a))) { sluitRij(); return true; } } if (her && t - laatst < 130) return true; laatst = t; schuif(k); return true;
   }
   // een afstandsbediening die vasthouden doorgeeft als los en weer vast, mag niet haperen: loslaten telt pas na een zevende seconde
-  function op(e) { if (e.vanTv) return false; const k = welke(e); if (!k) return false; opGezien = true; delete in_[k]; if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = setTimeout(() => los(k), 140); } return !schrijft; }
+  function op(e) { if (e.vanTv) return false; const k = welke(e); if (!k) return false; opGezien = true; losT[k] = nu(); delete in_[k]; if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = setTimeout(() => los(k), 140); } return !schrijft; }
   const toets = e => e.type === 'keyup' ? op(e) : neer(e); for (const s of ['keydown', 'keyup']) addEventListener(s, e => { if (toets(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   addEventListener('blur', () => { allesLos(); for (const k in in_) delete in_[k]; });
   addEventListener('pointermove', e => { if (e.isTrusted && (e.movementX || e.movementY) && modus !== 'muis' && nu() - knopT > 700) zetModus('muis'); }, true);
