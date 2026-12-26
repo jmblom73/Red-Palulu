@@ -171,6 +171,59 @@ globalThis.Leven = (() => {
   const extraV = (h, baan, veld) => (h.uitslagen?.length ? { 1: BAAN.v, 0: 0, '-1': BAAN.angst }[baanStand(h, baan)] : 0) + (h.band && veld.some(x => x !== h && h.band[x.id] >= BAND.vriend) ? BAND.v : 0);
   const extraLes = (S, h) => h.training === 'samen' && h.band && S.honden.some(x => x !== h && x.training === 'samen' && h.band[x.id] >= BAND.vriend) ? BAND.les : 1;
 
+  /* ---------- 10. clubleven: op veel wedstrijddagen vraagt iemand van de club om hulp. Alle mensen zijn verzonnen (Jeroen: "verzin zelf wat voor nu").
+     S.club = { g: waardering, nu: { t, id, h, p, keus }, was: [laatste ids], pat: hoe ver Patrick is, patT, n: keren geholpen }
+     a = helpen, b = bij je hond blijven. g = waardering, e = wat het met je hond doet, pup = voor de pup */
+  const VOLK = { cor: ['Ome Cor', 'bedient de haasmotor'], riet: ['Tante Riet', 'staat in de kantine'], wim: ['Wim', 'harkt de zandbak'], sjaan: ['Sjaan', 'doet de inschrijvingen'], pat: ['Patrick', 'spaart voor een eigen whippet'] };
+  const NIVEAU = [[0, 'Nieuw gezicht', 'Iedereen is vriendelijk, maar niemand weet nog hoe je heet.'], [20, 'Bekend gezicht', 'Je honden worden bij naam begroet. Jij soms ook.'], [50, 'Vaste vrijwilliger', 'Sjaan roept je om als de loting begint. Je komt nog maar half zo vaak te laat terug van het inlopen.'], [110, 'Steunpilaar', 'Je kreeg de zilveren hark. Hij hangt in de eregalerij en is niet om mee te harken.'], [190, 'Erelid', 'De hoogste eer. Je hebt een eigen stoel in de kantine, en niemand anders durft erop te zitten.']];
+  const CLUB = { kans: .6, vorm: 2, moe: -3 };
+  const VRAAG = [
+    { id: 'zand', wie: 'wim', t: 'Kuilen in de zandbak', x: 'Wim staat er met twee harken en kijkt naar jou.', a: ['Meeharken', 5, 'Na een half uur ligt de zandbak erbij als een strand. De eerste hond die erin springt, graaft een kuil.'], b: ['Een rondje langs de bomen', { vorm: 1 }, '{n} snuffelt aan elke boom. Bij de laatste is {hij} helemaal rustig.'] },
+    { id: 'bal', wie: 'riet', t: 'Veertig broodjes bal', x: 'Tante Riet heeft veertig bestellingen en twee handen.', a: ['Broodjes smeren', 5, 'Je ruikt de rest van de dag naar jus. {n} vindt je nog nooit zo aardig.'], b: ['De spieren losmaken', { moe: 1 }, '{n} valt halverwege de massage in slaap.'] },
+    { id: 'bougie', wie: 'cor', t: 'De haasmotor sputtert', x: 'Ome Cor ligt onder de motor en vraagt of iemand de zaklamp kan vasthouden.', a: ['De zaklamp vasthouden', 6, 'Het was de bougie. "Het is altijd de bougie," zegt ome Cor.'], b: ['{n} uit de herrie halen', { vorm: 1 }, 'Achter de kantine is het stil. {n} gaapt en rekt zich uit.'] },
+    { id: 'boekjes', wie: 'sjaan', t: 'Het kopieerapparaat staat stil', x: 'Er missen nog zestig programmaboekjes, en het publiek staat al bij de poort.', a: ['Vouwen en nieten', 5, 'Op bladzijde drie staat nu twee keer dezelfde ren. Het valt niemand op.'], b: ['Een plek in de schaduw zoeken', { moe: 1 }, '{n} ligt op {zijn} rug in het gras en wil nergens meer heen.'] },
+    { id: 'reling', wie: 'wim', t: 'De reling is los', x: 'In de tweede bocht wiebelt een stuk reling. Wim heeft spijkers. De hamer is hij kwijt.', a: ['Een hamer halen en meehelpen', 7, 'De reling staat weer. Een beetje scheef, maar dat stond hij al.'], b: ['Met {n} de bocht bekijken', { vorm: 1 }, '{n} bekijkt de bocht heel precies. Of eigenlijk het konijnenhol ernaast.'] },
+    { id: 'omroep', wie: 'sjaan', t: 'De omroeper is hees', x: 'Er komt alleen nog wat gepiep uit de luidsprekers.', a: ['De microfoon overnemen', 6, 'Je riep één keer de verkeerde winnaar om. Die hond kreeg toch een koekje.'], b: ['Bij {n} blijven', { vorm: 1 }, '{n} vindt gepiep uit een luidspreker heel interessant en luistert met een scheve kop.'] },
+    { id: 'los', wie: 'sjaan', t: 'Een losse whippet', x: 'Er loopt een hond zonder baas over de parkeerplaats. Niemand krijgt hem te pakken.', a: ['Gaan zoeken', 7, 'Hij lag in de auto van de jury, boven op de jassen.'], b: ['{n} goed vasthouden', { vorm: 1 }, '{n} wil dolgraag meezoeken. Dat gaat mooi niet door.'] },
+    { id: 'tent', wie: 'riet', nat: 1, t: 'Water in de partytent', x: 'Boven de inschrijftafel hangt een badkuip vol regen. Tante Riet houdt een bezem klaar.', a: ['Helpen met de bezem', 7, 'Je schoenen zijn verloren. De inschrijflijst is gered.'], b: ['Droge dekens halen', { moe: 1 }, 'Onder drie dekens zie je alleen nog de neus van {n}.'] },
+    { id: 'gezin', wie: 'sjaan', t: 'Nieuwe gezichten', x: 'Een gezin met een jonge whippet staat al een kwartier bij de verkeerde poort.', a: ['Een rondleiding geven', 6, 'Ze weten nu alles. Ook wat je beter niet aan de jury kunt vragen.'], b: ['Eerst {n} verzorgen', { vorm: 1 }, '{n} krijgt een borstelbeurt en loopt erbij als op een bruiloft.'] },
+    { id: 'foto', wie: 'sjaan', t: 'Een foto voor het clubblad', x: 'Sjaan heeft een nieuw rolletje in haar toestel en wil {n} op de voorpagina.', a: ['Poseren', 5, '{n} keek precies de verkeerde kant op. Volgens Sjaan is het de mooiste foto van het jaar.'], b: ['{n} laten slapen', { moe: 1 }, '{n} snurkt. Sjaan maakt toch een foto.'] },
+    { id: 'auto', wie: 'wim', titel: 1, t: 'De parkeerplaats loopt vol', x: 'Bij een titelren komt iedereen. Wim staat in een geel hesje dat drie maten te klein is.', a: ['Auto\'s wijzen', 8, 'Iedereen staat recht. Behalve de voorzitter.'], b: ['Rust houden met {n}', { vorm: 1 }, '{n} slaapt door drie toeterende auto\'s heen. Zenuwen als kabels.'] },
+    { id: 'beurt', wie: 'riet', pup: 1, t: 'Een spreekbeurt over whippets', x: 'De kleindochter van tante Riet houdt een spreekbeurt en zoekt een pup die mee wil. {p} misschien?', a: ['{p} een dagje uitlenen', 8, '{p} kreeg een tien. De spreekbeurt een acht.', { soc: .2 }], b: ['{p} bij je houden', { inzicht: 1 }, 'Samen op een kleedje bij de baan. {p} volgt elke ren met {zijn} hele kop.'] },
+    { id: 'tehuis', wie: 'riet', pup: 1, t: 'Bezoek voor oma', x: 'De moeder van tante Riet woont in een verzorgingshuis en mist haar hond. Of {p} een middag mag komen.', a: ['{p} uitlenen', 8, '{p} sliep op elf schoten. Ze vragen of {hij} volgende week weer kan.', { soc: .2 }], b: ['{p} mee naar de baan', { inzicht: 1 }, '{p} ziet voor het eerst een haas in de zandbak verdwijnen en blijft er een kwartier naar kijken.'] }
+  ];
+  // Patrick komt vier keer langs, steeds een paar wedstrijden later
+  const PAT = [
+    { t: 'Een jongen aan de reling', x: 'Hij is een jaar of vijftien en staat er al de hele ochtend. Hij heet Patrick en spaart voor een eigen whippet.', a: ['Hem alles vertellen', 6, 'Hij schreef alles op, in een schrift met een hond op de kaft. Drie bladzijden, aan twee kanten.'], b: ['Naar {n} toe', { vorm: 1 }, 'Als je omkijkt, staat Patrick nog steeds bij de reling. Hij zwaait naar {n}.'] },
+    { t: 'Patrick heeft een hond', x: 'Een magere slungel die Bliksem heet en nog nooit hard heeft gelopen. Of je wilt voordoen hoe je hem in het starthok zet.', a: ['Voordoen', 7, 'Bliksem liep drie keer achteruit het hok weer uit. De vierde keer bleef hij staan. Patrick ook, van trots.'], b: ['{n} laten zien hoe het moet', { vorm: 1 }, '{n} doet het voor en krijgt een koekje. Bliksem had dat koekje ook gezien.'] },
+    { t: 'De eerste ren van Bliksem', x: 'Patrick is wit om zijn neus. Zijn handen trillen zo erg dat de muilkorf niet dicht wil.', a: ['Naast hem gaan staan', 8, 'Bliksem werd vijfde van de zes. Patrick praatte er de hele middag over, alsof het goud was.'], b: ['Hem succes wensen', { vorm: 1 }, 'Bliksem werd vijfde van de zes. Je hoort het gejuich van Patrick tot achter de kantine.'] },
+    { t: 'Patrick doet iets terug', x: 'Hij loopt vandaag graag met jouw honden, zegt hij. Bliksem mag mee.', a: ['Graag!', 4, 'Al je honden komen fris terug. Patrick niet, die moet even zitten.', { alle: 2 }], b: ['Samen een broodje eten', { vorm: 1 }, 'Jullie zitten op het trapje van de kantine. Bliksem eet het broodje van Patrick, {n} dat van jou.'] }
+  ];
+  const clubVan = S => S.club = S.club || { g: 0, was: [], pat: 0, n: 0 }, niveau = S => { const g = S.club?.g || 0, i = NIVEAU.findLastIndex(q => g >= q[0]); return { i, g, n: NIVEAU[i][1], x: NIVEAU[i][2], van: NIVEAU[i][0], tot: NIVEAU[i + 1]?.[0], volg: NIVEAU[i + 1]?.[1] }; }, optijd = S => niveau(S).i > 1;
+  // wat speelt er vandaag? Het ligt vast zodra je het programma opent
+  function clubdag(S, e, nat) {
+    const C = clubVan(S); if (S.oefen || !e.baan || !S.honden.some(h => h.uitslagen?.length)) return null;
+    if (!C.nu || C.nu.t !== S.t) { C.nu = { t: S.t }; const h = kies(S.honden.filter(h => !h.pensioen && maanden(h, S.t) > 12 && !(h.blessure > 0))), p = S.honden.filter(h => !h.echt && maanden(h, S.t) >= 3 && maanden(h, S.t) < 12)[0];
+      if (!h || Math.random() > CLUB.kans) return null; C.nu.h = h.id;
+      if (C.pat < PAT.length && S.t - (C.patT || 0) > 35 * DAG && Math.random() < .45) C.nu.id = 'pat' + C.pat;
+      else { const l = VRAAG.filter(q => !C.was.includes(q.id) && (!q.nat || nat) && (!q.pup || p) && (!q.titel || e.titel)); if (!l.length) return null; const eerst = l.filter(q => q.nat || q.pup || q.titel); C.nu.id = kies(eerst.length && Math.random() < .5 ? eerst : l).id; if (VRAAG.find(q => q.id === C.nu.id).pup) C.nu.p = p.id; } }
+    const N = C.nu, i = /^pat/.test(N.id) ? +N.id.slice(3) : -1, q = i >= 0 ? { ...PAT[i], wie: 'pat' } : VRAAG.find(x => x.id === N.id), h = q && S.honden.find(x => x.id === N.h); if (!q || !h) return null; const p = S.honden.find(x => x.id === N.p); if (q.pup && !p) return null;
+    const tk = x => vul(x, p || h).replaceAll('{p}', p?.naam || ''); return { q, h, p, tk, keus: N.keus, wie: VOLK[q.wie], u: N.keus ? tk(q[N.keus][2]) : '', stijgt: N.stijgt };
+  }
+  const plus = (S, g) => { const C = clubVan(S), oud = niveau(S).i; C.g += g; const N = niveau(S); if (N.i === oud) return ''; kop(S, 60 + N.i * 6, `${hoofd(N.n)}: kennel ${S.kennel}`, N.x); plak(S, 'club', `${N.n} van de club`); return N.n; };
+  // de keuze: a = helpen, b = bij je hond blijven
+  function helpen(S, D, w) {
+    const C = clubVan(S), N = C.nu, { q, h, p } = D; if (N.keus || !q[w]) return; N.keus = w; const e = w === 'a' ? q.a[3] || {} : q.b[1], wie = q.pup ? p : h;
+    if (e.vorm) wie.vorm = clamp(wie.vorm + CLUB.vorm, 0, 100); if (e.moe) wie.moe = clamp(wie.moe + CLUB.moe, 0, 100); if (e.soc) wie.sociaal = clamp((wie.sociaal || 0) + e.soc, 0, 1); if (e.inzicht) wie.k.inzicht += e.inzicht; if (e.alle) for (const x of S.honden) if (!x.pensioen) x.vorm = clamp(x.vorm + e.alle, 0, 100);
+    if (q.wie === 'pat') { C.pat++; C.patT = S.t; if (C.pat === PAT.length) plak(S, 'club', 'Patrick en Bliksem, vrienden van de kennel'); } else C.was = [...C.was, N.id].slice(-6);
+    if (w === 'a') { C.n++; N.stijgt = plus(S, q.a[1]); }
+  }
+  /* ---------- 9. zelf de haas rijden: een keer per wedstrijddag, in een ren waar geen hond van jou in loopt. S.dienst = { t, n: pogingen vandaag, klaar, best, tot, waar } ---------- */
+  const DIENST = { pogingen: 2 };
+  const magHaas = S => { const D = S.dienst; return !D || D.t !== S.t || !D.klaar && D.n < DIENST.pogingen; };
+  function haasBegin(S) { const D = S.dienst = S.dienst || { best: 0, tot: 0 }; if (D.t !== S.t) { D.t = S.t; D.n = 0; D.klaar = 0; } D.n++; }
+  function haasKlaar(S, kw, baan) { const D = S.dienst, g = 3 + Math.round(kw / 12.5), record = kw > D.best; D.klaar = 1; D.tot++; if (record) { D.best = kw; D.waar = baan; D.bt = S.t; } if (kw >= 80 && !(S.album || []).some(q => q.s === 'haas')) plak(S, 'haas', `Zelf de haas gereden in ${BANEN[baan].n}: ${kw}% op de goede afstand`); return { g, record, stijgt: plus(S, g) }; }
+
   /* ---------- tussen twee kalenderdagen ---------- */
   function dag(S, dg, oudT, n) { // S.t is al de nieuwe dag
     for (const h of S.honden) { begin(S, h); if (h.jeugd && maanden(h, S.t) >= JEUGDTOT) { const x = volwassen(S, h); if (x) n.push(x); } else if (jeugd(S, h)) n.push(vul('{n} is toe aan iets nieuws. Kies op de hondenkaart wat {hij} meemaakt.', h)); }
@@ -178,5 +231,5 @@ globalThis.Leven = (() => {
   }
   // een pup die blijft, krijgt een puppytijd. Wie ouder in de kennel komt, slaat de eerste keuzes over
   const begin = (S, h) => { const m = maanden(h, S.t); if (!h.echt && !h.jeugd && !h.opgroei && m < JEUGDTOT - 1) h.jeugd = JEUGD.filter(q => m > q.m + 2.5).map(() => -1); };
-  return { JEUGD, jeugd, kiesJeugd, volwassen, begin, LES, kanLesgeven, magLeren, leraren, leerlingen, inDeLeer, rivalen, isRivaal, verhaal, standTekst, ren, blad, BLAD, plak, zege, jaren, seizoen, dag, vul, jaarVan, BAAN, banen, banenVan, baanStand, BAANTEKST, SLEUR, zinIn, sleur, BAND, band, stand, huis, vriend, zetApart, magOpStap, opStap, extraV, extraLes, huisdag };
+  return { JEUGD, jeugd, kiesJeugd, volwassen, begin, LES, kanLesgeven, magLeren, leraren, leerlingen, inDeLeer, rivalen, isRivaal, verhaal, standTekst, ren, blad, BLAD, plak, zege, jaren, seizoen, dag, vul, jaarVan, BAAN, banen, banenVan, baanStand, BAANTEKST, SLEUR, zinIn, sleur, BAND, band, stand, huis, vriend, zetApart, magOpStap, opStap, extraV, extraLes, huisdag, VOLK, NIVEAU, VRAAG, PAT, niveau, optijd, clubdag, helpen, magHaas, haasBegin, haasKlaar, clubPlus: plus };
 })();
