@@ -36,9 +36,13 @@ main>p{margin-bottom:18px}.p.geen{grid-template-columns:minmax(0,1fr) 150px}.p>i
 {
 const G=/*G*/,H=/*H*/,S=/*S*/,$=i=>document.getElementById(i),SL='red-palulu-prompts-klaar',alle=G.flatMap(g=>g.p);
 let klaar=new Set();try{klaar=new Set(JSON.parse(localStorage.getItem(SL)||'[]'))}catch(e){}
+// beelden die het spel nu al een plek geeft maar die nog ontbreken; hun vinkjes gaan er een keer af (Jeroen, 26-12-2026). Nieuwe ronde: lijst aanpassen en de datum in SCHOON veranderen
+const NODIG=[6,67,68,82,83,11,12,13,14,16,18,19,21,23,24,26,27,30,31].map(n=>alle.find(p=>p.n===n)),SCHOON='2026-12-26';
+try{if(localStorage.getItem(SL+'-schoon')!==SCHOON){NODIG.forEach(p=>klaar.delete(p.id));localStorage.setItem(SL,JSON.stringify([...klaar]));localStorage.setItem(SL+'-schoon',SCHOON)}}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 G.unshift({id:'begin',t:'Begin hiermee',s:'De opvallendste honden, plus de vachten en het vlekkenpatroon voor de 3D-honden. Bij elke hond staat welke voorbeeldfoto je uploadt.',p:alle.filter(p=>p.e).sort((a,b)=>(b.id==='verfijn-hond')-(a.id==='verfijn-hond'))});
 G.splice(1,0,{id:'stijlen',t:'Stijlen maken',s:'Een stijl onthoudt het uiterlijk, zodat alle beelden bij elkaar passen. Open gemini.google.com, ga in de zijbalk naar Bibliotheek en klik onder Stijlen op het lege vak. Geef de stijl de naam hieronder, plak de tekst bij Richtlijnen en vul de rest in zoals erbij staat. Typ daarna voor elke prompt @ en kies de stijl. Begin met rp-hond en rp-foto.',p:S});
+G.splice(1,0,{id:'nodig',t:'Nog nodig',s:'Deze beelden ontbreken nog in het spel en hebben er al een plek: vijf achtergronden voor de beeldstijl Gemini-beelden en veertien hondenkleuren voor de hondkaarten. Maak elke hond als teef en als reu.',p:NODIG});
 $('stoet').innerHTML=['bont-gestroomd','blauw','gestroomd','bont-zwart','zand','bont-rood'].map(k=>`<img src="${H[k]}" alt="">`).join('');
 const RT={teef:['female','Sex: female. Almost the same height as a male but a little lighter, finer narrower head, slimmer neck, lighter bones, softer outline. Show the sex only through size and build.'],reu:['male','Sex: male. Almost the same height as a female but a little stronger, somewhat longer and stronger head, more muscular neck, shoulders and thighs, still refined and never heavy. Show the sex only through size and build.']};
 const kan=p=>/^(hond|grey)-/.test(p.id)&&p.p.includes(' Coat: '),als=(p,s)=>s?p.p.replace('standing adult','standing adult '+RT[s][0]).replace(' Coat: ',' '+RT[s][1]+' Coat: '):p.p;

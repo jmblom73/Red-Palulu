@@ -26,7 +26,7 @@ Light and background: soft even light, plain seamless light grey background, onl
 Never add: text, logo, watermark, collar, lead, people or props, unless the prompt asks for it.
 
 ### rp-ren: Rennende honden
-Referenties: ren-28-strek-muilkorf-dek, ren-29-ookmeer-veld, ren-18-opgevouwen-bont, ren-8-afzet, ren-22-voor-landing-zand. Kleuren en lettertypen: leeg laten.
+Referenties: ren-28-strek-muilkorf-dek, ren-29-ookmeer-veld, ren-18-opgevouwen-bont, ren-30-strek-gestroomd, ren-22-voor-landing-zand. Kleuren en lettertypen: leeg laten.
 
 Purpose: action photographs of racing whippets for a game set in the Netherlands and Belgium, 1987 to 1992.
 

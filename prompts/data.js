@@ -257,7 +257,7 @@ const Q={'kop-fleur':'kop-2-gestroomd-bles','kop-maandag':'kop-1-blauw','kop-jan
 const MIN={'hond-bont-creme':1,'hond-gespikkeld':1};
 for(const g of module.exports)for(const p of g.p){const v=V[p[0]],r=R[p[0]],q=Q[p[0]];if(v){const[n,k]=v.split(' ');p[4]=`Upload deze foto${k?"'s":''} bij de prompt: ${B[n]}${k?' (bouw, niet nodig met de stijl rp-hond), daarna '+k+' (kleur)':MIN[p[0]]?', alleen voor de bouw':''}.`}else if(r)p[4]=`Upload deze foto bij de prompt: ${r}, alleen voor de houding.`;else if(q)p[4]=`Upload deze foto bij de prompt: ${q}, voor de vorm van het hoofd.`}
 
-const SH={hond:['eigen-blauw-teef','eigen-bont-gestroomd-teef','bouw-1-donker-gestroomd','bouw-2-gestroomd-met-wit','bouw-9-creme'],ren:['ren-28-strek-muilkorf-dek','ren-29-ookmeer-veld','ren-18-opgevouwen-bont','ren-8-afzet','ren-22-voor-landing-zand']};
+const SH={hond:['eigen-blauw-teef','eigen-bont-gestroomd-teef','bouw-1-donker-gestroomd','bouw-2-gestroomd-met-wit','bouw-9-creme'],ren:['ren-28-strek-muilkorf-dek','ren-29-ookmeer-veld','ren-18-opgevouwen-bont','ren-30-strek-gestroomd','ren-22-voor-landing-zand']};
 module.exports.STIJL=[
 ['rp-hond','Whippets van opzij',`Referenties: ${SH.hond.join(', ')}. Kleuren en lettertypen: leeg laten.`,`Purpose: realistic studio photographs of whippets for a game about Dutch and Belgian sighthound racing.
 

@@ -122,12 +122,61 @@ globalThis.Leven = (() => {
     return { h, n: h.reduce((a, q) => a + q.n, 0), w: h.reduce((a, q) => a + q.w, 0), bekers: bek, titels: bek.filter(b => b.ti && (b.p || 1) === 1), album: (S.album || []).filter(q => jaarVan(q.t) === j) };
   }
 
+  /* ---------- 4. lievelingsbaan: het volgt uit de uitslagen, dus het geldt ook voor honden die er al waren ----------
+     winst telt 1, een gewonnen finale 2,5, een val -3; oudere rennen tellen elk jaar minder */
+  const BAAN = { graag: 6, bang: -2, v: .02, angst: -.035 };
+  function banenVan(h) {
+    const s = {}, l = h.uitslagen || [], nu = l.length ? l[l.length - 1].t : 0;
+    for (const u of l) if (u.b && BANEN[u.b]) { const q = s[u.b] = s[u.b] || { b: u.b, s: 0, n: 0, w: 0, val: 0 }, goed = u.p === 1 && !u.dis && !u.val; q.n++; if (goed) q.w++; if (u.val) q.val++; q.s += (u.val ? -3 : u.dis ? -1 : goed ? (u.r === 3 ? 2.5 : 1) : u.r === 3 && u.p < 4 ? .6 : -.12) * Math.pow(.75, (nu - u.t) / (365 * DAG)); }
+    return Object.values(s).sort((a, b) => b.s - a.s);
+  }
+  function banen(h) { if (!(h.uitslagen || []).length) return {}; const l = banenVan(h), a = l[0], z = l[l.length - 1]; return { graag: a && a.s >= BAAN.graag ? a : null, bang: z && z.s <= BAAN.bang && z.val ? z : null }; }
+  const baanStand = (h, id) => { const q = banen(h); return q.graag?.b === id ? 1 : q.bang?.b === id ? -1 : 0; };
+  const BAANTEKST = { graag: ['{Hij} gaat al piepen als jullie de afslag nemen.', '{Hij} kent er elke graspol bij naam.', 'Op de parkeerplaats trekt {hij} je bijna uit de auto.'], bang: ['Bij de poort gaat de staart omlaag.', '{Hij} kijkt steeds naar de plek waar het misging.'] };
+
+  /* ---------- 5. sleur: steeds dezelfde training werkt steeds minder. h.sleur = [training, hoeveel keer twee weken achter elkaar] ---------- */
+  const SLEUR = [1, 1, .85, .7, .55, .45], FRIS = 1.12, NIETSAAI = ['mix', 'rust'];
+  const zinIn = (h, tr = h.training) => { if (NIETSAAI.includes(tr)) return 1; const q = h.sleur || ['', 0]; if (q[0] !== tr) return q[1] >= 2 && !NIETSAAI.includes(q[0]) ? FRIS : 1; return SLEUR[Math.min(SLEUR.length - 1, Math.floor(q[1]))]; };
+  // na het trainen: weer een keer hetzelfde, of iets anders. Speel je zelf mee, dan verveelt het half zo snel
+  function sleur(h, f, zelf) { if (h.training === 'rust') { if (h.sleur) h.sleur[1] = Math.max(0, h.sleur[1] - 1); return; } const q = h.sleur && h.sleur[0] === h.training ? h.sleur : h.sleur = [h.training, 0]; q[1] = Math.min(6, q[1] + Math.min(1.5, f) * (zelf ? .5 : 1)); }
+
+  /* ---------- 2. vriendjes en ruzie. h.band = { id van de ander: -100..100 }, bij allebei hetzelfde getal ---------- */
+  const BAND = { vriend: 45, ruzie: -40, v: .012, les: 1.15 };
+  // wie past bij wie? Het hoort bij het karakter
+  const PAST = { Dromer: ['Goedzak', 'Stille kracht'], Lefgozer: ['Druktemaker', 'Slimmerik'], Slimmerik: ['Lefgozer', 'Stille kracht'], Goedzak: ['Dromer', 'Druktemaker', 'Goedzak'], Druktemaker: ['Goedzak', 'Lefgozer'], 'Stille kracht': ['Slimmerik', 'Dromer', 'Stille kracht'] }, BOTST = [['Lefgozer', 'Lefgozer'], ['Druktemaker', 'Dromer'], ['Druktemaker', 'Stille kracht'], ['Slimmerik', 'Druktemaker'], ['Druktemaker', 'Druktemaker']];
+  const familie = (a, b) => (a.pid || []).includes(b.id) || (b.pid || []).includes(a.id) || a.moeder === b.naam || b.moeder === a.naam ? 'moeder' : (a.pid || []).length && a.pid.every(x => (b.pid || []).includes(x)) && Math.abs(a.geb - b.geb) < DAG * 3 ? 'nest' : '';
+  const klik = (S, a, b) => { let x = PAST[a.karakter]?.includes(b.karakter) || PAST[b.karakter]?.includes(a.karakter) ? 40 : BOTST.some(([p, q]) => a.karakter === p && b.karakter === q || a.karakter === q && b.karakter === p) ? -48 : 0; x += { moeder: 25, nest: 30, '': 0 }[familie(a, b)]; if (a.sekse === 'reu' && b.sekse === 'reu' && maanden(a, S.t) > 15 && maanden(b, S.t) > 15) x -= 22; if (a.leraar === b.id || b.leraar === a.id) x += 20; if (a.training === 'samen' && b.training === 'samen') x += 15; return x + 14 * Math.sin(((a.zaad || 0) + (b.zaad || 0)) * 9.1); };
+  const zet = (a, b, w) => { w = Math.round(clamp(w, -100, 100)); (a.band = a.band || {})[b.id] = w; (b.band = b.band || {})[a.id] = w; return w; }, band = (a, b) => a.band?.[b.id] ?? 0, stand = w => w >= 70 ? 'Onafscheidelijk' : w >= BAND.vriend ? 'Vrienden' : w > 12 ? 'Kunnen het goed vinden' : w > -12 ? 'Gewoon huisgenoten' : w > BAND.ruzie ? 'Lopen met een boog om elkaar heen' : 'Ruzie';
+  const huis = (S, h) => S.honden.filter(x => x !== h).map(x => ({ h: x, w: band(h, x), apart: !!h.apart?.includes(x.id) })).sort((a, b) => Math.abs(b.w) - Math.abs(a.w)), vriend = (S, h) => S.honden.filter(x => x !== h && band(h, x) >= BAND.vriend).sort((a, b) => band(h, b) - band(h, a))[0];
+  const VT = ['{a} en {b} slapen nu samen in één mand. De andere mand staat leeg.', '{a} heeft een kluif naar {b} gebracht. Helemaal zelf bedacht.', '{a} en {b} zijn niet meer uit elkaar te halen. Dat proberen we ook maar niet.', '{a} en {b} hebben samen een kuil gegraven. Er past inmiddels een caravan in.'], RT = ['{a} en {b} kregen ruzie om een kluif. De kluif is nu van niemand.', '{a} en {b} hebben elkaar achter de schuur de waarheid gezegd.', '{a} lag in de mand van {b}. Dat was geen goed idee.'], MT = '{h} ligt bij de deur te wachten op {v}. Dat duurt nog wel even, denk je, en je geeft een extra kluif.';
+  const namen = (x, a, b) => x.replaceAll('{a}', a.naam).replaceAll('{b}', b.naam);
+  function huisdag(S, dg) {
+    const n = [], f = Math.min(3, dg / 14), l = S.honden, er = new Set(l.map(h => h.id)); let vecht = 0;
+    for (const h of l) { // is een vriend de kennel uit, dan mist de ander hem
+      for (const id in h.band || {}) if (!er.has(id)) { if (h.band[id] >= BAND.vriend) { h.vorm = clamp(h.vorm - 8, 20, 100); n.push(vul(MT, h).replaceAll('{h}', h.naam).replaceAll('{v}', h.bandnaam?.[id] || 'een oude vriend')); } delete h.band[id]; if (h.bandnaam) delete h.bandnaam[id]; }
+      if (h.apart) { h.apart = h.apart.filter(id => er.has(id)); if (!h.apart.length) delete h.apart; } }
+    for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { const a = l[i], b = l[j]; if (maanden(a, S.t) < 2 || maanden(b, S.t) < 2) continue; const apart = a.apart?.includes(b.id), oud = a.band?.[b.id] ?? { moeder: 30, nest: 35, '': 0 }[familie(a, b)], doel = apart ? Math.min(0, oud) * .5 : klik(S, a, b); let w = zet(a, b, oud + (doel - oud) * .16 * f + rnd(-9, 9) * f);
+      if (w < 15 && a.bandnaam?.[b.id]) { delete a.bandnaam[b.id]; delete b.bandnaam?.[a.id]; }
+      if (w >= BAND.vriend && !a.bandnaam?.[b.id]) { n.push(namen(kies(VT), a, b)); (a.bandnaam = a.bandnaam || {})[b.id] = b.naam; (b.bandnaam = b.bandnaam || {})[a.id] = a.naam; if (!(S.album || []).some(q => q.s === 'vriend-' + a.id + b.id)) plak(S, 'vriend-' + a.id + b.id, `${a.naam} en ${b.naam}, dikke vrienden`, '', a); }
+      else if (w >= BAND.vriend) for (const h of [a, b]) if (!h.pensioen) h.vorm = clamp(h.vorm + 1.5 * f, 0, 100);
+      if (w <= BAND.ruzie && !apart && !vecht && Math.random() < .07 * f) { vecht = 1; const wie = kies([a, b].filter(h => !h.pensioen && !h.drachtig)), au = wie && Math.random() < .4; n.push(namen(kies(RT), a, b) + (au ? ` ${wie.naam} heeft een schram en mag tien dagen niet rennen.` : ' Niemand raakte gewond.') + ' Zet ze apart, of ga samen met ze op stap.'); if (au && !(wie.blessure > 0)) wie.blessure = 10; for (const h of [a, b]) if (!h.pensioen) h.vorm = clamp(h.vorm - 4, 20, 100); } }
+    return n;
+  }
+  // apart zetten houdt de vrede, maar vrienden worden ze zo niet. Samen op stap helpt echt, kost allebei wat energie en kan één keer tussen twee wedstrijden
+  function zetApart(S, h, id) { const x = S.honden.find(q => q.id === id); if (!x || x === h) return; const uit = h.apart?.includes(id); for (const [a, b] of [[h, x], [x, h]]) { a.apart = (a.apart || []).filter(q => q !== b.id); if (!uit) a.apart.push(b.id); if (!a.apart.length) delete a.apart; } }
+  const magOpStap = (S, h, x) => h.stap !== S.t && x.stap !== S.t && !(h.blessure > 0) && !(x.blessure > 0) && maanden(h, S.t) >= 4 && maanden(x, S.t) >= 4;
+  const STAP = ['{a} en {b} liepen eerst allebei aan een andere kant van het pad. Bij het hek liepen ze naast elkaar.', '{a} vond een stok, {b} vond dezelfde stok. Ze droegen hem samen naar huis.', 'Een haas in de verte. {a} keek naar {b}, {b} keek naar {a}, en toen moest jij heel hard vasthouden.', '{a} en {b} rolden om de beurt door iets wat al langer dood was. Dat schept een band.'], STAPMIS = '{a} en {b} gromden tot aan de brug. Daarna gingen ze allebei zwijgend mee naar huis. Toch een beetje winst.';
+  function opStap(S, h, id) { const x = S.honden.find(q => q.id === id); if (!x || x === h || !magOpStap(S, h, x)) return ''; const w = band(h, x), goed = Math.random() > (w <= BAND.ruzie ? .3 : .08); zet(h, x, w + (goed ? rnd(14, 24) : 5)); for (const q of [h, x]) { q.stap = S.t; if (!q.pensioen) q.moe = clamp(q.moe + 5, 0, 100); } const u = namen(goed ? kies(STAP) : STAPMIS, h, x); h.stapT = { t: S.t, x: u }; return u; }
+  // wat dit alles in een ren doet: een lievelingsbaan of een nare herinnering, en een vriend in hetzelfde veld
+  const extraV = (h, baan, veld) => (h.uitslagen?.length ? { 1: BAAN.v, 0: 0, '-1': BAAN.angst }[baanStand(h, baan)] : 0) + (h.band && veld.some(x => x !== h && h.band[x.id] >= BAND.vriend) ? BAND.v : 0);
+  const extraLes = (S, h) => h.training === 'samen' && h.band && S.honden.some(x => x !== h && x.training === 'samen' && h.band[x.id] >= BAND.vriend) ? BAND.les : 1;
+
   /* ---------- tussen twee kalenderdagen ---------- */
   function dag(S, dg, oudT, n) { // S.t is al de nieuwe dag
     for (const h of S.honden) { begin(S, h); if (h.jeugd && maanden(h, S.t) >= JEUGDTOT) { const x = volwassen(S, h); if (x) n.push(x); } else if (jeugd(S, h)) n.push(vul('{n} is toe aan iets nieuws. Kies op de hondenkaart wat {hij} meemaakt.', h)); }
-    n.push(...lesdag(S, dg));
+    n.push(...lesdag(S, dg), ...huisdag(S, dg));
   }
   // een pup die blijft, krijgt een puppytijd. Wie ouder in de kennel komt, slaat de eerste keuzes over
   const begin = (S, h) => { const m = maanden(h, S.t); if (!h.echt && !h.jeugd && !h.opgroei && m < JEUGDTOT - 1) h.jeugd = JEUGD.filter(q => m > q.m + 2.5).map(() => -1); };
-  return { JEUGD, jeugd, kiesJeugd, volwassen, begin, LES, kanLesgeven, magLeren, leraren, leerlingen, inDeLeer, rivalen, isRivaal, verhaal, standTekst, ren, blad, BLAD, plak, zege, jaren, seizoen, dag, vul, jaarVan };
+  return { JEUGD, jeugd, kiesJeugd, volwassen, begin, LES, kanLesgeven, magLeren, leraren, leerlingen, inDeLeer, rivalen, isRivaal, verhaal, standTekst, ren, blad, BLAD, plak, zege, jaren, seizoen, dag, vul, jaarVan, BAAN, banen, banenVan, baanStand, BAANTEKST, SLEUR, zinIn, sleur, BAND, band, stand, huis, vriend, zetApart, magOpStap, opStap, extraV, extraLes, huisdag };
 })();
