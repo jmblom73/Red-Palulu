@@ -69,17 +69,17 @@ const Baan3D = (() => {
   /* ---------- het starthok ----------
      Naar de foto's en de Gemini-beelden van Jeroen (26-12-2026): geschilderd hout met nerf, naden en kale randen, grijze gebogen tussenwanden, een zwarte binnenkant,
      een donkere klep met gebogen spijlen over de hele breedte, schuine nummerborden in de dekkleur op de dakrand en omgewoelde aarde ervoor.
-     x wijst de baan op, de honden staan op z = .98 * i + .98. deur: de luiken aan de achterkant, dicht als de honden erin staan. */
-  const dicht = { value: 1 };
-  function verf(opt = {}, luik = 0) { // geschilderd hout of ijzer: de tekening komt uit de plek op het hok zelf
-    const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .74, side: THREE.DoubleSide, ...opt });
-    m.onBeforeCompile = s => { s.uniforms.uDicht = dicht; s.vertexShader = 'varying vec3 vHk;varying vec3 vHn;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvHk=position' + (luik ? '+vec3(-.86,1.21,.5)' : '') + ';vHn=normal;');
-      s.fragmentShader = 'uniform float uDicht;varying vec3 vHk;varying vec3 vHn;\n' + RUIS + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+     x wijst de baan op, de honden staan op z = .98 * i + .98. deur: zes losse deuren aan de achterkant, elk dicht zodra de hond erin staat. */
+  const KLINK = .74; // zo hoog zit de klink van de deur
+  function verf(opt = {}, luik = 0, dicht) { // geschilderd hout of ijzer: de tekening komt uit de plek op het hok zelf
+    const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .74, side: THREE.DoubleSide, ...opt }); m.customProgramCacheKey = () => 'hok' + luik; // de deuren hebben een eigen tekening
+    m.onBeforeCompile = s => { s.uniforms.uDicht = dicht; s.vertexShader = 'varying vec3 vHk;varying vec3 vHn;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvHk=position;vHn=normal;');
+      s.fragmentShader = 'uniform float uDicht[6];varying vec3 vHk;varying vec3 vHn;\n' + RUIS + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         {vec3 a=abs(vHn);vec2 q=a.z>.6?vec2(vHk.x,vHk.y):a.y>.6?vec2(vHk.z,vHk.x):vec2(vHk.z,vHk.y);float nerf=ns(vec2(q.x*7.,q.y*120.))*.6+ns(vec2(q.x*2.3+9.,q.y*38.))*.4;float vlek=fm(q*3.1+floor(vHk.z*1.02)*3.7);
         float naad=smoothstep(.007,.0,abs(fract(q.y/.29+.02)-.5)*.29-.001);diffuseColor.rgb*=.8+.2*nerf+.22*(vlek-.45);diffuseColor.rgb*=1.-.55*naad;
         float rand=smoothstep(.03,.0,abs(q.y-1.14))+smoothstep(.05,.0,q.y-.03);float kaal=smoothstep(.81,.9,ns(q*vec2(34.,60.))*.6+vlek*.5+rand*.1);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.36,.31,.25),kaal*.6);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.12,.08),(1.-smoothstep(.03,.24+.12*vlek,vHk.y))*.62); /* opgespat vuil onderaan */
-        float bin=step(.02,vHk.z)*step(vHk.z,5.86+.98)*step(vHk.y,1.15);diffuseColor.rgb*=mix(1.,mix(.07,1.,smoothstep(-.8,.8,vHk.x)),bin*mix(.6,1.,uDicht)*step(vHk.x,.84)${luik ? '*step(.5,vHn.x)' : ''});}`); }; return m;
+        float bin=step(.02,vHk.z)*step(vHk.z,5.86+.98)*step(vHk.y,1.15);float dd=0.;for(int i=0;i<6;i++)dd+=uDicht[i]*step(abs(vHk.z-.99-float(i)*.98),.49);diffuseColor.rgb*=mix(1.,mix(.07,1.,smoothstep(-.8,.8,vHk.x)),bin*${luik ? 'dd' : 'mix(.6,1.,dd)'}*step(vHk.x,.84)${luik ? '*step(.5,vHn.x)' : ''});}`); }; return m;
   }
   let bordTex = null;
   function borden() { // de zes nummerborden op één tekening, met een donkere lijst en wat slijtage
@@ -95,13 +95,13 @@ const Baan3D = (() => {
     aardTex = new THREE.CanvasTexture(c); aardTex.colorSpace = THREE.SRGBColorSpace; aardTex.anisotropy = 4; return aardTex;
   }
   function starthok(gras) {
-    const kist = new THREE.Group(), kb = new Bak(), KH = 1.16, GROEN = '#28503c', GRIJS = '#a2a69e', DONKER = '#16241d', IJZER = '#1c2622';
+    const kist = new THREE.Group(), dicht = { value: [1, 1, 1, 1, 1, 1] } /* per vak: hoe donker het binnen is */, kb = new Bak(), KH = 1.16, GROEN = '#28503c', GRIJS = '#a2a69e', DONKER = '#16241d', IJZER = '#1c2622';
     const sch = new THREE.Shape(); sch.moveTo(-.85, .03); sch.lineTo(.88, .03); sch.quadraticCurveTo(.76, .5, .72, KH); sch.lineTo(-.85, KH); sch.closePath(); const voor = (y, d = 0) => { const u = (y - .03) / (KH - .03), t = u < 1e-6 ? 0 : (-.94 + Math.sqrt(.8836 + 4 * .19 * u)) / .38; return (1 - t) * (1 - t) * .88 + 2 * t * (1 - t) * .76 + t * t * .72 + d; };
     for (let i = 0; i <= 6; i++) { const z = .475 + i * .98, bu = i === 0 || i === 6; kb.zet(new THREE.ExtrudeGeometry(sch, { depth: .05, bevelEnabled: false, curveSegments: 6 }).translate(0, 0, z), bu ? GROEN : GRIJS);
       for (let q = 0; q < 6; q++) { const a = .03 + q * .188, c = a + .19, xa = voor(a), xc = voor(c); kb.doos(.055, Math.hypot(c - a, xc - xa) + .006, .068, (xa + xc) / 2 + .012, (a + c) / 2, z + .025, DONKER, 0, Math.atan2(xa - xc, c - a)); } } // de gebogen lijst voor op elke wand
     kb.doos(1.62, .06, 6.1, -.07, KH + .02, 3.44, '#22443a'); kb.doos(.1, .11, 6.1, .72, KH + .02, 3.44, DONKER); kb.doos(.05, .08, 6.0, -.86, KH - .03, 3.44, GROEN); for (const z of [1.6, 3.44, 5.3]) kb.doos(1.5, .035, .07, -.1, KH + .06, z, DONKER);
     kb.doos(1.6, .02, 5.9, -.03, .012, 3.44, '#4a3420'); // de vloer
-    for (const z of [.5, 1.97, 3.44, 4.91, 6.38]) { kb.doos(.03, .33, .04, .52, KH + .16, z, IJZER, 0, .5); } kist.add(kb.mesh2(verf()));
+    for (const z of [.5, 1.97, 3.44, 4.91, 6.38]) { kb.doos(.03, .33, .04, .52, KH + .16, z, IJZER, 0, .5); } kist.add(kb.mesh2(verf({}, 0, dicht)));
     { const P = [], U = [], I = []; for (let i = 0; i < 6; i++) { const z0 = .55 + i * .98, z1 = z0 + .88, x0 = .775, y0 = KH + .035, x1 = .585, y1 = KH + .325; P.push(x0, y0, z1, x0, y0, z0, x1, y1, z0, x1, y1, z1); U.push(i / 6, 0, (i + 1) / 6, 0, (i + 1) / 6, 1, i / 6, 1); I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: borden(), roughness: .5 })); m.receiveShadow = true; kist.add(m);
       const a = new Bak(); for (let i = 0; i < 6; i++) a.doos(.016, .36, .91, .67, KH + .176, .99 + i * .98, DONKER, 0, .58); const r = a.mesh(); kist.add(r); }
@@ -111,8 +111,12 @@ const Baan3D = (() => {
     kr.doos(.05, .05, 5.96, KX(0) - .01, -.03, 2.94, IJZER); kr.doos(.022, .05, 5.9, KX(.42) - .004, -.42 * KL, 2.94, IJZER); kr.cil(.027, .027, 5.98, KX(1), -KY(1) * KL, 2.94, IJZER, 8, undefined, Math.PI / 2);
     for (let i = 0; i < 6; i++) for (let q = 0; q < 10; q++) for (let n = 0; n < 5; n++) { const u = st[n], v = st[n + 1], dx = KX(v) - KX(u), dy = -(KY(v) - KY(u)) * KL, dik = q === 0 || q === 9 ? .016 : .0095; kr.cil(dik, dik, Math.hypot(dx, dy) + .004, 0, 0, 0, IJZER, 5, new THREE.Matrix4().makeTranslation((KX(u) + KX(v)) / 2, -(KY(u) + KY(v)) / 2 * KL, .06 + i * .98 + q * .0955).multiply(new THREE.Matrix4().makeRotationZ(Math.atan2(dx, -dy)))); }
     klep.add(kr.mesh({ metalness: .35, roughness: .48 })); klep.position.set(.74, KH, .5); kist.add(klep);
-    // de luiken aan de achterkant: open liggen ze op het dak, dicht wordt het donker in het hok
-    const deur = new THREE.Group(), kd = new Bak(); for (let i = 0; i < 6; i++) kd.doos(.03, 1.18, .92, 0, -.61, .49 + i * .98, GROEN); for (const y of [-.12, -1.0]) kd.doos(.045, .06, 5.88, -.012, y, 2.94, DONKER); deur.add(kd.mesh2(verf({}, 1))); deur.position.set(-.86, KH + .05, .5); deur.dicht = u => { dicht.value = u; deur.rotation.z = -4.62 * (1 - u); }; kist.add(deur);
+    // zes losse deuren achter, elk met de scharnieren aan dezelfde zijkant en een klink halverwege de vrije rand (Jeroen, 26-12-2026: "1a 2a 3a 4b"). dicht(u) zet ze allemaal, dicht(u, i) alleen vak i; 0 is haaks open. De tekening rekent in de maten van het hok, dus de deur zelf staat op zijn plek en alleen het scharnier draait
+    const deur = new THREE.Group(), stand = dicht.value; for (let i = 0; i < 6; i++) { const z0 = .535 + i * .98, sch2 = new THREE.Group(), d = new Bak(), x = -.876; d.doos(.024, 1.05, .9, x, .57, z0 + .45, GROEN); for (const y of [.085, 1.055]) d.doos(.036, .07, .9, x - .003, y, z0 + .45, DONKER); for (const z of [.035, .865]) d.doos(.036, .9, .07, x - .003, .57, z0 + z, DONKER);
+      for (const y of [.22, .92]) { d.doos(.012, .045, .2, x - .025, y, z0 + .1, IJZER); d.cil(.014, .014, .09, x - .02, y, z0 - .004, IJZER, 8); } // scharnieren
+      d.doos(.012, .1, .055, x - .027, KLINK, z0 + .85, IJZER); d.doos(.014, .028, .15, x - .04, KLINK + .01, z0 + .905, '#8b9089'); d.cil(.011, .011, .05, x - .055, KLINK + .01, z0 + .845, '#8b9089', 8, undefined, 0, Math.PI / 2); // de klink valt over de tussenwand
+      const m = d.mesh2(verf({}, 1, dicht)); m.position.set(-x, 0, -z0); sch2.position.set(x, 0, z0); sch2.add(m); deur.add(sch2); }
+    deur.dicht = (u, i) => { deur.children.forEach((q, k) => { if (i !== undefined && k !== i) return; stand[k] = u; q.rotation.y = -1.62 * (1 - u); }); }; /* waar de deur van vak i is, van scharnier (0) tot vrije rand (1), voor de hand van de eigenaar */ deur.punt = (i, r, y) => deur.children[i].localToWorld(V3(-.05, y, .9 * r)); kist.add(deur);
     return { kist, klep, deur };
   }
 
