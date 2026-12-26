@@ -66,9 +66,9 @@ self.Tv = (() => {
       const p = Math.max(0, d) + dwars * 2.2 + Math.abs(v ? qx - mx : qy - my) * .22 + (q.ver || 0) * .01; if (p < s) { s = p; w = e; } }
     return w;
   }
-  let naarT = -1e4;
+  let naarT = -1e4, naarE = null;
   function naar(e) {
-    if (!e) return; naarT = nu(); if (tekst(e)) e.readOnly = true; e.focus({ preventScroll: true }); const n = e.closest('.namen,#knoppen>div'); if (n && n.scrollWidth > n.clientWidth) { const a = plek(e), b = plek(n); if (a.left < b.left + 14) n.scrollLeft -= b.left + 14 - a.left; else if (a.right > b.right - 14) n.scrollLeft += a.right - b.right + 14; }
+    if (!e) return; naarT = nu(); naarE = e; if (tekst(e)) e.readOnly = true; e.focus({ preventScroll: true }); const n = e.closest('.namen,#knoppen>div'); if (n && n.scrollWidth > n.clientWidth) { const a = plek(e), b = plek(n); if (a.left < b.left + 14) n.scrollLeft -= b.left + 14 - a.left; else if (a.right > b.right - 14) n.scrollLeft += a.right - b.right + 14; }
     schuifMee(e); onthoud(e);
   }
   function schuifMee(e) {
@@ -161,7 +161,7 @@ self.Tv = (() => {
     if (modus !== 'knop' || w === 'laad' || schrijft) return; for (const e of document.querySelectorAll('input:not([type=range],[readonly])')) e.readOnly = true; const a = document.activeElement;
     if (w !== 'menu') { if (a && a !== document.body && zicht('hud')) a.blur(); return; }
     const g = zicht('gids') ? ($('gids').querySelector('h3')?.textContent || '') + '|' + ($('gidsknop')?.textContent || '') : ''; if (g !== gidsWas) { gidsWas = g; const k = $('gidsknop'), l = g && lijst(), wijs = document.querySelector('.wijs'), d = wijs && g && l.find(e => e === wijs || wijs.contains(e)), z = g && (k && kan(k) && !(d && k.textContent === 'Overslaan') ? k : d); if (z && !zicht('instel') && !zicht('handboek')) return laagNaam() === 'uitslag' ? (z.focus({ preventScroll: true }), onthoud(z)) : naar(z); }
-    if (a && a !== document.body && laag().some(l => l.contains(a)) && kan(a)) { if (nu() - naarT < 2500) schuifMee(a); /* een foto of tabel die later komt duwt de knop weg */ if (toen !== a) { toen = a; onthoud(a); } return; } if (zicht('hud') && $('hud').classList.contains('uitloop')) return; const l = lijst(), e = l.length && zoek(l); if (!e) return; if (laagNaam() === 'uitslag') { e.focus({ preventScroll: true }); onthoud(e); toen = e; } else naar(e); // de uitslag begint bovenaan, bij de finishfoto
+    if (a && a !== document.body && laag().some(l => l.contains(a)) && kan(a)) { if (naarE === a && nu() - naarT < 2500) schuifMee(a); /* een foto of tabel die later komt duwt de knop weg */ if (toen !== a) { toen = a; onthoud(a); } return; } if (zicht('hud') && $('hud').classList.contains('uitloop')) return; const l = lijst(), e = l.length && zoek(l); if (!e) return; if (laagNaam() === 'uitslag') { e.focus({ preventScroll: true }); onthoud(e); toen = e; } else naar(e); // de uitslag begint bovenaan, bij de finishfoto
   }
   addEventListener('DOMContentLoaded', () => setInterval(bij, 120));
   return { aan, kader, herken, get keus() { return keus; }, zet, doc, kan: self === top || kader, toets, hervat, get modus() { return modus; }, get knop() { return modus === 'knop'; } };

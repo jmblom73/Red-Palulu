@@ -1,0 +1,133 @@
+/* Leven: wat er naast de baan gebeurt. Puppytijd, leermeester, rivalen met een verhaal, het clubblad en het plakboek
+   (ideeën 1, 3, 6 en 7, gekozen door Jeroen op 26-12-2026). Alle regels, teksten en maten hier zijn verzonnen.
+   Rekenkant: verandert S en geeft tekst terug. De schermen staan in scherm.js. */
+globalThis.Leven = (() => {
+  const { EK, EIG, DAG, BANEN, clamp, rnd, kies, maanden, plafond, datum, superVan, PERKS } = Spel, G = Spel.RONDE;
+  // {n} naam, {hij} {Hij} {hem} {zijn}: past bij een teef of een reu
+  const vul = (x, h) => { const t = h.sekse === 'teef'; return x.replaceAll('{n}', h.naam).replaceAll('{hij}', t ? 'ze' : 'hij').replaceAll('{Hij}', t ? 'Ze' : 'Hij').replaceAll('{hem}', t ? 'haar' : 'hem').replaceAll('{zijn}', t ? 'haar' : 'zijn'); };
+  const jaarVan = t => new Date(t).getUTCFullYear(), hoofd = x => x[0].toUpperCase() + x.slice(1), keer = n => ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'][n] || String(n);
+
+  /* ---------- 1. puppytijd: vijf keer kiezen wat een pup meemaakt. Dat geeft een beetje aanleg en vormt het karakter ----------
+     e = aanleg erbij, soc = minder kans op storen, kar = karakter waar het naartoe gaat, perk = twee keer dezelfde kant op geeft die blijvende eigenschap */
+  const JEUGD = [
+    { m: 2, t: 'De wijde wereld', x: '{n} ziet alles voor het eerst. Waar neem je {hem} mee naartoe?', k: [
+      { n: 'Naar de renbaan', x: 'Publiek, geblaf en een lier die gilt.', kar: 'Slimmerik', perk: 'koel', e: { inzicht: 3 }, u: '{n} zat met grote ogen achter de reling. Bij de derde ren viel {hij} in slaap, midden in de herrie.' },
+      { n: 'Naar de grote honden', x: 'Leren wat mag en wat niet.', kar: 'Goedzak', perk: 'haasgek', e: { sterk: 2 }, soc: .25, u: '{n} beet in een oor en lag meteen op {zijn} rug. Dat doet {hij} nooit meer.' },
+      { n: 'Nergens heen', x: 'Slapen in de zon, daar word je groot van.', kar: 'Dromer', perk: 'ijzer', e: { duur: 3 }, u: '{n} sliep drie weken. Tussendoor at {hij} voor twee.' }] },
+    { m: 4, t: 'Kattenkwaad', x: 'Alle melktanden vallen uit en alles moet kapot. Hoe raakt {n} die energie kwijt?', k: [
+      { n: 'Voetballen op straat', x: 'Met de kinderen uit de buurt.', kar: 'Druktemaker', perk: 'raket', e: { top: 2 }, u: '{n} was sneller bij de bal dan de keeper. Daarna was de bal lek.' },
+      { n: 'Een oud konijnenvel', x: 'Aan een touwtje over het gras.', kar: 'Lefgozer', perk: 'haasgek', e: { hart: 3 }, u: '{n} liet het vel niet meer los. Het ligt nu in de mand.' },
+      { n: 'Het bos in', x: 'Tussen de bomen door, zo hard als het gaat.', kar: 'Stille kracht', perk: 'rails', e: { bocht: 3 }, u: '{n} raakte geen boom. Jij wel.' }] },
+    { m: 6, t: 'Durf', x: '{n} groeit als kool. Tijd voor iets spannends.', k: [
+      { n: 'Zwemmen in de plas', x: 'Eerst een poot, dan de rest.', kar: 'Stille kracht', perk: 'ijzer', e: { sterk: 3 }, u: '{n} keek je eerst heel lang aan. Toen sprong {hij}, en wilde {hij} er niet meer uit.' },
+      { n: 'Over de markt', x: 'Duizend mensen en een viskraam.', kar: 'Goedzak', perk: 'koel', e: { inzicht: 2 }, soc: .15, u: '{n} liep netjes mee. De haring van de buurvrouw is nog steeds spoorloos.' },
+      { n: 'De kat van de buren', x: 'Dat wordt rennen. De vraag is wie.', kar: 'Lefgozer', perk: 'kanon', e: { start: 3 }, u: '{n} was in één tel van nul naar voluit. De kat won, op een haar na.' }] },
+    { m: 8, t: 'Harde leerschool', x: '{n} is nu alleen nog maar poten. Wat krijgt {hij} mee?', k: [
+      { n: 'Meedraven naast de fiets', x: 'Een klein stukje, heel rustig.', kar: 'Stille kracht', perk: 'diesel', e: { duur: 3 }, u: '{n} draafde mee tot de brug en keek toen om: waar bleef je?' },
+      { n: 'Slapen in de schuur', x: 'Met regen op het dak en onweer in de verte.', kar: 'Dromer', perk: 'koel', e: { hart: 2 }, regen: .15, u: 'Bij de eerste donderslag tilde {n} één oor op. Bij de tweede niet meer.' },
+      { n: 'Een gat in de heg', x: 'Vanachter de heg zie je alles aankomen.', kar: 'Slimmerik', perk: 'kijker', e: { inzicht: 3 }, u: '{n} vond het gat, en daarna nog twee. De heg is nu meer gat dan heg.' }] },
+    { m: 10, t: 'Bijna een renhond', x: 'Nog even en {n} mag voor het eerst de baan op. Wat oefen je?', k: [
+      { n: 'In en uit het starthok', x: 'Eerst met de klep open.', kar: 'Druktemaker', perk: 'kanon', e: { start: 3 }, u: 'De eerste keer bleef {n} zitten. De tiende keer was {hij} al weg voor jij klaar was.' },
+      { n: 'Een rondje achter de lier', x: 'Niet te hard, wel mooi de bocht door.', kar: 'Lefgozer', perk: 'rails', e: { bocht: 2, top: 1 }, u: '{n} nam de bocht zo krap dat de haasbediener floot.' },
+      { n: 'Kijken naar een oude rot', x: 'Leren van wie het al kan.', kar: 'Slimmerik', perk: 'kijker', e: { inzicht: 2, hart: 1 }, soc: .1, u: '{n} keek een hele middag toe en deed het daarna na. Tot en met het gapen.' }] }
+  ], JEUGDTOT = 12.4;
+  // welke keuze ligt er nu? Loopt de winter langer, dan komen ze na elkaar aan de beurt
+  function jeugd(S, h) { if (h.echt || h.vast || h.pensioen) return null; begin(S, h); if (!h.jeugd) return null; const m = maanden(h, S.t); if (m >= JEUGDTOT) return null; const i = h.jeugd.length; return i < JEUGD.length && m >= JEUGD[i].m ? { ...JEUGD[i], i } : null; }
+  function kiesJeugd(S, h, w) {
+    const J = jeugd(S, h), k = J && J.k[w]; if (!k) return ''; h.jeugd.push(w); const p0 = plafond(h.gen);
+    for (const e in k.e) { if (p0[e] < 92) h.gen[e] = h.gen[e].map(x => clamp(x + k.e[e], 5, 93)); h.k[e] += k.e[e] * .7; } if (k.soc) h.sociaal = clamp((h.sociaal || 0) + k.soc, 0, 1); if (k.regen) h.regen = clamp((h.regen ?? .5) + k.regen, 0, 1);
+    h.jeugdT = { i: J.i, w, t: S.t }; return vul(k.u, h);
+  }
+  // met een jaar is de puppytijd voorbij: het karakter ligt vast
+  function volwassen(S, h) {
+    const l = (h.jeugd || []).map((w, i) => JEUGD[i].k[w]).filter(Boolean); delete h.jeugd; if (!l.length) return ''; const tel = v => Object.entries(l.reduce((a, k) => (a[k[v]] = (a[k[v]] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1])[0], [kar, n] = tel('kar'), [perk, pn] = tel('perk'); if (n > 1 || Math.random() < .5) h.karakter = kar; h.opgroei = l.map(k => k.n);
+    const P = PERKS[perk], krijgt = !h.perks.includes(perk) && (pn > 1 ? Math.random() < .85 : Math.random() < .12); if (krijgt) h.perks = [...h.perks.filter(k => !(PERKS[k].uit && PERKS[k].uit === P.uit) && !(perk === 'koel' && k === 'zenuw') && !(perk === 'ijzer' && k === 'glas')), perk];
+    return `De puppytijd van ${h.naam} zit erop. ${h.sekse === 'teef' ? 'Ze' : 'Hij'} is ${h.karakter === 'Stille kracht' ? 'een stille kracht' : `een ${h.karakter.toLowerCase()}`} geworden${krijgt ? `, met een blijvend cadeau: ${P.n}` : ''}.`;
+  }
+
+  /* ---------- 3. leermeester: een oude hond met veel koersinzicht leert een jonge hond het vak ---------- */
+  const LES = { vanaf: 42, inzicht: 66, jong: [5, 30], plek: 2, perks: ['kijker', 'koel', 'haasgek'], max: 6 };
+  const LESTEKST = ['{n} liep de hele week achter {m} aan. Zelfs naar de waterbak.', '{m} liet zien hoe je om een ander heen gaat. {n} deed het na, eerst nog om een boom.', '{n} wilde haasten. {m} niet. {m} was er toch eerder.', '{m} sliep. {n} keek hoe dat moet. Ook dat hoort erbij.', '{n} kijkt nu twee honden vooruit in plaats van één.'];
+  const kanLesgeven = (S, h) => maanden(h, S.t) >= LES.vanaf && Spel.kracht(h, S.t).inzicht >= LES.inzicht && !h.drachtig, magLeren = (S, h) => !h.echt && !h.pensioen && maanden(h, S.t) >= LES.jong[0] && maanden(h, S.t) < LES.jong[1];
+  const leraren = S => S.honden.filter(h => kanLesgeven(S, h)), leerlingen = (S, m) => S.honden.filter(h => h.leraar === m.id);
+  function inDeLeer(S, h, id) { if (h.leraar === id) { delete h.leraar; return; } const m = S.honden.find(x => x.id === id); if (m && m !== h && kanLesgeven(S, m) && magLeren(S, h) && leerlingen(S, m).length < LES.plek) h.leraar = id; }
+  function lesdag(S, dg) {
+    const n = [], f = Math.min(3, dg / 14); for (const h of S.honden) { if (!h.leraar) continue; const m = S.honden.find(x => x.id === h.leraar); if (!m || !kanLesgeven(S, m)) { delete h.leraar; continue; }
+      if (!magLeren(S, h)) { delete h.leraar; if (!h.pensioen) n.push(`${h.naam} is uitgeleerd bij ${m.naam}${h.lessen > 3 ? ' en kijkt nu zelf vooruit' : ''}.`); continue; }
+      const q = Spel.kracht(m, S.t).inzicht / 80; h.lessen = (h.lessen || 0) + 1; h.leerde = h.leerde || 0; if (h.leerde < LES.max && plafond(h.gen).inzicht < plafond(m.gen).inzicht) { const x = Math.min(LES.max - h.leerde, .9 * f); h.leerde += x; h.gen.inzicht = h.gen.inzicht.map(v => clamp(v + x, 5, 93)); }
+      const w = Math.max(0, plafond(h.gen).inzicht - h.k.inzicht) * .13 * q * f; h.k.inzicht += w; h.k.hart += Math.max(0, plafond(h.gen).hart - h.k.hart) * .04 * f; h.sociaal = clamp((h.sociaal || 0) + .06 * f, 0, 1); if (!m.pensioen) m.moe = clamp(m.moe + 3 * f, 0, 100);
+      const kan = LES.perks.filter(k => m.perks.includes(k) && !h.perks.includes(k)); if (kan.length && maanden(h, S.t) >= 12 && Math.random() < .05 * f) { const k = kies(kan); h.perks = [...h.perks.filter(x => !(PERKS[x].uit && PERKS[x].uit === PERKS[k].uit)), k]; n.push(`${h.naam} heeft iets overgenomen van ${m.naam}: ${PERKS[k].n}. Dat blijft.`); }
+      else if (Math.random() < .3) n.push(vul(kies(LESTEKST), h).replaceAll('{m}', m.naam)); }
+    return n;
+  }
+
+  /* ---------- 6. rivalen: wie wint er van wie? h.tegen = { id: [gewonnen, verloren, reeks, naam] } ---------- */
+  const VAST = { rivale: { n: 'Tineke' }, mads: { n: 'Mads el Kabal' } }, TEGENMAX = 14;
+  const speciaal = r => !!(VAST[r.id] || r.terug || r.aarts);
+  function duel(S, h, r, voor) { const T = h.tegen = h.tegen || {}, q = T[r.id] = T[r.id] || [0, 0, 0, r.naam]; q[3] = r.naam; q[voor ? 0 : 1]++; q[2] = voor ? Math.max(1, q[2] + 1) : Math.min(-1, q[2] - 1); const n = q[0] + q[1];
+    if (!speciaal(r) && n >= 6 && Math.abs(q[0] - q[1]) <= 2 && !Object.keys(T).some(id => T[id][4])) { r.aarts = 1; q[4] = 1; q[5] = S.t; } if (r.terug) q[6] = 1; return q; }
+  function snoei(h) { const T = h.tegen, l = Object.entries(T || {}); if (l.length > TEGENMAX) h.tegen = Object.fromEntries(l.sort((a, b) => (!!VAST[b[0]] || b[1][4] || b[1][6] ? 99 : b[1][0] + b[1][1]) - (!!VAST[a[0]] || a[1][4] || a[1][6] ? 99 : a[1][0] + a[1][1])).slice(0, TEGENMAX)); }
+  const isRivaal = (h, id) => !!(h.tegen?.[id] && (VAST[id] || h.tegen[id][4] || h.tegen[id][6]));
+  const rivalen = h => Object.entries(h.tegen || {}).filter(([id]) => isRivaal(h, id)).map(([id, q]) => ({ id, naam: q[3], w: q[0], v: q[1], reeks: q[2], aarts: q[4], terug: q[6] })).sort((a, b) => b.w + b.v - a.w - a.v);
+  const standTekst = (h, r) => r.w === r.v ? `Het staat gelijk: ${r.w} tegen ${r.v}.` : r.w > r.v ? `${h.naam} staat voor met ${r.w} tegen ${r.v}.` : `${r.naam} staat voor met ${r.v} tegen ${r.w}.`;
+  // het verhaal achter een rivaal, past bij de stand. Het gaat alleen over dit spel
+  function verhaal(h, r) {
+    const n = r.w + r.v, t = r.id === 'rivale' ? n < 3 ? 'Groot, sterk en hard. Alleen de start is haar zwakke plek.' : r.reeks >= 3 ? 'Tineke snuift als ze je ziet. Dat doet ze anders nooit.' : r.reeks <= -3 ? 'Tineke loopt al met de kin omhoog naar het starthok.' : 'Tineke en je hond kennen elkaar. Ze kijken expres de andere kant op.'
+      : r.id === 'mads' ? n < 3 ? 'Gitzwart en razendsnel. Hij bemoeit zich graag met zijn buurman.' : r.reeks >= 3 ? 'Mads gromt niet meer. Mads denkt na.' : r.reeks <= -3 ? 'Mads heeft de gewoonte om net voor de finish opzij te kijken. Naar jou.' : 'Als Mads el Kabal in het veld staat, gaat iedereen een stap dichter bij de reling staan.'
+        : r.terug ? 'Uit je eigen nest. Je herkent de manier van slapen, en helaas ook de manier van winnen.' : n < 10 ? 'Steeds weer in dezelfde ren, steeds weer om een neuslengte.' : 'Niemand weet hoe het begon. Nu gaat het om de eer.';
+    return `${t} ${standTekst(h, r)}`;
+  }
+
+  /* ---------- na elke ren van een eigen hond: duels, mijlpalen en kopjes voor het clubblad ---------- */
+  const kop = (S, g, k, x) => { const l = S.kop = (S.kop || []).filter(q => q.t === S.t); if (!l.some(q => q.k === k)) l.push({ t: S.t, g, k, x }); };
+  function ren(S, T, r, K, ev, orde, uit) {
+    const plek = new Map(orde.map((d, i) => [d.h.id, i])), klaar = d => d.f && !d.val && !d.storen;
+    for (const d of K.d) { const h = d.h, mijl = []; if (!S.honden.includes(h)) continue; const pl = plek.get(h.id);
+      for (const q of K.d) if (q !== d && !S.honden.includes(q.h) && (klaar(d) || klaar(q)) && !d.ramp) { const D = duel(S, h, q.h, pl < plek.get(q.h.id)), k = speciaal(q.h) || D[4];
+        if (!k) continue; const R = { id: q.h.id, naam: q.h.naam, w: D[0], v: D[1], reeks: D[2], terug: q.h.terug }; (uit[h.id].duels = uit[h.id].duels || []).push(R); const s = standTekst(h, R), n = D[0] + D[1];
+        if (D[5] === S.t && n === D[0] + D[1] && D[4] === 1) { D[4] = 2; kop(S, 58, `Een nieuwe rivaal voor ${h.naam}`, `${n} keer liepen ${h.naam} en ${q.h.naam} nu tegen elkaar, en elke keer scheelt het niets. ${s}`); }
+        else if (D[0] === 1 && D[2] === 1 && (VAST[q.h.id] || q.h.terug)) kop(S, 78, `${h.naam} klopt ${q.h.naam}`, D[1] ? `Na ${keer(D[1])} ${D[1] === 1 ? 'nederlaag' : 'nederlagen'} is het gelukt. ${q.h.naam} wilde daarna niet op de foto.` : `Meteen de eerste keer raak. In de kantine was het even stil.`), mijl[1] = mijl[1] || ['rivaal', `${h.naam} klopt ${q.h.naam} voor het eerst`];
+        else if (D[2] === 4 || D[2] === 7) kop(S, 64, `${hoofd(keer(D[2]))} keer op rij voor ${h.naam}`, `${q.h.naam} zag vandaag weer alleen de achterkant. ${s}`);
+        else if (D[2] === -4 || D[2] === -7) kop(S, 52, `${q.h.naam} blijft ${h.naam} de baas`, `Al ${keer(-D[2])} keer achter elkaar. ${s}`);
+        else if (T.r === 3 && plek.get(q.h.id) < 2 && pl < 2) kop(S, 70, pl ? `${q.h.naam} wint de finale van ${h.naam}` : `${h.naam} pakt de finale voor ${q.h.naam}`, `Een finale zoals hij hoort: tot de laatste meter samen. ${s}`);
+        else if (D[2] === 1 && D[0] + D[1] > 4) kop(S, 44, `${h.naam} slaat terug`, `${q.h.naam} had de laatste keer gewonnen, nu was het andersom. ${s}`); }
+      snoei(h); const res = uit[h.id];
+      if (res.talent) kop(S, 88, `Wat zat er in ${h.naam}?`, `Niemand wist het, en ineens was het er: een supertalent voor ${EIG[h.talent.e].toLowerCase()}. De buurman zegt dat hij het altijd al dacht.`);
+      if (d.val) kop(S, 60, `${h.naam} gaat onderuit`, `Een schrik langs de baan. Rust en een warme deken, zegt de dierenarts.`); if (d.storen) kop(S, 50, `${h.naam} had meer oog voor de buren`, `Storen mag niet, ook niet als het gezellig bedoeld is.`);
+      if (res.record) mijl[0] = ['record', `Baanrecord: ${h.naam}, ${d.f.toFixed(2).replace('.', ',')} s in ${BANEN[ev.baan].n}`]; if (res.record) kop(S, 82, `Baanrecord voor ${h.naam}`, `${d.f.toFixed(2).replace('.', ',')} seconden in ${BANEN[ev.baan].n}. De tijdwaarnemer keek twee keer.`);
+      const nw = h.uitslagen.filter(u => u.p === 1 && !u.dis && !u.val).length; if (nw === 1 && res.plaats === 1 && !res.val && !res.dis && !h.echt) { mijl[2] = ['eerste', `De eerste zege van ${h.naam}, ${BANEN[ev.baan].n}`]; kop(S, 66, `Eerste zege voor ${h.naam}`, `${G[T.r]} in ${BANEN[ev.baan].n}. ${vul('{Hij}', h)} begreep zelf niet waarom iedereen zo blij was.`); }
+      const m = mijl.find(Boolean); if (m) res.plak = plak(S, m[0], m[1], '', h);
+    }
+  }
+
+  /* ---------- het clubblad: na elke wedstrijddag een voorpagina. De naam van het blad is verzonnen ---------- */
+  const BLAD = 'De Lange Neus', LOS = [
+    ['Gevonden: één muilkorf', 'Maat 46, met tandafdruk. Af te halen bij de kantine.'], ['De soep was op', 'Om kwart voor twaalf al. Volgende keer twee pannen, belooft de kookploeg.'], ['Wie heeft de hark?', 'De zandbak ligt er slordig bij. De hark is sinds de vorige wedstrijd weg.'], ['Gezocht: helpende handen', 'Voor de vlaggen, de koffie en de haas. Vooral voor de koffie.'], ['Tip van de week', 'Een warme hond is een snelle hond. Loop dus altijd rustig in.'], ['Ingezonden', 'Mijn hond kijkt liever naar de vogels. Is er ook een wedstrijd voor vogels kijken?'], ['Te koop: hondenmand', 'Zo goed als nieuw. De hond ligt toch op de bank.'], ['De haas is gewassen', 'Hij is nu wit. Dat was hij vroeger ook.'], ['Parkeren graag achter het publiek', 'En niet op het middenterrein, ook niet heel even.'], ['Raadsel', 'Het heeft vier poten, slaapt twintig uur en is toch moe. Antwoord in het volgende nummer.'], ['Gevonden voorwerp', 'Een linkerhandschoen, geel. De rechter lag er vorig jaar.'], ['De omroeper is hees', 'Hij vraagt om stilte. Hard roepen lukt niet meer.']];
+  function blad(S, ev, oudT, winst) {
+    const l = (S.kop || []).filter(q => q.t === oudT); delete S.kop; if (!ev.baan) return null; const b = BANEN[ev.baan].n, T = Object.values(S.toer || {}), eigen = new Set(S.honden.map(h => h.id));
+    for (const t of T) { if (!t.eind || !t.eind.length || t.kijk && t.kl !== 'A') continue; const w = Spel.vind(S, t, t.eind[0].id); if (!w) continue; const ik = eigen.has(w.id), ti = ev.titel;
+      if (ik && !(S.album || []).some(q => q.t === oudT && q.s === 'zege' && q.h === w.id)) plak(S, 'zege', zege(w, ev), '', w, oudT);
+      if (ik) l.push({ g: ti ? 120 : t.kl === 'A' ? 92 : 76, k: ti ? `${w.naam} is kampioen!` : `${w.naam} wint in ${b}`, x: ti ? `${ti}, en de beker gaat naar kennel ${S.kennel}. De bloemen zijn half opgegeten.` : `De finale in ${t.kl === 'V' ? 'de vrije klasse' : `klasse ${t.kl}`} was voor ${w.naam} van kennel ${S.kennel}.` }); else if (t.kl === 'A') l.push({ g: 38, k: `${w.naam} wint in ${b}`, x: `De finale in klasse A ging naar ${w.naam}. ${kies(['De rest kreeg applaus en een kluif.', 'Er was niets tegen te doen.', 'Al was het in de laatste meters nog spannend.'])}` });
+      for (const id in t.punt || {}) { const h = S.honden.find(x => x.id === id), p = t.punt[id]; if (h && p.promotie) l.push({ g: 72, k: `${h.naam} naar klasse ${p.promotie}`, x: `Genoeg punten bij elkaar gelopen. ${vul('{Hij}', h)} mag het nu tegen de groten opnemen.` }); if (h && p.degradatie) l.push({ g: 34, k: `${h.naam} stap terug naar ${p.degradatie}`, x: 'Even op adem komen. De baan blijft liggen.' }); } }
+    if (S.onweer && S.onweer.t === oudT) l.push({ g: 57, k: `Onweer legt rennen in ${b} stil`, x: 'Iedereen schuilde, de haas bleef op de baan staan. Daarna is alles netjes overgelopen.' });
+    l.sort((p, q) => q.g - p.g); const top = l.slice(0, 3), los = [...LOS].sort(() => Math.random() - .5).slice(0, top.length > 2 ? 1 : 2);
+    S.bladnr = (S.bladnr || 0) + 1; return S.blad = { nr: S.bladnr, t: oudT, b: ev.baan, k: [...top.map(({ k, x }) => ({ k, x })), ...los.map(([k, x]) => ({ k, x, los: 1 }))], nw: 1 };
+  }
+
+  /* ---------- 7. het plakboek: foto's en mijlpalen. S.album = [{ t, s: soort, x: bijschrift, f: foto, h: hond }]; de foto's zelf staan in Fotos ---------- */
+  const ALBUM = 90; const zege = (h, ev) => ev.titel ? `${h.naam}, ${ev.titel}` : `${h.naam} wint de finale in ${BANEN[ev.baan].n}`; function plak(S, s, x, f, h, t = S.t) { const l = S.album = S.album || [], q = { t, s, x, ...(f ? { f } : {}), ...(h ? { h: h.id } : {}) }; l.push(q); if (l.length > ALBUM) l.splice(Math.max(0, l.findIndex(q => !q.f)), 1); return q; }
+  const jaren = S => { const a = jaarVan(Spel.KAL[0].t), b = jaarVan(S.t); return Array.from({ length: b - a + 1 }, (_, i) => a + i); };
+  function seizoen(S, j) {
+    const h = S.honden.map(h => { const u = h.uitslagen.filter(u => jaarVan(u.t) === j), w = u.filter(u => u.p === 1 && !u.dis && !u.val); return { h, n: u.length, w: w.length, f: w.filter(u => u.r === 3).length, snel: Object.values(u.filter(u => !u.val && !u.dis && u.s && u.a < 400).reduce((a, u) => (!a.x || u.s < a.x.s ? { x: u } : a), {}))[0] }; }).filter(q => q.n).sort((a, b) => b.f - a.f || b.w - a.w || b.n - a.n), bek = S.bekers.filter(b => jaarVan(b.t) === j);
+    return { h, n: h.reduce((a, q) => a + q.n, 0), w: h.reduce((a, q) => a + q.w, 0), bekers: bek, titels: bek.filter(b => b.ti && (b.p || 1) === 1), album: (S.album || []).filter(q => jaarVan(q.t) === j) };
+  }
+
+  /* ---------- tussen twee kalenderdagen ---------- */
+  function dag(S, dg, oudT, n) { // S.t is al de nieuwe dag
+    for (const h of S.honden) { begin(S, h); if (h.jeugd && maanden(h, S.t) >= JEUGDTOT) { const x = volwassen(S, h); if (x) n.push(x); } else if (jeugd(S, h)) n.push(vul('{n} is toe aan iets nieuws. Kies op de hondenkaart wat {hij} meemaakt.', h)); }
+    n.push(...lesdag(S, dg));
+  }
+  // een pup die blijft, krijgt een puppytijd. Wie ouder in de kennel komt, slaat de eerste keuzes over
+  const begin = (S, h) => { const m = maanden(h, S.t); if (!h.echt && !h.jeugd && !h.opgroei && m < JEUGDTOT - 1) h.jeugd = JEUGD.filter(q => m > q.m + 2.5).map(() => -1); };
+  return { JEUGD, jeugd, kiesJeugd, volwassen, begin, LES, kanLesgeven, magLeren, leraren, leerlingen, inDeLeer, rivalen, isRivaal, verhaal, standTekst, ren, blad, BLAD, plak, zege, jaren, seizoen, dag, vul, jaarVan };
+})();
