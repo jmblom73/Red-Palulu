@@ -7,7 +7,7 @@ const Hondspel = (() => {
     bal: { titel: 'Tennisbal in de Drunense Duinen', doel: 'Wacht tot de bal echt los is, en sprint dan weg. Vijf worpen, elke keer op een andere plek in het zand. Soms mag de bal de zandheuvel op: dat kost je hond veel kracht, maar het levert ook veel op.', gas: 'sprinten', x: 'sturen', hap: 'naar de bal happen' },
     sok: { titel: 'Trekken aan een sok', doel: 'Schud heen en weer en ruk erop los. Hoe wilder, hoe beter. Fout doen kan niet, en wie moe wordt houdt gewoon even vast.', gas: 'rukken', x: 'schudden', hap: 'rukken' },
     bocht: { titel: 'Bochten lopen', doel: 'Drie bochten achter de haas aan. Loop strak langs de reling: de strook op de baan wordt groen. Hoe harder je gaat, hoe meer de bocht je naar buiten trekt. Wissel van galop als de bocht begint, dan heb je meer grip.', gas: 'harder lopen', rem: 'inhouden', x: 'naar de reling of naar buiten', hap: 'van galop wisselen' },
-    samen: { titel: 'Koersen in de groep', doel: 'Drie rondes, elke keer van achteren. Zoek de gaten en ga iedereen voorbij zonder een ander te raken. Kijkt een hond opzij, dan gaat hij zo die kant op.', gas: 'harder lopen', x: 'sturen', hap: 'versnellen, één keer per ronde' }
+    samen: { titel: 'Koersen in de groep', doel: 'Drie rondes, elke keer van achteren. De anderen willen langs de reling: kom je binnendoor, dan gooien ze de deur dicht of ze duwen. Loop eerst uit de wind achter een ander en ga er dan buitenom langs. Kijkt een hond naar jou om, houd dan in. Duwt hij mis, dan is de binnenkant even open.', gas: 'harder lopen', rem: 'inhouden', x: 'sturen', hap: 'versnellen, één keer per ronde' }
   };
 
   // het oog van de hond: iets boven de kop, half vast en half mee met de beweging, zodat je je eigen snuit ziet
