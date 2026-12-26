@@ -277,7 +277,7 @@ const Hond3D = (() => {
   `;
   // echt haar: Jeroens vachtbeeld in grijs, van kop naar staart en langs de poten omlaag; tegel van 20 cm
   const HAARTEX = (() => { const t = new THREE.Texture(); t.image = { data: new Uint8Array([128, 128, 128, 255]), width: 1, height: 1 }; t.isDataTexture = true; t.needsUpdate = true; const u = { value: t };
-    if (typeof VACHTHAAR !== 'undefined') { const im = new Image(); im.onload = () => { const h = new THREE.Texture(im); h.wrapS = h.wrapT = THREE.RepeatWrapping; h.anisotropy = 4; h.needsUpdate = true; u.value = h; t.dispose(); }; im.src = VACHTHAAR; } return u; })();
+    if (typeof VACHTHAAR !== 'undefined') { const im = new Image(); im.onload = () => { const h = new THREE.Texture(im); h.wrapS = h.wrapT = THREE.RepeatWrapping; h.anisotropy = Math.min(8, Kwaliteit.d.an); h.needsUpdate = true; u.value = h; t.dispose(); }; im.src = VACHTHAAR; } return u; })();
   const VACHTTEX = `uniform sampler2D uHaar;float hs(vec2 p){return texture2D(uHaar,p*5.).r;}
   float echt(vec3 r){vec3 n=abs(normalize(cross(dFdx(r),dFdy(r))+1e-12));float zij=smoothstep(.45,.75,n.z);vec3 q=r+.004*vec3(sin(r.y*31.),sin(r.x*23.),sin(r.x*19.));
     float romp=mix(hs(vec2(-q.x,q.z+.31)),hs(vec2(-q.x+.17*step(0.,r.z),q.y)),zij),poot=mix(hs(vec2(-q.y,q.z+.53)),hs(vec2(-q.y+.23*step(0.,r.z),q.x)),zij);
@@ -359,14 +359,14 @@ const Hond3D = (() => {
   const dekTex = {};
   function dekTextuur(nr, br = 256) { // br: breedte, voor de brede nummerborden op het starthok
     const id = nr + '-' + br; if (dekTex[id]) return dekTex[id];
-    const c = document.createElement('canvas'), bord = br > 256; c.width = br; c.height = 256; const g = c.getContext('2d'), D = [['#b5162a', '#f1ece2'], ['#17468f', '#f1ece2'], ['#efece3', '#131214'], ['#17171a', '#f1ece2'], ['#f0ad22', '#1a181a'], ['#f4f1ea', '#c4141f']][nr];
+    const c = document.createElement('canvas'), bord = br > 256, tx = Math.max(1, Kwaliteit.d.tx); c.width = br * tx; c.height = 256 * tx; const g = c.getContext('2d'); g.scale(tx, tx); const D = [['#b5162a', '#f1ece2'], ['#17468f', '#f1ece2'], ['#efece3', '#131214'], ['#17171a', '#f1ece2'], ['#f0ad22', '#1a181a'], ['#f4f1ea', '#c4141f']][nr];
     g.fillStyle = D[0]; g.fillRect(0, 0, br, 256);
     // dek 6: verticaal zwart-wit gestreept (verteld door Jeroen). De strepen liggen gelijk om het midden, zodat ze over de rug doorlopen
     if (nr === 5) { g.fillStyle = '#17171a'; const s = bord ? br / 17 : 64 / 3; for (let x = br / 2 - s / 2 - 2 * s * Math.ceil(br / 4 / s); x < br; x += 2 * s) g.fillRect(x, 0, s, 256); }
     // cijfers van opgenaaide band, zoals op de foto van Ookmeer: de 1 is een rechte streep, de 3 heeft hoeken
     g.strokeStyle = D[1]; g.lineWidth = 17; g.lineJoin = 'miter'; g.lineCap = 'butt'; g.translate(br / 2, bord ? 128 : 130); if (bord) g.scale(1.4, 1.4); g.beginPath();
     [() => { g.moveTo(0, -62); g.lineTo(0, 62); }, () => { g.moveTo(-31, -26); g.bezierCurveTo(-30, -66, 33, -66, 31, -24); g.bezierCurveTo(30, 0, -12, 22, -30, 51); g.lineTo(38, 51); }, () => { g.moveTo(-33, -34); g.lineTo(-18, -51); g.lineTo(16, -51); g.lineTo(30, -36); g.lineTo(30, -16); g.lineTo(14, -2); g.lineTo(-8, -2); g.moveTo(14, -2); g.lineTo(32, 14); g.lineTo(32, 36); g.lineTo(16, 51); g.lineTo(-18, 51); g.lineTo(-34, 34); }, () => { g.moveTo(-10, -62); g.lineTo(-32, 20); g.lineTo(40, 20); g.moveTo(17, -22); g.lineTo(17, 62); }, () => { g.moveTo(32, -51); g.lineTo(-24, -51); g.lineTo(-28, -8); g.bezierCurveTo(-6, -22, 34, -18, 33, 16); g.bezierCurveTo(32, 58, -20, 62, -34, 36); }, () => { g.moveTo(24, -56); g.bezierCurveTo(-14, -50, -32, -14, -31, 18); g.bezierCurveTo(-30, 62, 32, 62, 32, 20); g.bezierCurveTo(32, -18, -26, -16, -30, 16); }][nr](); if (nr === 5) { g.strokeStyle = D[0]; g.lineWidth = 34; g.lineJoin = 'round'; g.stroke(); g.strokeStyle = D[1]; g.lineWidth = 17; } g.stroke();
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; return dekTex[id] = t;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Kwaliteit.d.an; t.wrapS = THREE.RepeatWrapping; return dekTex[id] = t;
   }
   // De stof ligt los op de rug en wappert mee (wens van Jeroen, 25-12-2026; op zijn foto's zie je plooien bij het elastiek en een losse zoom).
   // uWap: tijd, hoe hard het waait (0..1), op en neer door de galop (-1..1), eigen toeval. Alles gaat van het lijf af, dus de stof zakt niet in de vacht.
@@ -628,5 +628,5 @@ const Hond3D = (() => {
     // kan de eigen materialen weggooien; de vormen worden gedeeld
     weg() { this.groep.parent && this.groep.parent.remove(this.groep); this.groep.traverse(m => { m.material && m.material.dispose && m.material.dispose(); m.skeleton && m.skeleton.dispose(); m.geometry && m.geometry.type === 'TorusGeometry' && m.geometry.dispose(); }); } // de andere vormen delen alle honden
   }
-  return { hap, maskeer, opnieuw() { for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } }, Hond, vormen, dekTextuur, BONES };
+  return { hap, maskeer, opnieuw() { for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } for (const i in dekTex) { dekTex[i].dispose(); delete dekTex[i]; } const h = HAARTEX.value; if (h.image?.src) { h.anisotropy = Math.min(8, Kwaliteit.d.an); h.needsUpdate = true; } }, Hond, vormen, dekTextuur, BONES };
 })();

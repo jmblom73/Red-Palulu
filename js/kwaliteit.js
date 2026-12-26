@@ -36,9 +36,26 @@ const Kwaliteit = (() => {
   // Ultra was ooit de hoogste stand. Wie die toen koos op een pc die Maximaal aankan, krijgt voortaan vanzelf de beste stand; daarna telt elke keuze weer
   try { if (bewaard() === 'ultra' && !localStorage.getItem(SL + '-v') && standaard() === 'max') localStorage.removeItem(SL); localStorage.setItem(SL + '-v', '1'); } catch (e) {}
   // rijk: Maximaal met nog meer gras en blad, als de kaart na het scherpste beeld nog tijd over heeft
-  const RK = 'red-palulu-rijk'; let k = bewaard() || standaard(), rijk = false, d; try { rijk = !!localStorage.getItem(RK); } catch (e) {}
-  const pas = () => { d = S[k]; if (rijk && k === 'max') d = { ...d, gras: 290000, breed: 42, erf: 150000, blad: 760, dichtbij: 260, publiek: 800 }; }; pas();
-  return { standaard, naam, lees, klas, zacht, get auto() { return !bewaard(); }, vergeet() { try { localStorage.removeItem(SL); localStorage.removeItem(RK); } catch (e) {} rijk = false; pas(); }, masker: { value: 0 }, get k() { return k; }, get d() { return d; }, get n() { return S[k].n; }, naamVan: q => S[q].n,
+  const RK = 'red-palulu-rijk'; let k = bewaard() || standaard(), rijk = false, d, merk = ''; try { rijk = !!localStorage.getItem(RK); } catch (e) {}
+  /* losse keuzes van de speler (wensen van Jeroen, 26-12-2026). Elk onderdeel loopt mee met Detail (Vanzelf) of krijgt een eigen stand. [stand, naam, wat er verandert, alleen voor een pc]
+     om: hoeveel extra mensen, tenten, struiken en bomen er rond de baan staan. tx: hoe fijn de geschilderde texturen zijn, an: hoe scherp ze schuin van opzij blijven */
+  const DEEL = {
+    omgeving: ['Omgeving', [['rustig', 'Rustig', { om: 0 }], ['gewoon', 'Gewoon', { om: 1, blad: 190, dichtbij: 95 }], ['druk', 'Druk', { om: 2, blad: 420, dichtbij: 150 }], ['heel', 'Heel druk', { om: 3, blad: 560, dichtbij: 210 }, 1]]],
+    gras: ['Gras', [['weinig', 'Weinig', { gras: 4500, breed: 12, erf: 4200 }], ['gewoon', 'Gewoon', { gras: 15000, breed: 13, erf: 9000 }], ['veel', 'Veel', { gras: 85000, breed: 24, erf: 42000 }], ['heel', 'Heel veel', { gras: 170000, breed: 34, erf: 95000 }, 1]]],
+    publiek: ['Publiek langs de reling', [['weinig', 'Weinig', { publiek: 100, rijen: 3 }], ['gewoon', 'Gewoon', { publiek: 190, rijen: 3 }], ['veel', 'Veel', { publiek: 430, rijen: 6 }], ['heel', 'Heel veel', { publiek: 800, rijen: 7 }, 1]]],
+    schaduw: ['Schaduw', [['uit', 'Uit', { schaduw: 1024, zonder: 1 }], ['zacht', 'Zacht', { schaduw: 1024 }], ['gewoon', 'Gewoon', { schaduw: 2048 }], ['scherp', 'Scherp', { schaduw: 4096 }], ['heel', 'Heel scherp', { schaduw: 8192 }, 1]]],
+    texturen: ['Texturen', [['laag', 'Laag', { tx: .5, an: 1 }], ['middel', 'Middel', { tx: 1, an: 8 }], ['hoog', 'Hoog', { tx: 2, an: 16 }]]],
+    vacht: ['Vachtdetail', [['uit', 'Glad', { schil: 0 }], ['fijn', 'Fijn', { schil: 8, schilnet: .0075 }], ['heel', 'Heel fijn', { schil: 16, schilnet: .0062 }], ['extra', 'Elk haartje', { schil: 26, schilnet: .0055 }, 1]]]
+  }, EIGEN = { // wat Vanzelf is bij elke stand van Detail
+    tv: ['rustig', 'weinig', 'weinig', 'zacht', 'middel', 'uit'], licht: ['rustig', 'weinig', 'weinig', 'zacht', 'middel', 'uit'], mobiel: ['rustig', 'gewoon', 'gewoon', 'gewoon', 'middel', 'uit'], hoog: ['gewoon', 'gewoon', 'gewoon', 'gewoon', 'middel', 'uit'],
+    ultra: ['druk', 'veel', 'veel', 'scherp', 'hoog', 'fijn'], max: ['heel', 'heel', 'heel', 'heel', 'hoog', 'heel']
+  };
+  const standen = q => DEEL[q][1].filter(s => !s[3] || !grof && !tv), vanzelf = q => DEEL[q][1].find(s => s[0] === EIGEN[k][Object.keys(DEEL).indexOf(q)]), gekozen = q => standen(q).find(s => s[0] === Instel.get(q));
+  const pas = () => {
+    d = { ...S[k], ...vanzelf('omgeving')[2], blad: S[k].blad, dichtbij: S[k].dichtbij, ...vanzelf('texturen')[2] }; if (rijk && k === 'max') Object.assign(d, { gras: 290000, breed: 42, erf: 150000, blad: 760, dichtbij: 260, publiek: 800 });
+    merk = ''; for (const q in DEEL) { const s = gekozen(q); if (s) { Object.assign(d, s[2]); merk += ' ' + q[0] + s[0]; } }
+  }; pas();
+  return { standaard, naam, lees, klas, zacht, get auto() { return !bewaard(); }, vergeet() { try { localStorage.removeItem(SL); localStorage.removeItem(RK); } catch (e) {} rijk = false; pas(); }, masker: { value: 0 }, DEEL, standen, vanzelf, gekozen, pas, /* de losse keuzes in een paar letters, om te zien of er iets veranderd is */ get merk() { return merk; }, get k() { return k; }, get d() { return d; }, get n() { return S[k].n; }, naamVan: q => S[q].n,
     zet(w, bewaar = true) { const auto = w === 'auto'; k = auto ? standaard() : w; if (bewaar) try { auto ? localStorage.removeItem(SL) : localStorage.setItem(SL, w); } catch (e) {} pas(); },
     get rijk() { return rijk && k === 'max'; }, set rijk(v) { rijk = !!v; try { v ? localStorage.setItem(RK, '1') : localStorage.removeItem(RK); } catch (e) {} pas(); } };
 })();

@@ -33,14 +33,18 @@ class Film {
       }`, { t: null }, { toneMapped: true }); this.kaal = false;
     this.mNeer = M(`uniform sampler2D t;uniform vec2 px;uniform float dr;void main(){vec3 c=texture2D(t,u).rgb*4.;c+=texture2D(t,u+px*vec2(1.,1.)).rgb+texture2D(t,u+px*vec2(-1.,1.)).rgb+texture2D(t,u+px*vec2(1.,-1.)).rgb+texture2D(t,u-px).rgb;c/=8.;c=min(c,vec3(12.));if(dr>0.){float l=max(c.r,max(c.g,c.b));c*=smoothstep(dr,dr*2.4,l);}gl_FragColor=vec4(c,1.);}`, { t: null, px: new THREE.Vector2(), dr: 0 });
     this.mOp = M(`uniform sampler2D t;uniform vec2 px;void main(){vec3 c=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*.7854;c+=texture2D(t,u+vec2(cos(a),sin(a))*px*1.5).rgb;}gl_FragColor=vec4(c/8.,1.);}`, { t: null, px: new THREE.Vector2() }, { blending: THREE.AdditiveBlending, transparent: true });
-    this.mUit = M(`uniform sampler2D t,tB;uniform vec2 px;uniform float tijd,kr;
+    this.mUit = M(`uniform sampler2D t,tB;uniform vec2 px;uniform float tijd,kr;uniform vec3 kl;
       void main(){vec3 c=texture2D(t,u).rgb;vec3 bl=(texture2D(t,u+vec2(px.x,0.)).rgb+texture2D(t,u-vec2(px.x,0.)).rgb+texture2D(t,u+vec2(0.,px.y)).rgb+texture2D(t,u-vec2(0.,px.y)).rgb)*.25;c=max(c+clamp((c-bl)*.45,-.12,.12),0.);c+=texture2D(tB,u).rgb*.11*kr;
         float vg=length((u-.5)*vec2(1.05,.95));c*=1.-smoothstep(.42,.95,vg)*.42;gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         vec3 g=gl_FragColor.rgb;float l=dot(g,vec3(.3,.59,.11));g=mix(vec3(l),g,1.07);g=mix(g,g*g*(3.-2.*g),.2);g+=mix(vec3(-.004,.002,.012),vec3(.014,.005,-.012),l);
-        float ko=fract(sin(dot(gl_FragCoord.xy+tijd*61.,vec2(12.9898,78.233)))*43758.5453)-.5;g+=ko*.022*(1.-l*.6);gl_FragColor=vec4(g,1.);}`, { t: null, tB: null, px: new THREE.Vector2(), tijd: 0, kr: 1 }, { toneMapped: true });
+        // kleur naar keuze: x fris, y warm, z een fotorolletje uit 1987 (verbleekt zwart, gele lichten, vaal blauw, donkere hoeken)
+        if(kl.x+kl.y+kl.z>0.){l=dot(g,vec3(.3,.59,.11));vec3 a=mix(vec3(l),g,1.13)*vec3(.965,1.,1.04);a=mix(a,a*a*(3.-2.*a),.22);vec3 b=mix(vec3(l),g,1.02)*vec3(1.055,1.,.875);
+          vec3 z=mix(vec3(l),g,.86);z=vec3(pow(max(z.r,0.),.9),pow(max(z.g,0.),.97),pow(max(z.b,0.),1.02)*.8);z=vec3(.088,.062,.08)+z*vec3(.94,.875,.89);z+=vec3(.035,.004,-.025)*l;z*=1.-smoothstep(.5,1.05,vg)*.3;g=mix(g,a,kl.x);g=mix(g,b,kl.y);g=mix(g,z,kl.z);}
+        float ko=fract(sin(dot(gl_FragCoord.xy+tijd*61.,vec2(12.9898,78.233)))*43758.5453)-.5;g+=ko*(.022+.03*kl.z)*(1.-l*.6);gl_FragColor=vec4(g,1.);}`, { t: null, tB: null, px: new THREE.Vector2(), tijd: 0, kr: 1, kl: new THREE.Vector3() }, { toneMapped: true });
   }
+  set kleur(k) { this.mUit.uniforms.kl.value.set(+(k === 'fris'), +(k === 'warm'), +(k === 'rol')); }
   zetMaat() {
     const m = this.R.getDrawingBufferSize(new THREE.Vector2()); if (this.a && m.equals(this.maat) && this.was === this.kaal) return; this.weg(); this.maat.copy(m); this.was = this.kaal; const w = m.x, h = m.y, RT = (x, y, o = {}) => new THREE.WebGLRenderTarget(Math.max(1, x | 0), Math.max(1, y | 0), { type: THREE.HalfFloatType, depthBuffer: false, ...o });
     this.a = RT(w, h, { samples: this.R.getPixelRatio() > 2.1 * Math.max(1, self.devicePixelRatio || 1) ? 2 : 4, depthBuffer: true }); if (this.kaal) { this.g = []; return; } const tg = this.tg = 4 * Math.min(12, Math.ceil((h / 1080 * 13 + 1.3) / 4)); this.t1 = RT(Math.ceil(w / 4), Math.ceil(h / 4), { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RedFormat }); [this.t2, this.t3] = [0, 1].map(() => RT(Math.ceil(w / tg), Math.ceil(h / tg), { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RedFormat })); this.a.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType); this.b = RT(w, h); this.c = RT(w, h); this.o1 = RT(w / 2, h / 2, { type: THREE.UnsignedByteType }); this.o2 = RT(w / 2, h / 2, { type: THREE.UnsignedByteType }); this.g = [2, 4, 8, 16, 32].map(d => RT(w / d, h / d));
