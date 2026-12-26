@@ -34,6 +34,8 @@ class Film {
     this.mNeer = M(`uniform sampler2D t;uniform vec2 px;uniform float dr;void main(){vec3 c=texture2D(t,u).rgb*4.;c+=texture2D(t,u+px*vec2(1.,1.)).rgb+texture2D(t,u+px*vec2(-1.,1.)).rgb+texture2D(t,u+px*vec2(1.,-1.)).rgb+texture2D(t,u-px).rgb;c/=8.;c=min(c,vec3(12.));if(dr>0.){float l=max(c.r,max(c.g,c.b));c*=smoothstep(dr,dr*2.4,l);}gl_FragColor=vec4(c,1.);}`, { t: null, px: new THREE.Vector2(), dr: 0 });
     this.mOp = M(`uniform sampler2D t;uniform vec2 px;void main(){vec3 c=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*.7854;c+=texture2D(t,u+vec2(cos(a),sin(a))*px*1.5).rgb;}gl_FragColor=vec4(c/8.,1.);}`, { t: null, px: new THREE.Vector2() }, { blending: THREE.AdditiveBlending, transparent: true });
     this.mUit = M(`uniform sampler2D t,tB;uniform vec2 px;uniform float tijd,kr;uniform vec3 kl;
+      float kh(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+      float kn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(kh(i),kh(i+vec2(1.,0.)),f.x),mix(kh(i+vec2(0.,1.)),kh(i+1.),f.x),f.y)-.5;}
       void main(){vec3 c=texture2D(t,u).rgb;vec3 bl=(texture2D(t,u+vec2(px.x,0.)).rgb+texture2D(t,u-vec2(px.x,0.)).rgb+texture2D(t,u+vec2(0.,px.y)).rgb+texture2D(t,u-vec2(0.,px.y)).rgb)*.25;c=max(c+clamp((c-bl)*.45,-.12,.12),0.);c+=texture2D(tB,u).rgb*.11*kr;
         float vg=length((u-.5)*vec2(1.05,.95));c*=1.-smoothstep(.42,.95,vg)*.42;gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
@@ -42,7 +44,9 @@ class Film {
         // kleur naar keuze: x fris, y warm, z een fotorolletje uit 1987 (verbleekt zwart, gele lichten, vaal blauw, donkere hoeken)
         if(kl.x+kl.y+kl.z>0.){l=dot(g,vec3(.3,.59,.11));vec3 a=mix(vec3(l),g,1.13)*vec3(.965,1.,1.04);a=mix(a,a*a*(3.-2.*a),.22);vec3 b=mix(vec3(l),g,1.02)*vec3(1.055,1.,.875);
           vec3 z=mix(vec3(l),g,.86);z=vec3(pow(max(z.r,0.),.9),pow(max(z.g,0.),.97),pow(max(z.b,0.),1.02)*.8);z=vec3(.088,.062,.08)+z*vec3(.94,.875,.89);z+=vec3(.035,.004,-.025)*l;z*=1.-smoothstep(.5,1.05,vg)*.3;g=mix(g,a,kl.x);g=mix(g,b,kl.y);g=mix(g,z,kl.z);}
-        float ko=fract(sin(dot(gl_FragCoord.xy+tijd*61.,vec2(12.9898,78.233)))*43758.5453)-.5;g+=ko*(.022+.03*kl.z)*(1.-l*.6);gl_FragColor=vec4(g,1.);}`, { t: null, tB: null, px: new THREE.Vector2(), tijd: 0, kr: 1, kl: new THREE.Vector3() }, { toneMapped: true });
+        float ko=fract(sin(dot(gl_FragCoord.xy+tijd*61.,vec2(12.9898,78.233)))*43758.5453)-.5;g+=ko*.022*(1.-l*.6);
+        // de korrel van een filmrolletje (wens van Jeroen, 26-12-2026: een klein beetje). De korrels zijn op elk scherm even groot, en elke kleurlaag heeft er zijn eigen
+        if(kl.z>0.){vec2 q=gl_FragCoord.xy/(max(1.,1./(px.y*1080.))*1.5)+vec2(kh(vec2(tijd,3.)),kh(vec2(tijd,7.)))*997.;float a=kn(q)+.6*kn(q*.45+19.);g+=(vec3(a)+.4*vec3(kn(q+31.),kn(q+57.),kn(q+83.)))*.14*kl.z*(1.-l*.5);}gl_FragColor=vec4(g,1.);}`, { t: null, tB: null, px: new THREE.Vector2(), tijd: 0, kr: 1, kl: new THREE.Vector3() }, { toneMapped: true });
   }
   set kleur(k) { this.mUit.uniforms.kl.value.set(+(k === 'fris'), +(k === 'warm'), +(k === 'rol')); }
   zetMaat() {
