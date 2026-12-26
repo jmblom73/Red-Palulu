@@ -633,8 +633,8 @@ const Spel = (() => {
   /* scheur = kans per ren op een spierblessure (Jeroen, 26-12-2026): 1% na inlopen of sprintjes, 8% rechtstreeks met koude spieren, 5% rechtstreeks als de hond nog warm is van de vorige ren */
   const INLOPEN = {
     geen: { n: 'Rechtstreeks naar het starthok' /* zo wil Jeroen het noemen, eerder "Niet inlopen" */, plus: 'Fris en altijd op tijd', min: 'Meer kans op een spierblessure', scheur: .08, warm: .05, laat: 0, trek: 0 },
-    rustig: { n: 'Rustig inlopen', plus: 'Warme spieren', min: 'Een trekker wordt moe', scheur: .01, laat: .12, trek: 1 },
-    sprint: { n: 'Inlopen met sprintjes', plus: 'Snellere start', min: 'Kost adem', scheur: .01, laat: .18, trek: 1.6 }
+    rustig: { n: 'Rustig inlopen', plus: 'Warme spieren', min: 'Een trekker wordt moe', scheur: .02 /* en sprintjes .03: Jeroen, 26-12-2026 (was allebei .01) */, laat: .12, trek: 1 },
+    sprint: { n: 'Inlopen met sprintjes', plus: 'Snellere start', min: 'Kost adem', scheur: .03, laat: .18, trek: 1.6 }
   };
   /* Welke manier van inlopen het best is, hangt af van de hond en van de dag (wens van Jeroen, 26-12-2026: het was geen echte keuze). Rustig inlopen is de maat: daar verandert niets. De maten zijn verzonnen en gemeten met test-tv/inloopkeus.js.
      kou: 0 = een warme dag, 1 = guur. In het voorjaar en in de regen koelen spieren af; een hond die vandaag al liep en goed is uitgelopen, is nog warm.
