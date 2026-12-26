@@ -163,8 +163,8 @@ button.breed{width:100%}
 @media(min-width:761px) and (max-width:1180px){#opzij{bottom:348px}}
 @media(max-width:760px){#opzij{right:auto;left:12px;bottom:236px;width:190px}#opzij button{font-size:16px}#opzij small{white-space:normal}}
 /* inlopen: voordeel, nadeel en de kans om te laat te zijn staan op elk kaartje op dezelfde hoogte */
-.train.drie button{align-content:start;grid-template-rows:auto auto auto auto auto}.train.drie small{overflow-wrap:anywhere;display:grid;grid-template-columns:16px 1fr;gap:0 4px;opacity:1}.train.drie small i{font:700 18px/.95 var(--kop);text-align:center}.train.drie .plus i{color:var(--groen)}.train.drie .min i{color:#d3323b}.train.drie .tijd{color:var(--grijs);border-top:1px solid var(--lijn);padding-top:5px;margin-top:2px;align-items:center}
-@supports(grid-template-rows:subgrid){@media(min-width:761px){.train.drie{row-gap:0}.train.drie button{grid-row:span 5;grid-template-rows:subgrid;row-gap:3px}}}
+.train.drie button{align-content:start;grid-template-rows:repeat(6,auto)}.train.drie span{overflow-wrap:break-word;white-space:normal}.train.drie small{overflow-wrap:anywhere;display:grid;grid-template-columns:16px 1fr;gap:0 4px;opacity:1}.train.drie small i{font:700 18px/.95 var(--kop);text-align:center}.train.drie .plus i{color:var(--groen)}.train.drie .min i{color:#d3323b}.train.drie .tijd{color:var(--grijs);border-top:1px solid var(--lijn);padding-top:5px;margin-top:2px;align-items:center}
+@supports(grid-template-rows:subgrid){@media(min-width:761px){.train.drie{row-gap:0}.train.drie button{grid-row:span 6;grid-template-rows:subgrid;row-gap:3px}}}
 /* moe van het trekken: vijf standen. Niet moe is de lichte baan, daarna één kleur die donkerder wordt (in het donker juist lichter) */
 :root{--moe1:#e2a06a;--moe2:#c97236;--moe3:#9f4a18;--moe4:#642708}:is([data-kleur=donker],[data-kleur=grijs]){--moe1:#8a4a20;--moe2:#b96a33;--moe3:#e2965a;--moe4:#ffcfa3}
 .m0{background:var(--leeg)}.m1{background:var(--moe1)}.m2{background:var(--moe2)}.m3{background:var(--moe3)}.m4{background:var(--moe4)}
