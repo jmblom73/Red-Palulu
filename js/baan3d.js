@@ -150,7 +150,32 @@ void velN(vec2 q,out vec3 p,out vec3 n,out vec3 tu,out vec3 tv){p=vel(q);tu=norm
 `, WOLNS = `float wh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float wn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wh(i),wh(i+vec2(1,0)),f.x),mix(wh(i+vec2(0,1)),wh(i+vec2(1,1)),f.x),f.y);}
 float rand0(vec2 q){return max(abs(q.y)-(.93+.09*(wn(vec2(q.x*24.,q.y>0.?3.:9.))-.4)),q.x-(.965+.06*(wn(vec2(q.y*7.,5.))-.5)));}
 `;
-  function haasMesh() {
+  // in de regen geen vacht, maar witte repen plastic (verteld door Jeroen, 26-12-2026: "In de regen wordt de haasvacht vervangen door repen plastic", kleur "wit"). Een bos repen van ongeveer 40 cm in dezelfde ring. Aantal, breedte en knikken zijn verzonnen
+  function repenMesh() {
+    const G = new THREE.Group(), N = Kwaliteit.k === 'mobiel' || Kwaliteit.k === 'licht' ? 13 : 19, M = 12, n = N * (M + 1) * 2, pos = new Float32Array(n * 3), kl = new Float32Array(n * 3), I = [], r = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); };
+    const R = [...Array(N)].map((_, i) => ({ L: .3 + .1 * r(i, 1), b: .0085 + .005 * r(i, 2), z: ((i + .5) / N * 2 - 1) * .5 + (r(i, 3) - .5) * .16, h: r(i, 4), f: r(i, 5) * 6.283, k: .7 + .7 * r(i, 6), d: (r(i, 7) - .5) * 1.7, o: r(i, 8) * 1.4 - .7 }));
+    for (let i = 0; i < N; i++) for (let j = 0; j <= M; j++) { const q = (i * (M + 1) + j) * 2; for (const s of [0, 1]) kl.fill(.9 + .1 * R[i].h - .16 * (j / M) * R[i].h, (q + s) * 3, (q + s) * 3 + 3); if (j < M) I.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(kl, 3)); g.setIndex(I); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), .7);
+    const plastic = new THREE.MeshStandardMaterial({ color: '#f6f8f7', vertexColors: true, roughness: .32, side: THREE.DoubleSide, emissive: '#dfe6e6', emissiveIntensity: .12 }), m = new THREE.Mesh(g, plastic); m.castShadow = m.receiveShadow = true; G.add(m);
+    const { ring, touw, trek } = ringTouw(G), knoop = new THREE.Mesh(new THREE.SphereGeometry(.017, 12, 10).scale(1.5, 1, 1.2), plastic); knoop.geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(knoop.geometry.attributes.position.count * 3).fill(.95), 3)); knoop.position.set(.185, .055, 0); knoop.castShadow = true; G.add(knoop);
+    G.userData.stap = (t, hang, snel, naar) => { trek(hang, naar); knoop.position.y = ring.position.y - .004; const y0 = ring.position.y - .004;
+      for (let i = 0; i < N; i++) { const p = R[i], w = snel * (1 - hang), stil = (1 - snel) * (1 - hang); let hoek = 0;
+        for (let j = 0; j <= M; j++) { const u = j / M, q = (i * (M + 1) + j) * 6, golf = Math.sin(u * 9 * p.k - t * (27 + 9 * p.h) + p.f), snap = Math.sin(u * 17 * p.k - t * (46 + 11 * p.h) + p.f * 2.3);
+          // hangend vallen de repen recht omlaag langs elkaar, liggend waaieren ze uit over het gras, en in volle vaart staan ze te klapperen
+          const x = .185 - p.L * u * (1 - .06 * hang), z = p.z * p.L * (hang * .42 * Math.sqrt(u) + (1 - hang) * u * (.62 + .5 * stil) * 1.5) + w * u * (.03 * golf + .014 * snap) + hang * u * .014 * Math.sin(t * 3.1 * p.k + p.f + u * 4) + stil * .02 * Math.sin(u * 6 * p.k + p.f) * u;
+          const y = hang ? y0 + hang * u * (.055 * (p.h - .5) + .012 * Math.sin(t * 2.7 * p.k + p.f * 1.7 - u * 5)) : Math.max(.004 + .002 * (i % 5), y0 * (1 - u) ** (1 + 3 * stil) + w * u * (.045 + .11 * p.h * u + .03 * golf + .018 * snap) + stil * .012 * Math.abs(Math.sin(u * 5 * p.k + p.f)));
+          hoek = p.o + p.d * u * (1.1 - .5 * stil) + w * u * (.7 * golf + .35 * snap); if (stil) hoek *= 1 - .75 * stil; const dy = Math.sin(hoek) * p.b, dz = Math.cos(hoek) * p.b; pos[q] = x; pos[q + 1] = y - dy; pos[q + 2] = z - dz; pos[q + 3] = x; pos[q + 4] = y + dy; pos[q + 5] = z + dz; } }
+      g.attributes.position.needsUpdate = true; g.computeVertexNormals(); };
+    G.userData.voor = ring.position; G.userData.repen = 1; G.userData.stap(0, 0, 0); return G;
+  }
+  // de stalen ring aan de voorkant, met een touwtje naar de draad
+  function ringTouw(G) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.017, .0032, 8, 26), new THREE.MeshStandardMaterial({ color: '#b9bcc0', metalness: .9, roughness: .32 })); ring.position.set(.209, .06, 0); ring.rotation.x = .35; ring.castShadow = true; G.add(ring);
+    const touw = new THREE.Mesh(new THREE.CylinderGeometry(.0032, .0032, 1, 6).translate(0, .5, 0), new THREE.MeshStandardMaterial({ color: '#8a7350', roughness: 1 })); touw.castShadow = true; touw.position.copy(ring.position); G.add(touw); const op = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3();
+    return { ring, touw, trek(hang, naar) { ring.position.y = .06 - .036 * hang; touw.visible = !!naar; if (naar) { d.copy(naar).sub(ring.position); touw.position.copy(ring.position); touw.scale.y = d.length(); touw.quaternion.setFromUnitVectors(op, d.normalize()); } } };
+  }
+  function haasMesh(nat) {
+    if (nat) return repenMesh();
     const G = new THREE.Group(), lagen = { max: 44, ultra: 32, hoog: 20, mobiel: 16, licht: 11, tv: 11 }[Kwaliteit.k] || 20, nu = lagen > 15 ? 40 : 26, nv = lagen > 15 ? 22 : 14, U = { uT: { value: 0 }, uHang: { value: 0 }, uSnel: { value: 0 } }, WOL = .044;
     const P = [], I = []; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) P.push(i / nu, j / nv * 2 - 1); for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; I.push(a, b, a + 1, a + 1, b, b + 1); }
     const net = g => { const n = P.length / 2, nul = new Float32Array(n * 3); for (let i = 0; i < n; i++) nul[i * 3 + 1] = 1; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(nul, 3)); g.setAttribute('plek', new THREE.Float32BufferAttribute(P, 2)); g.setIndex(I); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), .6); return g; };
@@ -170,10 +195,9 @@ float rand0(vec2 q){return max(abs(q.y)-(.93+.09*(wn(vec2(q.x*24.,q.y>0.?3.:9.))
         .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(normal*faceDirection+(vTu*wolB.x+vTv*wolB.y)*.8*wolD);').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.07*vH;'); };
     const wg = net(new THREE.InstancedBufferGeometry()); wg.setAttribute('laag', new THREE.InstancedBufferAttribute(new Float32Array([...Array(lagen)].map((_, i) => (i + 1) / lagen)), 1)); wg.instanceCount = lagen; const wm = new THREE.Mesh(wg, wol); wm.receiveShadow = true; G.add(wm);
     // stalen ring aan de voorkant, met een touwtje naar de kabel langs de reling
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.017, .0032, 8, 26), new THREE.MeshStandardMaterial({ color: '#b9bcc0', metalness: .9, roughness: .32 })); ring.position.set(.209, .06, 0); ring.rotation.x = .35; ring.castShadow = true; G.add(ring);
-    const touw = new THREE.Mesh(new THREE.CylinderGeometry(.0032, .0032, 1, 6).translate(0, .5, 0), new THREE.MeshStandardMaterial({ color: '#8a7350', roughness: 1 })); touw.castShadow = true; touw.position.copy(ring.position); G.add(touw); const op = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3();
+    const { ring, trek } = ringTouw(G);
     // t: tijd, hang: 0..1, snel: 0..1, naar: waar het touwtje heen gaat in de ruimte van de haas, of niets
-    G.userData.stap = (t, hang, snel, naar) => { U.uT.value = t % 1000; U.uHang.value = hang; U.uSnel.value = snel; ring.position.y = .06 - .036 * hang; touw.visible = !!naar; if (naar) { d.copy(naar).sub(ring.position); touw.position.copy(ring.position); touw.scale.y = d.length(); touw.quaternion.setFromUnitVectors(op, d.normalize()); } };
+    G.userData.stap = (t, hang, snel, naar) => { U.uT.value = t % 1000; U.uHang.value = hang; U.uSnel.value = snel; trek(hang, naar); };
     G.userData.voor = ring.position; G.userData.stap(0, 0, 0); return G;
   }
 
