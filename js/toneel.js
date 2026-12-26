@@ -90,7 +90,8 @@ const Toneel = (() => {
   const stemVan = i => stemmen[i] ||= Kant.stem();
 
   /* ---------- koers ---------- */
-  function zetBaan(b, w = Spel.DROOG) { b = b.kort || b; if (soort === 'baan' && baanNu === b) { if (!zelfde(weerNu(), w)) zetWeer(b, w, plek3.userData.licht); return; } verlaat(); plek3 = Baan3D.maakBaan(S, b); baanNu = b; soort = 'baan'; stof = new Baan3D.Stof(); stof.m.material.color.set(b.grond === 'zand' ? '#ecd3a8' : '#b9b487'); S.add(stof.m); zetWeer(b, w, plek3.userData.licht); }
+  let jaarNu = '';
+  function zetBaan(b, w = Spel.DROOG) { b = b.kort || b; const jg = Natuur3D.zetJaar(Toneel.dag?.()); if (soort === 'baan' && baanNu === b && jaarNu === jg) { Natuur3D.zetJaar();  if (!zelfde(weerNu(), w)) zetWeer(b, w, plek3.userData.licht); return; } verlaat(); plek3 = Baan3D.maakBaan(S, b); jaarNu = jg; Natuur3D.zetJaar(); baanNu = b; soort = 'baan'; stof = new Baan3D.Stof(); stof.m.material.color.set(b.grond === 'zand' ? '#ecd3a8' : '#b9b487'); S.add(stof.m); zetWeer(b, w, plek3.userData.licht); }
   let ritDag = '';
   function startKoers(K, mij, o) {
     ververs(); leeg(); zetBaan(K.baan, K.weer); op = o; koers = K; koers.mij = mij; koers.wacht = o.haas ? 1.2 : 7.6; koers.wacht0 = koers.wacht; if (o.vlug) koers.wacht = 1.9; koers.naloop = 0; koers.zand = koers.klep = 0; koers.op = 1; plek3.userData.zetKist(K.s0 - 1.35, K.baan); K.vrijePlek = plek3.userData.vrij; if (plek3.userData.trap) plek3.userData.trap.visible = true; if (!o.haas) { baasjes = K.d.map((d, i) => { const q = Training3D.persoon(i + (K.d[0].naam.length % 6)); S.add(q); return q; }); } K.d.forEach((d, i) => { const h = maakHond(d.h, { dek: o.haas ? undefined : i, korf: !o.haas, halsband: o.haas ? '#c4222c' : undefined, ras: K.ras === 'greyhound' ? 'greyhound' : 'whippet', schaal: (d.h.maat || 1) * (K.ras === 'greyhound' ? 1.42 : 1) }); h.d = d; honden.push(h); S.add(h.groep); }); K.bak = plek3.userData.bak; kant = Kant.maak(S, K, maakHond, klank);

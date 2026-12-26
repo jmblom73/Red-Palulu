@@ -3,18 +3,18 @@
    en in de bocht langs de buitenkant van de renstrook, om klossen heen: liggende katrollen op een pin in de grond, open aan de buitenkant.
    Voor elke ren legt iemand op een brommertje de draad uit, tegen de looprichting in: zandbak, finish, bochten, en dan de haas voor het starthok.
    In Amsterdam zit de haas met een arm aan de binnenste reling, en schiet hij bij de zandbak los.
-   Berekend, niet verteld: vier klossen per bocht en hun plek. Verzonnen: hoe het draaiershuis, de brommer en de rijder eruitzien. */
+   Berekend, niet verteld: vier klossen per bocht en hun plek per baan. Verzonnen: hoe het draaiershuis, de brommer en de rijder eruitzien. */
 const Haas3D = (() => {
   const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = Spel.clamp, lerp = (a, b, t) => a + (b - a) * t, zacht = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }, plek = (b, s, l) => Baan3D.plek(b, s, l);
   const MIDDEN = 3.5, RUIM = 1, WIEL = .055, HOOG = .062, ARM = 1.9; // de draad op het rechte stuk, zo ver blijft hij minstens van de reling, straal van een klos, hoogte van de groef, en hoe ver de arm in Amsterdam naar buiten steekt
 
-  const maat = Spel.klos; // vier klossen per bocht: zie spel.js
+  const maat = Spel.klos; // vier klossen per bocht, op een plek waar geen hond komt: zie KLOSPLEK in spel.js
   // de weg van de draad, van het hok naar het draaiershuis. eind = begin van de bocht na de finish; huis = waar de draad naar binnen gaat
   function weg(b, s0, eind, huis) {
-    const { L, R } = b, H = L + Math.PI * R, m = maat(R), m0 = Spel.m0(b), C = [], klossen = [];
+    const { L, R } = b, H = L + Math.PI * R, m = maat(R), m0 = Spel.m0(b), C = [], klossen = [], plekken = Spel.KLOSPLEK[b.id] || [0, 1].map(() => [0, 1, 2, 3].map(i => [(m.a + 2 * m.h * i) * 180 / Math.PI, m.o]));
     const basis = s => { if (!huis || s <= eind) { const p = plek(b, s, 0); return { x: p.x, z: p.z, nx: Math.sin(p.h), nz: Math.cos(p.h), h: p.h }; } return { x: L / 2 + s - eind, z: R, nx: 0, nz: 1, h: 0 }; };
-    const hoek = (s, l, klos) => { const p = basis(s), q = { s, x: p.x + p.nx * l, z: p.z + p.nz * l }; if (klos) { klossen.push({ s, x: p.x + p.nx * (l - WIEL), z: p.z + p.nz * (l - WIEL), h: p.h }); } return q; };
-    C.push(hoek(s0, MIDDEN)); for (let j = Math.floor((s0 - L) / H) - 1; L + j * H < eind; j++) for (let i = 0; i < 4; i++) { const s = L + j * H + (m.a + 2 * m.h * i) * R; if (s > Math.max(s0 + 3, m0 + .5) && s < eind) C.push(hoek(s, m.o + WIEL, 1)); }
+    const hoek = (s, l, klos) => { const p = basis(s), q = { s, x: p.x + p.nx * l, z: p.z + p.nz * l }; if (klos) { klossen.push({ s, l: l - WIEL, x: p.x + p.nx * (l - WIEL), z: p.z + p.nz * (l - WIEL), h: p.h }); } return q; };
+    C.push(hoek(s0, MIDDEN)); for (let j = Math.floor((s0 - L) / H) - 1; L + j * H < eind; j++) for (const [gr, l] of plekken[j % 2 ? 0 : 1]) { const s = L + j * H + gr * Math.PI / 180 * R; if (s > Math.max(s0 + 3, m0 + .5) && s < eind) C.push(hoek(s, l + WIEL, 1)); }
     C.push(huis ? { s: eind + huis.x - L / 2, x: huis.x, z: huis.z } : hoek(eind, MIDDEN));
     const lat = s => { let i = 0; while (i < C.length - 2 && C[i + 1].s <= s) i++; const A = C[i], B = C[i + 1], dx = B.x - A.x, dz = B.z - A.z, o = basis(s), d = o.nx * dz - o.nz * dx; return s < C[0].s || Math.abs(d) < 1e-6 ? MIDDEN : ((A.x - o.x) * dz - (A.z - o.z) * dx) / d; };
     // ligt de start in de bocht, dan zou de draad van de haas naar de eerste klos over de reling kunnen lopen: daar komt er een klos bij
@@ -127,10 +127,10 @@ const Haas3D = (() => {
   function rit(K, H, kort) {
     const b = K.baan, w = H.w, G = brommer(), hs = K.haas.s, laatste = w.klossen[w.klossen.length - 2] || w.klossen[0], U = G.userData, zE = w.eind + H.naarZ, P = (s, l, y) => { const p = w.punt(s); return V3(p.x + w.basis(s).nx * (l - p.lat), y, p.z + w.basis(s).nz * (l - p.lat)); };
     // de baan van de brommer: overal net buiten de draad om, met een ruime boog om de klossen
-    const lijn = s => { let g = 0, n = 0; for (let i = -4; i <= 4; i++) { const q = s + i * 2; g += Math.max(w.lat(Math.max(q, w.s0)), 3.2) + NAAST; n++; } const k = w.klossen.reduce((m, k) => Math.max(m, 1 - Math.abs(k.s - s) / 14), 0); return Math.min(6.95, Math.max(g / n, lerp(0, w.m.o + NAAST, zacht(k * 1.6)))); };
+    const lijn = s => { let g = 0, n = 0; for (let i = -4; i <= 4; i++) { const q = s + i * 2; g += Math.max(w.lat(Math.max(q, w.s0)), 3.2) + NAAST; n++; } let u = 0; for (const k of w.klossen) u = Math.max(u, lerp(0, k.l + NAAST, zacht(Math.max(0, 1 - Math.abs(k.s - s) / 14) * 1.6))); return Math.min(7.2, Math.max(g / n, u)); };
     let neer = 0; const bijHok = s => { const uit = zacht((hs - 1 - s) / (hs - w.s0 - 3)), in_ = zacht((w.s0 - 3 - s) / 4.4); return lerp(lerp(lijn(hs), HOK, uit), 4.6, in_); }, zet = (s, ds, dt, d, terug) => { const l = q => q < hs ? bijHok(q) : lijn(q), r = terug ? 1 : -1, p = P(s, l(s), 0), q = P(s + r * .9, l(s + r * .9), 0), z = P(s + r * 1.8, l(s + r * 1.8), 0), a = Math.atan2(-(q.z - p.z), q.x - p.x), c = Math.atan2(-(z.z - q.z), z.x - q.x); G.position.copy(p); G.rotation.y = a; U.stap(ds, dt, clamp(Math.atan2(Math.sin(c - a), Math.cos(c - a)) * 1.6, -.5, .5), d, terug || neer ? 0 : 1); };
     // de rijder kijkt tegen de looprichting in, dus de klossen, de draad en de plek van de haas liggen rechts: daarom de rechtervoet
-    const RIT = [], v = 10.5, t1 = 2 * 13 / v, LEG = 2.6; if (!kort) RIT.push([3, t => { const u = Math.max(0, t - .7); return zE - ZAK - 1.7 * u * u; }, t => ({ p: P(zE - ZAK - 11.6 + t * .25, .4, 1.25), l: V3(G.position.x + lerp(1.8, .3, t / 3), .85, G.position.z - .3), f: 40 })], [3, t => laatste.s + 15 - 11 * t, t => ({ p: P(laatste.s - 4.4, w.m.o - 2.3, .62), l: P(laatste.s + clamp(9 - t * 6, -3.5, 9), w.m.o + .4, .55), f: 50 })]);
+    const RIT = [], v = 10.5, t1 = 2 * 13 / v, LEG = 2.6; if (!kort) RIT.push([3, t => { const u = Math.max(0, t - .7); return zE - ZAK - 1.7 * u * u; }, t => ({ p: P(zE - ZAK - 11.6 + t * .25, .4, 1.25), l: V3(G.position.x + lerp(1.8, .3, t / 3), .85, G.position.z - .3), f: 40 })], [3, t => laatste.s + 15 - 11 * t, t => ({ p: P(laatste.s - 4.4, laatste.l - 2.3, .62), l: P(laatste.s + clamp(9 - t * 6, -3.5, 9), laatste.l + .4, .55), f: 50 })]);
     RIT.push([t1 + LEG + 4.5, t => t < t1 ? hs + 13 - v * t + v / t1 / 2 * t * t : t < t1 + LEG ? hs : Math.max(w.s0 - ACHTER, hs - (u => u < 2.2 ? 2.1 * u * u : 10.16 + 9.24 * (u - 2.2) - 2.4 * (u - 2.2) ** 2)(Math.min(t - t1 - LEG, 4.12))), t => { const u = zacht((t - t1 - LEG) / 3.2), n = zacht((t - t1 - LEG - 1.2) / 2.4), nab = zacht((t - t1 + .7) / 1.1), g = G.position; return { p: P(hs - 4.6 + u * 1.4, lerp(.45, .3, u), 1.35), l: V3(g.x, lerp(.78, .55, nab), g.z).lerp(P(w.s0 - 1.6, 3.6, .8), n * .62), f: lerp(lerp(45, 30, nab), 52, u) }; }]);
     let i = 0, t = 0, was = null; const duur = RIT.reduce((a, q) => a + q[0], 0);
     const R = { G, duur, get deel() { return RIT.length - i; }, get klaar() { return i >= RIT.length; }, v: 0, motor: 1, p: G.position,
