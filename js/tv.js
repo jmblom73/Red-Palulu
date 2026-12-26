@@ -39,12 +39,12 @@ self.Tv = (() => {
   // welk scherm heeft de knoppen: het boekje en alles wat je kiest ('menu'), of de besturing van een ren, de haas of een training
   function waar() {
     if (zicht('laad')) return 'laad'; if (zicht('instel') || zicht('handboek') || zicht('uitslag')) return 'menu';
-    if (zicht('hud')) { const h = $('hud'); if ($('spuitleg') || pauze) return 'menu'; if (h.className === 'speel') return 'speel'; if ($('gas')) return 'haas'; if (h.classList.contains('koers')) return rij || uitleg() ? 'menu' : 'koers'; }
+    if (zicht('hud')) { const h = $('hud'); if ($('spuitleg') || pauze || $('pauze')) return 'menu'; if (h.className === 'speel') return 'speel'; if ($('gas')) return 'haas'; if (h.classList.contains('koers')) return rij || uitleg() ? 'menu' : 'koers'; }
     return 'menu';
   }
   function laag() {
     for (const i of ['instel', 'handboek', 'uitslag']) if (zicht(i)) return [$(i)]; const g = zicht('gids') ? [$('gids')] : [];
-    if (uitleg()) return g; if (zicht('hud')) return $('spuitleg') ? [$('spuitleg')] : pauze ? [$('spk')] : [$('knoppen') || $('hud'), ...g];
+    if (uitleg()) return g; if (zicht('hud')) return $('spuitleg') ? [$('spuitleg')] : $('pauze') ? [$('pauze')] : pauze ? [$('spk')] : [$('knoppen') || $('hud'), ...g];
     return ['boek', 'tand', 'hulp', 'terug', 'voorbeeld'].filter(zicht).map($).concat(g);
   }
 
@@ -115,9 +115,9 @@ self.Tv = (() => {
   function pauzeer() { allesLos(); pauze = true; H.dataset.tvpauze = '1'; Toneel.pauze = true; const g = document.querySelector('#spk [data-doe=tvverder]'); if (g) naar(g); }
   function hervat() { if (!pauze) return; pauze = false; delete H.dataset.tvpauze; Toneel.pauze = false; if ($('hud')?.contains(document.activeElement)) document.activeElement.blur(); }
   function koers(k, her) {
-    if (k === 'neer') return openRij(); if (k === 'terug') return spel().DOE.terug(); const band = $('hud').classList.contains('herhaal');
+    if (k === 'speel' && !her) return spel().DOE.pauze(); if (k === 'ok' && $('ritweg')) return $('ritweg').click(); if (k === 'neer') return openRij(); if (k === 'terug') return spel().DOE.terug(); const band = $('hud').classList.contains('herhaal');
     if (k === 'links' || k === 'rechts') { if (her) return; if (!$('opzij')) return stuur('keydown', k === 'links' ? 'ArrowLeft' : 'ArrowRight'); const g = scherpT > nu() && !!groteStap(); scherp(false); return stuur('keydown', k === 'links' ? 'KeyA' : 'KeyD', g); }
-    if (her) return; if (k === 'op') return scherp(!(scherpT > nu()) && !!groteStap()); if (k !== 'ok' && k !== 'speel') return; if (band) return stuur('keydown', 'Space'); const b = $('boost'); if (b && !b.hidden && !b.disabled) return stuur('keydown', 'KeyQ');
+    if (her) return; if (k === 'op') return scherp(!(scherpT > nu()) && !!groteStap()); if (k !== 'ok' && k !== 'speel') return; if (band) return stuur('keydown', 'Space'); const b = $('boost'); if (b && !b.hidden && !b.disabled) return stuur('keydown', 'KeyQ'); if (!b && document.querySelector('#knoppen [data-doe=pauze]')) return spel().DOE.pauze(); // zonder boost is OK de pauze
     $('beeld').dispatchEvent(new PointerEvent('pointerdown', { bubbles: false })); dispatchEvent(new PointerEvent('pointerup')); // voor de start: de haas komt eerder
   }
   const SPEEL = { links: 'ArrowLeft', rechts: 'ArrowRight', op: 'ArrowUp', neer: 'ArrowDown' }, ANDERS = { links: 'rechts', rechts: 'links', op: 'neer', neer: 'op' };
@@ -139,6 +139,7 @@ self.Tv = (() => {
   function neer(e) {
     if (e.vanTv) return false; const k = welke(e); if (!k || e.ctrlKey || e.altKey || e.metaKey) return false; const t = nu(), her = e.repeat || t - in_[k] < 650; in_[k] = t; /* zonder keyup telt een druk na een pauze gewoon als nieuw */ if (modus !== 'knop') zetModus('knop'); knopT = t;
     if (k !== 'terug') stapel(); if (schrijft) { if (k === 'links' || k === 'rechts') return false; if (her) return true; klaar(); if (k === 'ok' || k === 'terug') return true; }
+    if (document.documentElement.classList.contains('bloot')) { if (!her) { spel().DOE.bloot(); setTimeout(bij, 0); } return true; }
     const w = waar(); if (w === 'laad') return true; if (rij) rijT = t;
     if (w === 'speel') { if (k === 'terug') { if (!her) terug(); } else if (SPEEL[k]) { los(ANDERS[k]); houd(k, SPEEL[k]); } else if (k === 'ok' && $('hud').dataset.oef === 'sok') houd(k, 'Space'); /* bij de sok is elke druk een ruk, en vasthouden mag ook */ else if (!her) { stuur('keydown', 'Space'); stuur('keyup', 'Space'); } return true; }
     if (w === 'haas') { if (k === 'terug') { if (!her) { allesLos(); terug(); } } else if (k === 'ok' || k === 'op') houd(k, 'Space'); return true; }
