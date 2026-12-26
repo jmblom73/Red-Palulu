@@ -32,7 +32,7 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 | `js/rondleiding.js` | Rondleiding voor nieuwe spelers |
 | `handleiding.html`, `js/handleiding.js`, `img/` | Handleiding, ook in het spel te openen met het vraagteken |
 | `css/uitleg.css` | Opmaak van rondleiding en handleiding |
-| `lib/` | Three.js (MIT) en de letters Barlow en Barlow Condensed (SIL Open Font License), met hun licenties |
+| `lib/` | Three.js (MIT) en de letters Barlow, Barlow Condensed, Alfa Slab One, Kanit, Sofia Sans en Sofia Sans Extra Condensed (SIL Open Font License), met hun licenties |
 | `manifest.webmanifest`, `sw.js`, `app/` | Installeren als app, met de iconen |
 | `prompts/` | De Gemini-prompts voor beeld, geluid en muziek |
 
