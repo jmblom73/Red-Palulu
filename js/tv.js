@@ -116,6 +116,7 @@ self.Tv = (() => {
   function hervat() { if (!pauze) return; pauze = false; delete H.dataset.tvpauze; Toneel.pauze = false; if ($('hud')?.contains(document.activeElement)) document.activeElement.blur(); }
   function koers(k, her) {
     if (k === 'speel' && !her) return spel().DOE.pauze(); if (k === 'ok' && $('ritweg')) return $('ritweg').click(); if (k === 'neer') return openRij(); if (k === 'terug') return spel().DOE.terug(); const band = $('hud').classList.contains('herhaal');
+    if (band && (k === 'links' || k === 'rechts')) return stuur('keydown', k === 'links' ? 'ArrowLeft' : 'ArrowRight'); if (band && k === 'op') { if (!her) stuur('keydown', 'ArrowDown'); return; } // in de herhaling: spoelen, ook door vasthouden, en een andere hond
     if (k === 'links' || k === 'rechts') { if (her) return; if (!$('opzij')) return stuur('keydown', k === 'links' ? 'ArrowLeft' : 'ArrowRight'); const g = scherpT > nu() && !!groteStap(); scherp(false); return stuur('keydown', k === 'links' ? 'KeyA' : 'KeyD', g); }
     if (her) return; if (k === 'op') return scherp(!(scherpT > nu()) && !!groteStap()); if (k !== 'ok' && k !== 'speel') return; if (band) return stuur('keydown', 'Space'); const b = $('boost'); if (b && !b.hidden && !b.disabled) return stuur('keydown', 'KeyQ'); if (!b && document.querySelector('#knoppen [data-doe=pauze]')) return spel().DOE.pauze(); // zonder boost is OK de pauze
     $('beeld').dispatchEvent(new PointerEvent('pointerdown', { bubbles: false })); dispatchEvent(new PointerEvent('pointerup')); // voor de start: de haas komt eerder

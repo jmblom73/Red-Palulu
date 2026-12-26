@@ -45,3 +45,7 @@
 [data-tv] #uitslag h3:has(+.rij){margin-bottom:14px}
 .tvrijen{display:grid;gap:7px;margin:2px 0 10px}.tvrijen>span{display:flex;align-items:center;gap:12px;line-height:1.25}.tvrijen>span>span{flex:none;display:flex;gap:4px;align-items:center;min-width:96px;font-weight:600}.tvrijen kbd{height:30px;min-width:30px;padding:0 7px;font-size:16px}#gids p>kbd{height:28px;font-size:16px;vertical-align:middle}
 [data-tv] body:has(#gids[data-op=koers]:not([hidden])) :is(#omroep,#tvtip,#denk){visibility:hidden}[data-tv] #gids[data-op=koers]{left:46%;top:50%;transform:translate(-50%,-50%);width:560px;padding:16px 28px 22px}[data-tv] #gids[data-op=koers] .tvrijen>span>span{min-width:176px;gap:8px}
+
+/* de herhaling: een streep die laat zien waar je op de band bent */
+#tvband{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;width:560px;height:6px;border-radius:3px;background:rgb(255 255 255/.4)}#tvband i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;width:calc(var(--v,0)*100%);background:var(--geel)}#tvband i::after{content:'';position:absolute;right:-9px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--rood,#c4161c);border:2px solid #fff;box-sizing:border-box}[data-tvrij] #tvband,[data-tv=muis] #tvband{display:none}[data-tv] .herhaal #denk,[data-tv] #hud.herhaal #denk{bottom:112px}
+[data-tv] .herhaal #omroep,[data-tv] #hud.herhaal #omroep{bottom:98px}

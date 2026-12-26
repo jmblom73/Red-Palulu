@@ -751,6 +751,13 @@ const Spel = (() => {
       const b = this.bron, T = b.t, n = T.length - 1; if (this.t + dt > T[n]) { this.bron = null; if (this.t < T[n]) dt = this.t + dt - T[n]; this.zetBand(n, n, 0); this.t = T[n]; return this.loop(dt); }
       this.t += dt; while (this.j < n && T[this.j + 1] <= this.t) this.j++; const j = this.j; if (this.t < T[0]) return false; this.zetBand(j, Math.min(n, j + 1), clamp((this.t - T[j]) / Math.max(1e-6, T[Math.min(n, j + 1)] - T[j]), 0, 1)); return this.over;
     }
+    get duur() { const b = this.bron || this.bronOud; return b ? b.t[b.t.length - 1] : 0; }
+    // vooruit- of terugspoelen (wens van Jeroen, 26-12-2026): zet de band op t seconden na de start
+    zoek(t) {
+      const b = this.bron || this.bronOud; if (!b) return false; const T = b.t, n = T.length - 1; t = clamp(t, 0, T[n] - 1e-3); let j = 0, k = n; while (j < k) { const m = (j + k + 1) >> 1; if (T[m] <= t) j = m; else k = m - 1; }
+      this.bron = b; this.t = t; this.j = j; this.klaar = []; this.log = []; this.sprong = (this.sprong || 0) + 1; for (const d of this.d) d.zicht = null;
+      if (t < T[0]) { this.bronOud = b; Object.assign(this.haas, b.haas0); this.d.forEach((d, i) => { for (const k2 of BAND) d[k2] = b.d0[i][k2]; d.wie = undefined; }); } else this.zetBand(j, Math.min(n, j + 1), clamp((t - T[j]) / Math.max(1e-6, T[Math.min(n, j + 1)] - T[j]), 0, 1)); return true;
+    }
     zetBand(j, q, u) {
       const b = this.bron || this.bronOud, tus = (a, c) => a + (c - a) * u; this.bronOud = b; this.haas.s = tus(b.haas[j * 3], b.haas[q * 3]); this.haas.v = b.haas[j * 3 + 1]; this.gap = b.haas[j * 3 + 2];
       this.d.forEach((d, i) => { const x = b.d[j][i], y = b.d[q][i]; BAND.forEach((k, m) => { d[k] = m < VLOEI ? tus(x[m], y[m]) : x[m]; }); d.wie = x[BAND.length] >= 0 ? this.d[x[BAND.length]] : undefined; if (d.f && !this.klaar.includes(d)) { this.klaar.push(d); this.klaar.sort((p, r) => p.f - r.f); } });
