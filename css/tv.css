@@ -11,7 +11,7 @@
 /* niets te dicht op de rand */
 [data-tv] #kop{left:var(--rand);top:26px}[data-tv] #kop b{font-size:34px}[data-tv] #kop span{font-size:19px}
 [data-tv] #boek{width:min(520px,47vw)}[data-tv] .blad{padding:20px var(--rand) 34px 26px}[data-tv] .voet{padding:12px var(--rand) 24px 26px}[data-tv] #boek nav{padding:20px var(--rand) 0 20px}[data-tv] #boek nav button{font-size:21px;flex:1 1 auto;padding-inline:8px}
-[data-tv] #tand{top:24px;right:calc(min(520px,47vw) + 16px)}[data-tv] #hulp{top:24px;right:calc(min(520px,47vw) + 76px)}[data-tv] #terug{top:24px;right:calc(min(520px,47vw) + 136px)}[data-tv] #terug kbd{display:none}
+[data-tv] #tand{top:24px;right:calc(min(520px,47vw) + 16px)}[data-tv] #hulp{top:24px;right:calc(min(520px,47vw) + 76px)}[data-tv] #terug{top:24px;right:calc(min(520px,47vw) + 136px)}[data-tv] #geluidk{top:24px;right:calc(min(520px,47vw) + 136px)}[data-tv] #terug kbd{display:none}
 [data-tv] #voorbeeld{bottom:34px;max-width:calc(100% - 2*var(--rand));font-size:19px;padding:14px 22px 18px}[data-tv] #voorbeeld .toetsen{gap:8px 18px}
 [data-tv] .namen{padding:12px 12px 14px;margin-inline:-12px;gap:12px}[data-tv] .train{gap:12px}[data-tv] .train small,[data-tv] .keus small{font-size:16px}[data-tv] .keus{gap:14px}[data-tv] .rij{gap:12px}[data-tv] .train.drie{grid-template-columns:repeat(3,1fr);gap:0 10px}[data-tv] .train.drie button{padding-inline:7px}[data-tv] .train.drie small{font-size:15px}
 [data-tv] .uitl{font-size:17px}[data-tv] .gids small,[data-tv] .gids .kopr{font-size:15px}[data-tv] .kast{font-size:15px}[data-tv] .rondes{font-size:17px}[data-tv] .skip{font-size:18px;gap:8px 18px}[data-tv] .skip button{min-height:44px;padding:4px 8px}[data-tv] .ren summary{min-height:44px;padding-top:8px}
