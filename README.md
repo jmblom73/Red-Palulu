@@ -1,4 +1,4 @@
-# Red Palulu
+# Red Palulu: De gouden jaren
 
 Een Nederlandstalige 3D-game over windhondenrennen in Nederland en België, 1987-1991. Je runt een eigen kennel met whippets: fokken, trainen en rennen, van je eerste ren in klasse B tot de titelrennen. De ster van de kennel is Hattrick's Insulotje, roepnaam Lotje, een whippet die echt heeft bestaan.
 

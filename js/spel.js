@@ -274,11 +274,11 @@ const Spel = (() => {
   };
   const VOEDING = { // e: hoeveel beter training aanslaat, kcal: tegenover wat de training verbrandt
     // plus en min staan op het kaartje. geld = guldens per hond per wedstrijd (Jeroen zei ja op dit voorstel, 26-12-2026): zo blijft brok een echte keuze
-    brok: { n: 'Gewone brok', plus: 'Van alles genoeg', min: 'Niets groeit extra snel', e: {}, a: 1, kcal: 2 },
-    vlees: { n: 'Vers vlees en pens', geld: 5, plus: 'Start, topsnelheid en kracht groeien 35% sneller', min: 'De rest groeit 8% langzamer', e: { start: 1.35, top: 1.35, fel: 1.15, sterk: 1.35 }, a: .92, kcal: 2.2 },
-    pasta: { n: 'Extra rijst en pasta', plus: 'Uithouding groeit 45% sneller', min: 'Maakt zwaarder, en de rest groeit 5% langzamer', e: { duur: 1.45 }, a: .95, kcal: 3.7 },
-    soep: { n: 'Kippenbouillon met ei', plus: 'Herstelt sneller en komt beter in vorm', min: 'Training slaat 15% minder aan', e: {}, a: .85, kcal: 2, moe: -14, vorm: 3 },
-    klein: { n: 'Kleine portie', plus: 'Een te zware hond valt af', min: 'Training slaat 25% minder aan', e: {}, a: .75, kcal: .4 }
+    brok: { n: 'Gewone brok', plus: 'Van alles genoeg', min: 'Leert niets extra snel', e: {}, a: 1, kcal: 2 },
+    vlees: { n: 'Vers vlees en pens', geld: 5, plus: 'Leert start, topsnelheid en kracht 35% sneller, en felheid 15% sneller', min: 'Leert andere dingen 8% langzamer', e: { start: 1.35, top: 1.35, fel: 1.15, sterk: 1.35 }, a: .92, kcal: 2.2 },
+    pasta: { n: 'Extra rijst en pasta', plus: 'Leert uithouding 45% sneller', min: 'Maakt zwaarder, en leert andere dingen 5% langzamer', e: { duur: 1.45 }, a: .95, kcal: 3.7 },
+    soep: { n: 'Kippenbouillon met ei', plus: 'Herstelt sneller en komt beter in vorm', min: 'Leert 15% minder van elke training', e: {}, a: .85, kcal: 2, moe: -14, vorm: 3 },
+    klein: { n: 'Kleine portie', plus: 'Een te zware hond valt af', min: 'Leert 25% minder van elke training', e: {}, a: .75, kcal: .4 }
   };
   // zelf trainen door de ogen van de hond: een goede score maakt de gekozen training tot 60% beter. Slecht spelen kost niets.
   // bij de tennisbal telt elke worp de zandheuvel op nog eens tot 20% extra mee, voor hooguit twee worpen
