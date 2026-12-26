@@ -140,7 +140,7 @@ self.Tv = (() => {
     if (e.vanTv) return false; const k = welke(e); if (!k || e.ctrlKey || e.altKey || e.metaKey) return false; const t = nu(), her = e.repeat || t - in_[k] < 650; in_[k] = t; /* zonder keyup telt een druk na een pauze gewoon als nieuw */ if (modus !== 'knop') zetModus('knop'); knopT = t;
     if (k !== 'terug') stapel(); if (schrijft) { if (k === 'links' || k === 'rechts') return false; if (her) return true; klaar(); if (k === 'ok' || k === 'terug') return true; }
     const w = waar(); if (w === 'laad') return true; if (rij) rijT = t;
-    if (w === 'speel') { if (k === 'terug') { if (!her) terug(); } else if (SPEEL[k]) { los(ANDERS[k]); houd(k, SPEEL[k]); } else if (k === 'ok' && $('hud').dataset.oef === 'sok') houd(k, 'Space'); /* bij de sok houd je OK vast om te trekken */ else if (!her) { stuur('keydown', 'Space'); stuur('keyup', 'Space'); } return true; }
+    if (w === 'speel') { if (k === 'terug') { if (!her) terug(); } else if (SPEEL[k]) { los(ANDERS[k]); houd(k, SPEEL[k]); } else if (k === 'ok' && $('hud').dataset.oef === 'sok') houd(k, 'Space'); /* bij de sok is elke druk een ruk, en vasthouden mag ook */ else if (!her) { stuur('keydown', 'Space'); stuur('keyup', 'Space'); } return true; }
     if (w === 'haas') { if (k === 'terug') { if (!her) { allesLos(); terug(); } } else if (k === 'ok' || k === 'op') houd(k, 'Space'); return true; }
     if (k === 'terug') { if (!her) terug(); return true; } if (w === 'koers') { koers(k, her); return true; }
     if (k === 'ok') { if (!her && t - okT > 180) { okT = t; druk(); } return true; } if (!SPEEL[k]) { if (!her && zicht('hud') && $('hud').classList.contains('herhaal')) stuur('keydown', 'Space'); return true; }
