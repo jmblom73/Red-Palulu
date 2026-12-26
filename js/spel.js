@@ -14,7 +14,7 @@ const Spel = (() => {
 
   /* ---------- banen ----------
      De namen zijn echt. Tien banen zijn op 25-12-2026 opgemeten op de luchtfoto's van Jeroen, met de schaalbalk op de foto (afwijking ongeveer 2%, in Versoix 3 tot 4%): Lelystad, Oude Pekela, Rijssen,
-     Son en Breugel, Beringen, Geldrop, Rotterdam, Den Haag, Jubbega en Versoix. Oss is opgemeten op de kaart van 1998 en Amsterdam (Ookmeer, de baan van 1965 tot 2003) op die van 1988. De meeste foto's zijn van later: of elke baan er rond 1990 ook zo bij lag, weten we niet.
+     Son en Breugel, Beringen, Geldrop, Rotterdam, Den Haag, Jubbega en Versoix. Oss is opgemeten op de kaart van 1998 en nagekeken op een luchtfoto uit 1989, en Amsterdam (Ookmeer, de baan van 1965 tot 2003) op die van 1988; Jeroen bevestigde plek en vorm van Ookmeer (26-12-2026). De meeste foto's zijn van later: of elke baan er rond 1990 ook zo bij lag, weten we niet.
      L = lengte van het rechte stuk, R = straal van de reling. De afstand wordt gemeten op 1 m van de binnenrand (VDH-reglement). f = plek van de finish op het rechte stuk: haaks op het juryhuisje.
      hoek = hoeveel bocht (radialen) er nog volgt na de uitloper, waar het hok van de korte ren staat. m = afstand van de whippets, lang = de lange afstand.
      Son is 365 m (verteld door Jeroen), Oude Pekela 350 m (ook). De andere afstanden kloppen op de foto met de hokken en met uitslagen van 2014 tot en met 2025: Lelystad, Oude Pekela en Rijssen 350 en 475,
@@ -24,7 +24,7 @@ const Spel = (() => {
   // Verteld door Jeroen: Son en Breugel, Den Haag en Breda waren kleine banen, met een bocht meer om te lopen (thuis: start voor het finishrechte stuk). Rotterdam was in deze jaren als enige een zandbaan, de rest was gras (Jeroen, 25-12-2026).
   // Venlo (Herungerberg, van Jeroens luchtfoto, 25-12-2026) is ook een kleine baan: een ronde van ongeveer 311 m langs de reling. Finish bij het juryhutje; op de foto staat een hokje op 341 tot 350 m naast de bocht. Daarom ligt de start daar in de bocht
   // (hoek), en niet in het verlengde van het rechte stuk. De 350 m, de lange afstand en de jaren zijn een schatting.
-  // Oss: op de kaart van 1998 staat een ovaal van 178 bij 88 m. Gelezen als de buitenkant is een ronde 412 m, ongeveer even groot als Lelystad, Geldrop, Rijssen en Oude Pekela (zo groot moet hij zijn, vertelde Jeroen op 26-12-2026). De starthokken en de finish zijn daar gekozen.
+  // Oss: op de kaart van 1998 staat een ovaal van 178 bij 88 m. Gelezen als de buitenkant is een ronde 412 m, ongeveer even groot als Lelystad, Geldrop, Rijssen en Oude Pekela (zo groot moet hij zijn, vertelde Jeroen). Op een luchtfoto uit 1989 bevestigde Jeroen de plek en de maat (26-12-2026). De finish en het hok van de korte ren zijn daar gekozen.
   // De vorm van Breda is geschat, en ook de afstand in Breda en Oss. Voor internationale banen is de straal minstens 40 m.
   const BANEN = {
     denhaag: { n: 'Den Haag', L: 26, R: 40, f: .81, thuis: 1, foto: 1, grond: 'gras', bos: .6, licht: 'wolk', stad: 1 }, jubbega: { n: 'Jubbega', L: 71.3, R: 43, f: .835, hoek: 1.26, foto: 1, grond: 'gras', bos: .9, licht: 'zon' },
@@ -43,9 +43,9 @@ const Spel = (() => {
   const sFin = (b, af) => b.kort ? sFin(b.kort, af) : b.L * (1 + (b.f || .85)) + Math.PI * b.R + ((af > 420 ? 1 : 0) + (b.thuis ? 1 : 0)) * 2 * (b.L + Math.PI * b.R);
   // de lange ren op een grote baan: het hok staat in het verlengde van het finishrechte stuk, zoals op de luchtfoto's. aan = hoeveel meter ervoor, zij = hoe ver het naar buiten staat, zodat de honden er in de volgende
   // ronde langs kunnen. Komt het hok op minder dan 14 m uit, dan staat het op de baan zelf en gaat het na de start weg
-  /* Vier banen hebben het lange hok naast de renstrook, zodat het na de start kan blijven staan. De plek en de richting wees Jeroen zelf aan op de kaart (26-12-2026): [z van het midden van het hok, looprichting].
-     Amsterdam en Oude Pekela staan buiten de baan, Jubbega en Rijssen binnen de reling. De honden draaien over INVOEG meter de baan op, en daar is de afrastering open. zij = hoe ver de binnenkant van vak 1 van de reling staat (min = binnen) */
-  const NAAST = { amsterdam: [53.23, .1835], pekela: [54.56, .146], jubbega: [39.58, -.093], rijssen: [37.78, -.1435] }, INVOEG = 44;
+  /* Vijf banen hebben het lange hok naast de renstrook, zodat het na de start kan blijven staan. De plek en de richting wees Jeroen zelf aan op de kaart (26-12-2026): [z van het midden van het hok, looprichting].
+     Amsterdam, Oude Pekela en Oss staan buiten de baan, Jubbega en Rijssen binnen de reling. In Oss koos Jeroen de kant (buiten de baan) en Claude de precieze plek. De honden draaien over INVOEG meter de baan op, en daar is de afrastering open. zij = hoe ver de binnenkant van vak 1 van de reling staat (min = binnen) */
+  const NAAST = { amsterdam: [53.23, .1835], pekela: [54.56, .146], jubbega: [39.58, -.093], rijssen: [37.78, -.1435], oss: [48.2, .15] }, INVOEG = 44;
   const naast = b => { const [z, h] = NAAST[b.id], s0 = sFin(b, lang(b)) - lang(b), k = Math.tan(h); return { ...b, kort: b, naast: { s0, k, D: INVOEG, m: s0 + INVOEG, zij: z - b.R - 3.4 * Math.cos(h) - 1.35 * k } }; };
   const LANGS = new Map(), langs = b => { if (b.thuis) return b; let q = LANGS.get(b); if (!q) { const B = b.L + Math.PI * b.R, aan = B - sFin(b, lang(b)) + lang(b); LANGS.set(b, q = NAAST[b.id] ? naast(b) : aan < 14 ? b : { ...b, hoek: 0 /* de hoek hoort bij het hok van de korte ren. Bleef hij staan, dan lag het lange hok dwars over de bocht (gezien door Jeroen in Lelystad, 26-12-2026) */, thuis: 1, kort: b, aan, zij: Math.max(0, Math.sqrt((b.R + BREED) ** 2 - aan * aan) - b.R + .1) }); } return q; };
   const TITEL = { 1987: ['1987-09-12', 'amsterdam', 'UICL-titelrennen'], 1988: ['1988-09-10', 'beringen', 'UICL-titelrennen'], 1989: ['1989-09-09', 'versoix', 'UICL-titelrennen'], 1990: ['1990-09-08', 'beringen', 'UICL-titelrennen'], 1991: ['1991-09-14', 'lelystad', 'Kampioensrennen'], 1992: ['1992-09-12', 'lelystad', 'Kampioensrennen'] };
