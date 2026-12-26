@@ -7,7 +7,7 @@ const Training3D = (() => {
   const legBuis = (q, a, b) => { q.scale.y = a.distanceTo(b); q.position.copy(a).lerp(b, .5); q.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); };
 
   /* ---------- Drunense Duinen: midden in het open, glooiende stuifzand (wens van Jeroen, 25-12-2026), met een hoge zandheuvel, hei, losse dennen en bos in de verte ---------- */
-  const HEUVEL = { x: 34, z: -6, a: 7.4, s: 10.2 }, DEN = [[-31, -27], [6, 27], [-44, 13], [12, -33], [56, 24], [-12, 42]]; // de vorm en de plekken zijn verzonnen
+  const HEUVEL = { x: 38, z: -6, a: 17, s: 17.5, voet: 32 }, DEN = [[-31, -27], [6, 27], [-44, 13], [12, -33], [56, 24], [-12, 42]]; // de vorm en de plekken zijn verzonnen. De heuvel is ruim twee keer zo hoog en bijna twee keer zo breed als eerst (wens van Jeroen, 26-12-2026); voet = hoe ver van de top je dan staat
   const duinH = (x, z) => {
     const d = Math.hypot(x - 4, z), v = zacht(36, 84, d), q = (x - HEUVEL.x) ** 2 + (z - HEUVEL.z) ** 2; let y = Math.sin(x * .11 + z * .05) * .55 + Math.sin(x * .06 - z * .13 + 1) * .6 + Math.sin(x * .21 + z * .17 + 2) * .16;
     if (v > 0) { const a = Math.sin(x * .071 + z * .05) * .5 + .5, b = Math.sin(x * .143 - z * .11 + 2) * .5 + .5, c = Math.sin(x * .047 - z * .061 + 1.3) * .5 + .5; y += v * (a * 2.9 + b * 1.3 + c * c * 3.4 + .8); } return y + HEUVEL.a * Math.exp(-q / (2 * HEUVEL.s * HEUVEL.s)); };
@@ -20,7 +20,7 @@ const Training3D = (() => {
         // op de kop licht, los stuifzand; in de laagte wat donkerder en grauwer
         zd*=.93+.05*clamp(wP.y,-1.4,2.);zd=mix(zd,vec3(.80,.68,.49),smoothstep(.02,.09,steil)*.35);
         // hei, mos en dood gras in plukken; de zandheuvel zelf is kaal
-        float d=length(g-vec2(4.,0.)),kaal=smoothstep(20.,13.,length(g-vec2(${HEUVEL.x}.,${HEUVEL.z}.))),pl=fm(g*.085+3.)+smoothstep(30.,78.,d)*.24-kaal*.4;float hei=smoothstep(.55,.63,pl+(n2-.5)*.13);
+        float d=length(g-vec2(4.,0.)),kaal=smoothstep(34.,22.,length(g-vec2(${HEUVEL.x}.,${HEUVEL.z}.))),pl=fm(g*.085+3.)+smoothstep(30.,78.,d)*.24-kaal*.4;float hei=smoothstep(.55,.63,pl+(n2-.5)*.13);
         vec3 hk=mix(vec3(.16,.145,.075),vec3(.29,.185,.19),fm(g*1.7));hk*=.6+.8*ns(g*7.);vec3 mos=mix(vec3(.25,.25,.10),vec3(.47,.41,.21),fm(g*2.6));zd=mix(zd,mos,smoothstep(.47,.57,pl+(n2-.5)*.16)*.75);zd=mix(zd,hk,hei);
         // losse sporen van honden en wandelaars, kriskras en nergens een pad
         float sp=smoothstep(.7,.86,ns(g*3.1))*smoothstep(.5,.7,fm(g*.17+30.))*(1.-hei);zd*=1.-.2*sp*smoothstep(16.,4.,v);diffuseColor.rgb=zd;`)
@@ -29,7 +29,7 @@ const Training3D = (() => {
     // bos rondom, een enkele den of berk in het zand
     const bl = [], b1 = (x, z, h, s) => bl.push([x, z, h, s, duinH(x, z) - .05]); for (let i = 0; i < 330; i++) { const a = r(6.283), d = 82 + Math.pow(r(), .8) * 78; b1(4 + Math.cos(a) * d, Math.sin(a) * d, r(8, 16), r() < .3 ? 2 : 1); } for (let i = 0; i < 26; i++) { const a = r(6.283), d = r(56, 80); b1(4 + Math.cos(a) * d, Math.sin(a) * d, r(3.5, 7.5), r() < .6 ? 2 : 1); } for (const [x, z] of DEN) { b1(x, z, r(4.5, 7), 2); if (r() < .6) b1(x + r(1.2, 2.2), z + r(-1.5, 1.5), r(3, 4.5), 2); } G.add(Natuur3D.bomen(bl)); G.add(Baan3D.bosrand(178, 14));
     // helmgras en hei: hoge plukken op de duinen, nooit midden op de zandheuvel
-    const po = [], he = [], n = Math.round(Kwaliteit.d.erf * .4); for (let i = 0; i < n * 5 && po.length < n; i++) { const a = r(6.283), e = Math.sqrt(r()) * 66, x = 4 + Math.cos(a) * e, z = Math.sin(a) * e, d = Math.sin(x * .31 + z * .4) + Math.sin(x * .13 - z * .27) + Math.sin(x * .71 + z * .53) * .5; if (d < .75 + r(.8) || Math.hypot(x - HEUVEL.x, z - HEUVEL.z) < 15 + r(5)) continue; (r() < .2 ? he : po).push([x, z, duinH(x, z) - .02]); } G.add(Baan3D.pollen(po, .26, '#ffd98c'), Baan3D.pollen(he, .2, '#a9788c'));
+    const po = [], he = [], n = Math.round(Kwaliteit.d.erf * .4); for (let i = 0; i < n * 5 && po.length < n; i++) { const a = r(6.283), e = Math.sqrt(r()) * 66, x = 4 + Math.cos(a) * e, z = Math.sin(a) * e, d = Math.sin(x * .31 + z * .4) + Math.sin(x * .13 - z * .27) + Math.sin(x * .71 + z * .53) * .5; if (d < .75 + r(.8) || Math.hypot(x - HEUVEL.x, z - HEUVEL.z) < 26 + r(8)) continue; (r() < .2 ? he : po).push([x, z, duinH(x, z) - .02]); } G.add(Baan3D.pollen(po, .26, '#ffd98c'), Baan3D.pollen(he, .2, '#a9788c'));
     G.userData.licht = li; return G;
   }
 
@@ -74,5 +74,7 @@ const Training3D = (() => {
     g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); g.computeVertexNormals(); return g;
   }
 
-  return { vanger, persoon, maakDuin, duinH, HEUVEL, DEN, fiets, sokMat, sokNet };
+  // het hoogste punt van de zandheuvel: door de glooiing eromheen ligt dat niet precies in het midden
+  const TOP = (() => { let t = [HEUVEL.x, HEUVEL.z]; for (let a = -4; a <= 4; a += .2) for (let b = -4; b <= 4; b += .2) if (duinH(HEUVEL.x + a, HEUVEL.z + b) > duinH(...t)) t = [HEUVEL.x + a, HEUVEL.z + b]; return { x: t[0], z: t[1] }; })();
+  return { vanger, persoon, maakDuin, duinH, TOP, HEUVEL, DEN, fiets, sokMat, sokNet };
 })();

@@ -1,6 +1,6 @@
 # Red Palulu
 
-Een Nederlandstalige 3D-game over windhondenrennen in Nederland en België, 1987-1992. Je runt een eigen kennel met whippets: fokken, trainen en rennen, van je eerste ren in klasse B tot de titelrennen. De ster van de kennel is Hattrick's Insulotje, roepnaam Lotje, een whippet die echt heeft bestaan.
+Een Nederlandstalige 3D-game over windhondenrennen in Nederland en België, 1987-1991. Je runt een eigen kennel met whippets: fokken, trainen en rennen, van je eerste ren in klasse B tot de titelrennen. De ster van de kennel is Hattrick's Insulotje, roepnaam Lotje, een whippet die echt heeft bestaan.
 
 Tijdens een ren stuur je niet, maar je geeft wel een teken: een sterke hond kan één keer een boost maken of een stap opzij doen. De hond die je zelf hebt gefokt en getraind, vecht het uit tegen vijf andere honden met hun eigen gedrag. Gokken zit niet in het spel.
 
