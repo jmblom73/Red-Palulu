@@ -64,11 +64,11 @@ const Baan3D = (() => {
 
   /* ---------- onderdelen ---------- */
   function lucht(licht, richting) {
-    const m = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: C(licht.boven) }, b: { value: C(licht.onder) }, z: { value: richting }, k: { value: C(licht.zon) }, w: { value: licht.wolk }, t: { value: 0 }, wl: { value: licht.wolkLicht || 1 } },
+    const m = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: C(licht.boven) }, b: { value: C(licht.onder) }, z: { value: richting }, k: { value: C(licht.zon) }, w: { value: licht.wolk }, t: { value: 0 }, wl: { value: licht.wolkLicht || 1 }, fl: { value: 0 } },
       vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.99999;}',
-      fragmentShader: `varying vec3 d;uniform vec3 a,b,z,k;uniform float w,t,wl;${RUIS}void main(){vec3 n=normalize(d);float h=max(n.y,0.);vec3 c=mix(b,a,1.-pow(1.-h,2.6));float s=max(dot(n,z),0.);c+=k*(pow(s,900.)*5.+pow(s,24.)*.16+pow(s,5.)*.07);
+      fragmentShader: `varying vec3 d;uniform vec3 a,b,z,k;uniform float w,t,wl,fl;${RUIS}void main(){vec3 n=normalize(d);float h=max(n.y,0.);vec3 c=mix(b,a,1.-pow(1.-h,2.6));float s=max(dot(n,z),0.);c+=k*(pow(s,900.)*5.+pow(s,24.)*.16+pow(s,5.)*.07);
       if(n.y>.01){vec2 p=n.xz/(n.y+.12)*1.15+t;float f=fm(p*1.1+fm(p*2.3)*.55);float g=smoothstep(.62-.24*w,.9-.2*w,f);float f2=fm(p*1.1+z.xz*.16+fm(p*2.3)*.55);float li=clamp(.72+(f-f2)*2.4,.35,1.15);vec3 wk=mix(vec3(.62,.68,.76),vec3(1.05,1.02,.98),li)*wl;c=mix(c,wk,g*smoothstep(.01,.16,n.y)*.92);}
-      gl_FragColor=vec4(c,1.);
+      c+=vec3(.75,.8,.95)*fl*(.55+.45*c);/* bliksem */gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }` }); m.toneMapped = true;

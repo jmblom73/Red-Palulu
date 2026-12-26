@@ -4,7 +4,10 @@ const Regen3D = (() => {
   const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = Spel.clamp, TAU = Math.PI * 2, uR = { value: 0 }, uT = { value: 0 }, uC = { value: V3() }, uF = { value: V3() };
   // het licht bij regen en op een natte, grijze dag erna
   const LUCHT = { regen: { boven: '#626e79', onder: '#a5aeb2', zon: '#e2e6e8', kracht: .85, hemel: '#cdd5da', grond: '#74715b', hs: 2, h: .95, mist: '#a3adb1', wolk: 1.5, wolkLicht: .6 }, nat: { boven: '#7f909d', onder: '#cdd3d3', zon: '#f3ede2', kracht: 1.6, hemel: '#d8dee2', grond: '#7b775f', hs: 2, h: .85, mist: '#c8cfcf', wolk: 1.25, wolkLicht: .82 } };
-  const licht = (li, w) => !w || !w.nat ? li : { ...li, ...(w.valt ? LUCHT.regen : LUCHT.nat) };
+  LUCHT.storm = { boven: '#27303a', onder: '#606c73', zon: '#c0cad2', kracht: .3, hemel: '#aab8c4', grond: '#565548', hs: 1.4, h: .95, mist: '#68747b', wolk: 1.7, wolkLicht: .24 };
+  // hoe harder het regent, hoe donkerder de lucht: van een grijze dag via een bui naar een onweerslucht
+  const meng = (a, b, k) => Object.fromEntries(Object.entries(a).map(([n, v]) => [n, typeof v === 'number' ? v + (b[n] - v) * k : '#' + new THREE.Color(v).lerp(new THREE.Color(b[n]), k).getHexString()]));
+  const licht = (li, w) => !w || !w.nat ? li : { ...li, ...(!w.valt ? LUCHT.nat : w.valt < .55 ? meng(LUCHT.nat, LUCHT.regen, clamp(.35 + w.valt * 1.2, 0, 1)) : meng(LUCHT.regen, LUCHT.storm, (w.valt - .55) / .45)) };
 
   // een plas of een modderplek volgt de bocht. rand loopt van 0 in het midden naar 1 aan de buitenkant
   function vlek(b, p, y) {
@@ -61,15 +64,26 @@ const Regen3D = (() => {
   }
   function losseParaplu(nr) { const G = new THREE.Group(), v = paraplu(), k = KLEUR[nr % KLEUR.length]; [0, 1].forEach(i => { const m = new THREE.Mesh(v[i], new THREE.MeshStandardMaterial({ color: k[i], roughness: .42, side: THREE.DoubleSide })); m.castShadow = true; G.add(m); }); const s = new THREE.Mesh(v[2], new THREE.MeshStandardMaterial({ color: '#6b6a66', roughness: .4 })); s.castShadow = true; G.add(s); return G; }
 
+  // een bliksemschicht: een grillige streep met een paar zijtakken, ver achter de baan. uB is hoe fel hij nu is
+  const uB = { value: 0 };
+  function schicht() {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * 4 * 80), 3)); g.setIndex(Array.from({ length: 80 }, (_, i) => [0, 1, 2, 1, 3, 2].map(k => i * 4 + k)).flat()); g.setDrawRange(0, 0);
+    const q = new THREE.Mesh(g, new THREE.ShaderMaterial({ ...LAAG, side: THREE.DoubleSide, uniforms: { uB }, vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float uB;void main(){if(uB<.01)discard;gl_FragColor=vec4(vec3(1.5,1.55,1.75),min(1.,uB*2.));}' })); q.frustumCulled = false; q.renderOrder = 4;
+    q.userData.nieuw = (cam, dicht) => { const P = g.attributes.position.array; let n = 0; const lijn = (x, y, eind, br, tak) => { let dx = 0; while (y > eind && n < 80) { const h = 6 + Math.random() * 9, x1 = x + (dx = dx * .35 + (Math.random() - .5) * 13), y1 = Math.max(eind, y - h), b1 = br * .94; P.set([x - br, y, 0, x + br, y, 0, x1 - b1, y1, 0, x1 + b1, y1, 0], n++ * 12); if (tak && Math.random() < .3) lijn(x1, y1, y1 - 18 - Math.random() * 30, br * .5, 0); x = x1; y = y1; br = b1; } }; lijn(0, 190, 4, 1.05, 1); g.setDrawRange(0, n * 6); g.attributes.position.needsUpdate = true;
+      const f = cam.getWorldDirection(V3()), a = Math.atan2(f.x, f.z) + (Math.random() - .5) * .55 * Math.min(1.6, cam.aspect), d = 420 - 150 * dicht; q.position.set(cam.position.x + Math.sin(a) * d, 0, cam.position.z + Math.cos(a) * d); q.rotation.y = a; };
+    return q;
+  }
+
   /* alles bij elkaar: b = de baan (of null in het bos), G = de baan in 3D, w = het weer. Geeft een groep met stap() en weg() */
   function maak(S, G, b, w) {
     const U = G.userData, groep = new THREE.Group(), eigen = [], zand = b && b.grond === 'zand', k = Kwaliteit.k, veel = Kwaliteit.d.film ? 1 : k === 'licht' ? .3 : .6; S.add(groep); uR.value = w.valt;
     if (b) { const ms = [mat(0, zand), mat(1, zand)]; Spel.plassen(b, w).forEach((p, i) => { const m = new THREE.Mesh(vlek(b, p, .0135 + i * .0004), ms[p.modder]); m.receiveShadow = true; m.renderOrder = 1; groep.add(m); }); }
     if (w.valt) { groep.add(druppels(Math.round(15000 * veel)), spetters(Math.round(1500 * veel)));
       if (b && U.publiek) { const l = []; let z = 5; const r = () => (z = z * 16807 % 2147483647) / 2147483647; for (const p of U.publiek) { const u = r(), a = r(), c = r(), d = r(); if (p[3] < .85 || p[6] > .3 || u > .3 + .42 * w.valt) continue; if (l.some(q => Math.hypot(q[0] - p[0], q[2] - p[1]) < .62)) continue; l.push([p[0] + Math.sin(p[2]) * .1, (p[6] || 0) + 1.86 * p[3] + .1 + a * .1, p[1] + Math.cos(p[2]) * .1, (c - .5) * .3, (d - .5) * .3, Math.floor(a * 90)]); } if (l.length) groep.add(paraplus(l)); } }
+    const flits = w.onweer ? schicht() : null; if (flits) groep.add(flits);
     // natte grond: donkerder en glad
     for (const [m, donker, glad] of U.natMat || []) { const oud = { c: m.color.clone(), r: m.roughness, e: m.envMapIntensity }; m.color.multiplyScalar(1 - donker * w.nat); m.roughness = 1 - glad * w.nat; m.envMapIntensity = .55; eigen.push(() => { m.color.copy(oud.c); m.roughness = oud.r; m.envMapIntensity = oud.e; }); }
-    const f = V3(); return { groep, w, stap(cam, tijd, rondom) { uT.value = tijd % 3600; uC.value.copy(cam.position); cam.getWorldDirection(f); uF.value.copy(f); if (rondom) uF.value.multiplyScalar(.15); /* een hond kijkt ook opzij: dan regent het om hem heen */ }, weg() { S.remove(groep); eigen.forEach(q => q()); const v = vorm || []; groep.traverse(o => { if (o.geometry && !v.includes(o.geometry)) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); uR.value = 0; } };
+    const f = V3(); return { groep, w, schicht(cam, dicht) { if (flits) flits.userData.nieuw(cam, dicht); }, flits(v) { uB.value = v; }, stap(cam, tijd, rondom) { uT.value = tijd % 3600; uC.value.copy(cam.position); cam.getWorldDirection(f); uF.value.copy(f); if (rondom) uF.value.multiplyScalar(.15); /* een hond kijkt ook opzij: dan regent het om hem heen */ }, weg() { S.remove(groep); eigen.forEach(q => q()); const v = vorm || []; groep.traverse(o => { if (o.geometry && !v.includes(o.geometry)) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); uR.value = 0; } };
   }
   return { maak, licht, losseParaplu };
 })();
