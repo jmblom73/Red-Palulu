@@ -24,7 +24,7 @@ class Film {
         for(int i=0;i<48;i++){float q=sqrt((float(i)+.5)/48.)*mx;if(q>tm+1.2)break;float a=g+float(i)*2.39996;vec4 e=texture2D(t,u+vec2(cos(a),sin(a))*q*px);float ke=abs(e.a),kk=e.a>s0?min(ke,k*2.):ke,m=smoothstep(q-1.2,q+1.2,kk);vec3 ec=min(e.rgb,vec3(6.));float hl=1.+dot(ec,vec3(.33))*.35;s+=ec*m*hl;w+=m*hl;}
         gl_FragColor=vec4(s/w,ma);}`, { t: null, t0: null, tT: null, tD: null, n: 1, f: 1, px: new THREE.Vector2(), fo: 5, ap: 1, mx: 12, tg: 16 });
     this.mBew = M(DIEP + `uniform sampler2D t;uniform mat4 iv,vv;uniform float st;uniform vec2 px;
-      void main(){vec4 c=texture2D(t,u);float d=texture2D(tD,u).r;vec4 p=iv*vec4(vec3(u,d)*2.-1.,1.);p/=p.w;vec4 q=vv*p;vec2 v=(u-(q.xy/q.w*.5+.5))*st;v=clamp(v,vec2(-.055),vec2(.055))*step(.5,c.a);
+      void main(){vec4 c=texture2D(t,u);float d=texture2D(tD,u).r;vec4 p=iv*vec4(vec3(u,d)*2.-1.,1.);p/=p.w;vec4 q=vv*p;vec2 v=(u-(q.xy/q.w*.5+.5))*st;v=clamp(v,vec2(-.033),vec2(.033))*step(.5,c.a);
         if(length(v/px)<.7){gl_FragColor=c;return;}float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));vec3 s=c.rgb;float w=1.;for(int i=0;i<18;i++){vec2 a=u+v*((float(i)+j)/18.-.5);vec4 e=texture2D(t,a);float m=smoothstep(.4,.9,e.a);s+=e.rgb*m;w+=m;}gl_FragColor=vec4(s/w,c.a);}`, { t: null, tD: null, n: 1, f: 1, iv: new THREE.Matrix4(), vv: new THREE.Matrix4(), st: 1, px: new THREE.Vector2() });
     // zonder nabewerking: alleen gladde randen, voor de lichtere standen na het wisselen (de browser geeft een scherm maar één keer gladde randen)
     this.mKaal = M(`uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,u).rgb,1.);
@@ -63,7 +63,7 @@ class Film {
     this.pas(this.mAO, this.o1, { tD: D, n, f, px: hp, pi: cam.projectionMatrixInverse, sch: .5 / th }); this.pas(this.mVaag, this.o2, { t: this.o1.texture, tD: D, n, f, r: new THREE.Vector2(2 / w, 0) }); this.pas(this.mVaag, this.o1, { t: this.o2.texture, tD: D, n, f, r: new THREE.Vector2(0, 2 / h) });
     const mx = h / 1080 * 13, ap = this.zacht * h * .0125 * Math.pow(30 / Math.max(3, cam.fov), .55); this.pas(this.mMeng, this.b, { t: a.texture, tA: this.o1.texture, tD: D, n, f, fo: this.focus, ap, mx }); this.pas(this.mTop, this.t1, { t: this.b.texture, st: 4, al: 1 }); this.pas(this.mTop, this.t2, { t: this.t1.texture, st: this.tg / 4, al: 0 }); this.pas(this.mBuur, this.t3, { t: this.t2.texture });
     this.pas(this.mDof, this.c, { t: this.b.texture, t0: a.texture, tT: this.t3.texture, tD: D, n, f, px: p1, fo: this.focus, ap, mx, tg: this.tg });
-    this.pas(this.mBew, this.b, { t: this.c.texture, tD: D, n, f, iv: this.inv, vv: this.vorig, st: Math.min(1.4, .0125 / Math.max(.004, dt)), px: p1 }); this.vorig.copy(this.nu);
+    this.pas(this.mBew, this.b, { t: this.c.texture, tD: D, n, f, iv: this.inv, vv: this.vorig, st: Math.min(.84, .0075 / Math.max(.004, dt)) /* bewegingsonscherpte: 40% korter sinds 26-12-2026 (Jeroen: "maak de motion blur wat minder") */, px: p1 }); this.vorig.copy(this.nu);
     let bron = this.b, bw = w, bh = h; this.g.forEach((r, i) => { this.pas(this.mNeer, r, { t: bron.texture, px: new THREE.Vector2(1 / bw, 1 / bh), dr: i ? 0 : .95 }); bron = r; bw = r.width; bh = r.height; }); for (let i = this.g.length - 1; i > 0; i--) this.pas(this.mOp, this.g[i - 1], { t: this.g[i].texture, px: new THREE.Vector2(1 / this.g[i].width, 1 / this.g[i].height) }, true);
     this.t = (this.t + dt) % 10; this.pas(this.mUit, null, { t: this.b.texture, tB: this.g[0].texture, px: p1, tijd: Math.floor(this.t * 24) }); R.shadowMap.autoUpdate = sp;
   }
