@@ -57,7 +57,7 @@ const Natuur3D = (() => {
   }
   function mensen(lijst) { // [x, z, draai, lengte, breedte, dichtbij, hoogte van de vloer]
     const G = new THREE.Group(), rn = toeval(9177), kies = l => l[Math.floor(rn() * l.length)], groepen = {};
-    for (const p of lijst) { const u = rn(), klein = p[3] < .85, h = klein ? (u < .5 ? 'juich' : 'leun') : u < .2 ? 'los' : u < .4 ? 'over' : u < .6 ? 'leun' : u < .7 ? 'juich' : u < .8 ? 'wijs' : 'rok'; (groepen[h] = groepen[h] || []).push(p); }
+    for (const p of lijst) { const u = rn(), klein = p[3] < .85; let h = klein ? (u < .5 ? 'juich' : 'leun') : u < .2 ? 'los' : u < .4 ? 'over' : u < .6 ? 'leun' : u < .7 ? 'juich' : u < .8 ? 'wijs' : 'rok'; if (p[7]) h = p[7]; (groepen[h] = groepen[h] || []).push(p); }
     const mat = new THREE.MeshStandardMaterial({ roughness: .82 }); mat.onBeforeCompile = s => {
       Object.assign(s.uniforms, klok); s.vertexShader = `attribute vec4 aD;attribute float aS;attribute vec3 iH,iT,iB,iK;attribute vec4 iV;varying vec4 vD;varying float vS;varying vec3 vH,vT,vB,vK,vP;varying vec4 vV;uniform float uT,uE;\n` + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
         vD=aD;vS=aS;vH=iH;vT=iT;vB=iB;vK=iK;vV=iV;vP=position;float hy=smoothstep(.3,1.6,position.y),fa=iV.x*6.28;
@@ -78,6 +78,33 @@ const Natuur3D = (() => {
       const maak = maat => { const g0 = vorm(h, maat), g = new THREE.InstancedBufferGeometry(); g.index = g0.index; for (const a of ['position', 'normal', 'aD', 'aS']) g.setAttribute(a, g0.attributes[a]); for (const a in K) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(K[a]), a === 'iV' ? 4 : 3)); const m = new THREE.InstancedMesh(g, mat, n); m.instanceMatrix.array.set(M); return m; };
       kudde(G, P, MAAT.map((x, i) => [maak(x), [120, 46, 0][i]]), maak(MAAT[MAAT.length - 1])); }
     return G;
+  }
+  /* honden van eigenaren langs de baan (wens van Jeroen, 26-12-2026: "en meer eigenaren met honden"): staan te kijken aan een lijn, een deel met een dekje om.
+     lijst: { x, z, a: draai, m: maat, h: houding, v: vacht uit Spel.vacht, d: kleur van het dekje of niets, b: kleur van de halsband, lijn: [x, y, z] van de hand } */
+  function honden(lijst) {
+    const G = new THREE.Group(), rn = toeval(4411); if (!lijst.length) return G; const per = [[], [], []]; const nh = Kwaliteit.d.mens > 1.3 ? 2 : 3; for (const q of lijst) { q.h %= nh; per[q.h].push(q); } // op een tv of trage computer twee houdingen in plaats van drie
+    const mat = new THREE.MeshStandardMaterial({ roughness: .62 }); mat.onBeforeCompile = s => {
+      Object.assign(s.uniforms, klok); s.vertexShader = `attribute vec3 aP;attribute float aO;attribute vec3 iB,iS,iJ,iR;attribute vec4 iW;varying vec3 vP,vB,vS,vJ,vR;varying float vO;varying vec4 vW;uniform float uT;\n` + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        vP=aP;vO=aO;vB=iB;vS=iS;vJ=iJ;vR=iR;vW=iW;float kf=iW.w*40.,kk=smoothstep(.17,.3,aP.x)*smoothstep(.4,.52,aP.y);
+        float ka=(sin(uT*.41+kf)*.5+sin(uT*.93+kf*1.7)*.3)*.55*kk;vec2 kp=transformed.xz-vec2(.19,0.);transformed.xz=vec2(.19,0.)+mat2(cos(ka),sin(ka),-sin(ka),cos(ka))*kp;
+        float st=smoothstep(-.27,-.36,aP.x)*smoothstep(.45,.2,aP.y);transformed.z+=sin(uT*(2.+iW.w*5.)+kf)*.045*st;`);
+      s.fragmentShader = `varying vec3 vP,vB,vS,vJ,vR;varying float vO;varying vec4 vW;\n` + s.fragmentShader.replace('#include <color_fragment>', `
+        vec3 c=vB;float rib=sin(vP.x*92.+sin(vP.y*23.+vW.w*20.)*1.6+vP.z*14.);c=mix(c,vS,smoothstep(.1,.75,rib)*vW.y*step(vP.x,.3)*step(.1,vP.y));
+        float w=vW.x,za=sin(vP.x*31.+vW.w*50.)*.02;float wit=step(vP.y,.05+w*.13+za);wit=max(wit,step(.13,vP.x)*step(vP.y,.37+w*.13+za)*step(.1,w));wit=max(wit,step(.62,w)*step(sin(vP.x*17.+vW.w*30.)+sin(vP.y*13.+vP.z*9.+vW.w*9.),.25)*step(vP.x,.27));wit=max(wit,step(.35,w)*step(abs(vP.z),.007)*step(.33,vP.x));
+        c=mix(c,vec3(.86,.83,.78),wit*step(.02,w)*(1.-vO));c=mix(c,vS,smoothstep(.36,.43,vP.x)*vW.z);c=mix(c,c*.6,vO);
+        vec2 e=vec2(vP.x-.337,vP.y-.637);if(length(e)<.0125&&abs(vP.z)>.012)c=vec3(.035,.024,.02);if(vP.x>.447)c=vec3(.03,.025,.025);
+        float hals=dot(vec2(vP.x-.215,vP.y-.53),vec2(.62,.78));if(abs(hals)<.012&&vP.x>.12&&vP.y>.42&&vO<.5)c=vR;
+        if(vJ.x>=0.&&vP.y>.335+.05*smoothstep(.02,.16,vP.x)&&vP.x<.175&&vP.x>-.255&&vO<.5){float zo=smoothstep(.012,.0,min(vP.y-.335-.05*smoothstep(.02,.16,vP.x),min(.175-vP.x,vP.x+.255)));c=mix(vJ,vJ*.45+.1,zo);}
+        c*=.72+.28*smoothstep(.0,.3,vP.y);diffuseColor.rgb=c;`); };
+    const MAAT = Kwaliteit.d.mens > 1.3 ? [.015, .022] : [.0095, .015, .024], q = new THREE.Object3D(), k3 = (l, c) => { const k = C(c); l.push(k.r, k.g, k.b); };
+    per.forEach((l, nr) => { const n = l.length; if (!n) return; const K = { iB: [], iS: [], iJ: [], iR: [], iW: [] }, M = [], P = [];
+      l.forEach((o, i) => { k3(K.iB, o.v.basis); k3(K.iS, o.v.donker); if (o.d) k3(K.iJ, o.d); else K.iJ.push(-1, 0, 0); k3(K.iR, o.b); K.iW.push(o.v.wit, clamp(o.v.gestroomd, 0, 1) * .8, clamp(o.v.masker, 0, 1), rn()); q.position.set(o.x, 0, o.z); q.rotation.y = o.a; q.scale.setScalar(o.m); q.updateMatrix(); q.matrix.toArray(M, i * 16); P.push(o.x, .35 * o.m, o.z, .6 * o.m); });
+      const maak = maat => { const g0 = VORM['hond' + nr + maat] = VORM['hond' + nr + maat] || Hond3D.beeldje(nr, maat), g = new THREE.InstancedBufferGeometry(); g.index = g0.index; for (const a in g0.attributes) g.setAttribute(a, g0.attributes[a]); for (const a in K) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(K[a]), a === 'iW' ? 4 : 3)); const m = new THREE.InstancedMesh(g, mat, n); m.instanceMatrix.array.set(M); return m; };
+      kudde(G, P, MAAT.map((x, i) => [maak(x), [150, 55, 0][i]]), maak(MAAT[MAAT.length - 1])); });
+    // de lijnen: van de hand naar de halsband, een beetje doorhangend
+    const st = 4, lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(.0048, .0048, 1, 5, 1, true), new THREE.MeshStandardMaterial({ roughness: .7 }), lijst.length * st), a = V3(), b = V3(), y = V3(0, 1, 0); let i = 0;
+    for (const o of lijst) { const hx = .2 * o.m, hy = [.5, .5, .45][o.h % 3] * o.m, A = V3(...o.lijn), B = V3(o.x + Math.cos(o.a) * hx, hy, o.z - Math.sin(o.a) * hx), kl = C(['#2a1a12', '#7c2a22', '#1c1c1e', '#6b4a2c'][Math.floor(rn() * 4)]), punt = (t, u) => u.lerpVectors(A, B, t).setY(A.y + (B.y - A.y) * t - .13 * 4 * t * (1 - t) * Math.min(1, A.distanceTo(B))); for (let j = 0; j < st; j++) { punt(j / st, a); punt((j + 1) / st, b); q.position.lerpVectors(a, b, .5); const d = b.clone().sub(a), len = d.length(); q.quaternion.setFromUnitVectors(y, d.normalize()); q.scale.set(1, len * 1.04, 1); q.updateMatrix(); lm.setMatrixAt(i, q.matrix); lm.setColorAt(i++, kl); } }
+    lm.frustumCulled = false; lm.receiveShadow = true; G.add(lm); return G;
   }
 
   /* ---------- bomen ---------- */
@@ -135,5 +162,5 @@ const Natuur3D = (() => {
   }
   const opruim = (m, e) => m.material.addEventListener('dispose', () => kuddes.delete(e));
   const gedeeld = g => Object.values(BOOM).flat().includes(g);
-  return { opnieuw() { for (const k in VORM) { VORM[k].dispose(); delete VORM[k]; } bladT?.dispose(); bladT = null; }, mensen, bomen, jaar, zetJaar, klok, gedeeld, bladeren, schift, kuddes };
+  return { opnieuw() { for (const k in VORM) { VORM[k].dispose(); delete VORM[k]; } bladT?.dispose(); bladT = null; }, mensen, honden, bomen, jaar, zetJaar, klok, gedeeld, bladeren, schift, kuddes };
 })();

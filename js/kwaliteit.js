@@ -42,7 +42,7 @@ const Kwaliteit = (() => {
   const DEEL = {
     omgeving: ['Omgeving', [['rustig', 'Rustig', { om: 0 }], ['gewoon', 'Gewoon', { om: 1, blad: 190, dichtbij: 95 }], ['druk', 'Druk', { om: 2, blad: 420, dichtbij: 150 }], ['heel', 'Heel druk', { om: 3, blad: 560, dichtbij: 210 }, 1]]],
     gras: ['Gras', [['weinig', 'Weinig', { gras: 4500, breed: 12, erf: 4200 }], ['gewoon', 'Gewoon', { gras: 15000, breed: 13, erf: 9000 }], ['veel', 'Veel', { gras: 85000, breed: 24, erf: 42000 }], ['heel', 'Heel veel', { gras: 170000, breed: 34, erf: 95000 }, 1]]],
-    publiek: ['Publiek langs de reling', [['weinig', 'Weinig', { publiek: 100, rijen: 3 }], ['gewoon', 'Gewoon', { publiek: 190, rijen: 3 }], ['veel', 'Veel', { publiek: 430, rijen: 6 }], ['heel', 'Heel veel', { publiek: 800, rijen: 7 }, 1]]],
+    publiek: ['Publiek en eigenaren met honden', [['weinig', 'Weinig', { publiek: 100, rijen: 3 }], ['gewoon', 'Gewoon', { publiek: 190, rijen: 3 }], ['veel', 'Veel', { publiek: 430, rijen: 6 }], ['heel', 'Heel veel', { publiek: 800, rijen: 7 }, 1]]],
     schaduw: ['Schaduw', [['uit', 'Uit', { schaduw: 1024, zonder: 1 }], ['zacht', 'Zacht', { schaduw: 1024 }], ['gewoon', 'Gewoon', { schaduw: 2048 }], ['scherp', 'Scherp', { schaduw: 4096 }], ['heel', 'Heel scherp', { schaduw: 8192 }, 1]]],
     texturen: ['Texturen', [['laag', 'Laag', { tx: .5, an: 1 }], ['middel', 'Middel', { tx: 1, an: 8 }], ['hoog', 'Hoog', { tx: 2, an: 16 }]]],
     vacht: ['Vachtdetail', [['uit', 'Glad', { schil: 0 }], ['fijn', 'Fijn', { schil: 8, schilnet: .0075 }], ['heel', 'Heel fijn', { schil: 16, schilnet: .0062 }], ['extra', 'Elk haartje', { schil: 26, schilnet: .0055 }, 1]]]

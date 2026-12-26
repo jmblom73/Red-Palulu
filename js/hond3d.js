@@ -649,5 +649,14 @@ const Hond3D = (() => {
     // kan de eigen materialen weggooien; de vormen worden gedeeld
     weg() { this.groep.parent && this.groep.parent.remove(this.groep); this.groep.traverse(m => { m.material && m.material.dispose && m.material.dispose(); m.skeleton && m.skeleton.dispose(); m.geometry && m.geometry.type === 'TorusGeometry' && m.geometry.dispose(); }); } // de andere vormen delen alle honden
   }
-  return { hap, maskeer, opnieuw() { for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } for (const i in dekTex) { dekTex[i].dispose(); delete dekTex[i]; } const h = HAARTEX.value; if (h.image?.src) { h.anisotropy = Math.min(8, Kwaliteit.d.an); h.needsUpdate = true; } }, Hond, vormen, dekTextuur, BONES };
+  /* Een hond die alleen maar staat te kijken, voor de eigenaren langs de baan: een grove hond in een vaste houding, zonder botten, zodat er tientallen tegelijk
+     getekend kunnen worden. aP = de plek op de hond in de rustvorm (voor de tekening van de vacht), aO = 1 bij de oren. nr kiest de houding */
+  function beeldje(nr, maat) {
+    const ras = 'whippet', M = RAS[ras], oud = G[ras]; PR = delen(ras); const huid = inVorm(bouwHuid(maat, 0), M), leeg = new THREE.BufferGeometry(); G[ras] = { huid, oren: opKop(voegSamen([oor(1), oor(-1)]), M), oog: leeg };
+    const h = new Hond({ ras, vacht: { basis: '#b58a5a', donker: '#1f1613', gestroomd: 0, wit: 0, masker: 0, zaad: 1, neus: '#0d0b0b', naam: '' } }); if (oud) G[ras] = oud; else delete G[ras];
+    h._z = 3; h.t = [1.2, 5.4, 9.8][nr % 3]; h.stand(0); if (nr === 2) { h.B.nek.rotation.z = -.62; h.B.kop.rotation.z = -.2; } h.groep.updateMatrixWorld(true);
+    const P = [], N = [], A = [], O = [], I = [], v = new THREE.Vector3(), voeg = (m, o) => { const p = m.geometry.attributes.position, ix = m.geometry.index, b = P.length / 3; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); A.push(v.x, v.y, v.z); O.push(o); if (m.isSkinnedMesh) m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld); P.push(v.x, v.y, v.z); } for (let i = 0; i < ix.count; i++) I.push(b + ix.getX(i)); };
+    voeg(h.huid, 0); voeg(h.oren, 1); h.weg(); huid.dispose(); const g = new THREE.BufferGeometry(); for (const [n, l, k] of [['position', P, 3], ['aP', A, 3], ['aO', O, 1]]) g.setAttribute(n, new THREE.Float32BufferAttribute(l, k)); g.setIndex(I); g.computeVertexNormals(); return g;
+  }
+  return { beeldje, hap, maskeer, opnieuw() { for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } for (const i in dekTex) { dekTex[i].dispose(); delete dekTex[i]; } const h = HAARTEX.value; if (h.image?.src) { h.anisotropy = Math.min(8, Kwaliteit.d.an); h.needsUpdate = true; } }, Hond, vormen, dekTextuur, BONES };
 })();
