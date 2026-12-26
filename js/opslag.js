@@ -7,7 +7,7 @@ const Opslag = (() => {
   async function schrijf() { if (!doc || !gelezen || bezig || !wacht) return; bezig = true; const p = wacht; wacht = null; try { await doc.set({ op: p.op, leeg: p.leeg ? 1 : 0, json: klein(p.spel) }); if (p.leeg) gewist = 1; } catch (e) { console.warn('Bewaren bij account lukte niet', e); if (p.leeg && !wacht) mislukt = p; } bezig = false; if (wacht) await schrijf(); }
   return {
     lees: () => geldig(lokaal()),
-    bewaar(S) { const p = { op: Date.now(), spel: S }; try { localStorage.setItem(SLEUTEL, klein(p)); } catch (e) {} wacht = p; clearTimeout(timer); timer = setTimeout(schrijf, 1500); },
+    bewaar(S) { const p = { op: Date.now(), spel: S }; const t = klein(p); for (;;) { try { localStorage.setItem(SLEUTEL, t); break; } catch (e) { if (!Fotos.ruim()) break; } } /* opslag vol: de kennel gaat voor, dus dan verdwijnt de oudste foto */ wacht = p; clearTimeout(timer); timer = setTimeout(schrijf, 1500); },
     // alles weg. Er blijft alleen een briefje 'leeg sinds' achter, zodat een oude kennel niet terugkomt vanaf het account of een ander apparaat
     // geeft 'alles' als het account ook leeg is, 'later' als dat nog moet gebeuren en 'hier' als er geen account bij het spel zit
     async wis() { const p = { op: Date.now(), leeg: 1, spel: null }; clearTimeout(timer); try { localStorage.setItem(SLEUTEL, JSON.stringify(p)); } catch (e) {} if (!window.claude || !claude.use) return 'hier'; wacht = p; gewist = 0; const tot = Date.now() + 6000; schrijf(); while (!gewist && Date.now() < tot) await new Promise(r => setTimeout(r, 80)); if (mislukt && !wacht) { wacht = mislukt; mislukt = null; } return gewist ? 'alles' : 'later'; },
@@ -25,6 +25,7 @@ const Fotos = (() => {
   return {
     zet(u) { if (!u) return ''; const id = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); let l = lijst(); while (l.length >= MAX) weg(l.shift()); for (;;) { try { localStorage.setItem(sleutel(id), u); break; } catch (e) { if (!l.length) { los[id] = u; break; } weg(l.shift()); } } zetLijst([...l, id]); return id; },
     haal(id) { if (!id) return ''; try { return los[id] || localStorage.getItem(sleutel(id)) || ''; } catch (e) { return los[id] || ''; } },
+    ruim() { const l = lijst(); if (!l.length) return false; weg(l.shift()); zetLijst(l); return true; }, // de oudste foto weg; geeft false als er geen meer is
     wis() { for (const id of lijst()) weg(id); zetLijst([]); los = {}; }
   };
 })();

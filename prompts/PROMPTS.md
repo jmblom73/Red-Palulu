@@ -11,7 +11,7 @@ Controleer de actuele voorwaarden van Gemini als het spel ooit geld moet oplever
 Maak ze in Gemini via Bibliotheek, Stijlen. Plak de tekst bij Richtlijnen. Typ daarna @ en de naam van de stijl voor je prompt.
 
 ### rp-hond: Whippets van opzij
-Referenties: bouw-1-donker-gestroomd, bouw-2-gestroomd-met-wit, bouw-3-licht-gestroomd, bouw-4-blauw-met-wit, bouw-7-wit-met-gestroomd. Kleuren en lettertypen: leeg laten.
+Referenties: eigen-blauw-teef, eigen-bont-gestroomd-teef, bouw-1-donker-gestroomd, bouw-2-gestroomd-met-wit, bouw-9-creme. Kleuren en lettertypen: leeg laten.
 
 Purpose: realistic studio photographs of whippets for a game about Dutch and Belgian sighthound racing.
 
@@ -26,7 +26,7 @@ Light and background: soft even light, plain seamless light grey background, onl
 Never add: text, logo, watermark, collar, lead, people or props, unless the prompt asks for it.
 
 ### rp-ren: Rennende honden
-Referenties: ren-10-strek-bont, ren-18-opgevouwen-bont, ren-8-afzet, ren-5-twee-naast-elkaar, ren-22-voor-landing-zand. Kleuren en lettertypen: leeg laten.
+Referenties: ren-28-strek-muilkorf-dek, ren-29-ookmeer-veld, ren-18-opgevouwen-bont, ren-8-afzet, ren-22-voor-landing-zand. Kleuren en lettertypen: leeg laten.
 
 Purpose: action photographs of racing whippets for a game set in the Netherlands and Belgium, 1987 to 1992.
 
@@ -43,7 +43,7 @@ Camera: low, at dog height, long lens, panning. The dog is sharp, the background
 Never add: text, logo, watermark, extra dogs or modern objects.
 
 ### rp-foto: Fotorolletje rond 1988
-Referenties: liefst eigen familiefoto’s uit die tijd, zonder herkenbare mensen. Anders leeg laten. Kleuren: #f5c918, #c4161f, #2f6b46, #fffdf6. Lettertypen: leeg laten.
+Referenties: ren-29-ookmeer-veld, en liefst eigen familiefoto’s uit die tijd, zonder herkenbare mensen. Kleuren: #f5c918, #c4161f, #2f6b46, #fffdf6. Lettertypen: leeg laten.
 
 Look: amateur 35mm colour photograph from a family album, Netherlands or Belgium around 1988. Slightly faded colours, natural greens, small yellow and red accents, fine film grain, soft contrast, warm late afternoon light from the left. Snapshot framing, a little imperfect, never glossy or cinematic.
 
