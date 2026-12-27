@@ -495,7 +495,6 @@
   function meldStap(h) { const n = performance.now(), o = hud.o.textContent, d = hud.dt.textContent; if (o !== hud.oW) { hud.oW = o; hud.oT = n; } if (d !== hud.dW) { hud.dW = d; if (n - (hud.dT || -9e9) > 9000) hud.dT = n; } const mo = !!Instel.get('omroep') && n - hud.oT < 4000; h.classList.toggle('melding', mo); h.classList.toggle('denkt', !mo && n - (hud.dT ?? -9e9) < 6500); }
   function opzij(k, g) { const K = hudKoers.K; if (!K || $('hud').hidden || K.wacht > 0) return; const d = opzijHond(K, g); if (d && K.opzij(d.i, k, g)) opzijKnop(K); }
   addEventListener('keydown', e => { if ((e.code !== 'KeyA' && e.code !== 'KeyD') || !$('stuur') && !$('opzij') || $('hud').hidden || !$('instel').hidden || !$('handboek').hidden || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (!e.repeat) opzij(e.code === 'KeyA' ? -1 : 1, e.shiftKey ? 1 : 0); });
-  const HONDCAM = ['ogen', 'naast', 'hond'];
   // de reling: een paal om de 50 meter, en de dekken op hun echte plek. Lopen ze vlak bij elkaar, dan schuiven ze een stukje uiteen, zodat je de volgorde altijd leest
   const spoorHtml = (K, mij) => { const l = K.afstand, p = []; for (let n = Math.floor((l - 1) / 50) * 50; n > 0; n -= 50) p.push(`<i class="paal" style="left:${((1 - n / l) * 100).toFixed(2)}%"><span>${n}</span></i>`); return `<div id="spoor" aria-hidden="true"><i class="ligger"></i>${p.join('')}<i class="paal eind" style="left:100%"><span>finish</span></i>${K.d.map((d, i) => `<b class="loper${i === mij ? ' ik' : ''}">${dek(i)}</b>`).join('')}</div>`; };
   function spoor(K, st) {
@@ -507,7 +506,7 @@
   // in de nieuwe stijlen zitten de camera's, de hondenkleuren en de videoband achter een knop
   function camLijst(open) { const v = $('camvak'), k = $('camknop'); if (!v || v.classList.contains('open') === open) return; v.classList.toggle('open', open); k.setAttribute('aria-expanded', open); const in_ = $('cams').contains(document.activeElement); if (open && TV) v.querySelector('[data-doe=cam][aria-pressed=true]')?.focus({ preventScroll: true }); else if (!open && in_ && TV) k.focus({ preventScroll: true }); }
   document.addEventListener('pointerdown', e => { if (!e.target.closest?.('#camvak')) camLijst(false); });
-  function volg(i) { const K = hudKoers.K; if (!K || !K.d[i] || $('hud').hidden) return; Toneel.volg(i); volgStand(i); $('volgtip').hidden = true; if (!HONDCAM.includes(Toneel.cam)) { hud.cam0 = Toneel.cam; DOE.cam('ogen'); } }
+  function volg(i) { const K = hudKoers.K; if (!K || !K.d[i] || $('hud').hidden) return; Toneel.volg(i); volgStand(i); $('volgtip').hidden = true; } // de camera blijft zoals hij staat (Jeroen, 27-12-2026)
   function anderHond(n = 1) { const K = hudKoers.K; if (!K) return; const st = K.wacht > 0 ? K.d : K.stand(), p = st.findIndex(d => d.i === (Toneel.gevolgd ?? st[0].i)); volg(st[(p + n + st.length) % st.length].i); }
   // toets C, of omlaag op de afstandsbediening: de volgende camera, met de naam even in beeld
   let camNaamT = 0; function camNaam(x) { let m = $('camnaam'); clearTimeout(camNaamT); if (!x) return m?.remove(); if (!m) { m = document.createElement('div'); m.id = 'camnaam'; m.setAttribute('role', 'status'); $('hud').append(m); } m.textContent = x; camNaamT = setTimeout(() => m.remove(), 1500); }
