@@ -104,6 +104,21 @@ globalThis.Leven = (() => {
   /* ---------- het clubblad: na elke wedstrijddag een voorpagina. De naam van het blad is verzonnen ---------- */
   const BLAD = 'De Lange Neus', LOS = [
     ['Gevonden: één muilkorf', 'Maat 46, met tandafdruk. Af te halen bij de kantine.'], ['De soep was op', 'Om kwart voor twaalf al. Volgende keer twee pannen, belooft de kookploeg.'], ['Wie heeft de hark?', 'De zandbak ligt er slordig bij. De hark is sinds de vorige wedstrijd weg.'], ['Gezocht: helpende handen', 'Voor de vlaggen, de koffie en de haas. Vooral voor de koffie.'], ['Tip van de week', 'Een warme hond is een snelle hond. Loop dus altijd rustig in.'], ['Ingezonden', 'Mijn hond kijkt liever naar de vogels. Is er ook een wedstrijd voor vogels kijken?'], ['Te koop: hondenmand', 'Zo goed als nieuw. De hond ligt toch op de bank.'], ['De haas is gewassen', 'Hij is nu wit. Dat was hij vroeger ook.'], ['Parkeren graag achter het publiek', 'En niet op het middenterrein, ook niet heel even.'], ['Raadsel', 'Het heeft vier poten, slaapt twintig uur en is toch moe. Antwoord in het volgende nummer.'], ['Gevonden voorwerp', 'Een linkerhandschoen, geel. De rechter lag er vorig jaar.'], ['De omroeper is hees', 'Hij vraagt om stilte. Hard roepen lukt niet meer.']];
+  // een foto bij een val (Jeroen, 27-12-2026: zijn eigen Gemini-beelden). De tekst noemt geen naam, dek of uitslag, want de foto is niet van die ren zelf
+  const VALTEKST = [
+    ['Over de kop', 'Net vastgelegd door onze fotograaf. Opgestaan, uitgeschud en de rest nagekeken.', 'Onderuit, terwijl de rest doorloopt.'],
+    ['Gras happen', 'Eén pas verkeerd en je ligt. Volgens de baas zat er nog een halve graszode in de muilkorf.', 'Zo snel kan het gaan.'],
+    ['Zoek de hond', 'Eerst zag je vooral graspollen. Even later stond er weer een hond.', 'De graspollen vlogen in het rond.'],
+    ['Een buiteling', 'Het publiek hield de adem in. Er volgde applaus toen de hond weer stond.', 'Daar ging het even mis.'],
+    ['Wie ruimt dat op?', 'De baanploeg zoekt vrijwilligers om de graszoden terug te leggen. Eigen schepje meenemen.', 'Er ligt weer werk voor de baanploeg.'],
+    ['Pech onderweg', 'De ene hond ging onderuit, de andere moest eromheen. De haas merkte er niets van.', 'Uitwijken was de enige mogelijkheid.']];
+  // na een ren waarin een eigen hond meeliep altijd, na een andere ren hooguit een keer per vier nummers
+  function valFoto(S, T, eigen, ev) {
+    if (BANEN[ev.baan].grond === 'zand') return null; // de foto's zijn op gras
+    const r = T.flatMap(t => [...(t.oud || []).flatMap(o => o.h), ...(t.h || [])]).filter(q => q.uit && q.uit.some(u => u.val)), mijn = r.some(q => q.uit.some(u => eigen.has(u.id))), D = S.greyDag, grey = !!D && [...(D.ronden || []).flat(), D.uit || []].some(l => l.some(u => !u.f)), nr = (S.bladnr || 0) + 1;
+    if (!mijn && (!r.length && !grey || S.valnr && nr - S.valnr < 4)) return null; const ras = mijn || r.length && !(grey && Math.random() < .5) ? 'whippet' : 'greyhound';
+    S.valnr = nr; const i = S.valt = ((S.valt ?? Math.floor(Math.random() * VALTEKST.length)) + 1) % VALTEKST.length, [k, x, o] = VALTEKST[i]; return { k, x, o, f: `val-${ras}` };
+  }
   function blad(S, ev, oudT, winst) {
     const l = (S.kop || []).filter(q => q.t === oudT); delete S.kop; if (!ev.baan) return null; const b = BANEN[ev.baan].n, T = Object.values(S.toer || {}), eigen = new Set(S.honden.map(h => h.id));
     for (const t of T) { if (!t.eind || !t.eind.length || t.kijk && t.kl !== 'A') continue; const w = Spel.vind(S, t, t.eind[0].id); if (!w) continue; const ik = eigen.has(w.id), ti = ev.titel;
@@ -113,7 +128,7 @@ globalThis.Leven = (() => {
     if (S.breuk && S.breuk.t === oudT) l.push({ g: 56, k: S.breuk.soort === 'klos' ? `Haas haakt achter een klos in ${b}` : `Touw breekt tijdens een ren in ${b}`, x: `Het hele veld stond om de haas heen en niemand wilde weg. De ren is overgelopen voor wie wilde${S.breuk.n ? `, en ${S.breuk.n > 1 ? S.breuk.n + ' honden bleven' : 'één hond bleef'} aan de kant` : ''}.` });
     if (S.onweer && S.onweer.t === oudT) l.push({ g: 57, k: `Onweer legt rennen in ${b} stil`, x: 'Iedereen schuilde, de haas bleef op de baan staan. Daarna is alles netjes overgelopen.' });
     l.sort((p, q) => q.g - p.g); const top = l.slice(0, 3), los = [...LOS].sort(() => Math.random() - .5).slice(0, top.length > 2 ? 1 : 2);
-    S.bladnr = (S.bladnr || 0) + 1; return S.blad = { nr: S.bladnr, t: oudT, b: ev.baan, k: [...top.map(({ k, x }) => ({ k, x })), ...los.map(([k, x]) => ({ k, x, los: 1 }))], nw: 1 };
+    const val = valFoto(S, T, eigen, ev); S.bladnr = (S.bladnr || 0) + 1; return S.blad = { nr: S.bladnr, t: oudT, b: ev.baan, ...(val ? { val } : {}), k: [...top.map(({ k, x }) => ({ k, x })), ...los.map(([k, x]) => ({ k, x, los: 1 }))], nw: 1 };
   }
 
   /* ---------- 7. het plakboek: foto's en mijlpalen. S.album = [{ t, s: soort, x: bijschrift, f: foto, h: hond }]; de foto's zelf staan in Fotos ---------- */
