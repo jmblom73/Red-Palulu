@@ -324,3 +324,8 @@ kbd{grid-auto-flow:column}[data-menu=reling] .opstart{background:var(--fel)}
 /* ruime weergave: het woord Camera blijft staan, de gedachte rekt niet uit, en op de tv valt HERHALING niet over de snelheid */
 :root[data-ruim] #hud.koers #camknop .lb:first-of-type{display:inline!important}@media(min-width:761px) and (min-height:521px){:root[data-ruim][data-hud=reling]:not([data-tv]) #hud.koers.herhaal #denk{bottom:auto}}
 :root[data-ruim][data-tv][data-hud=televisie] #hud.koers.herhaal #rec{top:74px}
+/* ruime weergave op een smaller venster of een laptop: HERHALING onder de snelheid, en de gedachte boven de omroeper */
+@media(min-width:761px) and (max-width:1400px) and (min-height:521px){:root[data-ruim][data-hud=televisie]:not([data-tv]) #hud.koers.herhaal #rec{top:74px}}
+@media(min-width:761px) and (max-width:1160px) and (min-height:521px){:root[data-ruim]:not([data-tv]):not([data-hud=reling]) #hud.koers.herhaal #denk{bottom:236px}}
+/* ruime weergave op een staande telefoon: vijf knoppen passen naast elkaar, zonder over elkaar te vallen */
+@media(max-width:760px) and (orientation:portrait){:root[data-ruim]:not([data-hud=gewoon]):not([data-tv]) #hud.koers:not(.herhaal) #knoppen{gap:5px;padding-inline:6px;justify-content:center}:root[data-ruim]:not([data-hud=gewoon]):not([data-tv]) #hud.koers:not(.herhaal) #knoppen>*{flex:none}:root[data-ruim]:not([data-hud=gewoon]):not([data-tv]) #hud.koers:not(.herhaal) #knoppen>button,:root[data-ruim]:not([data-hud=gewoon]):not([data-tv]) #hud.koers:not(.herhaal) #camknop{padding-inline:min(10px,2.3vw);font-size:min(15px,3.7vw)}}
