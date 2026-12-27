@@ -61,7 +61,7 @@ const Spel = (() => {
   /* Seizoen: veertien wedstrijden, van half maart tot eind oktober (Jeroen, 26-12-2026: "Laat het seizoen eerder beginnen en later eindigen met eenzelfde aantal wedstrijden").
      Jeroen koos op 27-12-2026 "Ja, ook NK en EK op de echte data". Een regel met `echt` heeft dag en plaats uit een krant van toen (Delpher) of van een club; de aankondigingen zijn niet allemaal nagekeken op doorgaan. De rest is verzonnen.
      Bronnen per datum: /channel_private/wedstrijdkalender-echt.md. Goes 1989 staat er niet in: die baan heeft het spel niet. Het NK zonder bron staat begin september (verteld door Jeroen); in 1991 waren die zondagen bezet, dus toen een week na het EK.
-     Verteld door Jeroen: er werd in 1987-1991 in Venlo gelopen, het langebaankampioenschap over 475 m rouleerde over de grote banen en Geldrop (daar staat het hok op 490 m), en Lotje liep in 1990 baanrecords in Oude Pekela, Oss, Amsterdam en Son.
+     Verteld door Jeroen: er werd in 1987-1991 in Venlo gelopen, het langebaankampioenschap over 475 m rouleerde over de grote banen en Geldrop (daar staat het hok op 490 m), en Lotje liep baanrecords in Oude Pekela (Euro Cup 1989) en in 1990 in Oss, Amsterdam en Son.
      De plek in de rij telt: een oudere kennel gaat verder op dezelfde plek (nieuweKalender). Dus altijd veertien per jaar, op volgorde van datum.
      int = internationaal, titel = kampioenschap (alleen klasse A), naam = eigen naam van de ren, n = aantal honden, krant = wat er in de krant stond */
   const NK = 'Nederlands kampioenschap', NKL = NK + ' langebaan', EK_UICL = 'Europees kampioenschap (UICL)', I = { int: 1 }, E = { echt: 1 };
@@ -70,7 +70,7 @@ const Spel = (() => {
       ['08-09', 'jubbega', { ...E, titel: NKL, n: 91, krant: 'Er deden ruim 90 honden mee.' }], ['08-23', 'rijssen', E], ['09-06', 'beringen', I], ['09-13', 'amsterdam', { ...E, ...I, titel: EK_UICL }], ['10-25', 'venlo']],
     1988: [['03-13', 'son'], ['04-03', 'oss'], ['04-17', 'breda'], ['05-08', 'rijssen'], ['05-22', 'pekela'], ['06-12', 'geldrop'], ['06-26', 'denhaag', { ...E, ...I, naam: 'Derby' }], ['07-17', 'amsterdam'], ['07-31', 'beringen', I],
       ['08-07', 'amsterdam', { titel: NKL, n: 86 }], ['08-21', 'jubbega'], ['09-04', 'lelystad', { titel: NK }], ['09-25', 'beringen', { ...I, titel: EK_UICL }], ['10-30', 'venlo']],
-    1989: [['03-12', 'lelystad'], ['04-02', 'breda'], ['04-16', 'geldrop'], ['05-07', 'rijssen'], ['05-21', 'pekela', { ...E, ...I, naam: 'Euro Cup', krant: 'Er waren 150 honden van alle rassen.' }], ['06-11', 'beringen', I], ['07-02', 'amsterdam'], ['07-16', 'son'], ['07-30', 'rotterdam', I],
+    1989: [['03-12', 'lelystad'], ['04-02', 'breda'], ['04-16', 'geldrop'], ['05-07', 'rijssen'], ['05-21', 'pekela', { ...E, ...I, naam: 'Euro Cup', verteld: 'Lotje won deze Euro Cup in 1989 in het echt, met een baanrecord van 22,76 seconden in de halve finale.', krant: 'Er waren 150 honden van alle rassen.' }], ['06-11', 'beringen', I], ['07-02', 'amsterdam'], ['07-16', 'son'], ['07-30', 'rotterdam', I],
       ['08-06', 'geldrop', { titel: NKL, n: 88 }], ['09-03', 'oss', { titel: NK }], ['09-24', 'versoix', { ...I, titel: EK_UICL }], ['10-08', 'jubbega', { ...E, krant: 'Ruim 80 eigenaren hadden zich aangemeld.' }], ['10-29', 'venlo']],
     1990: [['03-11', 'rijssen'], ['04-01', 'amsterdam'], ['04-22', 'oss'], ['05-06', 'son', I], ['05-20', 'breda', { ...E, ...I }], ['06-17', 'breda', E], ['07-15', 'venlo', E], ['07-29', 'pekela', { ...E, naam: 'Bas Meys-ren', krant: 'Er waren zo\'n 100 honden van alle rassen aangemeld.' }],
       ['08-05', 'pekela', { ...E, titel: NKL, n: 94 }], ['08-26', 'venlo', { ...E, naam: 'Zilveren Champignon-ren' }], ['09-02', 'jubbega', { titel: NK }], ['09-23', 'breda', E], ['09-30', 'beringen', { ...I, titel: EK_UICL }], ['10-28', 'rotterdam', I]],
@@ -103,7 +103,7 @@ const Spel = (() => {
   const eindDag = j => KAL.map(e => !!e.baan && !e.weg && new Date(e.t).getUTCFullYear() === j).lastIndexOf(true), SLOT = [eindDag(1991), eindDag(1992)];
   const slot = S => SLOT[S.t > KAL[SLOT[0]].t ? 1 : 0], komend = S => KAL.slice(S.i, Math.max(S.i, slot(S)) + 1); // de laatste wedstrijddag van deze kennel, en wat er nog komt
   // verteld door Jeroen; de afstand is niet bekend
-  const ECHTRECORD = { pekela: { jaar: 1990, t: 22.76, m: 350 }, oss: { jaar: 1990, t: 23.05 }, amsterdam: { jaar: 1990, t: 22.93 }, son: { jaar: 1990, t: 23.66, m: 366 } }; // baanrecords van Lotje, verteld door Jeroen; m ontbreekt waar hij de afstand niet noemde
+  const ECHTRECORD = { pekela: { jaar: 1989, t: 22.76, m: 350, dag: dat('1989-05-21'), bij: 'in de halve finale van de Euro Cup' /* Jeroen, 27-12-2026: "Deze race won lotje met een baanrecord in de halve finale: 22,76 seconden." Eerder noemde hij 1990 */ }, oss: { jaar: 1990, t: 23.05 }, amsterdam: { jaar: 1990, t: 22.93 }, son: { jaar: 1990, t: 23.66, m: 366 } }; // baanrecords van Lotje, verteld door Jeroen; m ontbreekt waar hij de afstand niet noemde
   const soortWedstrijd = e => e.titel || (e.naam ? e.naam + (e.int ? ', internationaal' : '') : e.int ? 'Internationale wedstrijd' : 'Nationale wedstrijd');
   // honden op een wedstrijddag (verteld door Jeroen): nationaal 60-100, internationaal 80-140, kampioenschappen 150-160.
   // Bij gewone wedstrijden zijn dat in het spel alleen whippets, zodat de starthokken vol zijn (wens van Jeroen). De kranten uit die tijd telden alle rassen samen. Bij een kampioenschap telt het spel ook alle rassen; een kwart loopt in jouw groep
@@ -120,7 +120,7 @@ const Spel = (() => {
   const deelnemers = e => e.n || (e.titel ? 150 + Math.floor(lot(e, 0) * 11) : Object.values(indeling(e)).reduce((x, y) => x + y, 0));
   const FEITEN = [
     ['1987-08-15', 'Op 12 en 13 september 1987 waren de UICL-titelrennen in Amsterdam, op de baan Ookmeer.'], ['1987-10-10', "Insulotjes nestzus Hattrick's Insulientje werd in 1987 Nederlands kampioen op 475 meter."],
-    ['1988-04-01', 'Rotterdam begon in 1988 met een nieuwe zandbaan.'], ['1989-08-01', 'In 1989 waren de UICL-titelrennen in Versoix, in Zwitserland.'],
+    ['1988-04-01', 'Rotterdam begon in 1988 met een nieuwe zandbaan.'], ['1989-05-22', "Op 21 mei 1989 won Hattrick's Insulotje de Euro Cup in Oude Pekela, met een baanrecord van 22,76 seconden in de halve finale. Zo vertelt Jeroen het."], ['1989-08-01', 'In 1989 waren de UICL-titelrennen in Versoix, in Zwitserland.'],
     ['1990-02-01', "Op 17 februari 1990 kreeg de echte Hattrick's Insulotje een nest van zes pups."], ['1991-04-01', 'In 1991 ging Amsterdam samenwerken met de Federatie Greyhounds Nederland.'], ['1992-08-20', 'In 1992 was het wereldkampioenschap in Oostenrijk.']
   ].map(([d, x]) => ({ t: dat(d), x }));
 

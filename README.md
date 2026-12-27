@@ -50,7 +50,7 @@ De hondenplaatjes op die pagina zijn gemaakt met de 3D-honden uit het spel.
 ## Echt en verzonnen
 
 - **Echt:** Hattrick's Insulotje met haar geboortedatum, kleur, maat en ouders, de plaatsen van de renbanen en de berichten onder "Echt gebeurd".
-- **Verteld door Jeroen:** onder meer Lotjes overwinningen en haar baanrecords uit 1990.
+- **Verteld door Jeroen:** onder meer Lotjes overwinningen en haar baanrecords uit 1989 en 1990.
 - **Verzonnen:** alle tegenstanders en dekreuen, en alle eigenschappen, tijden en uitslagen in het spel.
 
 De volledige lijst staat in het spel bij de prijzenkast.
