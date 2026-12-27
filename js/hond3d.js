@@ -610,19 +610,20 @@ const Hond3D = (() => {
     }
     // de starthouding (naar Jeroens eigen beelden): voorpoten ver naar voren, borst laag, achterhand hoog en geladen, rug bol, hals gestrekt, staart laag.
     // u = spanning 0..1, roep = 0..1 tijdens een blaf of jank, hoog = 1 bij een jank. Elke hond doet het anders: diep, minder diep of bijna liggend
+    // veer = 0..1: vlak voor de klep laadt hij zich op als een veer (Jeroen, 27-12-2026: "gespannen als veren in de starthok zitten, zoals op de plaatjes"): lijf laag en naar achteren op de gebogen achterpoten, hals plat naar de klep, en hij trilt harder
     gespannen(dt, u = 1, roep = 0, hoog = 0) {
-      this.stand(dt, 0); const t = this.t + this.zenuw, B = this.B, z = this.zenuw, diep = this.diep ?? .5 + .5 * Math.sin(z * 3.7), lig = this.ligt ??= Math.random() < .17 ? 1 : 0;
-      const tr = Math.sin(t * 47) * .0022 + Math.sin(t * 31 + 1) * .0018, wieg = Math.sin(t * 3.1) * .5 + Math.sin(t * 5.3 + 2) * .5, kop = hap(roep, hoog), stoot = kop * (1 - hoog);
-      const rz = lerp(-.075 - diep * .07, .02, lig) * u + stoot * .03, bo = (-.11 - diep * .05) * u, bk = lerp(.21, .3, lig) * u, dx = (-.035 + wieg * .014 + stoot * .02) * u, dy = lerp(-.03 - diep * .03, -.182, lig) * u + (wieg * .006 + tr) * u;
+      this.stand(dt, 0); const t = this.t + this.zenuw, B = this.B, z = this.zenuw, diep = this.diep ?? .5 + .5 * Math.sin(z * 3.7), veer = (this.veer || 0) * u, lig = this.ligt ??= 0;
+      const tr = (Math.sin(t * 47) * .0022 + Math.sin(t * 31 + 1) * .0018) * (1 + .8 * veer), wieg = Math.sin(t * 3.1) * .5 + Math.sin(t * 5.3 + 2) * .5, kop = hap(roep, hoog), stoot = kop * (1 - hoog);
+      const rz = lerp(-.1 - diep * .07, .02, lig) * u + stoot * .03, bo = (-.11 - diep * .05) * u, bk = lerp(.25, .3, lig) * u + .05 * veer, dx = (-.035 + wieg * .014 * (1 - .6 * veer) + stoot * .02) * u - .035 * veer, dy = lerp(-.05 - diep * .03, -.182, lig) * u - .006 * veer + (wieg * .006 + tr) * u;
       B.root.position.x = J.lende.x + dx; B.root.position.y = J.lende.y + dy; B.root.rotation.z = rz; B.root.rotation.x = tr * 2.5 * u; B.bekken.rotation.z = bk; B.borst.rotation.z = bo; const bz = rz + bo, hz = rz + bk, sc = .2 * u;
       const om = (p, o, a) => { const x = p.x - o.x, y = p.y - o.y; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; }, sf = om(J.schoft, J.lende, bz), s2 = om(J.schouder, J.schoft, bz + sc), hp = om(J.hip, J.lende, hz), sx = J.lende.x + dx + sf[0] + s2[0], sy = J.lende.y + dy + sf[1] + s2[1], hx = J.lende.x + dx + hp[0], hy = J.lende.y + dy + hp[1];
       // de middenvoet staat schuin (th), de tenen blijven plat op de grond
-      const tv = lerp(.62 + diep * .1, 1.15, lig) * u, ta = lerp(.1, 1.3, lig) * u, plat = (g, p, th) => g.y - (g.x - p.x) * Math.sin(th) - (g.y - p.y) * Math.cos(th);
+      const tv = lerp(.62 + diep * .1, 1.15, lig) * u, ta = lerp(.1, 1.3, lig) * u + .3 * veer, plat = (g, p, th) => g.y - (g.x - p.x) * Math.sin(th) - (g.y - p.y) * Math.cos(th);
       for (const s of 'LR') { const o = s === 'L' ? 0 : Math.PI, trap = Math.pow(Math.max(0, Math.sin(t * 9.5 + o)), 3) * clamp(Math.sin(t * 1.7 + z) * 2, 0, 1) * u * (1 - lig), w = (s === 'L' ? .5 : -.5) * (.035 + .03 * Math.sin(z * 5)); B['schouder' + s].rotation.z = sc;
-        this.poot(s, true, J.voorvoet.x + (.17 + .03 * diep + .02 * lig) * u + w - sx + trap * .02, plat(J.teen, J.voorvoet, tv) + trap * .04 - sy, RV[2] + tv - trap * .5, bz + sc, 1, -tv);
-        this.poot(s, false, J.achtervoet.x + (.02 + .13 * lig) * u - w * 1.2 - hx, plat(J.teena, J.achtervoet, ta) - hy, RA[2] + ta, hz, 1, -ta); }
-      const op = lerp(.12, .02, diep), nz = (op - .3 * (1 - kop)) * u + kop * (.16 + hoog * .3); B.nek.rotation.z = nz - bz * .8; B.kop.rotation.z = -.12 * u + kop * (.14 + hoog * .3) - bz * .2; B.nek.rotation.y = Math.sin(t * 1.9) * .07; B.kop.rotation.y = Math.sin(t * 2.3 + 1) * .1; B.kop.rotation.x = Math.sin(t * 6) * .03;
-      B.st1.rotation.z = -hz + lerp(.12, -.1, lig * u); B.st2.rotation.z = lerp(.1, -.54, lig) * u; B.st3.rotation.z = lerp(.1, -.58, lig) * u; B.st4.rotation.z = lerp(.15, -.67, lig) * u; /* bijna liggend: de staart ligt op de grond */ B.st1.rotation.x = Math.sin(t * 12) * .1 * u; this.sp.set(.7 * u, .7 * u, .95 * u, .95 * u); this.bek(kop * (hoog ? .75 : 1.1));
+        this.poot(s, true, J.voorvoet.x + (.2 + .03 * diep) * u + w - sx + trap * .02, plat(J.teen, J.voorvoet, tv) + trap * .04 - sy, RV[2] + tv - trap * .5, bz + sc, 1, -tv);
+        this.poot(s, false, J.achtervoet.x + (.075 + .075 * lig) * u - w * 1.2 - hx, plat(J.teena, J.achtervoet, ta) - hy, RA[2] + ta, hz, 1, -ta); }
+      const op = lerp(0, -.14, diep) - .1 * veer, nz = (op - .3 * (1 - kop)) * u + kop * (.24 + hoog * .3); B.nek.rotation.z = nz - bz * .8; B.kop.rotation.z = (-.12 - op * .75) * u + kop * (.1 + hoog * .3) - bz * .2; B.nek.rotation.y = Math.sin(t * 1.9) * .07; B.kop.rotation.y = Math.sin(t * 2.3 + 1) * .1; B.kop.rotation.x = Math.sin(t * 6) * .03;
+      B.st1.rotation.z = -hz + lerp(.12, -.1, lig * u) - .22 * veer; B.st2.rotation.z = lerp(.1, -.54, lig) * u; B.st3.rotation.z = lerp(.1, -.58, lig) * u; B.st4.rotation.z = lerp(.15, -.67, lig) * u; /* bijna liggend: de staart ligt op de grond */ B.st1.rotation.x = Math.sin(t * 12) * .1 * u; this.sp.set(.7 * u, .7 * u, .95 * u, .95 * u); this.bek(kop * (hoog ? .75 : 1.1));
     }
     // liggen en rusten: de borst op de grond, de voorpoten naar voren en de kop omhoog. nr: elke hond kijkt een andere kant op
     rust(dt, nr = 0) {
