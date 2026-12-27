@@ -524,7 +524,7 @@ const Spel = (() => {
     if (uit.length) r.l = schud(r.l); for (const id of r.l) { const h = vind(S, T, id); if (!S.honden.includes(h) && T.moe[id] == null) T.moe[id] = h.moe; h.moe = clamp(h.moe + BREUK.moe, 0, 100); } if (S.breuk) S.breuk.n = uit.length;
   }
   // rennen waar geen hond van jou in loopt, rekent het spel zelf door; met alles = 1 ook die van jou
-  function speelDoor(S, T, ev, alles, tot = 9) { let n = 0; while (!T.eind && T.r < tot && n++ < 8) { for (const r of T.h) if (!r.uit) { const mijn = S.honden.filter(h => r.l.includes(h.id)); if (!alles && mijn.length) continue; mijn.forEach(h => inlopen(S, h, T.r)); const K = new Koers(veldVan(S, T, r), BANEN[ev.baan], ev.afstand, S.t, { weer: weer(S, ev, blokVan(T.r, T.kl)), geheim: h => ontdekNu(S, h, T.r) }); K.uit(); verwerk(S, T, r, K, ev); if (T.r < 3) mijn.forEach(h => naRen(h, .5, S.t)); } if (T.h.some(r => !r.uit)) return T; verder(S, T, ev); } return T; }
+  function speelDoor(S, T, ev, alles, tot = 9) { let n = 0; while (!T.eind && T.r < tot && n++ < 8) { for (const r of T.h) if (!r.uit) { const mijn = S.honden.filter(h => r.l.includes(h.id)); if (!alles && mijn.length) continue; mijn.forEach(h => inlopen(S, h, T.r)); const K = new Koers(veldVan(S, T, r), BANEN[ev.baan], ev.afstand, S.t, { weer: weer(S, ev, blokVan(T.r, T.kl)), geheim: h => ontdekNu(S, h, T.r) }); K.uit(); verwerk(S, T, r, K, ev); if (T.r < 3) mijn.forEach(h => naRen(h, UITLOOP.reken, S.t)); } if (T.h.some(r => !r.uit)) return T; verder(S, T, ev); } return T; }
   /* ---------- de volgorde van de dag (wens van Jeroen, 26-12-2026): per ronde loopt eerst klasse C, dan B en dan A, en een volgende ronde begint pas als alle klassen geweest zijn. De vrije klasse opent de series en de finales (keuze van dit spel) ----------
      Elke ronde van een klasse heeft een vast nummer: 0 serie vrije klasse, 1 series C, 2 series B, 3 series A, 5 herkansingen C, tot en met 15 finale A. De klok is het nummer van de laatste ren die de speler zag of oversloeg. */
   const RIJ = 'VCBA', blokVan = (r, kl) => r * RIJ.length + RIJ.indexOf(kl), blokRonde = b => Math.min(3, Math.floor(b / RIJ.length)), blokKlasse = b => RIJ[b % RIJ.length];
@@ -536,7 +536,7 @@ const Spel = (() => {
   function dagLoop(S, ev) {
     for (let n = 0; n < 60; n++) {
       const l = Object.values(S.toer || {}).filter(T => !T.kijk && !T.eind); if (!l.length) return; const b = Math.min(...l.map(blok)); let stil = false;
-      for (const T of l) if (blok(T) === b) { speelDoor(S, T, ev, T.auto ? 1 : 0, T.r + 1); if (blok(T) === b) stil = true; if (T.eind && T.auto) T.auto.forEach(id => { const h = S.honden.find(x => x.id === id); if (h) naRen(h, .5, S.t, true); }); }
+      for (const T of l) if (blok(T) === b) { speelDoor(S, T, ev, T.auto ? 1 : 0, T.r + 1); if (blok(T) === b) stil = true; if (T.eind && T.auto) T.auto.forEach(id => { const h = S.honden.find(x => x.id === id); if (h) naRen(h, UITLOOP.reken, S.t, true); }); }
       if (stil) return;
     }
   }
@@ -700,7 +700,7 @@ const Spel = (() => {
     h.moe = clamp(h.moe + TREK.moe * trekLast(h.inl.trek), 0, 100); return h.inl;
   }
   // na elke ren uitlopen (wens van Jeroen): een filmpje dat de speler tijd kost. u = welk deel je uitkeek, 0..1. Wie overslaat kan meteen verder, maar de hond herstelt niet goed. De maten zijn verzonnen
-  const UITLOOP = { duur: 20, stijf: .4, moe: .65 }; // moe: vanaf hier is de ergste vermoeidheid voorbij (wens van Jeroen, 25-12-2026). Daar heeft je hond vier vijfde van het herstel binnen, want de eerste minuten helpen het meest
+  const UITLOOP = { duur: 20, stijf: .4, moe: .65, reken: .5 /* bij uitgerekende rennen half uitgelopen; 1 als de speler het filmpje zonder nadeel overslaat (Instellingen, pasInstel in scherm.js) */ }; // moe: vanaf hier is de ergste vermoeidheid voorbij (wens van Jeroen, 25-12-2026). Daar heeft je hond vier vijfde van het herstel binnen, want de eerste minuten helpen het meest
   function naRen(h, u, t = 0, laatste = false) {
     if (h.blessure > 0) return ''; // een geblesseerde hond loopt niet uit, die gaat naar de dierenarts
     u = clamp(+u, 0, 1); const stijf = u < UITLOOP.stijf; h.uitl = { t, u }; u = Math.sqrt(u); /* de eerste minuten helpen het meest */ if (!laatste) { h.moe = clamp(h.moe + 6 - 11 * u, 0, 100); if (stijf) krijgt(h, 'stijf', t); return ''; }
