@@ -572,7 +572,7 @@ const Spel = (() => {
     afgeleid: { n: 'Afgeleid', kans: k => slechtK(k.hart, .1), bij: 'los', v: .962, duur: 1.4 }
   };
   // na inlopen met sprintjes is de kans op Pijp leeg gemiddeld 35% (Jeroen, 27-12-2026, eerder die dag 40%). Een hond met veel uithouding zit eronder, een hond met weinig adem erboven (die verdeling is gekozen door Claude). Lotje krijgt precies zijn 35%, net als bij de spierblessures
-  const leegKans = (k, h, t) => { if (h.echt) return INLOPEN.sprint.leeg; const B = buffs(h, t); return clamp(INLOPEN.sprint.leeg * (1 + (LEEGMID - k.duur) * .01) * Math.pow(B.reduce((a, b) => a * (b.mom?.pijpleeg ?? 1), 1), .25), .175, .525); }, LEEGMID = 50 /* de gemiddelde uithouding van alle whippets */;
+  const leegKans = (k, h, t) => { if (h.echt) return INLOPEN.sprint.leeg; const B = buffs(h, t); return clamp(INLOPEN.sprint.leeg * (1 + (LEEGMID - k.duur) * .01) * Math.pow(B.reduce((a, b) => a * (b.mom?.pijpleeg ?? 1), 1), .25), INLOPEN.sprint.leeg * .5, INLOPEN.sprint.leeg * 1.5); }, LEEGMID = 50 /* de gemiddelde uithouding van alle whippets */;
   const momKans = (m, k, h, B, t) => m === 'pijpleeg' && h.inl && h.inl.t === t && h.inl.k === 'sprint' ? leegKans(k, h, t) : Math.min(.45, MOMENT[m].kans(k, h) * B.reduce((a, b) => a * (b.mom?.[m] ?? 1), 1) * (h.echt && /slechtestart|tevroeg/.test(m) ? LOTJESTART.mis : 1));
   const kiesMoment = (k, h, t) => { const B = buffs(h, t); let r = Math.random(); for (const m in MOMENT) if ((r -= momKans(m, k, h, B, t)) < 0) return m; return ''; };
   const momentSaldo = (k, h, t) => { const B = buffs(h, t); let s = 0; for (const m in MOMENT) s += (MOMENT[m].goed ? 1 : -1) * momKans(m, k, h, B, t); return s; };
@@ -664,16 +664,16 @@ const Spel = (() => {
   const greyFinale = (S, K) => { const D = S.greyDag, u = greyTel(S, K), w = S.greys.find(h => h.id === u[0].id); if (u[0].f) w.fin = (w.fin || 0) + 1; return D.uit = u; };
 
   // rechtstreeks naar het starthok kost snelheid bij de start (keuze van Jeroen, 24-12-2026)
-  /* scheur = kans per ren op een spierblessure (Jeroen, 27-12-2026): 1% na rustig inlopen, 2% na sprintjes, 5% rechtstreeks naar het starthok. Is de hond nog warm van de vorige ren, dan rechtstreeks 3% (voorstel van Claude, was 5%). laat = kans om te laat te komen voor de loting: 5 en 15% (Jeroen). leeg = kans op Pijp leeg in die ren na sprintjes: 35% (Jeroen) */
+  /* scheur = kans per ren op een spierblessure (Jeroen, 27-12-2026): 1% na rustig inlopen, 2% na sprintjes, 5% rechtstreeks naar het starthok. Is de hond nog warm van de vorige ren, dan rechtstreeks 3% (voorstel van Claude, was 5%). laat = kans om te laat te komen voor de loting: 5 en 15% (Jeroen). leeg = kans op Pijp leeg in die ren na sprintjes: 20% (Jeroen, 27-12-2026, was 35%) */
   const INLOPEN = {
     geen: { n: 'Rechtstreeks naar het starthok' /* zo wil Jeroen het noemen, eerder "Niet inlopen" */, plus: 'Fris en altijd op tijd', min: 'Meer kans op een spierblessure', scheur: .05, warm: .03, laat: 0, trek: 0 },
     rustig: { n: 'Rustig inlopen', plus: 'Warme spieren', min: 'Een trekker wordt moe', scheur: .01, laat: .05, trek: 1 },
-    sprint: { n: 'Inlopen met sprintjes', plus: 'Snellere start', min: 'Kost adem', scheur: .02, laat: .15, trek: 1.6, leeg: .35 }
+    sprint: { n: 'Inlopen met sprintjes', plus: 'Snellere start', min: 'Kost adem', scheur: .02, laat: .15, trek: 1.6, leeg: .2 }
   };
   /* Welke manier van inlopen het best is, hangt af van de hond en van de dag (wens van Jeroen, 26-12-2026: het was geen echte keuze). Rustig inlopen is de maat: daar verandert niets. De maten zijn verzonnen en gemeten met test-tv/inloopkeus.js.
      kou: 0 = een warme dag, 1 = guur. In het voorjaar en in de regen koelen spieren af; een hond die vandaag al liep en goed is uitgelopen, is nog warm.
      geen: hoe kouder, hoe trager de start, maar de hond houdt al zijn adem en trekt niet aan de riem. sprint: helpt vooral bij kou en bij een trage starter, en kost adem. Elk rijtje: altijd, bij volle kou, bij de traagste starter */
-  const WARMTE = { zomer: 200, midden: .45, zwaai: .4, dag: .16, nat: .22, liep: .32, stijf: .15, zwak: [78, 45], geen: { traag: [-.004, .066], acc: [0, .04], v: [0, .003], e: 1.055 }, sprint: { traag: [-.004, .022, .022], acc: [-.003, .018, .016], e: .92 } };
+  const WARMTE = { zomer: 200, midden: .45, zwaai: .4, dag: .16, nat: .22, liep: .32, stijf: .15, zwak: [78, 45], geen: { traag: [-.004, .066], acc: [0, .04], v: [0, .003], e: 1.055 }, sprint: { traag: [.006, .022, .022], acc: [.003, .018, .016] /* altijd iets sneller weg dan rustig (Jeroen, 27-12-2026), was -.004 en -.003 */, e: .92 } };
   /* is de hond nog warm van de vorige ren? Alleen als hij vandaag al liep en goed is uitgelopen. Wie de herkansing mocht overslaan, wacht een hele ronde langer en is weer afgekoeld (die twee voorwaarden zijn een voorstel van Claude) */
   const sloegOver = (S, h, r) => r === 2 && Object.values(S.toer || {}).some(T => !T.kijk && T.mijn?.includes(h.id) && T.oud.some(o => o.r === 1 && o.h.length && !o.h.some(x => x.l.includes(h.id))));
   const nogWarm = (S, h, r = 0) => !!h.uitl && h.uitl.t === S.t && h.uitl.u >= UITLOOP.stijf && !sloegOver(S, h, r);
