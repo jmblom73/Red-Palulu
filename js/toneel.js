@@ -165,13 +165,33 @@ const Toneel = (() => {
   }
   // een achterpoot blijft van de grond en de kop knikt mee
   function manken(h, voor) { const B = h.B, s = 'R'; if (voor) { B['boven' + s].rotation.z += .45; B['onder' + s].rotation.z -= 1.1; B['pols' + s].rotation.z -= .6; } else { B['dij' + s].rotation.z += .45; B['scheen' + s].rotation.z -= .8; B['hak' + s].rotation.z += .5; } B.nek.rotation.z += .1 + Math.sin((h.stapF || h.fase) * 6.283) * .1; }
-  // vallen: voorover, om de eigen as rollen en uitglijden, even blijven liggen, opstaan en een voorpoot optrekken
+  /* vallen, naar de filmpjes die Jeroen op 27-12-2026 gaf (alleen als voorbeeld): de voorpoten klappen weg en de kop duikt onder het lijf. Daarna gaat de een over de kop, met het achterlijf erbovenlangs, en slaat bij de ander het achterlijf opzij om.
+     Hij glijdt door op zijn rug of zij met de poten los in de lucht, rolt over zijn borst en staat na anderhalve seconde weer, meestal met de neus terug naar waar hij vandaan kwam */
+  const VAL = { op: 1.6 }, VP = new THREE.Vector3(), glij = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+  // laat het lijf precies op de grond liggen, hoe het ook gedraaid is: het laagste van een paar honderd punten van de huid
+  function opDeGrond(h, hoog) {
+    const k = h.kiep, m = h.huid, n = m.geometry.attributes.position.count, st = Math.max(1, Math.floor(n / 260)); k.position.set(0, 0, 0); h.groep.updateMatrixWorld(true); let y = 9;
+    for (let i = 0; i < n; i += st) { VP.fromBufferAttribute(m.geometry.attributes.position, i); m.applyBoneTransform(i, VP); y = Math.min(y, VP.applyMatrix4(m.matrixWorld).y); } return (hoog + .012 - y) / h.S;
+  }
+  // t: seconden sinds het struikelen, tot VAL.op. over: over de kop, anders slaat het achterlijf om over de hoek draai. w1: door de voorpoten, w2: opgerold, w3: los op rug of zij, w4: poten weer onder het lijf
+  function tuimel(h, dt, t, over, draai, kant) {
+    const B = h.B, kp = h.kiep; kp.rotation.order = 'YZX';
+      const w1 = glij(0, .13, t) * (1 - glij(.3, .55, t)), w2 = glij(.14, .34, t) * (1 - glij(.5, .8, t)), w3 = glij(.5, .75, t) * (1 - glij(1.05, 1.3, t)), w4 = glij(1.05, 1.3, t) * (1 - glij(1.38, VAL.op, t)), zw = Math.sin(t * 11), zw2 = Math.sin(t * 9 + 1); h.stand(dt, .1);
+      B.nek.rotation.z -= .75 * w1 + (over ? 1.05 : .35) * w2 - .12 * w3; B.kop.rotation.z -= .35 * w1 + (over ? .5 : .1) * w2 - .1 * zw * w3; B.bekken.rotation.z += .15 * w1 + (over ? .38 : .2) * w2 + .12 * w3; B.borst.rotation.z -= (over ? .22 : .08) * w2; B.nek.rotation.y += .25 * kant * w3 * zw2;
+      for (const q of 'LR') { const e = q === 'L' ? 1 : .62, f = q === 'L' ? zw : zw2; B['boven' + q].rotation.z += -1.05 * w1 * e + .35 * w2 + (.45 * e + .3 * f) * w3 + .55 * w4; B['onder' + q].rotation.z += -.5 * w1 - 1.35 * w2 - (.95 + .3 * f) * w3 - 1.2 * w4; B['pols' + q].rotation.z -= .5 * w1 + .6 * w2 + .5 * w3 + .4 * w4; B['dij' + q].rotation.z += -.7 * w1 * e + .35 * w2 + (.25 * e - .35 * f) * w3 + .5 * w4; B['scheen' + q].rotation.z -= .1 * w1 + .5 * w2 + (.6 + .25 * f) * w3 + .75 * w4; if (B['hak' + q]) B['hak' + q].rotation.z += .3 * w4; }
+      B.st1.rotation.z += .7 * w2 + .5 * w1; h.bek(.5 * (w1 + w2)); if (over) kp.rotation.set(kant * (.5 * glij(.45, .85, t) * Math.PI + .5 * glij(1.05, 1.5, t) * Math.PI), 0, -(.5 * glij(0, .16, t) + (Math.PI - .5) * glij(.12, .62, t)));
+      else kp.rotation.set(-kant * 1.5 * (glij(.1, .42, t) - glij(1.05, 1.5, t)), draai * glij(.12, .95, t), -.42 * w1); // het achterlijf komt voorlangs om
+      const w = glij(.04, .14, t); kp.position.y = opDeGrond(h, over ? .035 * Math.sin(Math.PI * clamp((t - .12) / .42, 0, 1)) : .025 * Math.sin(Math.PI * clamp((t - .1) / .35, 0, 1))) * w; const c = .4, e = kp.rotation; VP.set(0, c, 0).applyEuler(e); kp.position.x = -VP.x; kp.position.z = -VP.z; // draaien om het midden van het lijf, niet om de poten
+  }
   function valt(h, dt) {
-    const K = koers, d = h.d, t = d.val, g = h.groep, p = Baan3D.plek(K.baan, d.s, d.lat), len = .47 * h.S, C = .34, fase = t < 1.15 ? 1 : t < 2.4 ? 2 : 3, loopt = t > 4 && d.lat < Spel.BREED - .52; if (h.valF !== fase) { h.valF = fase; h.onthoud(); h.mengT = .3; if (fase === 1) klank('piep', g.position, 1, toon(d.h)); }
-    h.yaw = lerp(h.yaw || 0, loopt || t > 5 ? -1.15 : 0, Math.min(1, dt * 2.5)); g.rotation.y = p.h + h.yaw; g.position.set(p.x - Math.cos(p.h) * len, 0, p.z + Math.sin(p.h) * len);
-    h.kijk = 0; if (fase === 1) h.galop(dt, 7, 0); else if (fase === 3 && loopt) { h.loop(dt, .75); if (d.bles) manken(h, 1); } else { h.stand(dt, .1); if (fase === 3) { if (d.bles) manken(h, 1); /* de andere helft komt er met de schrik van af */ } else { h.B.nek.rotation.z += .15 + .1 * Math.sin(t * 5); for (const q of 'LR') { h.B['boven' + q].rotation.z += .3; h.B['dij' + q].rotation.z -= .2; } } } if (h.mengT > 0) { h.mengT -= dt; h.meng(clamp(h.mengT / .3, 0, 1)); }
-    const rond = camVorig === 'ogen' && gevolgd(K) === d.i || d.i % 2 ? 0 : 1, u = clamp(t / 1.15, 0, 1), r = clamp((t - 2.4) / .9, 0, 1), a = t < 2.4 ? (1.5 + rond * 6.283) * (1 - (1 - u) * (1 - u)) : 1.5 * (1 - r * r * (3 - 2 * r)), duik = Math.sin(Math.PI * clamp(t / .55, 0, 1));
-    h.kiep.rotation.x = a; h.kiep.rotation.z = -.45 * duik; h.kiep.position.set(0, C - C * Math.cos(a) - (C - .1) * Math.min(1, 1 - Math.cos(a)) + .12 * duik, -C * Math.sin(a));
+    const K = koers, d = h.d, t = d.val, g = h.groep, p = Baan3D.plek(K.baan, d.s, d.lat), len = .47 * h.S, kant = d.i % 2 ? 1 : -1, oog = camVorig === 'ogen' && gevolgd(K) === d.i, kop = !oog && (d.i + Math.floor(d.s)) % 3 !== 0; if (h.kopover == null) h.kopover = kop; const over = h.kopover && !oog, draai = oog ? 0 : kant * Math.PI, fase = t < VAL.op ? 1 : 3, loopt = t > 4 && d.lat < Spel.BREED - .52;
+    if (h.valF !== fase) { h.valF = fase; if (fase === 1) { h.onthoud(); h.mengT = .16; h.yaw = 0; klank('piep', g.position, 1, toon(d.h)); } else { h.yaw = over ? -Math.PI : draai; h.uitgeschud = 0; h.onthoud(); h.mengT = .25; } }
+    if (fase === 3 && t > 3.6) { const doel = loopt || t > 5 ? -1.15 : h.yaw, q = Math.atan2(Math.sin(doel - h.yaw), Math.cos(doel - h.yaw)); h.yaw += q * Math.min(1, dt * 2.5); }
+    g.rotation.y = p.h + h.yaw; g.position.set(p.x - Math.cos(p.h) * len, 0, p.z + Math.sin(p.h) * len); h.kijk = 0; const kp = h.kiep;
+    if (fase === 1) {
+      tuimel(h, dt, t, over, draai, kant);
+    } else { kp.rotation.set(0, 0, 0); kp.position.set(0, 0, 0); if (loopt) { h.loop(dt, .75); if (d.bles) manken(h, 1); } else if (!d.bles && t > 2.2 && t < 3.45) h.schud(dt, (t - 2.2) / 1.25); /* de schrik eraf schudden */ else { h.stand(dt, .1); if (d.bles) manken(h, 1); } }
+    if (h.mengT > 0) { h.mengT -= dt; h.meng(clamp(h.mengT / (fase === 1 ? .16 : .25), 0, 1)); }
     if (stof && d.v > 1 && dt > 0) for (let i = 0; i < 5; i++) stof.erbij(g.position.x + (Math.random() - .5) * .7, .06, g.position.z + (Math.random() - .5) * .7, Math.cos(p.h) * d.v * .15 + (Math.random() - .5), -Math.sin(p.h) * d.v * .15 + (Math.random() - .5), K.baan.grond === 'zand' ? 1 : .7);
   }
   // na de finish rennen de honden rechtdoor naar het zandbakje en springen ze naar de haas
@@ -212,6 +232,12 @@ const Toneel = (() => {
   const BEET = { kantel: .3, deel: .2, op: -.03 };
   function naarBak(h, dt) {
     const g = h.groep, d = h.d, om = koers.stilOm, bk = om ? V3(haas.position.x - .55, 0, haas.position.z - .2) : plek3.userData.bak, i = d.i, a = om ? Math.PI * (d.trouw ? .56 + i * .176 : -.3 + i * .12) - koers.haasH : Math.PI * (.69 + i * .124), tx = bk.x + .55 + Math.cos(a) * (1.25 + (i % 2) * .35), tz = bk.z + .15 + Math.sin(a) * (1.35 + (i % 2) * .3); if (!h.na) h.na = { v: d.v, t: i * 1.3 };
+    if (om) { /* de haas ligt stil in de ren (Jeroen, 27-12-2026: "het zijn whippets die vallen in een poging het haas te pakken. Gebruik dit ook als in de race het haas stopt"): wie er met volle vaart op af duikt, tuimelt erover en komt terug. Alleen beeld, zonder blessure en zonder janken. Eén tegelijk en hooguit drie */
+      const n = h.na; if (n.tuim == null) n.tuim = d.trouw && n.v > 7 && !d.hink && !d.teen && honden.filter(q => q !== h && q.na && q.na.tuim).length < 3 && Math.random() < .8 ? 1 : 0;
+      if (n.tuim === 1) { const hx = haas.position.x - g.position.x, hz = haas.position.z - g.position.z, r = Math.hypot(hx, hz); if (honden.some(q => q !== h && q.na && q.na.tuim === 2 && q.na.tt < 1.2) && r < 5) n.tuim = 0; else { const st = Math.min(r, n.v * dt); n.v = Math.max(9.5, n.v - 5 * dt); g.position.x += hx / r * st; g.position.z += hz / r * st; g.rotation.y = Math.atan2(-hz, hx); g.rotation.z = 0; h.kijk = 0; h.galop(dt, n.v, 0, 0); if (r < .7 * h.S) { n.tuim = 2; n.tt = 0; n.tr = g.rotation.y; n.over = Math.random() < .6; n.k = i % 2 ? 1 : -1; h.onthoud(); h.mengT = .12; opspat(h, .3, 6, 2); } return; } }
+      if (n.tuim === 2) { n.tt += dt; n.v = Math.max(0, n.v - 9.5 * dt); g.position.x += Math.cos(n.tr) * n.v * dt; g.position.z -= Math.sin(n.tr) * n.v * dt; g.position.y = 0; g.rotation.set(0, n.tr, 0); tuimel(h, dt, Math.min(n.tt, VAL.op), n.over, n.k * Math.PI, n.k); if (h.mengT > 0) { h.mengT -= dt; h.meng(clamp(h.mengT / .12, 0, 1)); } if (n.v > 2 && dt > 0 && Math.random() < .5) opspat(h, 0, 3, n.v * .2);
+        if (n.tt >= VAL.op) { n.tuim = 3; h.onthoud(); h.mengT = .22; h.kiep.rotation.set(0, 0, 0); h.kiep.position.set(0, 0, 0); g.rotation.y = n.tr + n.k * Math.PI; h.bek(0); n.v = 4.5; } return; }
+    }
     const n = h.na, dx = tx - g.position.x, dz = tz - g.position.z, af = Math.hypot(dx, dz), draai = (r, k) => { let q = r - g.rotation.y; while (q > Math.PI) q -= 6.2832; while (q < -Math.PI) q += 6.2832; g.rotation.y += q * Math.min(1, dt * k); }; h.kiep.rotation.x = 0;
     // volle vaart de zandbak in en daar remmen (wens van Jeroen, 25-12-2026): eerst een paar korte sprongen tegen het zand in, en de laatste halve meter schrap op vier poten die blijven staan
     if (!n.er && !n.schrap && af > SCHRAP) {
@@ -322,7 +348,7 @@ const Toneel = (() => {
     if (K.rit) { K.rit.parkeer(); K.rit.was2 = null; if (K.rit.weg = voorbij ? 1 : 0) K.rit.opzij(); } K.hef = K.erT = 0; K.vast = K.beetcam = null; K.haasS = undefined; op.sc = 1; const laatst = K.over ? Math.max(...K.klaar.map(d => d.f)) : 0; K.uitloop = K.over ? Math.max(0, K.t - laatst) : 0; K.naloop = K.klaar.length ? K.t - K.klaar[0].f : 0;
     if (!K.over && baasjes.length && baasjes[0].h) { baasjes.forEach(gooiWeg); baasjes = K.d.map((d, i) => { const q = Training3D.persoon(i + (K.d[0].naam.length % 6)), o = (K.bron || K.bronOud).d0[i]; q.s0 = o.s; q.l0 = o.lat; S.add(q); return q; }); }
     zoekend = true; for (const h of honden) {
-      const d = h.d, g = h.groep; h.na = null; h.mengT = 0; h.span = 0; h.uitgeschud = 0; h.hel = 0; h.valF = d.val ? d.val < 1.15 ? 1 : d.val < 2.4 ? 2 : 3 : null; g.rotation.set(0, 0, 0); g.position.y = 0; h.kiep.rotation.set(0, 0, 0); h.kiep.position.set(0, 0, 0); h.bek(0); h.fase = (((d.s / 5.2 + d.i * .29) % 1) + 1) % 1;
+      const d = h.d, g = h.groep; h.na = null; h.mengT = 0; h.span = 0; h.uitgeschud = 0; h.hel = 0; h.valF = null; g.rotation.set(0, 0, 0); g.position.y = 0; h.kiep.rotation.set(0, 0, 0); h.kiep.position.set(0, 0, 0); h.bek(0); h.fase = (((d.s / 5.2 + d.i * .29) % 1) + 1) % 1;
       if (d.f) { const p = Baan3D.plek(b, K.sFin, d.latF ?? d.lat); g.position.set(p.x - Math.cos(p.h) * .47 * h.S, 0, p.z + Math.sin(p.h) * .47 * h.S); g.rotation.y = p.h; const v = d.v; d.v = d.v0f || d.v; for (let r = Math.min(12, K.t - d.f); r > 0; r -= .04) naarBak(h, Math.min(r, .04)); d.v = v; }
     } zoekend = false; camVorig = ''; camSprong = true;
   }
