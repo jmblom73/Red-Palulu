@@ -187,7 +187,7 @@ const Toneel = (() => {
     const K = koers, d = h.d, t = d.val, g = h.groep, p = Baan3D.plek(K.baan, d.s, d.lat), len = .47 * h.S, kant = d.i % 2 ? 1 : -1, oog = camVorig === 'ogen' && gevolgd(K) === d.i, kop = !oog && (d.i + Math.floor(d.s)) % 3 !== 0; if (h.kopover == null) h.kopover = kop; const over = h.kopover && !oog, draai = oog ? 0 : kant * Math.PI, fase = t < VAL.op ? 1 : 3, loopt = t > 4 && d.lat < Spel.BREED - .52;
     if (h.valF !== fase) { h.valF = fase; if (fase === 1) { h.onthoud(); h.mengT = .16; h.yaw = 0; klank('piep', g.position, 1, toon(d.h)); } else { h.yaw = over ? -Math.PI : draai; h.uitgeschud = 0; h.onthoud(); h.mengT = .25; } }
     if (fase === 3 && t > 3.9) { const doel = loopt || t > 5 ? -1.15 : h.yaw, q = Math.atan2(Math.sin(doel - h.yaw), Math.cos(doel - h.yaw)); h.yaw += q * Math.min(1, dt * 2.5); }
-    g.rotation.y = p.h + h.yaw; g.position.set(p.x - Math.cos(p.h) * len, 0, p.z + Math.sin(p.h) * len); h.kijk = 0; const kp = h.kiep;
+    g.rotation.y = p.h + h.yaw - (d.recht || 0) * (1 - glij(3.9, 5, t)); g.position.set(p.x - Math.cos(p.h) * len, 0, p.z + Math.sin(p.h) * len); h.kijk = 0; const kp = h.kiep;
     if (fase === 1) {
       tuimel(h, dt, t, over, draai, kant);
     } else { kp.rotation.set(0, 0, 0); kp.position.set(0, 0, 0); if (loopt) { h.loop(dt, .75); if (d.bles) manken(h, 1); } else if (!d.bles && t > 2.6 && t < 3.85) h.schud(dt, (t - 2.6) / 1.25); /* de schrik eraf schudden */ else { h.stand(dt, .1); if (d.bles) manken(h, 1); } }
