@@ -6,6 +6,7 @@ n=Math.max(...alle.map(p=>p.n));if(new Set(alle.map(p=>p.n)).size!==alle.length|
 for(const g of G)for(const p of g.p){p.st??=d.stijl(g.id,p.id);
   // op de dekken staat een cijfer, dus "no text" geldt voor al het andere
   if(/digit/.test(p.p)&&!/^(hok-|spel-)/.test(p.id))p.p=p.p.replace(/no text, no logos/,'no text except the jacket digits, no logos');
+  if(!d.NAT.includes(p.id))p.p=p.p.replace(d.FIJN,d.FIJN+d.DROOG);
   if(d.LICHT[p.id]){const a='warm late afternoon light from the left';if(!p.p.includes(a))throw 'licht '+p.id;p.p=p.p.replace(a,d.LICHT[p.id]);p.licht=1}
   // welke foto's erbij: honden alleen de kleur, andere uit de tekst
   p.u=p.id in d.KLEUR?[d.KLEUR[p.id]].filter(Boolean):(p.tip?.match(/\b(?:bouw|kleur|ren|kop|hok|start|pup|galop)[a-z0-9-]*/g)||[]).filter(x=>d.OPPC.includes(x));
