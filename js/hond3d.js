@@ -548,10 +548,10 @@ const Hond3D = (() => {
       const amp = Math.max(clamp(v / 10, 0, 1), start, rem * .72), pas = 1.05 + .27 * v, fr = lerp(v / pas, 3.2, rem), ax = lerp(amp, clamp(v / this.S / (3.7 * fr), 0, 1), rem); this.fase = (this.fase + dt * Math.max(fr, start * 3.1)) % 1; this.t += dt; const f = this.fase, T = 6.28318531; this.waai(dt, clamp(v / 13, 0, 1), Math.cos(T * (f - .75)));
       const rug = baan(RUG, f), strek = rug[0] * amp, B = this.B; // +1 gestrekt, -1 gebogen
       const bo = .02 + strek * (strek > 0 ? .015 : .22) - .03 * amp + .05 * Math.sin(T * (f - .1)) * amp;
-      B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0) - .04 * start - .045 * rem; B.root.rotation.z = rug[1] * amp - .07 * start + .12 * rem;
+      B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0) - .04 * start - .045 * rem - .1 * (this.duik || 0); /* duik = 0..1: plat onder de opengaande klep door */ B.root.rotation.z = rug[1] * amp * (1 - .5 * (this.duik || 0)) - .07 * start + .12 * rem;
       const rz = B.root.rotation.z; B.bekken.rotation.z = (.16 - strek * (strek < 0 ? .46 : .12)) * amp + .16 * rem; B.borst.rotation.z = bo - .02;
       const bz = rz + B.borst.rotation.z, hz = rz + B.bekken.rotation.z;
-      const lg = (this.o.laag || 0) * amp * (1 - rem); B.nek.rotation.z = (-.58 - .2 * strek) * amp * (1 - .6 * rem) - bz * .85 + .05 * strek - .1 * start - .13 * lg; const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .07 * amp + .04 * strek - .17 * lg; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
+      const lg = (this.o.laag || 0) * amp * (1 - rem); B.nek.rotation.z = (-.58 - .2 * strek) * amp * (1 - .6 * rem) - bz * .85 + .05 * strek - .1 * start - .13 * lg - .3 * (this.duik || 0); const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .07 * amp + .04 * strek - .17 * lg; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
       const ry = B.root.position.y, zak = (p, q, a) => (p.x - q.x) * Math.sin(a) + (p.y - q.y) * Math.cos(a), lager = J.hip.y - ry - zak(J.hip, J.lende, hz);
       const F = this.links ? { voorL: f - .45, voorR: f - .55, achterL: f - .07, achterR: f } : { voorL: f - .55, voorR: f - .45, achterL: f, achterR: f - .07 }; // links: na een galopwissel leidt het andere voorbeen
       for (const s of 'LR') {
