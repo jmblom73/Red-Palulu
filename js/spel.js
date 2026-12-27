@@ -58,28 +58,43 @@ const Spel = (() => {
   const NAAST = { amsterdam: [53.23, .1835], pekela: [54.56, .146], jubbega: [39.58, -.093], rijssen: [37.78, -.1435], oss: [48.2, .15] }, INVOEG = 44;
   const naast = b => { const [z, h] = NAAST[b.id], s0 = sFin(b, lang(b)) - lang(b), k = Math.tan(h); return { ...b, kort: b, naast: { s0, k, D: INVOEG, m: s0 + INVOEG, zij: z - b.R - 3.4 * Math.cos(h) - 1.35 * k } }; };
   const LANGS = new Map(), langs = b => { if (b.thuis) return b; let q = LANGS.get(b); if (!q) { const B = b.L + Math.PI * b.R, aan = B - sFin(b, lang(b)) + lang(b); LANGS.set(b, q = NAAST[b.id] ? naast(b) : aan < 14 ? b : { ...b, hoek: 0 /* de hoek hoort bij het hok van de korte ren. Bleef hij staan, dan lag het lange hok dwars over de bocht (gezien door Jeroen in Lelystad, 26-12-2026) */, thuis: 1, kort: b, aan, zij: Math.max(0, Math.sqrt((b.R + BREED) ** 2 - aan * aan) - b.R + .1) }); } return q; };
-  /* Europees kampioenschap: eind september (Jeroen, 26-12-2026), telkens de laatste zondag. In 1987 was het op 12 en 13 september (bron: Geschiedenis van de WRV Amsterdam).
-     De UICL-plaatsen van 1987 tot en met 1990 zijn echt; het kampioenschap in Lelystad is verzonnen. Per jaar: datum, baan, naam, en de datum in de eerste kalender van het spel */
-  const EK_UICL = 'Europees kampioenschap (UICL)', TITEL = { 1987: ['1987-09-13', 'amsterdam', EK_UICL, '1987-09-12'], 1988: ['1988-09-25', 'beringen', EK_UICL, '1988-09-10'], 1989: ['1989-09-24', 'versoix', EK_UICL, '1989-09-09'], 1990: ['1990-09-30', 'beringen', EK_UICL, '1990-09-08'], 1991: ['1991-09-29', 'lelystad', 'Europees kampioenschap', '1991-09-14'], 1992: ['1992-09-27', 'lelystad', 'Europees kampioenschap', '1992-09-12'] };
-  /* Seizoen: nationale en internationale wedstrijden, het Nederlands kampioenschap en het Europees kampioenschap. Datums en verdeling zijn verzonnen, behalve de plaats van de titelrennen in 1987-1990.
-     Het seizoen loopt van half maart tot eind oktober, met het NK begin september en het EK eind september (Jeroen, 26-12-2026: "Laat het seizoen eerder beginnen en later eindigen met eenzelfde aantal wedstrijden").
-     e.o = de datum in de eerste kalender (5 april tot 4 oktober). Aantallen en weer rekenen daarmee, zodat die gelijk bleven, en bij() zet er een oudere kennel mee over
-     ev.int = internationaal, ev.titel = kampioenschap (alleen klasse A) */
-  // Langebaankampioenschap over ongeveer 475 meter: 1 keer per jaar, rouleert over de grote banen en Geldrop hoorde daarbij (verteld door Jeroen). In Geldrop staat het hok op 490 m.
-  // Jubbega, de datum en het aantal honden in 1987 en 1992 komen uit de krant (Delpher). De banen, data en aantallen van 1988 tot en met 1991 zijn verzonnen.
-  const LANG = { 1987: ['1987-08-09', 'jubbega', 91], 1988: ['1988-08-07', 'amsterdam', 86], 1989: ['1989-08-06', 'pekela', 88], 1990: ['1990-08-05', 'geldrop', 94], 1991: ['1991-08-11', 'rijssen', 84], 1992: ['1992-08-02', 'jubbega', 80] };
-  // Het spel loopt van 1987 tot en met 1991 (Jeroen, 26-12-2026: "Tussen 1987 en 1991. ik was eerder abuis."). 1992 staat er alleen nog in voor kennels die al zo ver waren: die maken hun seizoen af
+  /* Seizoen: veertien wedstrijden, van half maart tot eind oktober (Jeroen, 26-12-2026: "Laat het seizoen eerder beginnen en later eindigen met eenzelfde aantal wedstrijden").
+     Jeroen koos op 27-12-2026 "Ja, ook NK en EK op de echte data". Een regel met `echt` heeft dag en plaats uit een krant van toen (Delpher) of van een club; de aankondigingen zijn niet allemaal nagekeken op doorgaan. De rest is verzonnen.
+     Bronnen per datum: /channel_private/wedstrijdkalender-echt.md. Goes 1989 staat er niet in: die baan heeft het spel niet. Het NK zonder bron staat begin september (verteld door Jeroen); in 1991 waren die zondagen bezet, dus toen een week na het EK.
+     Verteld door Jeroen: er werd in 1987-1991 in Venlo gelopen, het langebaankampioenschap over 475 m rouleerde over de grote banen en Geldrop (daar staat het hok op 490 m), en Lotje liep in 1990 baanrecords in Oude Pekela, Oss, Amsterdam en Son.
+     De plek in de rij telt: een oudere kennel gaat verder op dezelfde plek (nieuweKalender). Dus altijd veertien per jaar, op volgorde van datum.
+     int = internationaal, titel = kampioenschap (alleen klasse A), naam = eigen naam van de ren, n = aantal honden, krant = wat er in de krant stond */
+  const NK = 'Nederlands kampioenschap', NKL = NK + ' langebaan', EK_UICL = 'Europees kampioenschap (UICL)', I = { int: 1 }, E = { echt: 1 };
+  const SEIZOEN = {
+    1987: [['03-15', 'lelystad'], ['04-05', 'son'], ['04-19', 'oss'], ['05-10', 'breda', I], ['05-24', 'jubbega', { ...E, krant: 'Er waren 67 honden van alle rassen ingeschreven.' }], ['06-14', 'pekela'], ['07-05', 'geldrop'], ['07-19', 'denhaag', { ...E, titel: NK }], ['08-02', 'amsterdam', I],
+      ['08-09', 'jubbega', { ...E, titel: NKL, n: 91, krant: 'Er deden ruim 90 honden mee.' }], ['08-23', 'rijssen', E], ['09-06', 'beringen', I], ['09-13', 'amsterdam', { ...E, ...I, titel: EK_UICL }], ['10-25', 'venlo']],
+    1988: [['03-13', 'son'], ['04-03', 'oss'], ['04-17', 'breda'], ['05-08', 'rijssen'], ['05-22', 'pekela'], ['06-12', 'geldrop'], ['06-26', 'denhaag', { ...E, ...I, naam: 'Derby' }], ['07-17', 'amsterdam'], ['07-31', 'beringen', I],
+      ['08-07', 'amsterdam', { titel: NKL, n: 86 }], ['08-21', 'jubbega'], ['09-04', 'lelystad', { titel: NK }], ['09-25', 'beringen', { ...I, titel: EK_UICL }], ['10-30', 'venlo']],
+    1989: [['03-12', 'lelystad'], ['04-02', 'breda'], ['04-16', 'geldrop'], ['05-07', 'rijssen'], ['05-21', 'pekela', { ...E, ...I, naam: 'Euro Cup', krant: 'Er waren 150 honden van alle rassen.' }], ['06-11', 'beringen', I], ['07-02', 'amsterdam'], ['07-16', 'son'], ['07-30', 'rotterdam', I],
+      ['08-06', 'geldrop', { titel: NKL, n: 88 }], ['09-03', 'oss', { titel: NK }], ['09-24', 'versoix', { ...I, titel: EK_UICL }], ['10-08', 'jubbega', { ...E, krant: 'Ruim 80 eigenaren hadden zich aangemeld.' }], ['10-29', 'venlo']],
+    1990: [['03-11', 'rijssen'], ['04-01', 'amsterdam'], ['04-22', 'oss'], ['05-06', 'son', I], ['05-20', 'breda', { ...E, ...I }], ['06-17', 'breda', E], ['07-15', 'venlo', E], ['07-29', 'pekela', { ...E, naam: 'Bas Meys-ren', krant: 'Er waren zo\'n 100 honden van alle rassen aangemeld.' }],
+      ['08-05', 'pekela', { ...E, titel: NKL, n: 94 }], ['08-26', 'venlo', { ...E, naam: 'Zilveren Champignon-ren' }], ['09-02', 'jubbega', { titel: NK }], ['09-23', 'breda', E], ['09-30', 'beringen', { ...I, titel: EK_UICL }], ['10-28', 'rotterdam', I]],
+    1991: [['03-17', 'amsterdam'], ['04-07', 'denhaag'], ['04-21', 'oss'], ['05-12', 'son', I], ['06-02', 'jubbega', E], ['06-16', 'lelystad'], ['07-07', 'venlo'], ['07-21', 'geldrop', I], ['08-11', 'rijssen', { titel: NKL, n: 84 }],
+      ['08-25', 'jubbega', E], ['09-01', 'breda', E], ['09-08', 'pekela', { ...E, ...I, titel: 'Europees kampioenschap' }], ['09-15', 'rotterdam', { titel: NK }], ['10-27', 'pekela', { ...E, ...I, naam: 'Najaarsren' }]],
+    // Het spel eindigt met 1991 (Jeroen, 26-12-2026: "Tussen 1987 en 1991. ik was eerder abuis."). 1992 staat er alleen nog in voor kennels die al zo ver waren: die maken hun seizoen af
+    1992: [['03-15', 'son'], ['04-05', 'oss'], ['04-19', 'breda'], ['05-10', 'lelystad', I], ['05-24', 'pekela'], ['06-14', 'geldrop'], ['07-05', 'rijssen'], ['07-19', 'amsterdam'], ['08-02', 'jubbega', { ...E, titel: NKL, n: 80 }], ['08-09', 'beringen', I],
+      ['08-23', 'jubbega'], ['09-06', 'lelystad', { titel: NK }], ['09-27', 'lelystad', { ...I, titel: 'Europees kampioenschap' }], ['10-25', 'venlo', { weg: 1 }]],
+  };
+  /* e.o = de dag van die plek in de allereerste kalender (5 april tot 4 oktober). Dagvorm, weer en aantallen rekenen daarmee, zodat Lotjes winst per jaar gelijk blijft als er data schuiven.
+     VORIG = de kalender van 26-12-2026, met een * bij internationaal: daarmee zet nieuweKalender() een oudere kennel over */
+  const EERST = ['04-05', '04-19', '05-03', '05-17', '05-31', '06-21', '07-05', '07-19', '08-02', '08-09', '08-16', '08-30', '09-10', '10-04'], EERSTEK = { 1987: '09-12', 1988: '09-10', 1989: '09-09', 1990: '09-08', 1991: '09-14', 1992: '09-12' };
+  const VORIG = {
+    1987: ['03-15 denhaag', '04-05 son', '04-19 oss', '05-10 breda*', '05-24 lelystad', '06-14 pekela', '07-05 geldrop', '07-19 rijssen', '08-02 amsterdam*', '08-09 jubbegaL', '08-23 beringen*', '09-06 ossN', '09-13 amsterdamE*', '10-25 venlo'],
+    1988: ['03-13 son', '04-03 oss', '04-17 breda', '05-08 lelystad*', '05-22 pekela', '06-12 geldrop', '07-03 rijssen', '07-17 amsterdam', '07-31 beringen*', '08-07 amsterdamL', '08-21 jubbega', '09-04 lelystadN', '09-25 beringenE*', '10-30 venlo'],
+    1989: ['03-12 lelystad', '04-02 pekela', '04-16 geldrop', '05-07 rijssen*', '05-21 amsterdam', '06-11 beringen*', '07-02 jubbega', '07-16 denhaag', '07-30 rotterdam*', '08-06 pekelaL', '08-20 son', '09-03 geldropN', '09-24 versoixE*', '10-29 venlo'],
+    1990: ['03-11 rijssen', '04-01 amsterdam', '04-15 beringen*', '05-06 jubbega*', '05-20 denhaag', '06-10 rotterdam', '07-01 son', '07-15 oss', '07-29 breda*', '08-05 geldropL', '08-19 lelystad', '09-02 jubbegaN', '09-30 beringenE*', '10-28 venlo'],
+    1991: ['03-17 jubbega', '04-07 denhaag', '04-21 rotterdam', '05-12 son*', '05-26 oss', '06-16 breda', '07-07 lelystad', '07-21 pekela', '08-04 geldrop*', '08-11 rijssenL', '08-25 rijssen', '09-08 rotterdamN', '09-29 lelystadE*', '10-27 venlo'],
+    1992: ['03-15 son', '04-05 oss', '04-19 breda', '05-10 lelystad*', '05-24 pekela', '06-14 geldrop', '07-05 rijssen', '07-19 amsterdam', '08-02 jubbegaL', '08-09 beringen*', '08-23 jubbega', '09-06 lelystadN', '09-27 lelystadE*', '10-25 venlo']
+  };
   const KAL = [], zondag = (d, n = 0) => { const x = dat(d); return x + ((7 - new Date(x).getUTCDay()) % 7 + n) * DAG; }; // de eerste zondag vanaf een datum
-  const VOORNK = [175, 154, 140, 119, 105, 84, 63, 49, 35, 14]; // de tien gewone wedstrijden: zoveel dagen voor het NK
   for (let j = 1987; j <= 1992; j++) {
-    const rij = ['son', 'oss', 'breda', 'lelystad', 'pekela', 'geldrop', 'rijssen', 'amsterdam', 'beringen', 'jubbega', 'denhaag'].concat(j > 1987 ? ['rotterdam'] : []);
-    let o = dat(j + '-04-05'); const nkDag = zondag(j + '-09-02'), v = (j * 3) % rij.length, m = b => kort(BANEN[b]);
     if (j > 1987) KAL.push({ t: zondag(j + '-01-29'), o: dat(j + '-02-08'), winter: 'De baan ligt onder het zeil. Tijd voor conditie, en voor een nest.' });
-    for (let i = 0; i < 10; i++) { const b = rij[(i + v) % rij.length]; const laat = j === 1992 && i === 8 ? 7 * DAG : 0; KAL.push({ t: nkDag - VOORNK[i] * DAG + laat, o: o + laat, baan: b, afstand: m(b), ...(b === 'beringen' || i === 3 || i === 8 ? { int: 1 } : {}) }); o += (i === 4 ? 21 : 14) * DAG; }
-    KAL.push({ t: dat(LANG[j][0]), o: dat(j < 1992 ? j + '-08-09' : LANG[j][0]), baan: LANG[j][1], afstand: lang(BANEN[LANG[j][1]]), titel: 'Nederlands kampioenschap langebaan', n: LANG[j][2] });
-    const nk = [2, 3, 4, 5, 6, 7].map(i => rij[(v + i) % rij.length]).find(b => b !== 'beringen' && !BANEN[b].thuis); KAL.push({ t: nkDag, o: dat(j + '-08-30'), baan: nk, afstand: m(nk), titel: 'Nederlands kampioenschap' });
-    const [d, b, n, oud] = TITEL[j]; KAL.push({ t: dat(d), o: dat(oud), baan: b, afstand: m(b), titel: n, int: 1 });
-    KAL.push({ t: zondag(j + '-10-25'), o: dat(j + '-10-04'), baan: 'venlo', afstand: m('venlo'), ...(j > 1991 ? { weg: 1 } : {}) }); // het seizoen sluit in Venlo: jaren van Jeroen, datum en afstand zijn een schatting
+    SEIZOEN[j].forEach(([d, b, x = {}], i) => { const vo = VORIG[j][i].split(' '); KAL.push({ t: dat(j + '-' + d), o: dat(j + '-' + (i === 12 ? EERSTEK[j] : j === 1992 && i === 8 ? '08-02' : EERST[i])), t2: dat(j + '-' + vo[0]), was: vo[1], baan: b, afstand: x.titel === NKL ? lang(BANEN[b]) : kort(BANEN[b]), ...x }); });
     if (j < 1992) KAL.push({ t: zondag(j + '-12-10'), o: dat(j + '-11-29'), winter: 'De laatste bekers staan op de kast. De honden liggen bij de kachel.' });
   }
   KAL.sort((a, b) => a.t - b.t);
@@ -89,7 +104,7 @@ const Spel = (() => {
   const slot = S => SLOT[S.t > KAL[SLOT[0]].t ? 1 : 0], komend = S => KAL.slice(S.i, Math.max(S.i, slot(S)) + 1); // de laatste wedstrijddag van deze kennel, en wat er nog komt
   // verteld door Jeroen; de afstand is niet bekend
   const ECHTRECORD = { pekela: { jaar: 1990, t: 22.76, m: 350 }, oss: { jaar: 1990, t: 23.05 }, amsterdam: { jaar: 1990, t: 22.93 }, son: { jaar: 1990, t: 23.66, m: 366 } }; // baanrecords van Lotje, verteld door Jeroen; m ontbreekt waar hij de afstand niet noemde
-  const soortWedstrijd = e => e.titel || (e.int ? 'Internationale wedstrijd' : 'Nationale wedstrijd');
+  const soortWedstrijd = e => e.titel || (e.naam ? e.naam + (e.int ? ', internationaal' : '') : e.int ? 'Internationale wedstrijd' : 'Nationale wedstrijd');
   // honden op een wedstrijddag (verteld door Jeroen): nationaal 60-100, internationaal 80-140, kampioenschappen 150-160.
   // Bij gewone wedstrijden zijn dat in het spel alleen whippets, zodat de starthokken vol zijn (wens van Jeroen). De kranten uit die tijd telden alle rassen samen. Bij een kampioenschap telt het spel ook alle rassen; een kwart loopt in jouw groep
   const GROEPEN = ['reuB', 'teefB', 'reuA', 'teefA', 'reuC', 'teefC'], lot = (e, n) => { const x = Math.sin((e.o || e.t) / DAG * 7.13 + n * 31.7 + 3) * 43758.5453; return x - Math.floor(x); }, inschrijving = new Map();
@@ -926,24 +941,25 @@ const Spel = (() => {
   const T0 = KAL[0].t;
   const LOTJELOOPS = { t0: dat('1986-07-09'), c: 225 }, oudeLoops = lc => !!lc && (lc.c === 205 && lc.t0 === dat('1985-11-20') || lc.c === 214 && lc.t0 === dat('1986-01-01')); // verzonnen: zo valt haar loopsheid nooit op een kampioenschap
   function nieuw(kennel) {
-    const S = { hoogte: 2, kv: 3, kal: 2, v: 1, toer: {}, kennel, t: T0, i: 0, roem: 0, kas: 0, geld: 3, honden: [], bekers: [], records: {}, riv: {}, gelopen: {}, haas: 0, haasBest: 0, feit: 0, nestIn: null, nieuws: [], weerz: 1 + Math.floor(Math.random() * 1e9), droog: T0 /* de eerste wedstrijddag blijft droog */ };
+    const S = { hoogte: 2, kv: 3, kal: 3, v: 1, toer: {}, kennel, t: T0, i: 0, roem: 0, kas: 0, geld: 3, honden: [], bekers: [], records: {}, riv: {}, gelopen: {}, haas: 0, haasBest: 0, feit: 0, nestIn: null, nieuws: [], weerz: 1 + Math.floor(Math.random() * 1e9), droog: T0 /* de eerste wedstrijddag blijft droog */ };
     // Echt: naam, geboortedatum, kleur, ouders, maat. Verzonnen: alle eigenschappen en haar klasse in het spel.
     S.honden.push(hond({ id: 'insulotje', naam: "Hattrick's Insulotje", sekse: 'teef', geb: dat('1984-12-16'), zaad: 4.2, echt: 1, klasse: 'A', klaar: .97, vorm: 85, maat: 48.5 / CM, bouw: 0, ruim: 1, kg: 11.8, karakter: 'Slimmerik', perks: [...LOTJEPERK], vader: 'Permit the Grashopper', moeder: 'Aspasia van het Jaagpad', gen: { ...JSON.parse(JSON.stringify(LOTJE)), stoor: [0, 0], K: ['y', 'y'], D: ['D', 'D'], S: ['S', 'S'], M: ['M', 'm'], tint: [.42, .46] } })); S.honden[S.honden.length - 1].ren124 = S.honden[S.honden.length - 1].ren118 = 1; S.honden[S.honden.length - 1].lc = { ...LOTJELOOPS }; S.honden[S.honden.length - 1].lotje = LOTJEMAAT; { const L = S.honden[S.honden.length - 1], p = doel(Object.assign(L, { groeit: 1 }), S.t); for (const e of EK) L.k[e] = p[e] * .985; } poule(S); return S;
   }
   // Fleur was de moeder van het eerste nest. Een nieuwe kennel begint nu met alleen Lotje; Fleur is er nog voor de meetproeven
   const FLEUR = { id: 'fleur', naam: 'Fleur', sekse: 'teef', gen: { start: [56, 62], top: [64, 58], duur: [60, 64], bocht: [58, 66], inzicht: [62, 56], hart: [68, 60], fel: [58, 62], sterk: [54, 60], stoor: [6, 34], K: ['b', 'y'], D: ['D', 'd'], S: ['S', 's'], tint: [.12, .82] } };
-  /* Het seizoen begint eerder en eindigt later (26-12-2026). Een oudere kennel houdt dezelfde wedstrijd en dezelfde volgorde, alleen de data schuiven op.
+  /* Een oudere kennel (de eerste kalender, of die van 26-12-2026) gaat verder op dezelfde plek in het seizoen. De dag en soms ook de baan zijn dan anders. Was de dag al bezig en is het een andere wedstrijd geworden, dan begint die dag opnieuw.
      Wedstrijddagen van vroeger krijgen hun nieuwe datum. Al het andere (geboortes, drachten, loopsheid, blessures) schuift evenveel op als vandaag, zodat iedereen even oud blijft. Echte honden houden hun geboortedatum */
   function nieuweKalender(S) {
-    let i = KAL.findIndex(e => e.o >= S.t); if (i < 0) i = KAL.length - 1; if (!(S.kv >= 2)) { S.kv = 2; S.toer = {}; if (KAL[i].o !== S.t) S.gelopen = {}; } // heel oude kennels hadden nog minder wedstrijden
-    const schuif = KAL[i].t - S.t, naar = new Map(KAL.map(e => [e.o, e.t])), van = dat('1984-01-01'), tot = dat('1993-12-31'), naam = { 'UICL-titelrennen': EK_UICL, Kampioensrennen: 'Europees kampioenschap' }, vast = h => h.echt || ['mads', 'rivale', 'esmee', 'paapie'].includes(h.id);
+    const k = S.kal >= 2 ? 't2' : 'o', oud = e => e[k] ?? e.t; let i = KAL.findIndex(e => oud(e) >= S.t); if (i < 0) i = KAL.length - 1; if (!(S.kv >= 2)) { S.kv = 2; S.toer = {}; if (oud(KAL[i]) !== S.t) S.gelopen = {}; } // heel oude kennels hadden nog minder wedstrijden
+    const schuif = KAL[i].t - S.t, naar = new Map(KAL.map(e => [oud(e), e.t])), zelfde = e => !e.baan || e.was === e.baan + (e.titel ? { N: e.afstand > 420 ? 'L' : 'N', E: 'E' }[e.titel[0]] : '') + (e.int ? '*' : ''), van = dat('1984-01-01'), tot = dat('1993-12-31'), naam = { 'UICL-titelrennen': EK_UICL, Kampioensrennen: 'Europees kampioenschap' }, vast = h => h.echt || ['mads', 'rivale', 'esmee', 'paapie'].includes(h.id);
     const loop = o => { for (const k of Object.keys(o)) { const x = o[k]; if (typeof x === 'number') { if (x > van && x < tot && !(k === 'geb' && vast(o))) o[k] = naar.get(x) ?? x + schuif; } else if (typeof x === 'string') { for (const a in naam) if (x.includes(a)) o[k] = o[k].replace(a, naam[a]); } else if (x && typeof x === 'object' && !(k === 'lc' && oudeLoops(x))) loop(x); } };
-    loop(S); S.i = i; S.t = KAL[i].t; S.kal = 2; (S.nieuws = S.nieuws || []).push(`Nieuwe kalender! Het seizoen loopt nu van half maart tot eind oktober, met evenveel wedstrijden. Het Nederlands kampioenschap is begin september en het Europees kampioenschap eind september. Je kennel gaat verder bij dezelfde wedstrijd, nu op ${datum(S.t)}.`);
+    if (!zelfde(KAL[i])) { S.toer = {}; S.gelopen = {}; S.ingeschreven = S.dagklok = null; for (const h of S.honden) h.uitslagen = h.uitslagen.filter(u => u.t !== S.t); }
+    loop(S); S.i = i; S.t = KAL[i].t; S.kal = 3; (S.nieuws = S.nieuws || []).push(`Nieuwe kalender! Veel wedstrijden staan nu op de dag en de baan uit de kranten van toen, ook kampioenschappen. ${KAL[i].baan ? `Je kennel gaat verder in ${BANEN[KAL[i].baan].n}, op ${datum(S.t)}.` : `Je kennel gaat verder op ${datum(S.t)}.`}`);
   }
   // een oude kennel bijwerken naar de regels van nu
   function bij(S) {
     if (S.kennel === 'Van de Rode Reling') S.kennel = 'Red Palulu'; // de oude standaardnaam
-    if (!(S.kal >= 2)) nieuweKalender(S);
+    if (!(S.kal >= 3)) nieuweKalender(S);
     // de eerste versie rekende met bijna vier keer zo hoge bedragen: de kas gaat mee omlaag, zodat je er evenveel hond voor koopt
     if (S.kas != null && S.geld !== 2 && S.geld !== 3) { S.kas = Math.round(S.kas * 75 / 280 / 5) * 5; S.geld = 2; S.markt = null; }
     if (S.kas != null && S.geld !== 3) { S.geld = 3; S.markt = null; (S.nieuws = S.nieuws || []).push(`Nieuwe bedragen! De winnaar krijgt nu ${gulden(PRIJS.nat[0])}, of ${gulden(PRIJS.int[0])} bij een internationale wedstrijd, en er is geld tot en met plaats zes. Een dekking kost ${gulden(DEKGELD.van)} tot ${gulden(DEKGELD.tot)}, een topreu ${gulden(DEKGELD.top)}, en een jonge hond ${gulden(KOOP.van)} tot ${gulden(KOOP.tot)}.`); }
