@@ -5,7 +5,7 @@ const CijferLijst = (() => {
   const EIG = Spel.EIG, EK = Spel.EK, KL = { A: 'klasse A', B: 'klasse B', C: 'klasse C', V: 'vrije klasse', T: 'titelwedstrijd' }, GES = { reu: 'reuen', teef: 'teven' };
   const NAAM = { lotje: 'Lotje', tineke: 'Tineke', esmee: 'Esmée', mads: 'Mads', paapie: 'Paapie' }; for (const r of Spel.REUEN) NAAM[r.id] = r.naam;
   const VAST = ['lotje', 'tineke', 'esmee', 'mads', 'paapie'], STAND = { rustig: 'Rustig inlopen', sprint: 'Met sprintjes', geen: 'Niet inlopen' };
-  const MOM = { superstart: 'Superstart', slechtestart: 'Slechte start', tevroeg: 'Te vroeg weg', vleugels: 'Vleugels', superbocht: 'Superbocht', wijdebocht: 'Wijde bocht', eindboost: 'Eindboost', pijpleeg: 'Pijp leeg', misstap: 'Misstap', afgeleid: 'Afgeleid' };
+  const MOM = { superstart: 'Superstart', slechtestart: 'Slechte start', tevroeg: 'Te vroeg weg', vleugels: 'Vleugels', superbocht: 'Superbocht', wijdebocht: 'Wijde bocht', eindboost: 'Eindboost', pijpleeg: 'Pijp leeg', misstap: 'Misstap', afgeleid: 'Afgeleid', kramp: 'Spierkramp' };
   const naamVan = (o, k) => o[k]?.n || o[k]?.naam || k, MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   /* ---------- groepen: [id, naam, wat het is, de proef die erbij past] ---------- */
   const GROEP = [['honden', 'Honden', 'De eigenschappen van de vaste honden en de dekreuen, van 0 tot 99.', 'rennen'], ['eig', 'Gewicht van eigenschappen', 'Wat één punt van een eigenschap waard is in de ren.', 'rennen'], ['snel', 'Snelheid en adem', 'Hoe hard de honden lopen, en hoe dat over de baan verloopt.', 'rennen'], ['start', 'Start', 'De klep van het hok en de eerste sprongen.', 'rennen'], ['bocht', 'Bochten en veld', 'Lijn langs de reling, achterstand en inhalen.', 'rennen'], ['eind', 'Eindsprint', 'De laatste meters.', 'rennen'], ['mom', 'Momenten', 'Meevallers en tegenvallers tijdens de ren.', 'rennen'], ['stuur', 'Boost en stap opzij', 'Wat jij tijdens de ren kunt doen.', ''], ['stoor', 'Storen en duwen', 'Als honden elkaar raken.', 'rennen'], ['inloop', 'Inlopen, moeheid en vorm', 'Wat er voor de ren gebeurt.', 'rennen'], ['bles', 'Blessures', 'Kansen en rustdagen.', 'rennen'], ['train', 'Training', 'Wat elke training oplevert en kost.', 'opgroeien'], ['voer', 'Voer', 'Wat elk voer doet.', 'opgroeien'], ['groei', 'Groei en leeftijd', 'Opgroeien, beste jaren en ouder worden.', 'opgroeien'], ['fok', 'Fokken', 'Nesten, aanleg en bijzondere honden.', 'nesten'], ['buff', 'Buffs', 'Blijvende en tijdelijke extra’s van een hond.', 'rennen'], ['klas', 'Klassen en tegenstanders', 'Hoe sterk de anderen zijn en hoe je promoveert.', 'rennen'], ['geld', 'Geld', 'Prijzengeld, dekgeld en kopen.', 'loopbaan'], ['leven', 'Leven naast de baan', 'Leermeesters, vriendschap en verveling. Dit telt in het spel, maar niet in de proefrennen.', ''], ['weer', 'Weer', 'Regen, plassen en onweer.', 'weer'], ['grey', 'Greyhounds en Paapie', 'De finale van de grote honden.', 'rennen'], ['kans', 'Verwachting op het programma', 'Alleen de kansen die het spel vooraf laat zien. De ren zelf verandert niet.', '']];
@@ -252,6 +252,25 @@ UITSCHIETER.traag.0|Uitblinker met trage start, minstens|p
 UITSCHIETER.traag.1|Uitblinker met trage start, hooguit|p
 UITSCHIETER.erft.0|Uitblinker erft als de sterkste kant minstens is|p
 UITSCHIETER.erft.1|Uitblinker erft als de zwakste kant hooguit is|p
+KRACHTLIJN.koop|Krachtlijn: kans bij een hond te koop|%
+KRACHTLIJN.kans.A|Krachtlijn: kans bij een tegenstander in A|%
+KRACHTLIJN.kans.B|Krachtlijn: kans bij een tegenstander in B|%
+KRACHTLIJN.kans.C|Krachtlijn: kans bij een tegenstander in C|%
+KRACHTLIJN.kans.V|Krachtlijn: kans in de vrije klasse|%
+KRACHTLIJN.bouw|Krachtlijn: zo veel gespierder|x
+KRACHTLIJN.hint|Krachtlijn: kans op een goede hint|%
+KRACHTLIJN.vals|Krachtlijn: kans op een valse hint|%
+KRACHTLIJN.een.start|Krachtlijn, van één ouder: start erbij|p
+KRACHTLIJN.een.sterk|Krachtlijn, van één ouder: kracht erbij|p
+KRACHTLIJN.een.top|Krachtlijn, van één ouder: topsnelheid erbij|p
+KRACHTLIJN.twee.start|Krachtlijn, van beide ouders: start erbij|p
+KRACHTLIJN.twee.sterk|Krachtlijn, van beide ouders: kracht erbij|p
+KRACHTLIJN.twee.duur|Krachtlijn, van beide ouders: uithouding erbij|p
+KRACHTLIJN.twee.bocht|Krachtlijn, van beide ouders: bochten erbij|p
+KRACHTLIJN.ruim|Krachtlijn: telt vol tot zo veel punten onder 97|p
+KRACHTLIJN.kg|Krachtlijn, van beide ouders: zwaarder|x
+KRACHTLIJN.scheur|Krachtlijn, van beide ouders: spierblessures|x
+KRACHTLIJN.kramp|Krachtlijn, van beide ouders: kans op kramp in een ren|%
 GEHEIM.pup|Kans op een verborgen supertalent|%
 GEHEIM.erft|Kans dat een verborgen supertalent erft|%
 GEHEIM.hint|Kans op een goede hint in het nest|%
