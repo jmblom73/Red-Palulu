@@ -98,6 +98,8 @@ const Haas3D = (() => {
     k.doos(.5, .07, .1, 0, .36, 0, '#5a5d5c'); for (const x of [-.18, .18]) k.cil(.045, .045, .05, x, .33, .05, '#2a2b2b', 14, undefined, Math.PI / 2); k.cil(.02, .024, ARM + .34, 0, .42, (ARM + .34) / 2 - .05, '#7a5534', 10, undefined, Math.PI / 2); k.doos(.34, .02, .02, -.1, .39, .22, '#7a5534', .75); k.cil(.028, .028, .05, 0, .42, ARM + .28, '#d8b22a', 12, undefined, Math.PI / 2); G.add(k.mesh({ roughness: .75 }));
     const koord = new THREE.Mesh(new THREE.BoxGeometry(1, .008, .008), new THREE.MeshStandardMaterial({ color: '#f1eee2', roughness: .8 })); koord.frustumCulled = false; G.userData = { koord, punt: V3(0, .42, ARM + .28) }; return G;
   }
+  /* de haas zit van het begin af aan vast aan de reling, ook als het hok op een aanloop naast de baan staat (Jeroen, 29-12-2026: "in Amsterdam ookmeer moet het haas ook in de bocht voor de start van de race al aan de reling vastzitten"). `opRing` geeft de plek langs de echte reling van de ronde, naast de plek s op de aanloop */
+  const opRing = (b, s, l) => { const { L, R } = b, ronde = 2 * L + 2 * Math.PI * R; if (b.naast && s < b.naast.m) return plek({ L, R }, s, l); const m = -(b.hoek || 0) * R; return !b.thuis && s < m ? plek({ L, R }, m - R * Math.atan((m - s) / (R + ARM)) + ronde, l) : plek(b, s, l); };
   const span = (q, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, l = Math.hypot(dx, dy, dz) || 1e-3; q.scale.x = l; q.position.set(a.x + dx / 2, a.y + dy / 2, a.z + dz / 2); q.rotation.set(0, Math.atan2(-dz, dx), Math.asin(dy / l), 'YXZ'); };
 
   /* ---------- alles bij elkaar voor een ren ---------- */
@@ -105,8 +107,8 @@ const Haas3D = (() => {
   function maak(K, G3) {
     const b = K.baan, G = new THREE.Group(), eind = K.sFin + b.L * (1 - (b.f || .85)), bak = G3.userData.bak, naarZ = bak.x - b.L / 2;
     if (b.arm) { const a = arm(); G.add(a, a.userData.koord); const LOS = 2.2, hoek = Math.asin(20 / (b.R + ARM)), worp = b.R * hoek; /* hij schiet los ter hoogte van de zandbak: 20 meter de bocht in */ return { G, arm: a, lat: () => ARM, eind, naarZ, worp, zet(s) {
-      const uit = s - eind, sA = uit <= worp ? s + LOS : eind + worp + LOS + 14 * (1 - Math.exp(-(uit - worp) / 14)), p = plek(b, sA, -.3); a.position.set(p.x, 0, p.z); a.rotation.y = p.h; let q;
-      if (uit <= worp) { const h = plek(b, s, ARM); q = { x: h.x, y: .035 + Math.abs(Math.sin(s * 1.7)) * .07, z: h.z, h: h.h }; }
+      const uit = s - eind, sA = uit <= worp ? s + LOS : eind + worp + LOS + 14 * (1 - Math.exp(-(uit - worp) / 14)), p = opRing(b, sA, -.3); a.position.set(p.x, 0, p.z); a.rotation.y = p.h; let q;
+      if (uit <= worp) { const h = opRing(b, s, ARM); q = { x: h.x, y: .035 + Math.abs(Math.sin(s * 1.7)) * .07, z: h.z, h: h.h }; }
       else { // los van de arm: in een boog naar de zandbak, een keer opstuiten in het zand en dan uitglijden
         const h = plek(b, eind + worp, ARM), u = clamp((uit - worp) / (naarZ + .2 - worp), 0, 1), y = u < .78 ? 4 * 2.1 * (u / .78) * (1 - u / .78) : u < .92 ? 4 * .22 * (u - .78) / .14 * (1 - (u - .78) / .14) : 0; q = { x: lerp(h.x, bak.x + .2, u), y: .035 + y, z: lerp(h.z, bak.z - .45, u), h: 0, los: 1, tol: u < .92 ? 1 : 0 }; }
       a.updateMatrixWorld(true); a.userData.koord.visible = !q.los; if (!q.los) { const t = a.localToWorld(a.userData.punt.clone()); q.naar = t; } return q; } }; }
@@ -117,8 +119,8 @@ const Haas3D = (() => {
   function rondes(b, s0, s1, haas) {
     const G = new THREE.Group(), w = b.arm ? null : weg(b, s0, s1), dr = w ? draad(w) : null, a = w ? null : arm(); G.add(...(w ? [dr] : [a, a.userData.koord]));
     return { G, lat: s => w ? w.lat(s) : ARM, zet(s, tijd, v) {
-      const p = w ? w.punt(s) : plek(b, s, ARM), t = w ? w.punt(s + .75) : null; haas.position.set(p.x, .03 + Math.abs(Math.sin(s * 2.3)) * .05, p.z); haas.rotation.set(0, w ? w.kijk(s) : p.h, 0); haas.updateMatrixWorld(true); let n;
-      if (w) { n = V3(t.x, HOOG * .6, t.z); dr.userData.stap(s + .75, n); } else { const q = plek(b, s + 2.2, -.3); a.position.set(q.x, 0, q.z); a.rotation.y = q.h; a.updateMatrixWorld(true); n = a.localToWorld(a.userData.punt.clone()); span(a.userData.koord, haas.localToWorld(haas.userData.voor.clone()), n); }
+      const p = w ? w.punt(s) : opRing(b, s, ARM), t = w ? w.punt(s + .75) : null; haas.position.set(p.x, .03 + Math.abs(Math.sin(s * 2.3)) * .05, p.z); haas.rotation.set(0, w ? w.kijk(s) : p.h, 0); haas.updateMatrixWorld(true); let n;
+      if (w) { n = V3(t.x, HOOG * .6, t.z); dr.userData.stap(s + .75, n); } else { const q = opRing(b, s + 2.2, -.3); a.position.set(q.x, 0, q.z); a.rotation.y = q.h; a.updateMatrixWorld(true); n = a.localToWorld(a.userData.punt.clone()); span(a.userData.koord, haas.localToWorld(haas.userData.voor.clone()), n); }
       haas.userData.stap(tijd, 0, v, w ? haas.worldToLocal(n) : null); } };
   }
 
