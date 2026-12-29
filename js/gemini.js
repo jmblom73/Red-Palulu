@@ -3,9 +3,9 @@
    Een nieuw beeld erbij: zet het als webp in img/gemini en noem het hier: [bestand, breedte, hoogte, brandpunt x en y in procenten]. De honden zelf komen uit img/honden (js/hondbeeld.js). */
 const Gemini = (() => {
   const STARTLIJN = ['startlijn', 1600, 1067, 52, 55];
-  const PLEK = { titel: STARTLIJN, 'baan-gras': STARTLIJN };
+  const TITEL = ['titel', 1600, 900, 58, 60], PLEK = { titel: TITEL, 'kennel-zomer': ['kennel-zomer', 1600, 900, 40, 60], 'kennel-winter': ['kennel-winter', 1600, 900, 40, 60], 'baan-gras': ['baan-gras', 1600, 900, 45, 60], 'baan-zand': ['baan-zand', 1600, 900, 40, 60] };
   // foto's tijdens het laden, op een wit randje zoals een afdruk uit 1987
-  const LAAD = [STARTLIJN, ['start-blaffend', 900, 600, 50, 50], ['start-wachtend', 900, 600, 50, 50], ['start-gestroomd', 900, 600, 50, 50], ['start-gebukt', 900, 600, 50, 50]];
+  const LAAD = [TITEL, STARTLIJN, ['start-blaffend', 900, 600, 50, 50], ['start-wachtend', 900, 600, 50, 50], ['start-gestroomd', 900, 600, 50, 50], ['start-gebukt', 900, 600, 50, 50]];
   let beurt = 0; const pad = b => `img/gemini/${b[0]}.webp`;
   return { PLEK, LAAD, pad, plek: k => PLEK[k] || null, laad: () => LAAD[beurt++ % LAAD.length] };
 })();
