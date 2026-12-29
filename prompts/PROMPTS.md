@@ -1,12 +1,12 @@
 # Gemini-prompts voor Red Palulu
 
-Dezelfde 229 prompts staan met kopieerknoppen en een werklijst op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.
+Dezelfde 232 prompts staan met kopieerknoppen en een werklijst op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.
 Lever beelden, filmpjes en muziek aan in de map "Gemini klaar" (in Red Palulu op de pc), het liefst met het nummer als naam, zoals 67 of 11 teef.
 
 ## Volgorde
-1. Nog te maken: 92
+1. Omroeper: 230, 231, 232
 
-Al binnen: 1, 15, 17, 20, 25, 28, 29, 43, 124, 131, 215, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 180, 181, 182, 183, 196, 199, 201, 203, 204, 205, 206, 207, 210, 211, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 10, 67, 91, 97, 197, 198, 200, 202, 218
+Al binnen: 1, 15, 17, 20, 25, 28, 29, 43, 124, 131, 215, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 180, 181, 182, 183, 196, 199, 201, 203, 204, 205, 206, 207, 210, 211, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 10, 67, 91, 97, 197, 198, 200, 202, 218, 92
 Overslaan: 2, 3, 4, 5, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 85, 115, 116, 117, 118, 119, 120, 121, 122, 142, 143, 144, 145, 146, 152, 153, 154, 155, 176, 177, 178, 179, 189, 208, 209, 212, 213, 214
 
 ## Licentie
@@ -688,7 +688,7 @@ Beker en bloemen. Al binnen. Stijl: @rp-foto.
 A fawn whippet in a yellow racing jacket standing proudly on grass beside a small silver cup and a bouquet of dahlias, the kneeling owner seen from behind in a windbreaker. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
 
 ### 92. kantine
-De kantine. Ronde 1. Stijl: @rp-foto.
+De kantine. Al binnen. Stijl: @rp-foto.
 
 Inside a small race track clubhouse in the 1980s, brown wood panelling, coffee cups and a plate of rolls on a formica counter, dog leads on hooks, two whippets lying under a table on an old blanket. At the tables behind them a few visitors in plain woollen jumpers and plain jackets are chatting over coffee, seen from behind or from the side, with clear, natural faces. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm indoor lamps and some daylight from a window, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
 
@@ -1436,6 +1436,21 @@ Wind over het veld (achtergrond). Al binnen.
 A 10 second realistic video, one continuous shot, static camera, natural daylight. A wide open grass field with a small empty sand track, tall grass at the edge moving in the breeze.
 Audio: A gentle, steady breeze over open grassland, soft and low, a skylark far away now and then, no gusts hitting the microphone. Natural open-air sound, even in volume from beginning to end so that it can be looped, no echo, no hall, no music, no narration.
 No text or logos in the picture.
+
+### 230. geluid-omroeper-start
+Omroeper voor de start (rustig). Ronde 1. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het in alle drie de filmpjes dezelfde man.
+
+Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. He leans back, smiles and presents the runners, speaking the whole time. His voice fills the clip from the first to the last second, loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He babbles in a made-up fantasy language, mumbled syllables that run into each other, with the calm, friendly sing-song melody of a village announcer who introduces six runners one after the other. The only sound is this one loudspeaker voice.
+
+### 231. geluid-omroeper-ren
+Omroeper tijdens de ren (steeds sneller). Ronde 1. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het in alle drie de filmpjes dezelfde man.
+
+Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. The race is on: he leans forward, follows it with wide eyes, swings his free hand and talks faster and faster. His voice fills the clip from the first to the last second, loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He babbles in a made-up fantasy language, mumbled syllables that run into each other, with the breathless rhythm of a live race commentary, the pitch and the tempo climbing steadily from excited to very excited. The only sound is this one loudspeaker voice.
+
+### 232. geluid-omroeper-finish
+Omroeper bij de finish (juichend). Ronde 1. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het in alle drie de filmpjes dezelfde man.
+
+Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. The runners storm to the finish: he jumps up, shouts with a red face and throws his fist in the air, then drops back on his stool, laughing and out of breath. His voice fills the clip from the first to the last second, very loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He babbles in a made-up fantasy language, mumbled syllables that run into each other, at the roaring climax of a live race commentary: shouting at top speed, then one long, drawn-out cry of triumph as the winner crosses the line, and finally a happy, breathless laugh and a few slow, relieved syllables. The only sound is this one loudspeaker voice.
 
 ### 207. geluid-omroep
 Omroeptoon. Al binnen.

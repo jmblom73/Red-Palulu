@@ -444,7 +444,7 @@ const Spel = (() => {
   }
 
   /* ---------- de wedstrijddag (verteld door Jeroen) ----------
-     Series; wie lager dan derde eindigt loopt een herkansing; dan halve finales en de finale. Hoeveel honden uit de herkansing doorgaan is een keuze van dit spel.
+     Series; wie lager dan derde eindigt, of valt zonder blessure, loopt een herkansing; dan halve finales en de finale. Hoeveel honden uit de herkansing doorgaan is een keuze van dit spel.
      Een toernooi T is er per klasse en geslacht: T.r = ronde, T.h = de rennen van die ronde met l = honden (id) op hokvolgorde en uit = uitslag. */
   const RONDE = ['Serie', 'Herkansing', 'Halve finale', 'Finale'];
   const groep = (h, ev) => ev.titel ? h.sekse + 'A' : weinig(ev, h.klasse) ? 'mix' + h.klasse : h.sekse + h.klasse;
@@ -487,7 +487,7 @@ const Spel = (() => {
     // een gediskwalificeerde of geblesseerde hond gaat naar huis
     const fit = l => l.filter(id => { const h = vind(S, T, id); return !h || !(eigen(id) ? h.blessure > 0 : h.rust > S.t); });
     if (T.kl === 'V' && T.r === 0) { inRennen(T, 3, fit(ids(rij)).slice(0, 6), 1); return T; } // alleen een serie en een finale
-    if (T.r === 0) { T.direct = fit(ids(rij.filter(u => u.p < 4))); const her = fit(ids(rij.filter(u => u.p > 3))); if (her.length > 2) { inRennen(T, 1, her, Math.ceil(her.length / 6), 1); return T; } T.direct.push(...her); T.h = []; T.r = 1; T.oud.push({ r: 1, h: [] }); }
+    if (T.r === 0) { T.direct = fit(ids(rij.filter(u => u.p < 4))); const her = fit(ids([...rij.filter(u => u.p > 3), ...T.h.flatMap(r => r.uit.filter(u => u.val && !u.dis))])); /* wie in de serie valt en niet geblesseerd is, mag naar de herkansing (Jeroen, 29-12-2026) */ if (her.length > 2) { inRennen(T, 1, her, Math.ceil(her.length / 6), 1); return T; } T.direct.push(...her); T.h = []; T.r = 1; T.oud.push({ r: 1, h: [] }); }
     if (T.r === 1) { const H = Math.floor(T.series * 3 / 6) + 1, her = fit(ids(opRij(T.h))); T.via = her.slice(0, Math.max(0, Math.min(H * 6 - T.direct.length, Math.ceil(her.length * .75) /* driekwart van de herkansing: dan lopen er in de halve finale vijf of zes honden, en niet vier */))); inRennen(T, 2, schud([...T.direct, ...T.via]), H); return T; } // de halve finales worden geloot (Jeroen, 26-12-2026: "ja"), dus twee favorieten kunnen elkaar daar al treffen
     if (T.r === 2) { inRennen(T, 3, fit(ids(rij)).slice(0, 6), 1); return T; }
     sluit(S, T, ev); return T;
@@ -662,11 +662,11 @@ const Spel = (() => {
   const greyAf = b => b.thuis ? kort(b) : lang(b);
   const greyN = ev => ev.titel || ev.int ? 24 : 12, greyVeld = (S, l) => l.map(id => S.greys.find(h => h.id === id)).filter(Boolean), greyKoers = (S, ev, l, r = 3) => new Koers(greyVeld(S, l), BANEN[ev.baan], greyAf(BANEN[ev.baan]), S.t, { ras: 'greyhound', weer: weer(S, ev, r * RIJ.length + 3) });
   // telt een ren: wie won, wie moet rusten, en de tijden met de hoogste snelheid in km/u
-  const greyTel = (S, K) => K.uitslag().map((d, i) => { telRen(d.h, !i); if (gewond(d)) d.h.rust = d.val ? naVal(S).tot : S.t + rustNa(d) * DAG; return { id: d.h.id, f: d.val ? 0 : +d.f.toFixed(2), km: Math.round(d.top * 36) / 10, ...(d.hink ? { hink: d.hink } : {}), ...(d.teen ? { teen: 1 } : {}) }; });
+  const greyTel = (S, K) => K.uitslag().map((d, i) => { telRen(d.h, !i); if (gewond(d)) d.h.rust = d.val ? naVal(S).tot : S.t + rustNa(d) * DAG; return { id: d.h.id, ...(d.val && !d.bles ? { heel: 1 } : {}), f: d.val ? 0 : +d.f.toFixed(2), km: Math.round(d.top * 36) / 10, ...(d.hink ? { hink: d.hink } : {}), ...(d.teen ? { teen: 1 } : {}) }; });
   function greyDag(S, ev) {
     if (S.greyDag?.t === S.t) return S.greyDag; const kan = schud(greys(S).filter(h => !(h.rust > S.t))), n = greyN(ev), P = kan.find(h => h.turbo); if (P) { kan.splice(kan.indexOf(P), 1); if (ev.titel || Math.random() < GREY.komt) kan.unshift(P); }
     const ren = (l, r) => { const K = greyKoers(S, ev, schud(l), r); K.uit(); return greyTel(S, K); }, deel = (l, k, r) => { const s = schud(l); return Array.from({ length: k }, (_, i) => s.filter((_, j) => j % k === i)).filter(x => x.length > 1).map(x => ren(x, r)); }, fit = l => l.filter(u => u.f && !u.hink && !u.teen).map(u => u.id), kop = (r, a, b) => r.flatMap(x => fit(x).slice(a, b));
-    const serie = deel(kan.slice(0, n).map(h => h.id), n / 6, 0), her = deel(kop(serie, 3, 6), n / 12, 1), H = n / 12 + 1, half = deel([...kop(serie, 0, 3), ...kop(her, 0, 3)], H, 2), fin = kop(half, 0, 6 / H); fin.push(...half.flat().filter(u => u.f && !u.hink && !u.teen && !fin.includes(u.id)).sort((a, b) => a.f - b.f).map(u => u.id).slice(0, 6 - fin.length));
+    const serie = deel(kan.slice(0, n).map(h => h.id), n / 6, 0), her = deel([...kop(serie, 3, 6), ...serie.flat().filter(u => !u.f && u.heel).map(u => u.id)] /* gevallen maar ongedeerd: ook naar de herkansing */, n / 12, 1), H = n / 12 + 1, half = deel([...kop(serie, 0, 3), ...kop(her, 0, 3)], H, 2), fin = kop(half, 0, 6 / H); fin.push(...half.flat().filter(u => u.f && !u.hink && !u.teen && !fin.includes(u.id)).sort((a, b) => a.f - b.f).map(u => u.id).slice(0, 6 - fin.length));
     return S.greyDag = { t: S.t, n, ronden: [serie, her, half], fin: schud(fin), uit: null };
   }
   const greyFinale = (S, K) => { const D = S.greyDag, u = greyTel(S, K), w = S.greys.find(h => h.id === u[0].id); if (u[0].f) w.fin = (w.fin || 0) + 1; return D.uit = u; };
