@@ -39,6 +39,24 @@ const Mens3D = (() => {
     return P;
   }
   const haar = soort => { const P = [E([-.02, .046, 0], [.1, .099, .0835], .02), WEG(E([.105, -.03, 0], [.09, .108, .11], .045)), WEG(E([.03, -.09, 0], [.06, .1, .12], .02))]; if (soort === 1) P.push(E([-.062, -.05, 0], [.05, .095, .075], .04), E([-.03, -.045, .072], [.028, .08, .018], .03), E([-.03, -.045, -.072], [.028, .08, .018], .03), E([.045, .1, .02], [.045, .022, .055], .03)); if (soort === 0) P.push(E([.03, .108, .012], [.055, .024, .055], .03), E([-.075, -.03, 0], [.03, .05, .06], .03)); if (soort === 2) P.push(E([-.07, -.03, 0], [.035, .055, .063], .03)); return P; };
+  const RUST = [0, .92, 0, .03, 0, .25, 1.07, .17, -.5, -.7, .5, 1, .1, -.15, 0, .15, 1, .07, .925, -.255, .03, .085, -.12, -.02, .085, .12, 0], WORP = [[
+    [-.55, ...RUST],
+    [-.33, -.05, .915, 0, .02, -.26, .02, 1.12, .42, -.6, -.4, .8, .2, -.3, .9, .1, 1, .3, .22, 1.08, -.27, .1, .13, -.12, -.03, .085, .125, 0],
+    [-.15, -.07, .9, 0, -.08, -.4, -.27, 1.6, .37, -.5, .1, 1, -.7, .75, .1, .1, .1, -1, .44, 1.36, -.14, .3, .15, -.13, -.05, .085, .13, 0],
+    [-.06, .04, .895, 0, -.02, -.1, -.1, 1.8, .36, .5, 0, 1, -.55, .85, .05, 0, 0, -1, .32, 1.26, -.28, .38, .085, -.13, -.06, .09, .13, -.12],
+    [0, .12, .89, 0, .12, .2, .32, 1.86, .2, .3, -.3, 1, .15, 1, 0, 0, 0, -1, .14, 1.08, -.34, .38, .085, -.13, -.08, .11, .13, -.4],
+    [.15, .17, .875, 0, .34, .4, .66, 1.3, -.04, .1, -.6, 1, .8, -.6, -.1, 0, 0, -1, -.06, .98, -.36, .38, .085, -.13, -.08, .14, .13, -.65],
+    [.42, .16, .88, 0, .3, .28, .52, .98, .08, -.4, -.6, .8, .6, -.8, 0, .2, .2, -1, -.02, .94, -.32, .38, .085, -.13, -.07, .13, .13, -.55],
+    [.8, .08, .905, 0, .12, .08, .2, .93, .26, -.7, -.4, .6, .3, -1, 0, .9, .2, -.4, .05, .925, -.27, .2, .13, -.125, -.03, .09, .125, -.1],
+    [1.15, 0, .92, 0, .03, 0, .08, .925, .255, -.75, -.35, .55, .15, -1, 0, 1, .1, -.35, .07, .925, -.255, .03, .085, -.12, -.02, .085, .12, 0]], [
+    [-.55, ...RUST],
+    [-.34, -.06, .885, 0, .14, -.24, -.3, 1.04, .34, -.8, .1, .6, -.5, -.85, 0, 0, .1, 1, .26, 1.06, -.27, .14, .13, -.12, -.03, .085, .125, 0],
+    [-.13, .02, .855, 0, .14, -.06, .06, .87, .3, -.8, .1, .6, .15, -1, 0, 0, 0, 1, .2, 1.0, -.3, .3, .085, -.13, -.05, .085, .13, 0],
+    [0, .1, .905, 0, -.07, .12, .56, 1.58, .2, -.1, -.8, .5, .85, .55, 0, 0, 0, 1, 0, .96, -.34, .3, .085, -.13, -.06, .11, .13, -.35],
+    [.17, .11, .935, 0, -.17, .16, .28, 1.94, .15, .3, -.4, 1, .1, 1, 0, .1, 0, 1, -.1, .98, -.34, .3, .085, -.13, -.06, .13, .13, -.55],
+    [.55, .09, .925, 0, -.12, .08, .36, 1.62, .22, -.1, -.8, .7, .7, .75, 0, 0, .1, 1, 0, .95, -.3, .3, .085, -.13, -.05, .11, .13, -.35],
+    [1.0, .05, .915, 0, -.02, .02, .22, 1.05, .28, -.6, -.6, .6, .7, -.6, 0, .4, .7, .6, .05, .925, -.265, .16, .13, -.125, -.03, .085, .125, 0],
+    [1.35, 0, .92, 0, .03, 0, .08, .925, .255, -.75, -.35, .55, .15, -1, 0, 1, .1, -.35, .07, .925, -.255, .03, .085, -.12, -.02, .085, .12, 0]]];
   const pet = () => [E([-.012, .078, 0], [.112, .055, .093], .02), E([.09, .073, 0], [.065, .009, .07], .012), WEG(E([-.012, .02, 0], [.103, .06, .083], .006))];
   // hand: x = van de pols naar de vingers, y = duimkant, z = handpalm
   function hand(vuist) {
@@ -113,9 +131,15 @@ const Mens3D = (() => {
     U.hand = j => hnd[j]; U.kop = kop; U.ogen = ogen; const P = {};
     // lopen, bukken en de halsband pakken (zoals de baasjes op de renbaan)
     U.stap = (f, amp, buk, reik, vast, pak) => { /* pak: [{ p, w }, { p, w }], plek in de wereld waar de linker- en rechterhand heen gaan, en hoe sterk */ P.f = f; const E2 = [], T2 = []; for (const j of [0, 1]) { const h = f * TAU + (j ? 0 : Math.PI), a = Math.sin(h) * .5 * amp, b = Math.max(0, Math.cos(h)) * .85 * amp, s = kant(j); E2.push(V3(Math.sin(a) * B1 + Math.sin(a - b) * B2, .93 - Math.cos(a) * B1 - Math.cos(a - b) * B2, s * .11)); T2.push((a - b) * .6); }
-      const c = Math.cos(buk), n = Math.sin(buk), H2 = [0, 1].map(j => { const s = kant(j), zw = Math.sin(f * TAU + (j ? Math.PI : 0)) * .25 * amp, l = V3(.07 + zw, -.005 + Math.abs(zw) * .12, .235 * s), r = V3(.38, .06, .1); return j ? l : l.lerp(r, reik); }).map(q => V3(q.x * c + q.y * n, .93 - q.x * n + q.y * c, q.z)); if (pak) { G.updateMatrixWorld(); pak.forEach((q, j) => { if (q && q.w > 0) H2[j].lerp(G.worldToLocal(q.p.clone()), q.w); }); } P.hand = H2; U.zet({ hand: H2, buk, enkel: E2, teen: T2, vuist: [vast ?? reik > .5, 0], draai: Math.sin(f * TAU) * .06 * amp }); P.buk = buk; };
+      const c = Math.cos(buk), n = Math.sin(buk), H2 = [0, 1].map(j => { const s = kant(j), zw = Math.sin(f * TAU + (j ? Math.PI : 0)) * .25 * amp, l = V3(.07 + zw, -.005 + Math.abs(zw) * .12, .255 * s), r = V3(.38, .06, .1); if (!j) l.lerp(r, reik); { /* een hand die naast of achter de buik hangt, blijft buiten heup en trui (Jeroen, 29-12-2026) */ const u = clamp((.32 - l.x) / .16, 0, 1), m = .255 * u * u * (3 - 2 * u); if (l.z * s < m) l.z = s * m; } return l; }).map(q => V3(q.x * c + q.y * n, .93 - q.x * n + q.y * c, q.z)); if (pak) { G.updateMatrixWorld(); pak.forEach((q, j) => { if (q && q.w > 0) H2[j].lerp(G.worldToLocal(q.p.clone()), q.w); }); } P.hand = H2; U.zet({ hand: H2, buk, enkel: E2, teen: T2, vuist: [vast ?? reik > .5, 0], draai: Math.sin(f * TAU) * .06 * amp }); P.buk = buk; };
     U.vuist = () => hnd[0].getWorldPosition(V3()); U.armen = () => {};
-    U.gooi = (aan, p, hoog) => { if (!aan) return; U.zet({ hand: [V3(.09, .96, -.25), G.worldToLocal(p.clone())], vuist: [0, 1], duim: [null, V3(-.3, 1, 0)], elleboog: [null, V3(-.6, -.2, 1)], enkel: [V3(.12, .085, -.12), V3(-.14, .085, .13)], teen: [0, -.12], heup: V3(-.02, .915, 0), draai: hoog ? -.1 : -.25, buk: hoog ? -.2 : -.05, kijk: hoog ? V3(6, 5, .6) : V3(6, 1.45, 2) }); };
+/* een bal werpen (Jeroen, 29-12-2026: de worp zag er niet mooi uit). t = 0 is het loslaten; ervoor de uithaal, erna zwaait de arm door en komt het lijf weer overeind. hoog: onderhands met een boog omhoog, anders bovenhands met een stap naar voren.
+       Per moment: tijd, heup (3), buk, draai, rechterhand (3), elleboog (3), vingers (3), duim (3), linkerhand (3), linkervoet (3), rechtervoet (3), teen rechts */
+    U.werp = (t, hoog, kijk) => { const l = WORP[hoog ? 1 : 0]; t = clamp(t, l[0][0], l[l.length - 1][0]); let i = 0; while (i < l.length - 2 && t > l[i + 1][0]) i++; const a = l[i], b = l[i + 1], h = b[0] - a[0], s = (t - a[0]) / h, hel = (n, k) => n && n < l.length - 1 ? (l[n + 1][k] - l[n - 1][k]) / (l[n + 1][0] - l[n - 1][0]) : 0;
+      const w = k => { const s2 = s * s, s3 = s2 * s; return (2 * s3 - 3 * s2 + 1) * a[k] + (s3 - 2 * s2 + s) * h * hel(i, k) + (3 * s2 - 2 * s3) * b[k] + (s3 - s2) * h * hel(i + 1, k); }, v = k => V3(w(k), w(k + 1), w(k + 2));
+      U.zet({ heup: v(1), buk: w(4), draai: w(5), hand: [v(18), v(6)], elleboog: [V3(-.75, -.35, -.55), v(9)], pols: [null, v(12).normalize()], polsK: 1, duim: [null, v(15).normalize()], vuist: [0, 0], enkel: [v(21), v(24)], teen: [0, w(27)], kijk }); };
+    /* waar de bal in de rechterhand ligt, in de wereld */
+    U.palm = () => { hnd[1].updateWorldMatrix(true, false); return hnd[1].localToWorld(V3(.08, .002, -.05)); };
     U.stap(0, 0, 0, 0); return G;
   }
   return { maak, V3, opnieuw() { for (const k in VORM) { VORM[k].dispose(); delete VORM[k]; } } };
