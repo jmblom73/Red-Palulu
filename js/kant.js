@@ -8,7 +8,7 @@ const Kant = (() => {
   // plaatsen in volgorde van belang; het publiek staat al langs het finishrechte stuk
   function plekken(K) {
     const b = K.baan, B = Math.PI * b.R, W = Spel.BREED, bak = K.bak, m = ((K.s0 % K.ronde) + K.ronde) % K.ronde, thuis = b.naast ? b.naast.zij < 0 : (b.thuis && !b.kort) || (K.s0 > 0 && m > b.L && m < b.L + B + b.L && m >= b.L + B - 6), L = b.L, uit = [];
-    uit.push(thuis ? { s: K.s0 + 1.6, lat: -1.9 } : { s: K.s0 + .6, lat: W + 1.75 });
+    uit.push({ s: K.s0 + (thuis ? 1.6 : .6), lat: W + 1.75 }); // nooit op het middenterrein (Jeroen, 29-12-2026)
     if (bak) uit.push({ x: bak.x + 3.4, z: bak.z - 4.1, kijk: [bak.x + .55, bak.z] });
     for (const s of [L + B * .52, L * .5, L + B * .86, L * .16, L + B * .2]) uit.push({ s: s < K.s0 + 6 || b.thuis ? s + K.ronde : s, lat: W + 1.75 }); return uit;
   }

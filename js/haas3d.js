@@ -106,11 +106,11 @@ const Haas3D = (() => {
   // K = de ren, G3 = de baan. Geeft per beeldje waar de haas ligt
   function maak(K, G3) {
     const b = K.baan, G = new THREE.Group(), eind = K.sFin + b.L * (1 - (b.f || .85)), bak = G3.userData.bak, naarZ = bak.x - b.L / 2;
-    if (b.arm) { const a = arm(); G.add(a, a.userData.koord); const LOS = 2.2, hoek = Math.asin(20 / (b.R + ARM)), worp = b.R * hoek; /* hij schiet los ter hoogte van de zandbak: 20 meter de bocht in */ return { G, arm: a, lat: () => ARM, eind, naarZ, worp, zet(s) {
+    if (b.arm) { const a = arm(); G.add(a, a.userData.koord); const LOS = 2.2, hoek = Math.asin(20 / (b.R + ARM)), worp = b.R * hoek; /* hij schiet los ter hoogte van de zandbak: 20 meter de bocht in */ const W = naarZ + .2 - worp, NA = 6, A = W * .62; /* NA: zoveel langer doet hij erover doordat hij in het zand uitglijdt */ return { G, arm: a, lat: () => ARM, eind, naarZ, worp, rust: naarZ + NA, zet(s) {
       const uit = s - eind, sA = uit <= worp ? s + LOS : eind + worp + LOS + 14 * (1 - Math.exp(-(uit - worp) / 14)), p = opRing(b, sA, -.3); a.position.set(p.x, 0, p.z); a.rotation.y = p.h; let q;
       if (uit <= worp) { const h = opRing(b, s, ARM); q = { x: h.x, y: .035 + Math.abs(Math.sin(s * 1.7)) * .07, z: h.z, h: h.h }; }
-      else { // los van de arm: in een boog naar de zandbak, een keer opstuiten in het zand en dan uitglijden
-        const h = plek(b, eind + worp, ARM), u = clamp((uit - worp) / (naarZ + .2 - worp), 0, 1), y = u < .78 ? 4 * 2.1 * (u / .78) * (1 - u / .78) : u < .92 ? 4 * .22 * (u - .78) / .14 * (1 - (u - .78) / .14) : 0; q = { x: lerp(h.x, bak.x + .2, u), y: .035 + y, z: lerp(h.z, bak.z - .45, u), h: 0, los: 1, tol: u < .92 ? 1 : 0 }; }
+      else { // los van de arm: in een lage boog de zandbak in, een klein hupje in het zand en dan rustig uitglijden (Jeroen, 29-12-2026)
+        const h = plek(b, eind + worp, ARM), d = clamp(uit - worp, 0, W + NA), rem = W + NA - A, v = clamp((d - A) / rem, 0, 1), u = (d < A ? d : A + (W - A) * (1 - (1 - v) ** (rem / (W - A)))) / W, y = d < A ? 4 * .85 * (d / A) * (1 - d / A) : v < .16 ? 4 * .11 * (v / .16) * (1 - v / .16) : 0; q = { x: lerp(h.x, bak.x + .2, u), y: .035 + y, z: lerp(h.z, bak.z - .45, u), h: 0, los: 1, tol: v < .16 ? 1 : 0 }; }
       a.updateMatrixWorld(true); a.userData.koord.visible = !q.los; if (!q.los) { const t = a.localToWorld(a.userData.punt.clone()); q.naar = t; } return q; } }; }
     const hs = G3.userData.draaier, w = weg(b, K.s0, eind, hs.userData.draad), dr = draad(w); G.add(dr);
     return { G, w, dr, huis: hs, eind, naarZ, lat: s => w.lat(s), zet(s) { s = Math.min(s, eind + naarZ + .2); const p = w.punt(s), t = w.punt(s + .75); return { x: p.x, y: .03 + Math.abs(Math.sin(s * 2.3)) * .05, z: p.z, h: w.kijk(s), naar: V3(t.x, HOOG * .6, t.z) }; } };
@@ -140,11 +140,11 @@ const Haas3D = (() => {
     const R = { G, duur, get deel() { return RIT.length - i; }, get klaar() { return i >= RIT.length; }, v: 0, motor: 1, p: G.position,
       // geeft de camera en waar de haas is: q = de haas in de wereld, of null als hij al voor het hok ligt
       stap(dt) { t += dt; while (i < RIT.length && t >= RIT[i][0]) { t -= RIT[i][0]; i++; was = null; } if (i >= RIT.length) { this.parkeer(); return null; } const [, s_, cam] = RIT[i], s = s_(t), ds = was == null ? 0 : was - s; was = s; this.v = dt > 1e-4 ? ds / dt : 0; const hok = i === RIT.length - 1, d = hok ? t < t1 ? 0 : t < t1 + LEG * .76 ? (t - t1) / (LEG * .76) : Math.max(0, 1 - (t - t1 - LEG * .76) / (LEG * .24)) : 0; if (hok && t >= t1 + LEG * .76) neer = 1; zet(s, ds, dt, d); const c = cam(t); c.deel = i; return { cam: c, s, q: neer ? null : U.last(d), los: neer ? 0 : 1, d }; },
-      parkeer() { i = RIT.length; neer = 1; this.v = 0; this.motor = 0; zet(w.s0 - ACHTER, 0, 0, 0); },
+      parkeer() { G.visible = true; i = RIT.length; neer = 1; this.v = 0; this.motor = 0; zet(w.s0 - ACHTER, 0, 0, 0); },
       // na de ren weer naar de zandbak, met de looprichting mee en achter de honden aan
       terug(t, dt) { const s0 = zE - ZAK - 46, D = 46, T = 6.4, u = clamp(t / T, 0, 1), s = s0 + D * (1 - (1 - u) ** 1.7), ds = this.was2 == null ? 0 : s - this.was2; this.was2 = s; this.v = dt > 1e-4 ? ds / dt : 0; this.motor = u < 1 ? 1 : .6; G.visible = true; zet(s, ds, dt, 0, 1); },
-      // het hok staat op de baan en de honden komen er nog langs: dan staat de brommer zolang op het middenterrein
-      opzij() { const p = plek(b, w.s0 - 3, -4.2); G.position.set(p.x, 0, p.z); G.rotation.y = p.h; U.stap(0, 0); } };
+      // het hok staat op de baan en de honden komen er nog langs, of het staat op het middenterrein: dan is de brommer weggereden. Na de ren komt hij terug
+      opzij() { G.visible = false; } };
     return R;
   }
   return { rit, rondes, maat, weg, klossen, draad, huis, brommer, arm, span, maak, ARM, MIDDEN };
