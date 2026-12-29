@@ -166,6 +166,7 @@ globalThis.Leven = (() => {
 
   /* ---------- 2. vriendjes en ruzie. h.band = { id van de ander: -100..100 }, bij allebei hetzelfde getal ---------- */
   const BAND = { vriend: 45, ruzie: -40, v: .012, les: 1.15 };
+  Object.assign(Spel.REG, { LES, BAAN, SLEUR, BAND }); // voor de cijfereditor (js/cijferlijst.js)
   // wie past bij wie? Het hoort bij het karakter
   const PAST = { Dromer: ['Goedzak', 'Stille kracht'], Lefgozer: ['Druktemaker', 'Slimmerik'], Slimmerik: ['Lefgozer', 'Stille kracht'], Goedzak: ['Dromer', 'Druktemaker', 'Goedzak'], Druktemaker: ['Goedzak', 'Lefgozer'], 'Stille kracht': ['Slimmerik', 'Dromer', 'Stille kracht'] }, BOTST = [['Lefgozer', 'Lefgozer'], ['Druktemaker', 'Dromer'], ['Druktemaker', 'Stille kracht'], ['Slimmerik', 'Druktemaker'], ['Druktemaker', 'Druktemaker']];
   const familie = (a, b) => (a.pid || []).includes(b.id) || (b.pid || []).includes(a.id) || a.moeder === b.naam || b.moeder === a.naam ? 'moeder' : (a.pid || []).length && a.pid.every(x => (b.pid || []).includes(x)) && Math.abs(a.geb - b.geb) < DAG * 3 ? 'nest' : '';
