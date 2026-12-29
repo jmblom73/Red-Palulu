@@ -119,6 +119,13 @@ globalThis.Leven = (() => {
     if (!mijn && (!r.length && !grey || S.valnr && nr - S.valnr < 4)) return null; const ras = mijn || r.length && !(grey && Math.random() < .5) ? 'whippet' : 'greyhound';
     S.valnr = nr; const i = S.valt = ((S.valt ?? Math.floor(Math.random() * VALTEKST.length)) + 1) % VALTEKST.length, [k, x, o] = VALTEKST[i]; return { k, x, o, f: `val-${ras}` };
   }
+  // een sfeerfoto als er geen valfoto is: Jeroens Gemini-beelden van 29-12-2026. Ook hier geen naam of uitslag, want de foto is niet van die dag zelf
+  const SFEER = [['eig-aanmoedigen', 'Hees, maar tevreden', 'Aanmoedigen is ook een sport. De honden kijken er niet van op.', 'Langs de reling gaat het er fel aan toe.'], ['foto-broodje', 'Op heterdaad', 'De eigenaar van het broodje heeft zich nog niet gemeld. De dader kijkt onschuldig.', 'Eén tel niet opgelet.'], ['eig-nazit', 'De nazit', 'De rennen duren een halve minuut, het napraten een hele avond.', 'In de kantine wint iedereen.'], ['eig-loting', 'Welk hok wordt het?', 'Hand in de zak, en hopen op een plekje langs de reling.', 'De loting blijft spannend.'], ['foto-nacht', 'Weer naar huis', 'Voorin wordt de dag nog eens nagepraat. Achterin is het al lang stil.', 'De laatste kilometers.'], ['eig-vangen', 'Vangen maar', 'Na de finish begint het echte werk: de juiste hond aan de juiste lijn.', 'Alle handen zijn nodig.'], ['foto-brommer', 'Daar komt de haas', 'Zonder brommer geen haas, en zonder haas geen ren.', 'Tegen de richting in terug naar het hok.']];
+  function sfeerFoto(S, ev, oudT) {
+    if (S.onweer && S.onweer.t === oudT) return { f: 'foto-onweer', k: 'Schuilen voor de bui', x: 'De honden lagen er droog bij. Dat kon niet iedereen zeggen.', o: 'Wachten tot het overwaait.' };
+    if (Spel.weer(S, ev, 0).nat > .35) return { f: 'foto-regen', k: 'Zes honden, één paraplu', x: 'Wie droog wilde blijven, moest dicht bij elkaar staan.', o: 'Nat, maar goed gemutst.' };
+    const nr = S.bladnr || 0; if (nr % 2) return null; const [f, k, x, o] = SFEER[(nr / 2 + (S.sfnr ??= Math.floor(Math.random() * SFEER.length))) % SFEER.length]; return { f, k, x, o };
+  }
   function blad(S, ev, oudT, winst) {
     const l = (S.kop || []).filter(q => q.t === oudT); delete S.kop; if (!ev.baan) return null; const b = BANEN[ev.baan].n, T = Object.values(S.toer || {}), eigen = new Set(S.honden.map(h => h.id));
     for (const t of T) { if (!t.eind || !t.eind.length || t.kijk && t.kl !== 'A') continue; const w = Spel.vind(S, t, t.eind[0].id); if (!w) continue; const ik = eigen.has(w.id), ti = ev.titel;
@@ -128,7 +135,7 @@ globalThis.Leven = (() => {
     if (S.breuk && S.breuk.t === oudT) l.push({ g: 56, k: S.breuk.soort === 'klos' ? `Haas haakt achter een klos in ${b}` : `Touw breekt tijdens een ren in ${b}`, x: `Het hele veld stond om de haas heen en niemand wilde weg. De ren is overgelopen voor wie wilde${S.breuk.n ? `, en ${S.breuk.n > 1 ? S.breuk.n + ' honden bleven' : 'één hond bleef'} aan de kant` : ''}.` });
     if (S.onweer && S.onweer.t === oudT) l.push({ g: 57, k: `Onweer legt rennen in ${b} stil`, x: 'Iedereen schuilde, de haas bleef op de baan staan. Daarna is alles netjes overgelopen.' });
     l.sort((p, q) => q.g - p.g); const top = l.slice(0, 3), los = [...LOS].sort(() => Math.random() - .5).slice(0, top.length > 2 ? 1 : 2);
-    const val = valFoto(S, T, eigen, ev); S.bladnr = (S.bladnr || 0) + 1; return S.blad = { nr: S.bladnr, t: oudT, b: ev.baan, ...(val ? { val } : {}), k: [...top.map(({ k, x }) => ({ k, x })), ...los.map(([k, x]) => ({ k, x, los: 1 }))], nw: 1 };
+    const val = valFoto(S, T, eigen, ev); S.bladnr = (S.bladnr || 0) + 1; return S.blad = { nr: S.bladnr, t: oudT, b: ev.baan, ...(val ? { val } : (sf => sf ? { sf } : {})(sfeerFoto(S, ev, oudT))), k: [...top.map(({ k, x }) => ({ k, x })), ...los.map(([k, x]) => ({ k, x, los: 1 }))], nw: 1 };
   }
 
   /* ---------- 7. het plakboek: foto's en mijlpalen. S.album = [{ t, s: soort, x: bijschrift, f: foto, h: hond }]; de foto's zelf staan in Fotos ---------- */

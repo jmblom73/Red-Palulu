@@ -293,3 +293,11 @@ button.breed{width:100%}
 #camnaam{position:absolute;left:50%;top:104px;transform:translateX(-50%);background:rgb(26 23 18/.82);color:#fff;font:600 20px/1.2 var(--lees);padding:8px 16px;border-radius:20px;text-shadow:none;white-space:nowrap;pointer-events:none;z-index:4}[data-tv] #camnaam{font-size:26px}
 
 .herlijst{list-style:none;margin:12px 0;padding:0}.herlijst li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--lijn)}.herlijst li>div:first-child{flex:1 1 210px;min-width:0}.herlijst b,.herlijst span,.herlijst small{display:block}.herlijst p{flex:1 1 100%;margin:0}.herlijst .rij{margin:0}#voortmeld{margin-top:10px}
+
+/* Jeroens Gemini-beelden bij de keuzes en de verhalen (29-12-2026) */
+.train button:not(#k#k):has(>.mini){position:relative;padding-right:68px;min-height:58px;align-content:start}.train .mini{position:absolute;right:7px;top:7px;width:54px;height:41px;object-fit:cover;border-radius:3px}.train .mini[src*=voer-]{object-fit:contain}@media(max-width:600px){.train button:not(#k#k):has(>.mini){padding-right:50px;min-height:46px}.train .mini{width:40px;height:32px;right:5px;top:6px}}
+.sfeerfoto{display:block;width:100%;max-width:420px;height:auto;margin:6px 0 10px;border-radius:3px}.sfeerfoto.los{max-width:130px}.krant .sfeerfoto{max-width:none;margin:0;border-radius:0}
+img.cup{object-fit:contain;object-position:50% 100%}img.cup.p2{transform:scale(.86);transform-origin:50% 100%}img.cup.p3{transform:scale(.74);transform-origin:50% 100%}
+.kast img.cup{width:46px;height:58px;display:block;margin:0 auto 4px}.prijsjes img.cup{display:block;width:48px;height:64px;margin:0 auto 4px}
+img.vacht.kop{object-fit:cover;aspect-ratio:1;width:92px;height:92px;border-radius:4px}.greykaart{float:right;width:74px;height:50px;object-fit:contain}
+.sfeerfoto.laag{height:150px;object-fit:cover;object-position:50% 12%}
