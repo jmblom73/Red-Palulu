@@ -188,7 +188,7 @@ button.breed{width:100%}
 #tiktip{display:none}
 /* telefoon in liggende stand (wens van Jeroen): tijdens de ren alleen de knoppen voor opzij en boost, links en rechts bij de duimen. Een tik op het beeld laat de rest even zien (klasse toon) */
 @media(orientation:landscape) and (max-height:520px) and (pointer:coarse){
-#hud.koers:not(.toon)>:not(#boost,#opzij,#tiktip,#mijn,#ritweg,#pauze,#pzk),#hud.koers>:is(#denk,#volgtip,#rec),#hud.koers #opzij small,#hud.koers #boost.weg,#hud.koers #boost small{display:none!important}
+#hud.koers:not(.toon)>:not(#boost,#opzij,#tiktip,#minicam,#minicams,#mijn,#ritweg,#pauze,#pzk),#hud.koers>:is(#denk,#volgtip,#rec),#hud.koers #opzij small,#hud.koers #boost.weg,#hud.koers #boost small{display:none!important}
 #hud.koers #opzij{left:max(12px,env(safe-area-inset-left));right:auto;bottom:max(12px,env(safe-area-inset-bottom));width:128px;gap:8px}#hud.koers #opzij .stap{margin:0}
 #hud.koers #opzij button{min-height:50px;font-size:14px;line-height:1;flex-direction:column;gap:2px;padding:2px;background:rgb(255 253 246/.8)}#hud.koers #opzij button:last-of-type{flex-direction:column-reverse}#hud.koers #opzij i{font-size:18px;line-height:1}
 #hud.koers #opzij .groot button{min-height:48px;background:rgb(26 23 18/.72)}#hud.koers #opzij button:disabled{opacity:.45}#hud.koers #opzij button.nu{background:var(--geel)}
