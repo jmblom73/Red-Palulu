@@ -4,9 +4,9 @@ Dezelfde 229 prompts staan met kopieerknoppen en een werklijst op de pagina "Gem
 Lever beelden, filmpjes en muziek aan in de map "Gemini klaar" (in Red Palulu op de pc), het liefst met het nummer als naam, zoals 67 of 11 teef.
 
 ## Volgorde
-1. Nog te maken: 10, 91, 92, 97, 218, 67
+1. Nog te maken: 92
 
-Al binnen: 1, 15, 17, 20, 25, 28, 29, 43, 124, 131, 215, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 180, 181, 182, 183, 196, 199, 201, 203, 204, 205, 206, 207, 210, 211, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 197, 198, 200, 202
+Al binnen: 1, 15, 17, 20, 25, 28, 29, 43, 124, 131, 215, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 180, 181, 182, 183, 196, 199, 201, 203, 204, 205, 206, 207, 210, 211, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 10, 67, 91, 97, 197, 198, 200, 202, 218
 Overslaan: 2, 3, 4, 5, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 85, 115, 116, 117, 118, 119, 120, 121, 122, 142, 143, 144, 145, 146, 152, 153, 154, 155, 176, 177, 178, 179, 189, 208, 209, 212, 213, 214
 
 ## Licentie
@@ -190,7 +190,7 @@ Full body photograph of one standing adult whippet, refined, elegant and slim. S
 Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur, wet fur.
 
 ### 218. hond-blauwzand-wit
-Blauwzand met wit. Ronde 1. Stijl: @rp-hond. Foto uploaden: kleur-blauwzand.
+Blauwzand met wit. Al binnen. Stijl: @rp-hond. Foto uploaden: kleur-blauwzand.
 
 Full body photograph of one standing adult whippet, refined, elegant and slim. Strict side view facing left, head in exact profile with only one eye visible, all four legs and the whole tail in frame. Build: light, fine bones; a long, lean, narrow head that tapers smoothly to a small nose, flat skull and almost no stop; small, thin rose ears folded back flat against the neck; a long, slim, gracefully arched neck; a deep, narrow chest reaching the elbow; a strongly tucked-up waist and gently arched loin; long, lean, flat muscles; slender straight front legs, well-bent stifles and low hocks; small, neat, tight feet; a long, thin tail with very short hair, hanging low with a slight curve at the tip. If one reference image is attached, take only the coat colour and markings from it. If two are attached, take the build, proportions and side-view pose from the first and only the coat colour from the second. Where the text and the image differ, follow the text. Never copy their background, light, drawing style or the exact dog. Coat: blue fawn, a soft beige with a smoky blue-grey haze over the back, with a white chest, white feet and a white tail tip, blue-grey muzzle and slate grey nose. The coat is very short, dry, smooth and matte: every hair lies flat and close to the skin, with no clumped, wavy or separated strands and no wet or oily look. Realistic studio photograph with a long lens, camera at the height of the dog's shoulder, soft even light, plain seamless light grey background, dog centred with some space around it, landscape 3:2 image.
 Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador look, thick neck, stocky body, thick legs, big paws, feathered or bushy tail, three-quarter view, head turned to the camera, collar, lead, text, watermark, people, hard shadows, extra legs, long fur, wet fur.
@@ -525,7 +525,7 @@ A tall black racing Greyhound and a small fawn whippet standing side by side on 
 De schermen waar je het vaakst komt.
 
 ### 67. kennel-zomer
-De kennel in de zomer. Ronde 1. Stijl: @rp-foto. Leeg beeld zonder honden: het spel zet jouw honden er zelf voor.
+De kennel in de zomer. Al binnen. Stijl: @rp-foto. Leeg beeld zonder honden: het spel zet jouw honden er zelf voor.
 
 Empty backdrop photograph, no dogs and no people: the yard of a small family dog kennel behind a Dutch brick house in summer. Camera low, at the shoulder height of a small dog. The whole lower third is flat, open, short grass, empty and evenly lit, because dogs are placed on it later. Behind the lawn and slightly out of focus: a low brick building with green wooden doors, wire runs, a water bucket, and a washing line with six small dog blankets pegged over it, each a plain, flat, rectangular piece of satin with one straight elastic strap hanging down, in this order: red, blue, white, black, yellow and black-and-white stripes. They look like small horse blankets, not like clothes for people. The main interest is in the middle, nothing important near the left and right edges. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Wide 16:9 image.
 
@@ -673,7 +673,7 @@ De haas gaat terug naar de start. Al binnen. Stijl: @rp-foto.
 A fictional man in his fifties on a small, simple 1970s Dutch moped without any brand name, riding slowly along the outside of a wide bend of an empty grass sighthound track, back towards the start. A fluffy white sheepskin lure and its thin cable are wrapped around his right foot. He holds that foot low beside the moped, just above the grass, so that the cable slips behind a small metal pulley pinned to the ground. Both hands on the handlebars. Old open-face helmet, work jacket, a thin blue plume of exhaust smoke, an empty starting trap in the distance. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Wide 16:9 image.
 
 ### 10. zandbakje
-Haas omhoog in het zandbakje. Ronde 1. Stijl: @rp-foto.
+Haas omhoog in het zandbakje. Al binnen. Stijl: @rp-foto.
 
 Six muzzled whippets jumping up around a person seen from behind, who holds a white sheepskin lure high above their head, in a small sandbox with a wooden edge beside a sand race track. Each dog wears its own smooth, tight racing jacket with one large digit on the side, and every jacket appears exactly once: solid red with a white 1, solid blue with a white 2, solid white with a black 3, solid black with a white 4, solid yellow with a black 5, and black-and-white vertical stripes with a red 6. All dogs wear a light wire racing muzzle. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text except the jacket digits, no logos, no real people, no watermark. Landscape 3:2 image.
 
@@ -683,14 +683,14 @@ Laatste bocht in de regen. Al binnen. Stijl: @rp-foto.
 Six muzzled whippets in a rain-soaked sand bend, wet sand and water flying, dark sky, umbrellas in a blurred row along the rail. Each dog wears its own smooth, tight racing jacket with one large digit on the side, and every jacket appears exactly once: solid red with a white 1, solid blue with a white 2, solid white with a black 3, solid black with a white 4, solid yellow with a black 5, and black-and-white vertical stripes with a red 6. All dogs wear a light wire racing muzzle. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Faded 35mm colour photograph look, Netherlands around 1988, flat grey light of a rainy afternoon, natural greens, yellow and red accents, no text except the jacket digits, no logos, no real people, no watermark. Wide 16:9 image.
 
 ### 91. ere-ronde
-Beker en bloemen. Ronde 1. Stijl: @rp-foto.
+Beker en bloemen. Al binnen. Stijl: @rp-foto.
 
 A fawn whippet in a yellow racing jacket standing proudly on grass beside a small silver cup and a bouquet of dahlias, the kneeling owner seen from behind in a windbreaker. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
 
 ### 92. kantine
 De kantine. Ronde 1. Stijl: @rp-foto.
 
-Inside a small race track clubhouse in the 1980s, brown wood panelling, coffee cups and a plate of rolls on a formica counter, dog leads on hooks, two whippets under a table, blurred visitors. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm indoor lamps and some daylight from a window, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
+Inside a small race track clubhouse in the 1980s, brown wood panelling, coffee cups and a plate of rolls on a formica counter, dog leads on hooks, two whippets lying under a table on an old blanket. At the tables behind them a few visitors in plain woollen jumpers and plain jackets are chatting over coffee, seen from behind or from the side, with clear, natural faces. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm indoor lamps and some daylight from a window, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
 
 ### 93. parkeerplaats
 Tussen de caravans. Al binnen. Stijl: @rp-foto.
@@ -716,7 +716,7 @@ De man van de haas. Al binnen. Stijl: @rp-foto.
 Fictional lure operator, a thin concentrated man in his forties with a cap and a cigarette behind his ear, both hands on the lever of a home-made electric winch with a cable drum, in a low green wooden hut behind a small sandpit at the end of the finishing straight, watching the track through an open hatch. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
 
 ### 97. mens-kantine
-De kantinedame. Ronde 1. Stijl: @rp-foto.
+De kantinedame. Al binnen. Stijl: @rp-foto.
 
 Fictional canteen lady in her sixties with permed hair and an apron, pouring coffee and slipping a piece of cheese to a begging whippet. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm indoor lamps and some daylight from a window, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
 
