@@ -54,9 +54,9 @@ const Omgeving = (() => {
       for (let i = 0; i < n + 1; i++) { const lx = ((i + .5) / (n + 1) - .5) * (w - .8), lz = v + .62 + r(.15); mensen.push([x + lx * cr + lz * sr, z - lx * sr + lz * cr, Math.PI + ry + r(-.25, .25), r(.95, 1.03), 1, 1, y + .04]); }
     }
     // tribune: witte treden onder een afdak
-    function tribune(x, z, w, kl) {
-      const M = op(x, z), d2 = (...a) => wit.doos(...a, 0, 0, M), n = 4, t = .86, h = .4, v = -n * t / 2; blok(x, z, w / 2 + .5, n * t / 2 + .7); for (let i = 0; i < n; i++) { d2(w, h * (i + 1), t, 0, h * (i + 1) / 2, v + (i + .5) * t, i % 2 ? '#e4e1d6' : '#efece1'); for (let q = -w / 2 + .5 + r(.3); q < w / 2 - .3; q += r(.62, 1.5)) mensen.push([x + q, z + v + (i + .5) * t + r(-.1, .1), Math.PI + r(-.35, .35), r() < .12 ? r(.62, .78) : r(.93, 1.05), r(.95, 1.15), 0, h * (i + 1)]); }
-      const a = v + n * t; d2(w, 3.5, .1, 0, 1.75, a + .06, '#d9d5c7'); for (const q of [-1, 0, 1]) { d2(.12, 3.2, .12, q * (w / 2 - .1), 1.6, v - .15, '#f1eee4'); d2(.12, 3.6, .12, q * (w / 2 - .1), 1.8, a - .05, '#f1eee4'); } wit.zet(golf(w + .8, [3.75, v - .75], [3.3, a + .5]), kl, M); d2(w + .8, .2, .06, 0, 3.68, v - .76, '#f1eee4');
+    function tribune(x, z, w, kl, ry = 0) {
+      const van = mensen.length, M = op(x, z, ry), d2 = (...a) => wit.doos(...a, 0, 0, M), n = 4, t = .86, h = .4, v = -n * t / 2; blok(x, z, w / 2 + .5, n * t / 2 + .7, ry); for (let i = 0; i < n; i++) { d2(w, h * (i + 1), t, 0, h * (i + 1) / 2, v + (i + .5) * t, i % 2 ? '#e4e1d6' : '#efece1'); for (let q = -w / 2 + .5 + r(.3); q < w / 2 - .3; q += r(.62, 1.5)) mensen.push([x + q, z + v + (i + .5) * t + r(-.1, .1), Math.PI + r(-.35, .35), r() < .12 ? r(.62, .78) : r(.93, 1.05), r(.95, 1.15), 0, h * (i + 1)]); }
+      const a = v + n * t; d2(w, 3.5, .1, 0, 1.75, a + .06, '#d9d5c7'); for (const q of [-1, 0, 1]) { d2(.12, 3.2, .12, q * (w / 2 - .1), 1.6, v - .15, '#f1eee4'); d2(.12, 3.6, .12, q * (w / 2 - .1), 1.8, a - .05, '#f1eee4'); } if (ry) for (const q of mensen.slice(van)) { const X = q[0] - x, Z = q[1] - z, c = Math.cos(ry), s = Math.sin(ry); q[0] = x + X * c + Z * s; q[1] = z - X * s + Z * c; q[2] += ry; } wit.zet(golf(w + .8, [3.75, v - .75], [3.3, a + .5]), kl, M); d2(w + .8, .2, .06, 0, 3.68, v - .76, '#f1eee4');
     }
     // afdak boven een starthok, zoals in Rotterdam. De palen staan naast de zes vakken
     function afdak(u, kl, h = 2.45) { const p = plek(u.q, u.s - 1.35, 0), M = op(p.x, p.z, p.h); for (const x of [-1.5, .12]) for (const z of [-.45, 6.95]) wit.doos(.11, h + .2, .11, x, h / 2, z, '#e6e2d5', 0, 0, M); const g = golf(7.9, [h + .34, -1.75], [h + .04, 2.95]).rotateY(-Math.PI / 2); wit.zet(g, kl, schuif(M, 0, 0, 3.25)); wit.doos(.06, .16, 7.9, 1.76, h + .3, 3.25, '#e6e2d5', 0, 0, M); wit.doos(.06, .16, 7.9, -2.96, h, 3.25, '#e6e2d5', 0, 0, M); }
@@ -126,6 +126,12 @@ const Omgeving = (() => {
     const tafels = [], parasol = (x, z) => { tafels.push([x, z]); wit.cil(.03, .03, 2.3, x, 1.15, z, '#d9d4c4', 7); wit.zet(new THREE.ConeGeometry(1.45, .5, 8, 1, true), kies(['#d9552f', '#efe9d6', '#e6b92f', '#3a6ea0']), new THREE.Matrix4().makeTranslation(x, 2.35, z)); wit.cil(.55, .55, .05, x, .74, z, '#efe9d6', 16); };
     // het trapsgewijze podium op het middenterrein, zoals Jeroen het beschreef. Tijdens de huldiging neemt het podium met de honden zijn plek in
     function podium(x, z = R - 9.5) { const P = new THREE.Group(), n = 6, t = 1.42, p = new (wit.constructor)(), vl = []; for (let i = 0; i < n; i++) { const h = .16 + (n - 1 - i) * .15, X = (i - (n - 1) / 2) * t; p.doos(t - .01, h, 1.7, X, h / 2, 0, '#e4e0d0'); p.doos(t - .14, .02, 1.5, X, h + .01, 0, '#8f2a2a'); vl.push([X, h]); } P.add(p.mesh()); const kaart = bord(768, 128, (g, w, h) => { g.fillStyle = '#e4e0d0'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a2620'; g.font = '800 104px "Barlow Condensed",Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let i = 0; i < 6; i++) g.fillText(i + 1, i * 128 + 64, 70); }), Q = [], U = [], I = [], N = []; vl.forEach(([X, h], i) => { const s = Math.min(.62, h * .8), o = i * 4; for (const [a, c] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { Q.push(X + a * s / 2, (h - s) / 2 + c * s, .856); U.push((i + .5 + a * .5) / 6, c); N.push(0, 0, 1); } I.push(o, o + 1, o + 2, o, o + 2, o + 3); }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Q, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); P.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: kaart, roughness: .8 }))); P.position.set(x, 0, z); G.add(P); G.userData.trap = P; G.userData.podium = { x, z }; }
+    // voor de baaneditor: een losse reling of een lint langs een lijn, een groepje publiek, een eigenaar met honden, en een vlag
+    function reling(p, h = .95, kl = '#f4f2ea', lint = 0) { const l = vloeiend(p, lint ? 3.2 : 2.4); hekken.push(l); l.forEach((q, i) => { const e = l[i + 1]; if (lint) wit.cil(.014, .016, h, q[0], h / 2, q[1], '#efe6cf', 6); else wit.cil(.03, .034, h, q[0], h / 2, q[1], kl, 7); if (!e) return; const dx = e[0] - q[0], dz = e[1] - q[1], a = -Math.atan2(dz, dx), g = Math.hypot(dx, dz); lint ? wit.doos(g, .028, .006, (q[0] + e[0]) / 2, h - .1, (q[1] + e[1]) / 2, kl, a) : wit.doos(g + .03, .075, .045, (q[0] + e[0]) / 2, h, (q[1] + e[1]) / 2, kl, a); }); }
+    const naarBaan = (x, z) => { const c = Math.max(-H, Math.min(H, x)), l = Math.hypot(x - c, z) || 1, u = l < R ? 1 : -1; return Math.atan2((x - c) / l * u, z / l * u); };
+    function publiek({ x, z, rx = 5, rz = 2, ry = 0, n = 12, kijk = 'baan' }) { const c = Math.cos(ry), s = Math.sin(ry), er = [], tot = Math.round(n * (veel < .5 ? .7 : 1)); for (let i = 0; i < tot * 30 && er.length < tot; i++) { const a = r(-1, 1), d = r(-1, 1); if (a * a + d * d > 1) continue; const X = x + a * rx * c + d * rz * s, Z = z - a * rx * s + d * rz * c; if (er.some(q => Math.hypot(q[0] - X, q[1] - Z) < .5)) continue; er.push([X, Z]); mensen.push([X, Z, (kijk === 'baan' ? naarBaan(X, Z) : Math.atan2(x - X, z - Z)) + r(-.4, .4), r() < .14 ? r(.62, .78) : r(.92, 1.06), r(.92, 1.2)]); } }
+    const honden2 = [], vlaggen = []; function baas({ x, z, ry = 0, n = 1 }) { const kant = r() < .5 ? -1 : 1, len = r(.93, 1.05), br = r(.94, 1.16), a = ry + Math.PI; mensen.push([x, z, a, len, br, 0, 0, kant < 0 ? 'los' : 'rok']); const wx = kant * .253 * len * br, wz = .07 * len * br, lijn = [x + Math.cos(a) * wx + Math.sin(a) * wz, .83 * len, z - Math.sin(a) * wx + Math.cos(a) * wz], dk = r() < .3 ? kies(['#7d2027', '#1f3f68', '#2e5a3c', '#c9a24a']) : null;
+      for (let j = 0; j < Math.min(2, n); j++) { const o = kant * (j ? .98 : .62), vo = .16 - j * .1; honden2.push({ x: x + Math.cos(a) * o + Math.sin(a) * vo, z: z - Math.sin(a) * o + Math.cos(a) * vo, a: a - Math.PI / 2 + r(-.3, .3), m: r(.95, 1.07), h: Math.floor(r(3)), v: Spel.vacht({ K: [...(r() < .34 ? 'bb' : r() < .3 ? 'Kb' : 'yy')], D: [...(r() < .14 ? 'dd' : 'DD')], S: [...(r() < .3 ? 'ss' : r() < .5 ? 'Ss' : 'SS')], M: r() < .4 ? ['M'] : [], tint: [r(), r()] }, Math.floor(r(9999))), d: dk, b: kies(['#b3202a', '#1d1d1f', '#5b3a22', '#24508a', '#c8a13a']), lijn }); } }
     /* de keuze Omgeving (wens van Jeroen, 26-12-2026: "meer bevolkt en bebost"). n = 0 tot 3: extra bomen en struiken, tenten, auto's, en mensen in groepjes en langs de bochten.
        Dit komt erbij als al het andere staat, met een eigen reeks toeval: de baan zelf verandert er niet door, en water, velden, paden, startplekken en de uitloop blijven vrij */
     function extra(n) {
@@ -165,14 +171,14 @@ const Omgeving = (() => {
       zaad = oud; return { mensen, honden };
     }
     const klaar = () => { for (const m of [steen, hout]) if (m.P.length) G.add(m.mesh()); };
-    return { b, G, L, R, W, H, zP, fx, wit, starts, veel, bomen, mensen, lat, vrij, blok, op, huis, jury, tribune, afdak, veld, pad, vlek, haag, langs, hek, doel, lamp, water, boom, bosvak, woud, ver, caravan, auto, parkeer, parasol, tafels, hekken, podium, extra, rondom, klaar };
+    return { b, G, L, R, W, H, zP, fx, wit, starts, veel, bomen, mensen, lat, vrij, blok, op, huis, jury, tribune, afdak, veld, pad, vlek, haag, langs, hek, doel, lamp, water, boom, bosvak, woud, ver, caravan, auto, parkeer, parasol, tafels, hekken, podium, extra, rondom, klaar, reling, publiek, baas, honden2, vlaggen };
   }
 
   /* ---------- per baan. extra = derde starthok op de foto: [plek voor het begin van het rechte stuk aan de overkant in meters, bocht erna in radialen, staat er een hok?] ---------- */
   const PLAN = {
     // vier palen met een platform en een trap, en erachter een kantine en geparkeerde auto's
     gewoon: { bouw(t) {
-      toren(t); const z = t.zP + 17; if (t.b.id === 'oss') t.huis({ x: -6, z, w: 17, d: 7, h: 2.9, muur: 'hout', plint: .8, dk: '#4a4640', rh: 1.7, ramen: 6, deur: 2, naam: 'KANTINE' }); else t.huis({ x: -6, z, w: 17, d: 7, h: 3, dk: '#a34a30', rh: 2.3, ramen: 5, deur: 2, naam: 'KANTINE' });
+      t.toren(); const z = t.zP + 17; if (t.b.id === 'oss') t.huis({ x: -6, z, w: 17, d: 7, h: 2.9, muur: 'hout', plint: .8, dk: '#4a4640', rh: 1.7, ramen: 6, deur: 2, naam: 'KANTINE' }); else t.huis({ x: -6, z, w: 17, d: 7, h: 3, dk: '#a34a30', rh: 2.3, ramen: 5, deur: 2, naam: 'KANTINE' });
       for (let i = 0; i < 13; i++) { const x = -t.H - 8 + i * 6.2 + r(-.6, .6); if (Math.abs(x + 6) > 13) i % 3 ? t.auto(x, z + r(-1, 1)) : t.caravan(x, z + r(-1, 1), r(-.15, .15)); } t.parkeer(-t.H + 4, z + 10, 9, 6);
       for (let i = 0; i < 34; i++) t.boom(-125 + i * 7.6 + r(-1.2, 1.2), -t.R - t.W - 17 - r(3), r(11, 16.5), 0); t.ver(); for (let i = 0; i < 9; i++) t.boom(r(-t.H + 14, t.H - 14), r(-9, 7), r(1.8, 3), 1);
     } },
@@ -218,7 +224,7 @@ const Omgeving = (() => {
       t.woud(620, (x, z) => x > 14 && x < 76 && z > 50 && z < 92 || Math.abs(z - 71 - (x + 50) * .64) < 5 && x < 20, [9, 15], 11); t.ver();
     } },
     rijssen: { bouw(t) {
-      toren(t); t.podium(18.5); t.huis({ x: -20, z: 58.6, w: 7, d: 4.6, h: 2.5, muur: 'hout', dk: '#a5402f', rh: 1.5, ramen: 3, deur: 1, naam: 'KANTINE' }); t.pad([[-70, 61], [-30, 63], [10, 63.5], [60, 62], [96, 70]], 3, 'grind'); t.vlek(43, 30.5, 16, 4.5, 'rood', .7); t.pad([[22, -104], [52, -82], [80, -64], [116, -42]], 5, 'rood'); t.parkeer(-6, 68, 8, 3.1); t.caravan(-34, 68, .2);
+      t.toren(); t.podium(18.5); t.huis({ x: -20, z: 58.6, w: 7, d: 4.6, h: 2.5, muur: 'hout', dk: '#a5402f', rh: 1.5, ramen: 3, deur: 1, naam: 'KANTINE' }); t.pad([[-70, 61], [-30, 63], [10, 63.5], [60, 62], [96, 70]], 3, 'grind'); t.vlek(43, 30.5, 16, 4.5, 'rood', .7); t.pad([[22, -104], [52, -82], [80, -64], [116, -42]], 5, 'rood'); t.parkeer(-6, 68, 8, 3.1); t.caravan(-34, 68, .2);
       t.woud(700, (x, z) => z > 53 && z < 72 && x > -40 && x < 24 || Math.abs(z + 64 - (x - 80) * .62) < 5 && x > 16, [10, 16], 14); t.ver();
     } },
     rotterdam: { extra: [36, .29, 0], dicht: 1, bouw(t) {
@@ -267,8 +273,42 @@ const Omgeving = (() => {
       t.woud(420, (x, z) => z > t.R * .55 && z < t.R + 28 && x > -66 && x < 60, [9, 15], 20); t.ver();
     } }
   };
-  function toren(t) { const x = t.fx + .5, z = t.R + t.W + 6.3, M = t.op(x, z), d = (...a) => t.wit.doos(...a, 0, 0, M); t.blok(x + .5, z, 2.4, 1.8); for (const x of [-1.2, 1.2]) for (const z of [-1, 1]) d(.12, 3, .12, x, 1.5, z, '#6d4a2c'); d(2.8, .12, 2.4, 0, 2.6, 0, '#7d5835'); d(2.8, .85, .08, 0, 3.05, -1.15, '#e8e2d0'); d(.08, .85, 2.3, -1.36, 3.05, 0, '#e8e2d0'); d(.08, .85, 2.3, 1.36, 3.05, 0, '#e8e2d0'); for (const x of [-1.3, 1.3]) for (const z of [-1.1, 1.1]) d(.1, 2, .1, x, 3.6, z, '#6d4a2c'); d(3.3, .12, 3, 0, 4.65, 0, '#8e2b27'); for (let i = 0; i < 9; i++) d(.9, .05, .18, 2.0, .25 + i * .28, 1 - i * .2, '#7d5835'); for (const q of [-.6, .5]) t.mensen.push([x + q, z - .6, Math.PI + r(-.3, .3), 1, 1, 1, 2.66]); }
+  function toren(t, { x, z } = { x: t.fx + .5, z: t.R + t.W + 6.3 }) { const M = t.op(x, z), d = (...a) => t.wit.doos(...a, 0, 0, M); t.blok(x + .5, z, 2.4, 1.8); for (const x of [-1.2, 1.2]) for (const z of [-1, 1]) d(.12, 3, .12, x, 1.5, z, '#6d4a2c'); d(2.8, .12, 2.4, 0, 2.6, 0, '#7d5835'); d(2.8, .85, .08, 0, 3.05, -1.15, '#e8e2d0'); d(.08, .85, 2.3, -1.36, 3.05, 0, '#e8e2d0'); d(.08, .85, 2.3, 1.36, 3.05, 0, '#e8e2d0'); for (const x of [-1.3, 1.3]) for (const z of [-1.1, 1.1]) d(.1, 2, .1, x, 3.6, z, '#6d4a2c'); d(3.3, .12, 3, 0, 4.65, 0, '#8e2b27'); for (let i = 0; i < 9; i++) d(.9, .05, .18, 2.0, .25 + i * .28, 1 - i * .2, '#7d5835'); for (const q of [-.6, .5]) t.mensen.push([x + q, z - .6, Math.PI + r(-.3, .3), 1, 1, 1, 2.66]); }
   const plan = b => PLAN[b.id] || PLAN.gewoon;
-  function bouw(k) { zaad = 907 + k.b.n.length * 131; const t = gereedschap(k); plan(k.b).bouw(t); t.klaar(); return t; }
-  return { bouw, plan };
+  /* ---------- de baaneditor ----------
+     Elk ding dat een plan neerzet, krijgt een naam: soort en volgnummer (een losse boom: zijn plek). Zo kan een aanpassing uit js/banenwerk.js het verplaatsen, veranderen of weghalen.
+     lees: de losse gegevens van een aanroep als één object, zet: en weer terug. G.userData.dingen is de lijst voor de editor */
+  const rond1 = x => Math.round(x * 10) / 10, DING = {
+    huis: [([o]) => ({ ry: 0, h: 2.7, muur: 'steen', dak: 'zadel', dk: '#5d5550', ramen: 0, ...o }), (t, o) => t.huis(o)],
+    jury: [([o], t) => ({ x: t.fx, z: t.R + t.W + 1.35 + o.d / 2, ry: 0, h: 2.75, muur: 'hout', dak: 'plat', ...o }), (t, o) => t.jury(o)],
+    toren: [([o], t) => o || { x: t.fx + .5, z: t.R + t.W + 6.3 }, (t, o) => toren(t, o)],
+    tribune: [([x, z, w, kl]) => ({ x, z, w, kl, ry: 0 }), (t, o) => t.tribune(o.x, o.z, o.w, o.kl, o.ry)],
+    podium: [([x, z], t) => ({ x, z: z ?? t.R - 9.5 }), (t, o) => t.podium(o.x, o.z)],
+    caravan: [([x, z, ry = 0, kl]) => ({ x, z, ry, kl }), (t, o) => t.caravan(o.x, o.z, o.ry, o.kl)],
+    auto: [([x, z, ry = 1.57, kl]) => ({ x, z, ry, kl }), (t, o) => t.auto(o.x, o.z, o.ry, o.kl)],
+    parkeer: [([x, z, n, st = 2.9, ry = 1.57]) => ({ x, z, n, st, ry }), (t, o) => t.parkeer(o.x, o.z, o.n, o.st, o.ry)],
+    parasol: [([x, z]) => ({ x, z }), (t, o) => t.parasol(o.x, o.z)],
+    doel: [([x, z, ry = 0]) => ({ x, z, ry }), (t, o) => t.doel(o.x, o.z, o.ry)],
+    boom: [([x, z, h, b = 1]) => ({ x, z, h, b }), (t, o) => t.boom(o.x, o.z, o.h, o.b)],
+    bosvak: [([a, b, c, d, n, h, berk, m]) => ({ x: (a + c) / 2, z: (b + d) / 2, rx: Math.abs(c - a) / 2, rz: Math.abs(d - b) / 2, n, h, berk, m }), (t, o) => t.bosvak(o.x - o.rx, o.z - o.rz, o.x + o.rx, o.z + o.rz, o.n, o.h, o.berk, o.m)],
+    vlek: [([x, z, rx, rz, grond, dekt]) => ({ x, z, rx, rz, grond, dekt }), (t, o) => t.vlek(o.x, o.z, o.rx, o.rz, o.grond, o.dekt)],
+    pad: [([p, br, grond]) => ({ p, br, grond }), (t, o) => t.pad(o.p, o.br, o.grond)],
+    veld: [([p, grond, rand]) => ({ p, grond, rand }), (t, o) => t.veld(o.p, o.grond, o.rand)],
+    haag: [([p, h = 1.1, br = .75, glad]) => ({ p, h, br, glad }), (t, o) => t.haag(o.p, o.h, o.br, o.glad)],
+    hek: [([p, h = 1.1, kl, st, gaas]) => ({ p, h, kl, st, gaas }), (t, o) => t.hek(o.p, o.h, o.kl, o.st, o.gaas)],
+    water: [([p, o]) => ({ p, o }), (t, o) => t.water(o.p, o.o)],
+    // deze staan alleen in aanpassingen
+    reling: [([o]) => o, (t, o) => t.reling(o.p, o.h, o.kl)], lint: [([o]) => o, (t, o) => t.reling(o.p, .74, '#fbfaf5', 1)], publiek: [([o]) => o, (t, o) => t.publiek(o)], baas: [([o]) => o, (t, o) => t.baas(o)], vlag: [([o]) => o, (t, o) => t.vlaggen.push(o)], leeg: [([o]) => o, (t, o) => t.blok(o.x, o.z, o.rx, o.rz, o.ry)], opening: [([o]) => o, () => {}]
+  };
+  const werk = b => typeof BanenWerk === 'undefined' ? {} : BanenWerk.van(b.id);
+  function bouw(k) {
+    zaad = 907 + k.b.n.length * 131; const t = gereedschap(k), w = werk(k.b), D = w.dingen || {}, lijst = k.G.userData.dingen = [], tel = {}, met = { ...t }, bf = w.bomen ?? 1;
+    // het toeval loopt na een aangepast ding verder alsof er niets veranderd is (_): de rest van de baan blijft dus staan zoals hij stond
+    for (const s in DING) met[s] = (...a) => { const o = DING[s][0](a, t), id = s === 'boom' ? `boom@${rond1(o.x)},${rond1(o.z)}` : s + (tel[s] = (tel[s] ?? -1) + 1), v = D[id]; let uit; if (!v?.weg) uit = DING[s][1](t, v ? { ...o, ...v } : o); if (v?._) zaad = v._; lijst.push({ id, s, o: v ? { ...o, ...v } : o, basis: o, na: zaad, weg: v?.weg }); return uit; };
+    if (bf !== 1) { met.woud = (n = 440, ...a) => t.woud(Math.round(n * bf), ...a); met.ver = (n = 170 * k.b.bos + 50) => t.ver(Math.round(n * bf)); }
+    /* een ding dat maakBaan zelf neerzet (het jurygebouw in Son): geeft de plek terug, of niets als het weg is */ t.vast = (id, s, o) => { const v = D[id]; lijst.push({ id, s, o: { ...o, ...v }, basis: o, weg: v?.weg, vastmaat: 1 }); return v?.weg ? null : { ...o, ...v }; };
+    { const oud = zaad; (w.nieuw || []).forEach(o => { zaad = 5003 + (o.id || 1) * 769; DING[o.s] && DING[o.s][1](t, o); lijst.push({ id: 'n' + o.id, s: o.s, o, nieuw: 1 }); }); zaad = oud; } // eerst wat er nieuw is: het bos en het publiek gaan daar dan omheen
+    plan(k.b).bouw(met); t.klaar(); return t;
+  }
+  return { bouw, plan, werk, DING };
 })();
