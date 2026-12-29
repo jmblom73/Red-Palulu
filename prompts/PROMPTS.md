@@ -4,9 +4,9 @@ Dezelfde 229 prompts staan met kopieerknoppen en een werklijst op de pagina "Gem
 Lever beelden, filmpjes en muziek aan in de map "Gemini klaar" (in Red Palulu op de pc), het liefst met het nummer als naam, zoals 67 of 11 teef.
 
 ## Volgorde
-1. Nog te maken: 198, 200, 202, 197, 218, 10, 91, 92, 97, 67
+1. Nog te maken: 10, 91, 92, 97, 218, 67, 197
 
-Al binnen: 1, 15, 17, 20, 25, 28, 29, 43, 124, 131, 215, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 180, 181, 182, 183, 196, 199, 201, 203, 204, 205, 206, 207, 210, 211, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229
+Al binnen: 1, 15, 17, 20, 25, 28, 29, 43, 124, 131, 215, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 180, 181, 182, 183, 196, 199, 201, 203, 204, 205, 206, 207, 210, 211, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 198, 200, 202
 Overslaan: 2, 3, 4, 5, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 85, 115, 116, 117, 118, 119, 120, 121, 122, 142, 143, 144, 145, 146, 152, 153, 154, 155, 176, 177, 178, 179, 189, 208, 209, 212, 213, 214
 
 ## Licentie
@@ -1376,12 +1376,10 @@ No text or logos in the picture.
 ### 197. geluid-poten-gras
 Galop op gras. Ronde 1.
 
-A 10 second realistic video, one continuous shot, smooth tracking shot, natural daylight. Low close view of the paws of one whippet galloping over short dry grass, the camera moving along beside it.
-Audio: Light, very fast, rhythmic paw beats of one small dog galloping on firm turf, soft dull thuds and a slight swish of grass, no voice. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
-No text or logos in the picture.
+Realistic 10-second continuous shot, smooth tracking shot racing along just above the ground, natural daylight, outdoors on a wide field of short grass. Extreme close-up of the four paws of one slim whippet at full gallop: the paws fill the frame, strike the firm turf one after the other and fling up little tufts of grass. Loud, close-up galloping sound from start to finish: light, very fast paw beats in a rolling da-da-da-dum, da-da-da-dum, soft dull thuds on firm turf with a quick swish of grass at every stride, right beside the camera. Natural open-air sound, only the paws on the grass.
 
 ### 198. geluid-veld
-Zes honden komen voorbij. Ronde 1.
+Zes honden komen voorbij. Al binnen.
 
 A 10 second realistic video, one continuous shot, static camera, natural daylight. Low side view from the rail, just above the ground: six muzzled whippets in coloured racing jackets gallop past at full speed from left to right in a close group over a firm sand track, sand flying up behind their paws.
 Audio: The drumming paws of six small, light dogs galloping past at the same time: a dense, very fast, uneven rumble of many light, dull thuds on firm sand. Every dog has its own rhythm, so the thuds overlap at random and never form one regular beat. The rumble comes closer, is loudest when the group passes the microphone, and fades away in the distance. The only sound is paws hitting sand; the dogs themselves are silent. Recorded with a microphone very close to the source, outdoors in a wide open grass field with no walls or buildings nearby. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
@@ -1395,11 +1393,9 @@ Audio: The steady electric hum of a winch motor and the whirring, slightly rattl
 No text or logos in the picture.
 
 ### 200. geluid-publiek
-Publiek langs de baan (achtergrond). Ronde 1.
+Publiek langs de baan (achtergrond). Al binnen.
 
-A 10 second realistic video, one continuous shot, static camera, natural daylight. A dense row of about sixty people in late 1980s clothing standing shoulder to shoulder along the rail of a small dog track in an open field, seen from close by, all chatting with their neighbours while they wait for the next race.
-Audio: The lively chatter of many people talking at the same time, recorded in the middle of the group, clearly audible and close from the first to the last second. Overlapping voices of men and women, so many at once that no single word can be understood, with a laugh now and then. The voices are the main sound. Natural open-air sound, even in volume from beginning to end so that it can be looped, no echo, no hall, no music, no narration.
-No text or logos in the picture.
+Realistic 10-second continuous shot, static camera, natural daylight, outdoors at a small grass dog track. Medium close-up right inside a dense, lively crowd of people in late 1980s casual clothing packed shoulder to shoulder along the rail. Several people in the foreground are actively talking animatedly to their neighbors, gesturing, and laughing, surrounded closely by dozens more chatting spectators. Loud, bustling, close-up crowd noise from start to finish: dozens of men and women speaking energetically at the same time, dense overlapping conversations, lively outdoor chatter, and occasional laughter right beside the camera. Natural open-air sound, only human voices.
 
 ### 201. geluid-juichen
 Aanmoedigen tot aan de finish. Al binnen.
@@ -1409,11 +1405,9 @@ Audio: A small outdoor crowd of about forty people shouting and cheering louder 
 No text or logos in the picture.
 
 ### 202. geluid-fiets
-Fietsen met de hond. Ronde 1.
+Fietsen met de hond. Al binnen.
 
-A 10 second realistic video, one continuous shot, smooth tracking shot, natural daylight. Close view of the rear wheel and hub of an old bicycle rolling along a narrow asphalt country lane, the pedals held still, the spokes turning steadily, flat green meadows behind it, the camera moving along beside it.
-Audio: The loud, crisp ticking of a bicycle freewheel: small, sharp metal clicks in a fast, even row, about ten clicks per second, without stopping from beginning to end. Under it, much softer, a rubber tyre rolling over asphalt with a little grit. The ticking is the main sound and is clear and close. Recorded with a microphone very close to the source, outdoors on a quiet lane in open farmland. Completely dry and direct sound: no echo, no reverb, no room sound. Only this sound is heard: no music, no human voices, no narration, no wind noise, no birds, no added effects.
-No text or logos in the picture.
+Realistic 10-second continuous shot, smooth tracking shot, natural daylight, outdoors on a quiet country lane between green meadows. Extreme close-up of the rear wheel of an old bicycle that is coasting along the asphalt: the hub and the sprocket fill the frame, the pedals and the chain hang still, the spokes spin steadily and the freewheel is clicking fast. Loud, crisp, close-up freewheel sound from start to finish: bright little metal clicks in a rapid, steady tick-tick-tick-tick, right beside the camera, with the soft purr of a rubber tyre rolling over asphalt underneath. Natural open-air sound, only the ticking freewheel and the rolling tyre.
 
 ### 203. geluid-bal
 Bal vangen in de duinen. Al binnen.
