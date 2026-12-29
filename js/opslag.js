@@ -24,6 +24,7 @@ const Fotos = (() => {
   const weg = id => { delete los[id]; try { localStorage.removeItem(sleutel(id)); } catch (e) {} };
   return {
     zet(u) { if (!u) return ''; const id = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); let l = lijst(); while (l.length >= MAX) weg(l.shift()); for (;;) { try { localStorage.setItem(sleutel(id), u); break; } catch (e) { if (!l.length) { los[id] = u; break; } weg(l.shift()); } } zetLijst([...l, id]); return id; },
+    terug(id, u) { const l = lijst(); if (l.includes(id) || l.length >= MAX) return; try { localStorage.setItem(sleutel(id), u); zetLijst([...l, id]); } catch (e) { /* geen plek: dan zonder deze foto */ } }, // een foto uit een kennelbestand
     haal(id) { if (!id) return ''; try { return los[id] || localStorage.getItem(sleutel(id)) || ''; } catch (e) { return los[id] || ''; } },
     ruim() { const l = lijst(); if (!l.length) return false; weg(l.shift()); zetLijst(l); return true; }, // de oudste foto weg; geeft false als er geen meer is
     wis() { for (const id of lijst()) weg(id); zetLijst([]); los = {}; }

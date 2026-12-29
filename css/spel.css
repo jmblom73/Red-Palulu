@@ -291,3 +291,5 @@ button.breed{width:100%}
 @media(max-width:760px) and (orientation:portrait){#hud.prijs .onderrij{left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));flex-direction:column;align-items:stretch}#hud.prijs #omroep{max-width:100%;align-self:flex-start}#hud.prijs #knoppen{width:100%;margin:0;flex-wrap:wrap;justify-content:flex-end}}
 
 #camnaam{position:absolute;left:50%;top:104px;transform:translateX(-50%);background:rgb(26 23 18/.82);color:#fff;font:600 20px/1.2 var(--lees);padding:8px 16px;border-radius:20px;text-shadow:none;white-space:nowrap;pointer-events:none;z-index:4}[data-tv] #camnaam{font-size:26px}
+
+.herlijst{list-style:none;margin:12px 0;padding:0}.herlijst li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--lijn)}.herlijst li>div:first-child{flex:1 1 210px;min-width:0}.herlijst b,.herlijst span,.herlijst small{display:block}.herlijst p{flex:1 1 100%;margin:0}.herlijst .rij{margin:0}#voortmeld{margin-top:10px}
