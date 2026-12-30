@@ -869,10 +869,10 @@ const SpelBron = globalThis => {
     return u < k ? .18 + .82 * Math.pow(1 - u / k, .75) * (.55 + .45 * Math.min(1, k * 1.4)) : 0;
   }
   function weer(S, e, b = 0) {
-    if (!e.baan || S.weerz == null || S.droog === e.t || S.oefen) return DROOG; b = clamp(Math.round(b), 0, 15);
+    b = clamp(Math.round(b), 0, 15); if (!e.baan || S.oefen) return DROOG; if (S.weerz == null || S.droog === e.t) return { ...DROOG, u: b }; /* u: de ronde, voor het licht op de baan (js/daglicht.js) */
     const z = `${S.weerz}|${e.o || e.t}`, na = S.onweer && S.onweer.t === e.t ? S.onweer.b : 99, altijd = regenStand(S, e) === 'altijd', droogt = BANEN[e.baan].grond === 'zand' ? .2 : .13, val = i => { const v = valtOp(S, e, i); return !v || i < na ? v : altijd ? Math.max(.2, v * .5) : v < .4 ? 0 : v * .5; }; // na het onweer klaart het op
     let v = 0, nat = toeval(z + '|nacht') * 200 < weerkansen(S, e)[0] ? .35 : 0; for (let i = -3; i <= b; i++) { v = val(i); nat = v ? Math.min(1, nat + .12 + .3 * v) : Math.max(0, nat - droogt); if (i === na) nat = Math.max(nat, .85); }
-    if (!v && nat < .1) return { ...DROOG, z }; return { valt: v, nat, soort: v > ONWEER.vanaf ? 'stort' : v > .4 ? 'regen' : v ? 'miezer' : 'nat', z, ...(na === 99 && v > ONWEER.vanaf && toeval(z + '|onweer') < ONWEER.maand[new Date(e.t).getUTCMonth()] ? { onweer: 1 } : {}) };
+    if (!v && nat < .1) return { ...DROOG, z, u: b }; return { u: b, valt: v, nat, soort: v > ONWEER.vanaf ? 'stort' : v > .4 ? 'regen' : v ? 'miezer' : 'nat', z, ...(na === 99 && v > ONWEER.vanaf && toeval(z + '|onweer') < ONWEER.maand[new Date(e.t).getUTCMonth()] ? { onweer: 1 } : {}) };
   }
   // onweer: de ren van dat moment telt niet, iedereen schuilt, en daarna wordt hij overgelopen (Jeroen: "ok"). Slaat het toe als je niet kijkt, dan merk je het alleen aan de baan
   const legStil = (S, e, b) => { S.onweer = { t: e.t, b }; }, onweerOp = (S, e) => S.onweer && S.onweer.t === e.t ? S.onweer : null;
