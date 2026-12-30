@@ -115,7 +115,7 @@ CRUISE.lang|Cruise: inhouden telt zwaarder op een lange baan|x
 CRUISE.spaar|Cruise: zoveel minder inzakken|%
 CRUISE.adem|Cruise: extra adem gespaard|%
 CRUISE.in|Cruise gaat in binnen|s
-CRUISE.rit|Cruise stopt na zoveel seconden ingesloten|s
+CRUISE.rit|Cruise stopt als je hond zo lang vastzit|s
 CRUISE.wacht|Net te vroeg voor de boost: wachten in plaats van cruise|%
 BOOST.duur|Boost duurt|s
 BOOST.delen|Boost: aantal korte|st
