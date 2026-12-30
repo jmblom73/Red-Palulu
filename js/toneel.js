@@ -409,7 +409,7 @@ const Toneel = (() => {
   /* Jeroen, 29-12-2026: "Op het middenterrein mogen tijdens de races alleen baancommissarissen staan, 1 in elke bocht en 1 op elk recht eind." Hun witte jas en rode pet zijn verzonnen. Op het finishrechte stuk staat hij net voorbij de finish, zodat hij niet voor de finishcamera staat */
   function commissarissen(K) {
     const b = K.baan, H = b.L / 2, r = b.R - 1.7, U = plek3.userData, vrij = (x, z) => (!U.vrij || U.vrij(x, z, .7)) && !(U.klossen || []).some(q => Math.hypot(q.x - x, q.z - z) < 1.2), schuif = f => { for (let n = 0; n < 24; n++) { const p = f((n % 2 ? -1 : 1) * Math.ceil(n / 2) * .8); if (vrij(...p)) return p; } return f(0); }, om = (x, k) => d => [x + k * Math.cos(d / r) * r, Math.sin(d / r) * r];
-    return [schuif(om(H, 1)), schuif(om(-H, -1)), schuif(d => [d, -r]), schuif(d => [U.fx + 7 + Math.abs(d), r])].map(([x, z], i) => { const q = Training3D.persoon([0, 3, 2, 5][i], { trui: '#f1ede1', broek: '#2b2f38', pet: '#b8322a', vrouw: 0 }); q.position.set(x, 0, z); q.rotation.y = Math.atan2(-z, x - clamp(x, -H, H)); q.userData.comm = 1; S.add(q); return q; });
+    return [schuif(om(H, 1)), schuif(om(-H, -1)), schuif(d => [d, -r]), schuif(d => [U.fx + 7 + Math.abs(d), r])].map(([x, z], i) => { const q = Training3D.persoon([0, 9, 2, 5][i], { trui: '#f1ede1', broek: '#2b2f38', pet: '#b8322a', vrouw: 0 }); q.position.set(x, 0, z); q.rotation.y = Math.atan2(-z, x - clamp(x, -H, H)); q.userData.comm = 1; S.add(q); return q; });
   }
   // hoe ver iemand van de binnenreling staat, over de echte ronde gemeten: onder nul is het middenterrein
   const latBij = (b, x, z) => Math.hypot(x - clamp(x, -b.L / 2, b.L / 2), z) - b.R;

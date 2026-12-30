@@ -63,7 +63,7 @@ const Training3D = (() => {
   }
   // de man of vrouw in het zandbakje, die de haas omhoog houdt zodat de honden er niet bij kunnen
   function vanger() {
-    const G = Mens3D.maak(3, { trui: '#a8332b', broek: '#2f4f7d', pet: '#d9b426', laars: '#262a22', vrouw: 0 }), U = G.userData;
+    const G = Mens3D.maak(9, { trui: '#a8332b', broek: '#2f4f7d', pet: '#d9b426', laars: '#262a22', vrouw: 0 }), U = G.userData;
     // u: 0 = bukt naar de haas, 1 = arm hoog. Geeft de plaats van de haas terug (in de ruimte van de persoon).
     U.hef = u => { const h = V3(lerp(.46, .38, u), lerp(.86, 2.0, u), .2) /* zo hoog als hij kan en iets voor zich uit: de honden springen hoog (Jeroen, 30-12-2026) */; U.zet({ hand: [V3(.2, lerp(.8, 1.0, u), -.24), h], vuist: [0, 1], duim: [null, V3(lerp(1, -.2, u), lerp(.3, 1, u), 0)], elleboog: [null, V3(lerp(-.7, .5, u), -.3, 1)], buk: lerp(.55, -.06, u), enkel: [V3(.1, .085, -.16), V3(-.08, .085, .17)], kijk: V3(3, .5, 0) }); U.hand(1).updateWorldMatrix(true, false); const w = U.hand(1).localToWorld(V3(.075, .0, .025)); return w.sub(G.position); }; G.rotation.y = Math.PI; U.hef(0); return G;
   }
