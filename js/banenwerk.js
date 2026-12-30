@@ -32,7 +32,35 @@ const BanenWerk = (() => {
   const van = id => proef[id] || (eigen[id] ? eigen[id].w || LEEG : VAST[id] || LEEG), pas = id => Spel.zetBaan(id, van(id).vorm);
   eigen = lokaal(); for (const id in Spel.BANEN) pas(id);
   const naar = async id => { if (!col || !eigen[id]) return col ? 'account' : 'hier'; try { await col.doc(id).set({ op: eigen[id].op, json: JSON.stringify(eigen[id].w) }); return 'account'; } catch (e) { console.warn('Baan bewaren bij account lukte niet', e); return 'hier'; } };
+  /* ---------- versies: een baan bewaren onder een naam, en één ervan als standaard (wens van Jeroen, 30-12-2026: "je moet kunnen saven en een default kunnen laden en een default instellen") ----------
+     Ze staan los van de baan die het spel gebruikt. V = { baan: { std, op, l: { id: { op, naam, w } of { op, weg } } } }. std is de id van een versie, of 'spel' voor de baan uit het spel.
+     Bij het account één document per versie, en std-<baan> voor de standaard. Iets dat weg is blijft als merk staan, anders zet een ander apparaat het terug. */
+  const VL = 'red-palulu-banen-versies-1', MAX = 30, VID = /^[a-z0-9]{4,24}$/; let V = {}, vcol = null, hoor = null;
+  const naamVan = n => String(n ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40), vak = id => V[id] ||= { std: 'spel', op: 0, l: {} };
+  const versie = q => q && Number.isFinite(q.op) ? q.weg ? { op: q.op, weg: 1 } : naamVan(q.naam) ? { op: q.op, naam: naamVan(q.naam), w: schoon(q.w) || {} } : null : null;
+  const schrijfV = () => { try { localStorage.setItem(VL, JSON.stringify(V)); return true; } catch (e) { return false; } };
+  try { const q = JSON.parse(localStorage.getItem(VL) || '{}'); for (const id in q) if (Object.hasOwn(Spel.BANEN, id) && q[id]) { const v = vak(id); if (Number.isFinite(q[id].op) && (q[id].std === 'spel' || VID.test(q[id].std))) { v.std = q[id].std; v.op = q[id].op; } for (const k in q[id].l || {}) { const x = VID.test(k) && versie(q[id].l[k]); if (x) v.l[k] = x; } } } catch (e) { V = {}; }
+  const stuur = async (doc, d) => { if (!vcol) return 'hier'; try { await vcol.doc(doc).set(d); return 'account'; } catch (e) { console.warn('Versie bewaren bij account lukte niet', e); return 'hier'; } };
+  const stuurV = (id, k) => { const x = V[id].l[k]; return stuur(`${id}-${k}`, x.weg ? { baan: id, v: k, op: x.op, weg: 1 } : { baan: id, v: k, op: x.op, naam: x.naam, json: JSON.stringify(x.w) }); }, stuurStd = id => stuur(`std-${id}`, { baan: id, op: V[id].op, std: V[id].std });
+  const versies = id => Object.entries(V[id]?.l || {}).filter(x => !x[1].weg).map(([k, x]) => ({ id: k, naam: x.naam, op: x.op, w: x.w })).sort((a, b) => b.op - a.op);
+  const std = id => { const s = V[id]?.std; return s && V[id].l[s] && !V[id].l[s].weg ? s : 'spel'; };
+  async function versiesBij() {
+    const s = await vcol.get(), er = new Set(), vers = !(s.metadata && s.metadata.fromCache); let anders = false;
+    for (const d of s.docs) {
+      const q = d.data(), id = q.baan; er.add(d.id); if (!Object.hasOwn(Spel.BANEN, id) || !Number.isFinite(q.op)) continue; const v = vak(id);
+      if (d.id === `std-${id}`) { if (q.op > v.op && (q.std === 'spel' || VID.test(q.std))) { v.std = q.std; v.op = q.op; anders = true; } else if (q.op < v.op) await stuurStd(id); continue; }
+      if (!VID.test(q.v) || d.id !== `${id}-${q.v}`) continue; const oud = v.l[q.v]; if (oud && q.op < oud.op) { await stuurV(id, q.v); continue; } if (oud && q.op === oud.op) continue;
+      let x = null; try { x = versie(q.weg ? q : { op: q.op, naam: q.naam, w: JSON.parse(q.json) }); } catch (e) { } if (x) { v.l[q.v] = x; anders = true; }
+    }
+    if (vers) for (const id in V) { if (V[id].op && !er.has(`std-${id}`)) await stuurStd(id); for (const k in V[id].l) if (!er.has(`${id}-${k}`)) await stuurV(id, k); }
+    if (anders) { schrijfV(); hoor?.(); }
+  }
   return {
+    versies, std, MAX, VAST: id => VAST[id] || LEEG, naamVan, hoor(f) { hoor = f; }, metVersies: () => Object.keys(V).filter(id => versies(id).length),
+    // geeft { hoe: 'account', 'hier', 'vol' of 'veel', id }. Met k wordt die versie vervangen
+    async zetVersie(id, naam, w, k) { const v = vak(id); if (!k && versies(id).length >= MAX) return { hoe: 'veel' }; k ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'); const oud = v.l[k]; v.l[k] = versie({ op: Date.now(), naam: naamVan(naam) || 'Versie', w }); if (!schrijfV()) { if (oud) v.l[k] = oud; else delete v.l[k]; return { hoe: 'vol' }; } return { hoe: await stuurV(id, k), id: k }; },
+    async wegVersie(id, k) { const v = vak(id), was = std(id) === k; if (!v.l[k]) return; v.l[k] = { op: Date.now(), weg: 1 }; if (was) { v.std = 'spel'; v.op = Date.now(); } schrijfV(); await stuurV(id, k); if (was) await stuurStd(id); },
+    async zetStd(id, k) { const v = vak(id), oud = { ...v }; v.std = k; v.op = Date.now(); if (!schrijfV()) { v.std = oud.std; v.op = oud.op; return 'vol'; } return stuurStd(id); },
     van, schoon, SOORT, LIJN, get eigen() { return Object.keys(eigen).filter(id => eigen[id].w); }, heeft: id => van(id) !== LEEG,
     // proef: laat een aanpassing zien zonder hem te bewaren. Zonder w weer weg
     proef(id, w) { if (w) proef[id] = w; else delete proef[id]; pas(id); },
@@ -41,7 +69,7 @@ const BanenWerk = (() => {
     // roept klaar(ids) aan met de banen die op een ander apparaat later zijn aangepast
     async account(klaar) {
       try { if (!self.claude || !claude.use) return; const db = await claude.use('db'); if (!db) return; col = db.collection('renbanen'); const s = await col.get(), nieuw = [], er = new Set(); for (const d of s.docs) { const q = d.data(), id = d.id; er.add(id); if (!Spel.BANEN[id] || !Number.isFinite(q.op)) continue; if (!eigen[id] || q.op > eigen[id].op) { let w = null; try { w = schoon(JSON.parse(q.json)); } catch (e) { continue; } eigen[id] = { op: q.op, w }; if (!proef[id]) { pas(id); nieuw.push(id); } } else if (q.op < eigen[id].op) await naar(id); }
-        if (!(s.metadata && s.metadata.fromCache)) for (const id in eigen) if (!er.has(id)) await naar(id); if (nieuw.length) { schrijf(); klaar?.(nieuw); } } catch (e) { console.warn('Banen bij account niet bereikbaar', e); }
+        if (!(s.metadata && s.metadata.fromCache)) for (const id in eigen) if (!er.has(id)) await naar(id); if (nieuw.length) { schrijf(); klaar?.(nieuw); } vcol = db.collection('renbaanversies'); await versiesBij(); } catch (e) { console.warn('Banen bij account niet bereikbaar', e); }
     }
   };
 })();
