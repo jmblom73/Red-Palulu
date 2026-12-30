@@ -1,0 +1,19 @@
+/* de ren van de week (js/weekren.js en scherm.js) */
+.weekhond{display:flex;align-items:center;gap:12px;margin:10px 0}
+.weekhond>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.weekhond small,.weekhond span{font-size:14px}
+.weekhond b{font:800 22px/1.1 var(--kop);overflow-wrap:anywhere}
+.weekstand{list-style:none;margin:8px 0;padding:0}
+.weekstand li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent)}
+.weekstand li>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.weekstand li.ik{font-weight:600;box-shadow:inset 4px 0 0 #f5c918}
+.weekstand b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.weekplak{margin-top:14px}
+.weekplak>div{display:flex;gap:8px;margin-top:4px}
+.weekplak input{flex:1;min-width:0}
+#weekdeel{margin:10px 0;display:grid;gap:8px;text-align:left}
+#weekdeel label{display:grid;gap:4px}
+#weekdeel textarea,#weekdeel input,.weekplak input{box-sizing:border-box;font:16px/1.4 Barlow,sans-serif;padding:8px 10px;border:2px solid var(--zwart);border-radius:4px;background:var(--vak);color:inherit}
+#weekdeel textarea{width:100%;resize:vertical;overflow-wrap:anywhere}
+#hud.meekijk :is(#stuur,#boost,#opzij){display:none!important}
+.weekmeld{margin:12px 0;padding:10px 12px;border-left:5px solid #f5c918;background:var(--fel);color:var(--inkt);border-radius:4px}

@@ -7,7 +7,7 @@ const CijferWerk = (() => {
   function schoon(w) { const u = {}; if (!w || typeof w !== 'object' || Array.isArray(w)) return u; for (const p of Object.keys(w)) { const i = Object.hasOwn(CijferLijst.op, p) && CijferLijst.op[p]; if (!i || !Number.isFinite(w[p])) continue; const x = CijferLijst.spel(i, Math.min(i.max, Math.max(i.min, CijferLijst.kaart(i, w[p])))); if (Math.abs(x - i.st) > Math.max(1e-9, Math.abs(i.st) * 1e-6)) u[p] = x; } return u; }
   const lees = () => { try { const q = JSON.parse(localStorage.getItem(SL) || 'null'); return q && Number.isFinite(q.op) ? { op: q.op, w: schoon(q.w) } : null; } catch (e) { return null; } };
   const schrijf = () => { try { localStorage.setItem(SL, JSON.stringify(eigen)); return true; } catch (e) { return false; } };
-  const nu = () => eigen ? eigen.w : VAST, pas = () => Spel.zetCijfers(nu());
+  let gewoon = false; /* de ren van de week rekent met de cijfers uit het spel, voor iedereen gelijk */ const nu = () => gewoon ? VAST : eigen ? eigen.w : VAST, pas = () => Spel.zetCijfers(nu());
   eigen = lees(); try { pas(); } catch (e) { console.warn('Eigen cijfers niet gebruikt', e); eigen = null; Spel.zetCijfers({}); }
   const naar = async () => { if (!col || !eigen) return col ? 'account' : 'hier'; try { await col.doc('mijn').set({ op: eigen.op, json: JSON.stringify(eigen.w) }); return 'account'; } catch (e) { console.warn('Cijfers bewaren bij account lukte niet', e); return 'hier'; } };
   /* ---------- versies: een hele stand bewaren onder een naam, en één ervan als standaard (wens van Jeroen, 30-12-2026, net als bij de renbanen in js/banenwerk.js) ----------
@@ -38,6 +38,7 @@ const CijferWerk = (() => {
     async zetVersie(naam, w, k) { if (!k && versies().length >= MAX) return { hoe: 'veel' }; k ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'); const oud = V.l[k]; V.l[k] = versie({ op: Date.now(), naam: naamVan(naam) || 'Versie', w: w || {} }); if (!schrijfV()) { if (oud) V.l[k] = oud; else delete V.l[k]; return { hoe: 'vol' }; } return { hoe: await stuurV(k), id: k }; },
     async wegVersie(k) { if (!V.l[k]) return; const was = std() === k; V.l[k] = { op: Date.now(), weg: 1 }; if (was) { V.std = 'spel'; V.op = Date.now(); } schrijfV(); await stuurV(k); if (was) await stuurStd(); },
     async zetStd(k) { const oud = [V.std, V.op]; V.std = k; V.op = Date.now(); if (!schrijfV()) { [V.std, V.op] = oud; return 'vol'; } return stuurStd(); },
+    gewoon(aan) { if (gewoon === !!aan) return; gewoon = !!aan; pas(); },
     schoon, get nu() { return nu(); }, get aantal() { return Object.keys(nu()).length; }, pas,
     // geeft 'account', 'hier' of 'vol'
     async bewaar(w) { eigen = { op: Date.now(), w: schoon(w) }; pas(); if (!schrijf()) return 'vol'; return naar(); },

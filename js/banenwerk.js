@@ -31,7 +31,7 @@ const BanenWerk = (() => {
   }
   const lokaal = () => { try { const q = JSON.parse(localStorage.getItem(SL) || '{}'), u = {}; for (const id in q) if (Spel.BANEN[id] && q[id] && Number.isFinite(q[id].op)) u[id] = { op: q[id].op, w: schoon(q[id].w) }; return u; } catch (e) { return {}; } };
   const schrijf = () => { try { localStorage.setItem(SL, JSON.stringify(eigen)); return true; } catch (e) { return false; } };
-  const van = id => proef[id] || (eigen[id] ? eigen[id].w || LEEG : VAST[id] || LEEG), pas = id => Spel.zetBaan(id, van(id).vorm);
+  let gewoon = false; /* de ren van de week loopt op de banen uit het spel, voor iedereen gelijk */ const van = id => gewoon ? VAST[id] || LEEG : proef[id] || (eigen[id] ? eigen[id].w || LEEG : VAST[id] || LEEG), pas = id => Spel.zetBaan(id, van(id).vorm);
   eigen = lokaal(); for (const id in Spel.BANEN) pas(id);
   const naar = async id => { if (!col || !eigen[id]) return col ? 'account' : 'hier'; try { await col.doc(id).set({ op: eigen[id].op, json: JSON.stringify(eigen[id].w) }); return 'account'; } catch (e) { console.warn('Baan bewaren bij account lukte niet', e); return 'hier'; } };
   /* ---------- versies: een baan bewaren onder een naam, en één ervan als standaard (wens van Jeroen, 30-12-2026: "je moet kunnen saven en een default kunnen laden en een default instellen") ----------
@@ -63,6 +63,8 @@ const BanenWerk = (() => {
     async zetVersie(id, naam, w, k) { const v = vak(id); if (!k && versies(id).length >= MAX) return { hoe: 'veel' }; k ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'); const oud = v.l[k]; v.l[k] = versie({ op: Date.now(), naam: naamVan(naam) || 'Versie', w }); if (!schrijfV()) { if (oud) v.l[k] = oud; else delete v.l[k]; return { hoe: 'vol' }; } return { hoe: await stuurV(id, k), id: k }; },
     async wegVersie(id, k) { const v = vak(id), was = std(id) === k; if (!v.l[k]) return; v.l[k] = { op: Date.now(), weg: 1 }; if (was) { v.std = 'spel'; v.op = Date.now(); } schrijfV(); await stuurV(id, k); if (was) await stuurStd(id); },
     async zetStd(id, k) { const v = vak(id), oud = { ...v }; v.std = k; v.op = Date.now(); if (!schrijfV()) { v.std = oud.std; v.op = oud.op; return 'vol'; } return stuurStd(id); },
+    // zonder eigen aanpassingen, tot het weer uit gaat. Geeft waar als er daardoor een baan anders is
+    gewoon(aan) { if (gewoon === !!aan) return false; gewoon = !!aan; for (const id in Spel.BANEN) pas(id); return Object.keys(eigen).some(id => eigen[id].w || VAST[id]); },
     van, schoon, SOORT, LIJN, get eigen() { return Object.keys(eigen).filter(id => eigen[id].w); }, heeft: id => van(id) !== LEEG,
     // proef: laat een aanpassing zien zonder hem te bewaren. Zonder w weer weg
     proef(id, w) { if (w) proef[id] = w; else delete proef[id]; pas(id); },
