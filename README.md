@@ -61,7 +61,8 @@ De volledige lijst staat in het spel bij de prijzenkast.
 
 - **Mag:** het spel voor jezelf spelen op de site hierboven, ook als app op je telefoon.
 - **Mag alleen met toestemming vooraf:** kopiëren, verspreiden, aanpassen, verkopen, gebruiken in ander werk of AI ermee trainen. Dat geldt voor alles in deze repo.
-- **Van anderen:** Three.js (MIT) en de letters (SIL Open Font License) in `lib/`, en de twee foto's in `img/lotje/`. Die foto's zijn van Cees van Arkel en staan hier met zijn toestemming. Vraag hem om toestemming als je ze wilt gebruiken.
+- **Foto's van Lotje:** de twee foto's in `img/lotje/` vallen ook onder deze rechten. De fotograaf is Cees van Arkel.
+- **Van anderen:** Three.js (MIT) en de letters (SIL Open Font License) in `lib/`.
 
 Toestemming vragen: [open een issue](https://github.com/jmblom73/Red-Palulu/issues) en schrijf wat je wilt gebruiken en waarvoor. Geen antwoord betekent geen toestemming.
 

@@ -18,15 +18,14 @@ Zonder schriftelijke toestemming vooraf van de maker mag je het spel, of een dee
   Dit is een uitdrukkelijk voorbehoud als bedoeld in artikel 15o van de Auteurswet en
   artikel 4 van Richtlijn (EU) 2019/790.
 "Het spel" is alles in deze map: code, teksten, verhalen, spelregels zoals ze hier zijn
-uitgewerkt, 3D-modellen, beelden, geluiden, muziek, handleiding en prompts.
+uitgewerkt, 3D-modellen, beelden, geluiden, muziek, handleiding en prompts. Ook de twee
+foto's van Lotje in img/lotje/ vallen hieronder (fotograaf: Cees van Arkel).
 
 3. WAT NIET VAN DE MAKER IS
 Deze delen houden hun eigen maker en hun eigen voorwaarden:
 - Three.js: MIT-licentie, zie lib/LICENTIE-three.txt.
 - De letters in lib/: SIL Open Font License, zie lib/LICENTIE-letters.txt en
   lib/LICENTIE-letters-stijl.txt.
-- De twee foto's in img/lotje/: van Cees van Arkel, hier geplaatst met zijn toestemming.
-  Wil je ze gebruiken, vraag het dan aan hem.
 Een deel van de beelden, geluiden, muziek, 3D-vormen, teksten en code is gemaakt met hulp
 van AI. De maker behoudt daarop alle rechten die de wet geeft.
 
@@ -43,6 +42,7 @@ ENGLISH SUMMARY
 Copyright (c) 2026 Jeroen (GitHub: jmblom73). All rights reserved. This is not open source.
 You may play the game for yourself where the maker offers it. You may not copy, distribute,
 modify, publish, sell or otherwise use any part of it, or use it for AI training or text and
-data mining, without prior written permission. Three.js (MIT), the fonts (SIL OFL) and the
-two photos in img/lotje/ (Cees van Arkel) belong to their own makers. Rights that the law or
-GitHub's Terms of Service give you are not affected. To ask for permission, open an issue.
+data mining, without prior written permission. This includes the two photos in img/lotje/
+(photographer: Cees van Arkel). Three.js (MIT) and the fonts (SIL OFL) belong to their own
+makers. Rights that the law or GitHub's Terms of Service give you are not affected.
+To ask for permission, open an issue.
