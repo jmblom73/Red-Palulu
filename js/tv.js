@@ -121,6 +121,7 @@ self.Tv = (() => {
   let opN = 0, opT = 0; const kijkOp = () => { clearTimeout(opT); if (waar() !== 'koers' || Toneel.cam !== 'kant' /* de verrekijker werkt alleen langs de reling */) return; if ($('hud').classList.contains('herhaal')) stuur('keydown', 'ArrowUp'); else scherp(false); houd('op', 'KeyV'); };
   function kijkLang(her) { if (vast.op) { houd('op', 'KeyV'); return true; } if (her || nu() - (losT.op || -1e4) < 45) { if (++opN === 2) kijkOp(); return true; } opN = 0; clearTimeout(opT); if (opGezien) opT = setTimeout(kijkOp, 600); return false; }
   function koers(k, her) {
+    if (Samen.aan && !$('ritweg') && Toneel._test.koers?.wacht <= 0) { if (k === 'terug') return her || spel().DOE.terug(); if (k === 'speel') return her || spel().DOE.pauze(); if (her && samenIn[k]) { clearTimeout(samenIn[k].t); samenIn[k].t = opGezien ? 0 : setTimeout(() => samenLos(k), 700); return; } if (her) return; if (Samen.afstand(k, true)) { samenIn[k] = { t: opGezien ? 0 : setTimeout(() => samenLos(k), 700) }; return; } return k === 'ok' || k === 'neer' ? openRij() : undefined; } // twee spelers: zie js/samen.js
     if (k === 'op' && kijkLang(her)) return; if (k === 'ok' && vast.ok) return houd('ok', 'KeyQ');
     if (k === 'speel' && !her) return spel().DOE.pauze(); if (k === 'ok' && $('ritweg')) return $('ritweg').click(); if (k === 'neer') return camNeer(her); if (k === 'terug') return spel().DOE.terug(); const band = $('hud').classList.contains('herhaal');
     if (band && (k === 'links' || k === 'rechts')) return stuur('keydown', k === 'links' ? 'ArrowLeft' : 'ArrowRight'); if (band && k === 'op') { if (!her) stuur('keydown', 'ArrowDown'); return; } // in de herhaling: spoelen, ook door vasthouden, en een andere hond
@@ -129,6 +130,7 @@ self.Tv = (() => {
     if (!b && document.querySelector('#knoppen [data-doe=pauze]')) return spel().DOE.pauze(); // zonder boost is OK de pauze
     $('beeld').dispatchEvent(new PointerEvent('pointerdown', { bubbles: false })); dispatchEvent(new PointerEvent('pointerup')); // voor de start: de haas komt eerder
   }
+  const samenIn = {}, samenLos = k => { const q = samenIn[k]; if (!q) return; clearTimeout(q.t); delete samenIn[k]; Samen.afstand(k, false); };
   const SPEEL = { links: 'ArrowLeft', rechts: 'ArrowRight', op: 'ArrowUp', neer: 'ArrowDown' }, ANDERS = { links: 'rechts', rechts: 'links', op: 'neer', neer: 'op' };
 
   /* ---------- Terug ---------- */
@@ -157,7 +159,7 @@ self.Tv = (() => {
     if (rij && k === 'op') { const a = document.activeElement; if (!a || !beste(plek(a), 'op', lijst().filter(x => x !== a))) { sluitRij(); return true; } } if (her && t - laatst < 130) return true; laatst = t; schuif(k); return true;
   }
   // een afstandsbediening die vasthouden doorgeeft als los en weer vast, mag niet haperen: loslaten telt pas na een zevende seconde
-  function op(e) { if (e.vanTv) return false; const k = welke(e); if (!k) return false; opGezien = true; losT[k] = nu(); if (k === 'neer') clearTimeout(neerT); if (k === 'op') clearTimeout(opT); delete in_[k]; if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = setTimeout(() => los(k), 140); } return !schrijft; }
+  function op(e) { if (e.vanTv) return false; const k = welke(e); if (!k) return false; opGezien = true; losT[k] = nu(); if (samenIn[k]) { clearTimeout(samenIn[k].t); samenIn[k].t = setTimeout(() => samenLos(k), 140); } if (k === 'neer') clearTimeout(neerT); if (k === 'op') clearTimeout(opT); delete in_[k]; if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = setTimeout(() => los(k), 140); } return !schrijft; }
   const toets = e => e.type === 'keyup' ? op(e) : neer(e); for (const s of ['keydown', 'keyup']) addEventListener(s, e => { if (toets(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   addEventListener('blur', () => { allesLos(); for (const k in in_) delete in_[k]; });
   addEventListener('pointermove', e => { if (e.isTrusted && (e.movementX || e.movementY) && modus !== 'muis' && nu() - knopT > 700) zetModus('muis'); }, true);

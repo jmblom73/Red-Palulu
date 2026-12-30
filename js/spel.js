@@ -923,7 +923,7 @@ const SpelBron = globalThis => {
       });
       for (const d of this.d) d.reactie = Math.max(KLEP.van(this.ras), d.reactie); // niemand gaat weg voor de klep hoog genoeg is
       if (o.hand) for (const d of this.d) if (o.hand(d.h)) { // de speler stuurt: wat kan deze hond vandaag, en wat is er al op
-        const b = inzetbaar(d.h, t, 'boost'), z = inzetbaar(d.h, t, 'opzij'); if (b) { if (gebruikt(d.h, t, 'boost')) d.boostWeg = b; else { d.kanBoost = b; d.boostT = 0; } } d.kanLicht = 1; d.opzijT = 0; d.stappen = []; if (z) { if (gebruikt(d.h, t, 'opzij')) d.opzijWeg = z; else d.kanOpzij = z; }
+        const b = o.samen ? 2 : inzetbaar(d.h, t, 'boost'), z = o.samen ? 2 : inzetbaar(d.h, t, 'opzij'); /* met twee spelers krijgt elke hond dezelfde boost en stappen, anders is het niet eerlijk */ if (b) { if (gebruikt(d.h, t, 'boost')) d.boostWeg = b; else { d.kanBoost = b; d.boostT = 0; } } d.kanLicht = 1; d.opzijT = 0; d.stappen = []; if (z) { if (gebruikt(d.h, t, 'opzij')) d.opzijWeg = z; else d.kanOpzij = z; }
       }
       if (!this.haasHand && !o.veilig && !this.breuk) { // wie valt of een spier scheurt, en waar op de baan
         let vallers = 0; for (const d of this.d) { const inl = d.h.inl, k = scheurKans(d.h.warm, inl && inl.t === t && inl.nw, d.h), valt = Math.random() < VALKANS, scheurt = Math.random() < k, teen = Math.random() < TEENKANS; if (valt && vallers < Math.min(2, this.d.length - 1)) { vallers++; d.ramp = 'val'; d.rampS = this.s0 + 25 + rnd(afstand - 55); } else if (scheurt) { d.ramp = Math.random() < SCHEURT ? 'scheur' : 'verrek'; d.rampS = this.s0 + afstand * rnd(.5, .85); } else if (teen) { d.ramp = 'teen'; d.rampS = this.s0 + afstand * rnd(.2, .85); } if (d.ramp) d.mom = ''; }

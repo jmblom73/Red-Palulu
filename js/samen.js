@@ -1,0 +1,76 @@
+/* Samen: twee mensen op één scherm, elk met een eigen hond, in de vrije modus (keuze van Jeroen, 30-12-2026: nummer 4 uit het lijstje).
+   Iedere speler heeft een hoek met drie knoppen: links, boost en rechts. Kort drukken is een stapje, vasthouden is de grote stap. Boost werkt als altijd: tikken is een korte, vasthouden is de lange.
+   Pc: speler 1 links op het toetsenbord, speler 2 met de pijltjes. Telefoon: ieder een kant van het scherm. Controllers: de laatste is voor speler 2, zijn er twee dan heeft ieder er een.
+   Tv: er is maar één afstandsbediening. Die leg je tussen jullie in: links is boost voor speler 1, rechts is boost voor speler 2, omhoog en omlaag zijn hun stappen. Pakt een van de twee een controller of toetsenbord, dan is de hele afstandsbediening voor de ander.
+   scherm.js roept bouw, stap en dicht aan, en tv.js roept afstand aan. K.samen = welke twee honden (plek in het veld), alleen in de ren zelf en niet in de herhaling. */
+const Samen = (() => {
+  const $ = i => document.getElementById(i), KLEUR = ['#f5c918', '#58c7f3'], LANG = 380; let K = null, o = null, sp = [], eigen = [false, false], pads = [], omdat = '';
+  const pijl = k => `<svg viewBox="0 0 24 24" aria-hidden="true"${k < 0 ? ' style="transform:scaleX(-1)"' : ''}><path d="M5 3l9 9-9 9z"/><path class="twee" d="M13 3l9 9-9 9z"/></svg>`;
+  const vrij = () => !!K && !!$('samen') && !$('hud').hidden && $('instel').hidden && $('handboek').hidden && !$('pauze') && !Toneel.pauze;
+  function bouw(k, h, opt) {
+    dicht(); K = k; o = opt; eigen = [false, false]; const tv = !!self.Tv?.aan;
+    h.classList.add('samen'); h.insertAdjacentHTML('beforeend', `<div id="samen">${K.samen.map((i, p) => `<section class="sp" data-p="${p}" style="--sk:${KLEUR[p]}"><header>${o.dek(i)}<b>${o.esc(o.namen[p])}</b><span>${o.esc(K.d[i].naam)}</span><em></em></header><div class="kn"><button class="kant" data-k="-1">${pijl(-1)}<kbd></kbd></button><button class="bo"><b>Boost</b><kbd></kbd><span class="rest"><i></i></span><span class="adem"><i></i></span></button><button class="kant" data-k="1"><kbd></kbd>${pijl(1)}</button></div></section>`).join('')}</div>${K.samen.map((i, p) => `<div class="wijs2" data-p="${p}" style="--sk:${KLEUR[p]}" aria-hidden="true"><i></i><b class="${i === 5 ? 'zes' : ''}" style="${o.dekStijl(i)}">${i + 1}</b><span>${o.esc(o.namen[p])}</span></div>`).join('')}`);
+    sp = K.samen.map((i, p) => { const e = h.querySelector(`.sp[data-p="${p}"]`); return { i, p, e, pl: e.querySelector('em'), bo: e.querySelector('.bo'), l: e.querySelector('[data-k="-1"]'), r: e.querySelector('[data-k="1"]'), rest: e.querySelector('.rest i'), adem: e.querySelector('.adem i'), w: h.querySelector(`.wijs2[data-p="${p}"]`), houdt: new Set() }; });
+    if (tv) h.insertAdjacentHTML('beforeend', '<div id="samentip"></div>'); e_('.rest', x => x.style.setProperty('--n', Spel.BOOST.delen)); omdat = ''; pads = []; toetsNamen();
+  }
+  const e_ = (s, f) => $('samen').querySelectorAll(s).forEach(f);
+  // welke toets op welke knop staat hangt af van wat er is: toetsenbord, controller of afstandsbediening
+  function toetsNamen() {
+    const tv = !!self.Tv?.aan, muis = o.muis, d = [0, 1].map(p => padVan(p) != null ? ['✚', 'A', '✚'] : tv ? (eigen[p] ? ['A', 'W', 'D'] : eigen[1 - p] ? ['◀', 'OK', '▶'] : p ? ['', '▶', '▼'] : ['▲', '◀', '']) : muis ? p ? ['←', '↑', '→'] : ['A', 'W', 'D'] : ['', '', '']), x = d.join('|'); if (x === omdat) return; omdat = x;
+    const deel = tv && !eigen[0] && !eigen[1]; sp.forEach((s, p) => { [s.l, s.bo, s.r].forEach((b, n) => { const k = b.querySelector('kbd'); k.innerHTML = o.pijl(d[p][n]); k.hidden = !d[p][n]; }); s.e.classList.toggle('deel', deel); }); const tip = $('samentip'); if (tip) tip.innerHTML = eigen[0] && eigen[1] || deel ? '<span><kbd>OK</kbd> camera en meer</span>' : `<span><kbd>${o.pijl('▼')}</kbd> camera en meer</span>`;
+  }
+  function dicht() { if (K) sp.forEach(s => { if (s.houdt.size) K.boost(s.i, 0); }); K = null; sp = []; $('samen')?.remove(); document.querySelectorAll('.wijs2').forEach(x => x.remove()); $('hud')?.classList.remove('samen'); }
+
+  /* ---------- wat een speler doet ---------- */
+  // wie = waar de druk vandaan komt (toets, vinger, controller): pas als alles los is, stopt de boost
+  function boost(p, aan, wie) { const s = sp[p]; if (!s) return; if (aan) { if (!vrij() || K.wacht > 0) return; if (K.boost(s.i)) s.houdt.add(wie); } else if (s.houdt.delete(wie) && !s.houdt.size) K.boost(s.i, 0); knop(s); }
+  function stapje(p, k, groot) { const s = sp[p]; if (!s || !vrij() || K.wacht > 0) return false; const d = K.d[s.i], g = groot && !d.opzijOp || !!d.lichtOp && !groot ? 1 : 0, ok = K.opzij(s.i, k, g); knop(s); return ok; } // is het stapje op, dan doet een korte druk de grote stap
+  // één knop voor de stap, zoals op de gedeelde afstandsbediening: de hond gaat naar de kant met de meeste ruimte
+  function ruimte(p) { const s = sp[p]; if (!s) return; const d = K.d[s.i], g = d.lichtOp ? 1 : 0, w = (g ? Spel.OPZIJ : Spel.LICHT).breed, u = k => K.magOpzij(s.i, k, g) ? K.vrij(d, d.lat + k * w)[0] : -1, l = u(-1), r = u(1); if (l < 0 && r < 0) return; stapje(p, l >= r ? -1 : 1, g); }
+  // links en rechts met een korte en een lange druk
+  const druk = {}; function kant(id, p, k, aan) {
+    const q = druk[id]; if (aan) { if (q || !vrij()) return; druk[id] = { p, k, t: setTimeout(() => { const z = druk[id]; if (z) { z.lang = 1; stapje(p, k, 1); } }, LANG) }; } else if (q) { clearTimeout(q.t); delete druk[id]; if (!q.lang) stapje(p, k, 0); }
+  }
+  const allesLos = () => { neer.clear(); for (const id in druk) { clearTimeout(druk[id].t); delete druk[id]; } sp.forEach(s => { if (s.houdt.size) { s.houdt.clear(); K?.boost(s.i, 0); } }); pads.forEach(q => { q.was = {}; }); };
+
+  /* ---------- toetsenbord ---------- */
+  const TOETS = { KeyA: [0, -1], KeyD: [0, 1], KeyW: [0, 0], Space: [0, 0], KeyQ: [0, 0], ArrowLeft: [1, -1], ArrowRight: [1, 1], ArrowUp: [1, 0], Enter: [1, 0], NumpadEnter: [1, 0] }, neer = new Set();
+  for (const s of ['keydown', 'keyup']) addEventListener(s, e => {
+    const q = TOETS[e.code]; if (!q || !K || !$('samen') || $('ritweg') || e.vanTv) return; if (s === 'keydown' && (!vrij() || e.ctrlKey || e.altKey || e.metaKey)) return; const aan = s === 'keydown', letter = e.code.startsWith('Key'); if (self.Tv?.aan) { if (!letter) return; if (aan && !eigen[0]) { eigen[0] = true; toetsNamen(); } } // op tv zijn de pijltjes de afstandsbediening
+    if (aan) neer.add(e.code); else if (!neer.delete(e.code)) return; // een toets die elders is ingedrukt, hoort daar
+    e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; if (q[1]) kant(e.code, q[0], q[1], aan); else boost(q[0], aan, e.code);
+  }, true);
+
+  /* ---------- vingers en muis: elke vinger telt apart, dus samen drukken kan ---------- */
+  const vinger = new Map(); addEventListener('pointerdown', e => { const b = e.target.closest?.('#samen button'); if (!b || e.button) return; e.preventDefault(); const p = +b.closest('.sp').dataset.p, k = +b.dataset.k || 0, id = 'v' + e.pointerId; vinger.set(id, { p, k, b }); b.classList.add('in'); if (k) kant(id, p, k, true); else boost(p, true, id); });
+  for (const s of ['pointerup', 'pointercancel']) addEventListener(s, e => { const id = 'v' + e.pointerId, q = vinger.get(id); if (!q) return; vinger.delete(id); q.b.classList.remove('in'); if (q.k) kant(id, q.p, q.k, false); else boost(q.p, false, id); });
+  addEventListener('contextmenu', e => { if (e.target.closest?.('#samen')) e.preventDefault(); }); addEventListener('blur', allesLos);
+
+  /* ---------- controllers ---------- */
+  const lijst = () => { try { return [...(navigator.getGamepads?.() || [])].filter(g => g && g.connected && g.buttons.length > 1); } catch (e) { return []; } };
+  const padVan = p => pads.length > 1 ? pads[p]?.nr : p === 1 && pads.length ? pads[0].nr : null;
+  function speelPads() {
+    const l = lijst().slice(0, 2); if (l.map(g => g.index).join() !== pads.map(q => q.nr).join()) { allesLos(); pads = l.map(g => ({ nr: g.index, was: {} })); eigen = [eigen[0] && l.length < 2 || l.length > 1, l.length > 0]; toetsNamen(); }
+    l.forEach((g, n) => { const p = l.length > 1 ? n : 1, was = pads[n].was, ax = g.axes[0] || 0, op = b => !!g.buttons[b]?.pressed, nu = { l: op(14) || op(4) || ax < -.6, r: op(15) || op(5) || ax > .6, b: op(0) || op(1) || op(2) || op(3) || op(7) }; for (const k in nu) if (nu[k] !== !!was[k]) { const id = `p${g.index}${k}`; if (k === 'b') boost(p, nu[k], id); else kant(id, p, k === 'l' ? -1 : 1, nu[k]); } pads[n].was = nu; });
+  }
+
+  /* ---------- de afstandsbediening: geeft true als de toets gebruikt is ---------- */
+  function afstand(k, aan) {
+    if (!K || !$('samen')) return false; const p = eigen[0] === eigen[1] ? -1 : eigen[0] ? 1 : 0; if (eigen[0] && eigen[1]) return false;
+    if (p >= 0) { if (k === 'links' || k === 'rechts') kant('tv' + k, p, k === 'links' ? -1 : 1, aan); else if (k === 'ok') boost(p, aan, 'tvok'); else return false; return true; }
+    if (k === 'links' || k === 'rechts') boost(k === 'links' ? 0 : 1, aan, 'tv' + k); else if (k === 'op' || k === 'neer') { if (aan) ruimte(k === 'op' ? 0 : 1); } else return false; return true;
+  }
+
+  /* ---------- elk beeld ---------- */
+  function knop(s) {
+    const d = K?.d[s.i]; if (!d) return; const klaar = d.f || d.val, bez = !!d.boostAan, rest = d.boostOp ? Math.max(0, d.boostT) / Spel.BOOST.duur : 1; s.rest.style.width = rest * 100 + '%'; s.adem.style.width = Math.max(0, d.e * 100) + '%'; s.bo.classList.toggle('bezig', bez && !klaar); s.bo.classList.toggle('op', !bez && (rest <= 0 || !!klaar)); s.bo.setAttribute('aria-label', `Boost voor ${o.namen[s.p]}`);
+    for (const [b, k] of [[s.l, -1], [s.r, 1]]) { const over = !d.lichtOp ? 'klein' : !d.opzijOp ? 'groot' : 'op'; if (b.dataset.over !== over) { b.dataset.over = over; b.setAttribute('aria-label', `${k < 0 ? 'Links' : 'Rechts'} voor ${o.namen[s.p]}: ${over === 'op' ? 'al gebruikt' : over === 'groot' ? 'grote stap' : 'stapje, vasthouden is de grote stap'}`); } b.classList.toggle('twee', !d.opzijOp); b.classList.toggle('nu', over !== 'op' && !klaar && K.wacht <= 0 && K.vrij(d, d.lat)[0] < Spel.OPZIJ.dicht && K.magOpzij(s.i, k, over === 'groot') && K.vrij(d, d.lat + k * (over === 'groot' ? Spel.OPZIJ : Spel.LICHT).breed)[0] > Spel.OPZIJ.dicht); }
+  }
+  let kn = -9; function stap(plek) {
+    if (!K || !$('samen')) return; speelPads(); const nu = performance.now(); if (nu - kn > 90) { kn = nu; const st = K.wacht > 0 ? null : K.stand(); sp.forEach(s => { knop(s); const d = K.d[s.i], x = !st ? '' : d.val ? 'gevallen' : `${st.indexOf(d) + 1}e`; if (s.pl.textContent !== x) s.pl.textContent = x; }); }
+    const z = sp.map(s => plaats(plek(s.i, true))); if (z[0] && z[1]) { const dx = Math.abs(z[0].x - z[1].x), dy = Math.abs(z[0].y - z[1].y), nodig = 2 * z[0].r + 6; if (dx < nodig && dy < nodig) { const b = z[0].y <= z[1].y ? 0 : 1; z[b].y = Math.max(z[b].r + 12, z[1 - b].y - nodig); } } // de wijzers schuiven boven elkaar als de honden vlak bij elkaar lopen
+    sp.forEach((s, p) => { const q = z[p], e = s.w; e.style.display = q ? '' : 'none'; if (!q) return; e.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; e.style.setProperty('--a', q.a.toFixed(1) + 'deg'); });
+  }
+  function plaats(p) { if (!p) return null; const r = self.Tv?.aan ? 25 : 19, m = r + 12, y0 = p[1] - r * 1.42 - 5, x = Spel.clamp(p[0], m, innerWidth - m), y = Spel.clamp(y0, m, innerHeight - m), rand = x !== p[0] || Math.abs(y - y0) > r; return { x, y, r, a: rand ? Math.atan2(p[1] - y, p[0] - x) * 57.296 - 45 : 45 }; }
+  return { bouw, stap, dicht, afstand, allesLos, KLEUR, get aan() { return !!K && !!$('samen'); }, _: { druk, get sp() { return sp; }, get eigen() { return eigen; } } };
+})();
