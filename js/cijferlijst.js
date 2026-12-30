@@ -174,6 +174,7 @@ WARMTE.sprint.acc.1|Sprintjes, slechte starter: extra beter optrekken|%
 WARMTE.sprint.acc.2|Sprintjes, koud weer: extra beter optrekken|%
 WARMTE.sprint.e|Sprintjes: adem bij de start|x
 LOTJEINLOOP.trek|Lotje trekt aan de lijn, vergeleken met een hond met haar aard|x
+LOTJEINLOOP.min|Lotje trekt elke keer minstens zo lang (boven 0,08 is één keer)|
 TREK.e|Adem bij de start van een hond die zich moe trok|x
 TREK.moe|Moeheid door trekken aan de lijn|p
 TREK.p|Trekken: hoe laat het pas telt|
