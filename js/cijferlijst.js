@@ -354,6 +354,16 @@ AANVRAAG.rust|Dagen tussen twee dekkingen|d
 KOOP.van|Hond kopen, minstens|f
 KOOP.tot|Hond kopen, hooguit|f
 MARKT|Honden te koop|st
+#klas
+TEGENSTAND.licht|Lichte tegenstanders: punten erbij of eraf|p|Bij elke eigenschap. Alleen in een kennel die met lichte tegenstanders begon.
+TEGENSTAND.zwaar|Zware tegenstanders: punten erbij of eraf|p|Bij elke eigenschap. Alleen in een kennel die met zware tegenstanders begon.
+LOTJEGAST.komt|Lotje als tegenstander: hoe vaak ze er is|%|Alleen in een kennel zonder Lotje.
+#geld
+SCHULD.bedrag|Schuld van de oude kennel bij het begin|f
+SCHULD.deel|Schuld: deel van je geld dat de bank houdt|%
+SCHULD.rente|Schuld: rente per nieuw jaar|%
+SCHULD.roem|Aanzien van de oude kennel bij het begin|
+SCHULD.vrij|Aanzien erbij als de schuld is betaald|
 #leven
 LES.vanaf|Leermeester vanaf|mnd
 LES.inzicht|Leermeester vanaf koersinzicht|p

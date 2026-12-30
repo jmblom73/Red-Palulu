@@ -2,7 +2,7 @@
    De bekers staan los van de kennel, in een eigen vak van deze browser en op claude.ai ook bij het account. Een nieuwe kennel of een volledige reset laat ze staan; bij de reset kan de speler ze apart laten wissen.
    Of een uitdaging gehaald is, wordt steeds afgelezen uit de kennel zelf (uitslagen, bekers, ouders). Er hoeft dus niets extra's bewaard te worden, en een kennel van voor deze uitdagingen telt gewoon mee. Alle uitdagingen zijn verzonnen door Claude. */
 const Uitdaging = (() => {
-  const KIESBEGIN = false; // op true zodra de speler zijn begin kan kiezen (S.begin 'lotje', 'pups' of 'schuld'): dan verschijnen de uitdagingen met `als`
+  const KIESBEGIN = true; // op true zodra de speler zijn begin kan kiezen (S.begin 'lotje', 'pups' of 'schuld'): dan verschijnen de uitdagingen met `als`
   const jaar = t => new Date(t).getUTCFullYear(), won = b => (b.p || 1) === 1, uniek = l => [...new Set(l)], telt = (n, van, wat = '') => ({ n: Math.min(n, van), van, wat }), hoogst = l => l.reduce((a, b) => b.n > a.n ? b : a, { n: 0 });
   const van = (S, b) => S.honden.find(h => b.id ? h.id === b.id : h.naam === b.h), zeges = (S, h) => S.bekers.filter(b => won(b) && van(S, b) === h), titels = S => S.bekers.filter(b => won(b) && b.ti);
   const ouders = (S, h) => (h.pid || []).map(id => S.honden.find(x => x.id === id)).filter(Boolean), eigen = (S, h) => !!h && !h.echt && !h.gekocht && ouders(S, h).length > 0; // zelf gefokt: een van de ouders woont (of woonde) in deze kennel

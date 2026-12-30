@@ -62,7 +62,7 @@ globalThis.Leven = (() => {
   }
 
   /* ---------- 6. rivalen: wie wint er van wie? h.tegen = { id: [gewonnen, verloren, reeks, naam] } ---------- */
-  const VAST = { rivale: { n: 'Tineke' }, esmee: { n: 'Esmée van de Eloisepolder' }, mads: { n: 'Mads el Kabal' } }, TEGENMAX = 14;
+  const VAST = { rivale: { n: 'Tineke' }, esmee: { n: 'Esmée van de Eloisepolder' }, mads: { n: 'Mads el Kabal' }, insulotje: { n: "Hattrick's Insulotje" } /* alleen in een kennel zonder Lotje */ }, TEGENMAX = 14;
   const speciaal = r => !!(VAST[r.id] || r.terug || r.aarts);
   function duel(S, h, r, voor) { const T = h.tegen = h.tegen || {}, q = T[r.id] = T[r.id] || [0, 0, 0, r.naam]; q[3] = r.naam; q[voor ? 0 : 1]++; q[2] = voor ? Math.max(1, q[2] + 1) : Math.min(-1, q[2] - 1); const n = q[0] + q[1];
     if (!speciaal(r) && n >= 6 && Math.abs(q[0] - q[1]) <= 2 && !Object.keys(T).some(id => T[id][4])) { r.aarts = 1; q[4] = 1; q[5] = S.t; } if (r.terug) q[6] = 1; return q; }
@@ -75,6 +75,7 @@ globalThis.Leven = (() => {
     const n = r.w + r.v, t = r.id === 'rivale' ? n < 3 ? 'Groot, sterk en hard. Alleen de start is haar zwakke plek.' : r.reeks >= 3 ? 'Tineke snuift als ze je ziet. Dat doet ze anders nooit.' : r.reeks <= -3 ? 'Tineke loopt al met de kin omhoog naar het starthok.' : 'Tineke en je hond kennen elkaar. Ze kijken expres de andere kant op.'
       : r.id === 'esmee' ? n < 3 ? 'Klein, licht en als eerste weg. Wie haar wil hebben, moet haar inhalen.' : r.reeks >= 3 ? 'Esmée kijkt tegenwoordig over haar schouder. Dat kost haar een meter.' : r.reeks <= -3 ? 'Van Esmée ken je vooral de achterkant.' : 'Esmée weet precies waar de binnenbocht is. Je hond inmiddels ook.'
       : r.id === 'mads' ? n < 3 ? 'Gitzwart en razendsnel. Hij bemoeit zich graag met zijn buurman.' : r.reeks >= 3 ? 'Mads gromt niet meer. Mads denkt na.' : r.reeks <= -3 ? 'Mads heeft de gewoonte om net voor de finish opzij te kijken. Naar jou.' : 'Als Mads el Kabal in het veld staat, gaat iedereen een stap dichter bij de reling staan.'
+      : r.id === 'insulotje' ? n < 3 ? 'Thuis heet ze gewoon Lotje. Op de baan is ze weg voor je haar naam hebt gezegd.' : r.reeks >= 3 ? 'Lotje verliest niet vaak drie keer achter elkaar. Ze kijkt alsof ze het heeft geteld.' : r.reeks <= -3 ? 'Lotje staat al in de zandbak als jouw hond nog bezig is met de laatste bocht.' : 'Lotje waait uit in de laatste bocht. Daar ligt je kans, als je er dan nog bij bent.'
         : r.terug ? 'Uit je eigen nest. Je herkent de manier van slapen, en helaas ook de manier van winnen.' : n < 10 ? 'Steeds weer in dezelfde ren, steeds weer om een neuslengte.' : 'Niemand weet hoe het begon. Nu gaat het om de eer.';
     return `${t} ${standTekst(h, r)}`;
   }
