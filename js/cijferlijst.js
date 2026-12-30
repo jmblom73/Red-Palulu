@@ -119,7 +119,6 @@ CRUISE.in|Cruise gaat in binnen|s
 CRUISE.rit|Cruise stopt als je hond zo lang vastzit|s
 CRUISE.wacht|Net te vroeg voor de boost: wachten in plaats van cruise|%
 BOOST.duur|Boost duurt|s
-BOOST.delen|Boost: aantal korte|st
 BOOST.v|Snelheid tijdens de boost|x
 BOOST.adem|Adem die de boost kost|%
 BOOST.nodig|Nodig voor de boost: uithouding|p
