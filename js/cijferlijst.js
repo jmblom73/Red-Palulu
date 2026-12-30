@@ -238,12 +238,14 @@ RIJP.1.0|Jonge hond vanaf|mnd
 RIJP.1.1|Jonge hond kan al|%
 RIJP.2.0|Volwassen vanaf|mnd
 RIJP.2.1|Volwassen hond kan zonder training|%
-LOTJE87.van|Lotjes eerste jaar: het minst sterk tot|mnd
-LOTJE87.tot|Lotjes eerste jaar: bijna sterk vanaf|mnd
-LOTJE87.eind|Lotjes eerste jaar: op volle kracht vanaf|mnd
-LOTJE87.begin|Lotjes eerste jaar: in het begin lager|%
-LOTJE87.zomer|Lotjes eerste jaar: in de zomer lager|%
-LOTJE87.start|Lotjes eerste jaar: deel van die verlaging dat voor haar start geldt|%
+LOTJE87.van|Lotjes eerste jaar: inzicht, bochten en uithouding het laagst tot|mnd
+LOTJE87.tot|Lotjes eerste jaar: niveau van de zomer vanaf|mnd
+LOTJE87.eind|Lotjes tweede jaar begint bij|mnd
+LOTJE87.begin|Lotjes eerste jaar: inzicht, bochten en uithouding lager in het begin|%
+LOTJE87.zomer|Lotjes eerste jaar: inzicht, bochten en uithouding lager in de zomer|%
+LOTJE87.vol|Lotjes eerste twee jaar: deel van die verlaging dat voor haar andere cijfers geldt|%
+LOTJE88.eind|Lotjes tweede jaar: op volle kracht vanaf|mnd
+LOTJE88.af|Lotjes tweede jaar: inzicht, bochten en uithouding lager|%
 LOTJE91.van|Lotjes laatste jaar: minder vanaf|mnd
 LOTJE91.tot|Lotjes laatste jaar: volledig minder vanaf|mnd
 LOTJE91.af|Lotjes laatste jaar: eigenschappen lager|%
