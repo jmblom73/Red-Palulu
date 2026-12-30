@@ -887,7 +887,7 @@ const SpelBron = globalThis => {
   const LIJN = { naar: .35, naarArm: .2 }, SPOOR = { mid: 1.05, half: .7 }, spoor = b => ({ mid: SPOOR.mid - (b && b.arm ? LIJN.naarArm : LIJN.naar), half: SPOOR.half });
   /* het modderspoor in de regen (Jeroen, 30-12-2026: "maak het modderspoor iets smaller, maar houd de breedte van de renlijn"): smaller dan het gesleten spoor en tegen de reling aan. modderRand = vanaf hier is de baan schoon.
      Slimme honden lopen net daarbuiten als er plek is (Jeroen: "lopen wel een iets grotere afstand, maar minder kans op vallen en blessures"). NAT.lijn = hoe graag, NAT.heel = welk deel van de vallen en blessures ze daar ontlopen; dat deel is verzonnen */
-  const MODDER = { smal: .23, half: .42, naast: .16 }, modderspoor = b => ({ mid: spoor(b).mid - MODDER.smal, half: MODDER.half }), modderRand = b => modderspoor(b).mid + MODDER.half;
+  /* 30-12-2026, Jeroen: eerst "modderlijn mag 25% breder", meteen daarna "doe maar 5% ipv 25%": half van .42 naar .441 */ const MODDER = { smal: .23, half: .441, naast: .16 }, modderspoor = b => ({ mid: spoor(b).mid - MODDER.smal, half: MODDER.half }), modderRand = b => modderspoor(b).mid + MODDER.half;
   const HAASAF = { whippet: 17.5, greyhound: 22, speling: 2.5 }; // zo veel meter loopt de haas voor
   class Koers {
     constructor(veld, baan, afstand, t, o = {}) {
