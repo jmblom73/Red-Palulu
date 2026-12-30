@@ -206,6 +206,29 @@ LEER.kg|Aankomen per punt voer|%
 EXTRA.max|Extra oefeningen bij een training|st
 EXTRA.deel|Een extra oefening levert op|x
 EXTRA.moe|Een extra oefening maakt moe|x
+ZATERDAG.voor|Clubzaterdag valt voor de wedstrijd|d
+ZATERDAG.max|Oefeningen per hond op een clubzaterdag|st
+ZATERDAG.haas|Achter de haas maakt moe|p
+ZATERDAG.start|Starthok oefenen maakt moe|p
+ZATERDAG.proef|Proefren maakt moe|p
+ZATERDAG.licht|Lichte training vlak voor een wedstrijd maakt moe|p
+ZATERDAG.lichtDeel|Een lichte training levert op|x
+ZATERDAG.club|Score als de club het doet|%
+ZATERDAG.vorm|Vorm die een goede clubzaterdag geeft|p
+ZATERDAG.kans|Kans op een voorval op zaterdag|%
+OEFENING.haas.w|Achter de haas kan vanaf|mnd
+OEFENING.start.w|Starthok oefenen kan vanaf|mnd
+OEFENING.proef.w|Proefren kan vanaf|mnd
+OEFENING.haas.e.hart|Achter de haas: haasvastheid|%|Dit deel van wat een hond nog kan leren, komt erbij bij een volle score.
+OEFENING.haas.e.top|Achter de haas: topsnelheid|%
+OEFENING.haas.e.bocht|Achter de haas: bochten|%
+OEFENING.haas.e.inzicht|Achter de haas: koersinzicht|%
+OEFENING.start.e.start|Starthok oefenen: start|%
+OEFENING.start.e.sterk|Starthok oefenen: kracht|%
+OEFENING.start.e.fel|Starthok oefenen: felheid|%
+OEFENING.proef.e.inzicht|Proefren: koersinzicht|%
+OEFENING.proef.e.duur|Proefren: uithouding|%
+OEFENING.proef.e.bocht|Proefren: bochten|%
 RIJP.0.0|Pup vanaf|mnd
 RIJP.0.1|Pup kan al|%
 RIJP.1.0|Jonge hond vanaf|mnd

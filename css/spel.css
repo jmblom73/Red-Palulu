@@ -339,3 +339,7 @@ img.vacht.kop{object-fit:cover;aspect-ratio:1;width:92px;height:92px;border-radi
 .krant .vak{justify-content:flex-start}.krant .vak svg{margin-top:auto}.krant .vak .bal{display:flex;flex-direction:column;padding:8px 9px 12px;gap:11px}.krant .vak .bal p{margin:0;max-width:88%;width:fit-content}.krant .vak .bal .links{align-self:flex-start}.krant .vak .bal .rechts{align-self:flex-end}.krant .vak .tijd{align-self:flex-start;padding:3px 9px;background:#26221a;color:#fbf8ee;font:600 14px/1.35 var(--lees)}.vak .w{fill:#fff;stroke:#26221a;stroke-width:1.800}
 @media(max-width:640px){.krant .vak{display:block}.krant .vak svg{width:64%;margin:0 auto}.krant .vak .bal p.links,.krant .vak .bal p.rechts{order:0;margin:0}.krant .vak .bal p::after,.krant .vak .bal .links::after,.krant .vak .bal .rechts::after{top:auto;bottom:-9px;transform:rotate(45deg) skew(12deg,12deg)}.krant .vak .bal .links::after{left:58%;right:auto}.krant .vak .bal .rechts::after{left:auto;right:58%}}
 .krant .alleenlezer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* de clubzaterdag: de drie oefeningen onder elkaar, foto links */
+.zat h3{margin:0}.zat .klein{margin:4px 0 8px}#boek .oef button:disabled[aria-pressed=true]{opacity:1}.voet .skip{margin:8px 0 0}
+/* prikbord: wie de reactie schreef, zoals een handtekening achter de zin */
+.briefjes .onder{display:block}.papier .getekend{display:inline-block;margin-left:.3em;font-size:.8em;opacity:.85}.papier .getekend::before{content:"("}.papier .getekend::after{content:")"}

@@ -75,7 +75,7 @@ self.Tv = (() => {
     if (!leesvak(e)) { const R = rol(e.parentElement); if (R) { const v = plek(R), q = plek(e), g = Math.min(64, v.height * .14); if (q.top < v.top + g || q.height > v.height - 2 * g) R.scrollTop -= v.top + g - q.top; else if (q.bottom > v.bottom - g) R.scrollTop += q.bottom - v.bottom + g; } }
   }
   const sleutel = e => e.id ? '#' + CSS.escape(e.id) : e.dataset.naar ? `[data-naar="${e.dataset.naar}"]` : e.dataset.doe ? `[data-doe="${e.dataset.doe}"]${e.dataset.w != null ? `[data-w="${CSS.escape(e.dataset.w)}"]` : ''}` : '';
-  const laagNaam = () => laag()[0]?.id || 'boek', onthoud = e => { const q = plek(e); geheugen[laagNaam()] = { s: sleutel(e), r: { left: q.left, right: q.right, top: q.top, bottom: q.bottom }, tab: spel()?.tab }; };
+  const laagNaam = () => laag()[0]?.id || 'boek', onthoud = e => { const q = plek(e); geheugen[laagNaam()] = { s: sleutel(e), r: { left: q.left, right: q.right, top: q.top, bottom: q.bottom }, tab: spel()?.tab, skip: !!e.closest('.skip') }; };
   function schuif(k) {
     let a = document.activeElement; const l = lijst(); if (!l.length) return; if (!a || !l.includes(a)) { a = zoek(l); return naar(a); }
     if (a.matches('input[type=range]') && (k === 'links' || k === 'rechts')) { k === 'links' ? a.stepDown() : a.stepUp(); return a.dispatchEvent(new Event('input', { bubbles: true })); }
@@ -94,8 +94,8 @@ self.Tv = (() => {
   function kiesOptie(e, n) { const l = [...e.options]; e.selectedIndex = (e.selectedIndex + n + l.length) % l.length; const s = sleutel(e); e.dispatchEvent(new Event('change', { bubbles: true })); setTimeout(() => { const f = s && document.querySelector(s); if (f) naar(f); }, 0); }
   // de knop die oplicht als er nog niets gekozen is: waar je was, wat de gids aanwijst, of de grote rode knop
   function zoek(l) {
-    const g = geheugen[laagNaam()], zelfde = g && (laagNaam() !== 'boek' || g.tab === spel()?.tab), f = zelfde && g.s && l.find(e => e.matches(g.s)); if (f) return f; const w = document.querySelector('.wijs'), wl = w && l.filter(e => w === e || w.contains(e)); if (wl?.length) return wl[0];
-    const zien = l.filter(e => { const R = rol(e.parentElement); return !R || inBeeld(plek(e), plek(R)); }); if (zelfde && g.r) { const x = (g.r.left + g.r.right) / 2, y = (g.r.top + g.r.bottom) / 2, a = e => { const q = plek(e); return Math.hypot(Math.max(0, q.left - x, x - q.right), 1.6 * Math.max(0, q.top - y, y - q.bottom)); }; return zien.sort((p, q) => a(p) - a(q))[0]; }
+    const g = geheugen[laagNaam()], zelfde = g && (laagNaam() !== 'boek' || g.tab === spel()?.tab), f = zelfde && g.s && l.find(e => e.matches(g.s) && (g.skip || !e.closest('.skip'))); if (f) return f; const w = document.querySelector('.wijs'), wl = w && l.filter(e => w === e || w.contains(e)); if (wl?.length) return wl[0];
+    const zien = l.filter(e => { const R = rol(e.parentElement); return !R || inBeeld(plek(e), plek(R)); }); if (zelfde && g.r) { const x = (g.r.left + g.r.right) / 2, y = (g.r.top + g.r.bottom) / 2, a = e => { const q = plek(e); return Math.hypot(Math.max(0, q.left - x, x - q.right), 1.6 * Math.max(0, q.top - y, y - q.bottom)); }; return zien.sort((p, q) => a(p) - a(q)).find((e, i, r) => !e.closest('.skip') || r.length < 2); } // niet vanzelf op "Niet gaan"
     return zien.find(e => e.matches('.groot')) || l.find(e => e.matches('.groot')) || zien.find(e => e.matches('[aria-pressed=true]')) || zien[0];
   }
   function schrijf(e) { schrijft = e; e.readOnly = false; e.blur(); e.focus(); try { e.select(); } catch (x) { } }

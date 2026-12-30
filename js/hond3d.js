@@ -661,9 +661,10 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     }
     // start = 1 vlak na het openen van het hok: laag en met volle uitslag afzetten, korte snelle sprongen. Zakt naar 0 op kruissnelheid
     // rem = 0..1 bij het afremmen in het zand: korte sprongen met de poten ver naar voren en de achterhand laag. Een poot die draagt, blijft op zijn plek staan
+    // tempo (Jeroen, 30-12-2026: "nu lijken ze te langzaam te lopen"): echte Greyhounds maken 3,3 tot 3,5 sprongen per seconde (Hudson 2012, Hayati 2019), whippets op een wedstrijdvideo 4,4 vlak na de start en 3,4 tot 3,7 aan het eind. Verandert alleen de beweging, niet de snelheid
     galop(dt, v, helling = 0, start = 0, rem = 0) {
       pak(this.ras); AIH = isAi(this.ras);
-      const amp = Math.max(clamp(v / 10, 0, 1), start, rem * .72), pas = 1.05 + .27 * v, fr = lerp(v / pas, 3.2, rem), ax = lerp(amp, clamp(v / this.S / (3.7 * fr), 0, 1), rem); this.fase = (this.fase + dt * Math.max(fr, start * 3.1)) % 1; this.t += dt; const f = this.fase, T = 6.28318531; this.waai(dt, clamp(v / 13, 0, 1), Math.cos(T * (f - .75)));
+      const amp = Math.max(clamp(v / 10, 0, 1), start, rem * .72), gr = this.ras === 'aig' || this.ras === 'greyhound', pas = (1.05 + .27 * v) / (gr ? 1.16 : 1.32), fr = lerp(v / pas, 3.2, rem), ax = lerp(amp * (gr ? clamp(.62 + .38 * v / 16, 0, 1) /* anders glijden de achtervoeten bij het optrekken naar achteren */ : 1), clamp(v / this.S / (3.7 * fr), 0, 1), rem); this.fase = (this.fase + dt * Math.max(fr, lerp(fr, gr ? 3.7 : 4.4, start))) % 1; this.t += dt; const f = this.fase, T = 6.28318531; this.waai(dt, clamp(v / 13, 0, 1), Math.cos(T * (f - .75)));
       const rug = baan(isAi(this.ras) ? RUGA : RUG, f), strek = rug[0] * amp, B = this.B; // +1 gestrekt, -1 gebogen
       const bo = .02 + strek * (strek > 0 ? .015 : .22) - .03 * amp + .05 * Math.sin(T * (f - .1)) * amp;
       B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0) - .04 * start - .045 * rem - .1 * (this.duik || 0); /* duik = 0..1: plat onder de opengaande klep door */ B.root.rotation.z = rug[1] * amp * (1 - .5 * (this.duik || 0)) - .07 * start + .12 * rem;
