@@ -118,7 +118,7 @@ self.Tv = (() => {
   let neerN = 0, neerT = 0, neerWas = '', neerVast = false; const neerLang = () => { clearTimeout(neerT); if (rij || waar() !== 'koers') return; neerVast = true; spel().DOE.cam(neerWas); spel().DOE.camnaam(); openRij(); };
   function camNeer(her) { if (her) { if (++neerN === 2) neerLang(); return; } neerN = 0; neerWas = Toneel.cam; clearTimeout(neerT); spel().DOE.wisselcam(1); if (opGezien) neerT = setTimeout(neerLang, 700); }
   // omhoog vasthouden is de verrekijker: zolang je drukt zie je je eigen hond groot. De korte druk ervoor wordt teruggedraaid
-  let opN = 0, opT = 0; const kijkOp = () => { clearTimeout(opT); if (waar() !== 'koers') return; if ($('hud').classList.contains('herhaal')) stuur('keydown', 'ArrowUp'); else scherp(false); houd('op', 'KeyV'); };
+  let opN = 0, opT = 0; const kijkOp = () => { clearTimeout(opT); if (waar() !== 'koers' || Toneel.cam !== 'kant' /* de verrekijker werkt alleen langs de reling */) return; if ($('hud').classList.contains('herhaal')) stuur('keydown', 'ArrowUp'); else scherp(false); houd('op', 'KeyV'); };
   function kijkLang(her) { if (vast.op) { houd('op', 'KeyV'); return true; } if (her || nu() - (losT.op || -1e4) < 45) { if (++opN === 2) kijkOp(); return true; } opN = 0; clearTimeout(opT); if (opGezien) opT = setTimeout(kijkOp, 600); return false; }
   function koers(k, her) {
     if (k === 'op' && kijkLang(her)) return; if (k === 'ok' && vast.ok) return houd('ok', 'KeyQ');
