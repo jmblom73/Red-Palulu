@@ -81,7 +81,7 @@
   const UI = [['renbaan', 'Programmaboekje', 'Een geel boekje van de renbaan, met tabbladen en een afscheurstrook.'], ['televisie', 'Sport op zondag', 'Schuine titelbalken, zoals op de sporttelevisie rond 1989.'], ['reling', 'De witte reling', 'Rustig en laag in beeld.'], ['gewoon', 'Zoals het was', 'Het uiterlijk van voor 26 december.']],
     HUD = [['televisie', 'Sport op zondag', 'Schuine balken, zoals op de sporttelevisie rond 1989.'], ['renbaan', 'Scorebord', 'Een zwart scorebord, zoals langs de baan.'], ['reling', 'De witte reling', 'De dekken schuiven over een witte reling.'], ['gewoon', 'Zoals het was', 'Het uiterlijk van voor 26 december.']];
   // de hondenkaart in drie delen. In de tekst van kennel() staat bij welk deel een stuk hoort; in de oude stijl blijft alles onder elkaar
-  let hondVak = 'kunnen'; const VAK = { kunnen: 'Kunnen', training: 'Training', verhaal: 'Verhaal' };
+  let hondVak = 'kunnen'; const VAK = { kunnen: 'Kunnen', training: 'Training &amp; Voeding', verhaal: 'Verhaal' };
   function vakken(html) {
     const l = html.split(/<!--vak (\w+)-->/), q = { kop: l[0], kunnen: '', training: '', verhaal: '' }; if (Instel.get('ui') === 'gewoon') return html.replace(/<!--vak \w+-->/g, ''); for (let i = 1; i < l.length; i += 2) q[l[i]] += l[i + 1];
     const er = Object.keys(VAK).filter(k => q[k].trim()), nu = er.includes(hondVak) ? hondVak : er[0]; return `<div class="hkop">${q.kop}</div><div class="hdeel" role="group" aria-label="Deel van de hondenkaart">${er.map(k => `<button id="hd-${k}" data-doe="hondvak" data-w="${k}" aria-pressed="${k === nu}">${VAK[k]}</button>`).join('')}</div>${er.map(k => `<div class="hvak" data-hd="${k}"${k === nu ? '' : ' hidden'}><div class="hin">${q[k]}</div></div>`).join('')}`;
