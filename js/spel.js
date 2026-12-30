@@ -331,7 +331,7 @@ const SpelBron = globalThis => {
   };
   // zelf trainen door de ogen van de hond: een goede score maakt de gekozen training tot 60% beter. Slecht spelen kost niets.
   // bij de tennisbal telt elke worp de zandheuvel op nog eens tot 20% extra mee, voor hooguit twee worpen
-  const LEER = { tempo: .085, jong: .7, herstel: 26, moeVan: 55, moeLeert: .4, spel: .6, heuvel: .2, overVan: 70, over: .3, overDagen: 21, kg: .0095 }; // hoe snel honden leren en uitrusten
+  const LEER = { tempo: .085, jong: .7, herstel: 26, moeVan: 55, moeLeert: .4, spel: .9 /* was .6 (Jeroen, 30-12-2026: "maak ook het effect van de speler input wat groter t.o.v. de automatische training") */, heuvel: .2, overVan: 70, over: .3, overDagen: 21, kg: .0095 }; // hoe snel honden leren en uitrusten
   const speelWinst = h => LEER.spel * ((h.spel || {})[h.training] || 0) + (h.training === 'bal' ? LEER.heuvel * Math.min(2, h.heuvel || 0) : 0);
   /* Meer oefeningen meenemen naar de wedstrijd (Jeroen, 26-12-2026: "waarom kan ik niet meer dan 1 oefenresultaat meenemen naar de wedstrijd?", en over de gekozen training: "zonder extra vermoeidheid"). De gekozen training telt helemaal mee en kost niets extra.
      Daarnaast tellen de beste `max` andere oefeningen die je zelf speelde voor de helft: 100 punten is een halve training, 50 punten een kwart. Elke extra kost `moe` van de vermoeidheid van een hele training. De maten zijn verzonnen */
@@ -354,11 +354,12 @@ const SpelBron = globalThis => {
   /* ---------- de clubzaterdag (Jeroen, 30-12-2026: "Maak hier een trainingsdag van. Op zaterdagen tussen de wedstrijddagen in", en daarna gekozen: "Clubzaterdag met drie oefeningen") ----------
      Alle wedstrijden zijn op zondag. De club traint op de zaterdag `voor` dagen eerder. Zit er maar één week tussen, dan is er alleen de zaterdag vlak voor de wedstrijd, en dan is het een lichte training: één oefening, half zoveel leren.
      Wat je er moe van wordt, zakt tot de wedstrijd weer met LEER.herstel. haas, start en proef: hoe moe elke oefening maakt. club: hoe goed het gaat als de club het doet. De maten zijn van Claude */
-  const ZATERDAG = { voor: 8, max: 2, haas: 10, start: 4, proef: 8, licht: 4, lichtDeel: .5, club: .5, vorm: 8, kans: .4 };
+  const ZATERDAG = { voor: 8, max: 2, haas: 10, start: 4, proef: 8, licht: 4, lichtDeel: .5, club: .4 /* was .5, zelfde wens */, vorm: 8, kans: .4 };
+  /* lichter sinds 30-12-2026 (Jeroen koos "Lichter maken"): een zaterdag gaf meer dan twee weken door de week. Nu samen ruim de helft daarvan, en de drie oefeningen zijn evenveel waard. Meten: zatvgl.js */
   const OEFENING = { // e: het deel van wat een hond nog kan leren dat er bij een volle score bij komt, w: vanaf hoeveel maanden
-    haas: { n: 'Achter de haas', x: 'Jij bedient de haas en houdt hem 15 tot 20 meter voor je hond.', e: { hart: .2, top: .09, bocht: .09, inzicht: .08 }, w: 12 },
-    start: { n: 'Starthok oefenen', x: 'Jij opent de klep, precies als de haas ver genoeg weg is.', e: { start: .16, sterk: .06, fel: .04 }, w: 12 },
-    proef: { n: 'Proefren op de klok', x: 'Een ren tegen een clubgenoot. De tijd komt in het trainingsboekje.', e: { inzicht: .1, duur: .08, bocht: .05 }, w: 15 }
+    haas: { n: 'Achter de haas', x: 'Jij bedient de haas en houdt hem 15 tot 20 meter voor je hond.', e: { hart: .06, top: .03, bocht: .03, inzicht: .02 }, w: 12 },
+    start: { n: 'Starthok oefenen', x: 'Jij opent de klep, precies als de haas ver genoeg weg is.', e: { start: .09, sterk: .03, fel: .02 }, w: 12 },
+    proef: { n: 'Proefren op de klok', x: 'Een ren tegen een clubgenoot. De tijd komt in het trainingsboekje.', e: { inzicht: .06, duur: .05, bocht: .03 }, w: 15 }
   };
   function zaterdag(S) { const n = KAL[S.i + 1]; if (S.einde || S.i >= slot(S) || !n?.baan) return null; const d = Math.round((n.t - S.t) / DAG); if (d < 7) return null; const licht = d < ZATERDAG.voor + 2; return { t: n.t - (licht ? 1 : ZATERDAG.voor) * DAG, na: licht ? 1 : ZATERDAG.voor, licht, volgt: n, max: licht ? 1 : ZATERDAG.max }; }
   // onthoudt per zaterdag wat elke hond deed
