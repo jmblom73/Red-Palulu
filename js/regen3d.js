@@ -9,22 +9,43 @@ const Regen3D = (() => {
   const meng = (a, b, k) => Object.fromEntries(Object.entries(a).map(([n, v]) => [n, typeof v === 'number' ? v + (b[n] - v) * k : '#' + new THREE.Color(v).lerp(new THREE.Color(b[n]), k).getHexString()]));
   const licht = (li, w) => !w || !w.nat ? li : { ...li, ...(!w.valt ? LUCHT.nat : w.valt < .55 ? meng(LUCHT.nat, LUCHT.regen, clamp(.35 + w.valt * 1.2, 0, 1)) : meng(LUCHT.regen, LUCHT.storm, (w.valt - .55) / .45)) };
 
-  // een plas of een modderplek volgt de bocht. rand loopt van 0 in het midden naar 1 aan de buitenkant
+  // een plas of een modderplek volgt de bocht. rand loopt van 0 in het midden naar 1 aan de buitenkant, sl is de plek op de baan in meters
   function vlek(b, p, y) {
-    const P = [], N = [], K = [], I = [], ringen = 7, seg = 34; let v = {}; const punt = (r, a) => { const w = 1 + .16 * Math.sin(a * 2 + p.z * 40) + .1 * Math.sin(a * 5 + p.z * 90), s = p.s + Math.cos(a) * r * p.a * w * 1.12, l = clamp(p.lat + Math.sin(a) * r * p.b * w * 1.12, -.05, Spel.BREED + .1); Baan3D.plek(b, s, l, v); P.push(v.x, y, v.z); N.push(0, 1, 0); K.push(r); };
+    const P = [], N = [], K = [], Q = [], I = [], ringen = 7, seg = 34; let v = {}; const punt = (r, a) => { const w = 1 + .16 * Math.sin(a * 2 + p.z * 40) + .1 * Math.sin(a * 5 + p.z * 90), s = p.s + Math.cos(a) * r * p.a * w * 1.2, l = clamp(p.lat + Math.sin(a) * r * p.b * w * 1.2, -.05, Spel.BREED + .1); Baan3D.plek(b, s, l, v); P.push(v.x, y, v.z); N.push(0, 1, 0); K.push(r); Q.push(s, l); };
     punt(0, 0); for (let r = 1; r <= ringen; r++) for (let i = 0; i < seg; i++) punt(r / ringen, i / seg * TAU); for (let i = 0; i < seg; i++) I.push(0, 1 + (i + 1) % seg, 1 + i); for (let r = 1; r < ringen; r++) for (let i = 0; i < seg; i++) { const a = 1 + (r - 1) * seg + i, c = 1 + (r - 1) * seg + (i + 1) % seg; I.push(a, c, a + seg, c, c + seg, a + seg); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('rnd0', new THREE.Float32BufferAttribute(K, 1)); g.setIndex(I); return g;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('rnd0', new THREE.Float32BufferAttribute(K, 1)); g.setAttribute('sl', new THREE.Float32BufferAttribute(Q, 2)); g.setIndex(I); return g;
   }
-  // water: donker, spiegelt de lucht, met rimpels van de wind en kringen van de druppels. Modder: natte klonten met een zachte rand
+  /* Modder (wens van Jeroen, 30-12-2026: plassen en modder realistischer, en meer modder op de racelijn dan erbuiten). prut() geeft de kleur, het water en de hoogte van omgewoelde grond:
+     sporen met de renrichting mee, pootafdrukken, en water dat in de laagste plekken staat. nat() maakt van grond echt water: glad, en met de bomen langs de baan in de spiegeling */
   const KRING = 'uniform float uT,uR;vec2 kring(vec2 p){vec2 g=vec2(0.);for(int l=0;l<3;l++){float fl=float(l);vec2 q=p*(1.+fl*.37)+fl*3.7,i=floor(q),f=fract(q)-.5;float h=hs(i+fl*17.),t=fract(uT*(1.05+.3*h)+h*7.);vec2 d=f-(vec2(hs(i+3.),hs(i+9.))-.5)*.5;float r=length(d),R=t*.42,w=sin((r-R)*70.)*smoothstep(.075,.0,abs(r-R))*(1.-t);g+=d/max(r,.02)*w;}return g;}\n';
+  const PRUT = `float f3(vec2 p){return .57*ns(p)+.29*ns(p*2.03+7.)+.14*ns(p*4.1+3.);}
+    float poot(vec2 p){vec2 i=floor(p),d=fract(p)-.5-(vec2(hs(i+1.7),hs(i+5.3))-.5)*.44;float r=length(d*vec2(.8,1.1));return step(.42,hs(i+8.1))*(.5+.5*hs(i+2.9))*(smoothstep(.3,.08,r)-.16*smoothstep(.13,.0,abs(r-.34)));}
+    void prut(vec2 sl,float fijn,float peil,vec3 aarde,out vec3 k,out float w,out float h){float g=f3(sl*vec2(1.1,3.4)+21.),f=ns(sl*vec2(17.,24.));h=.18+.64*g;if(fijn>.01)h+=fijn*(.2*(f-.5)+.16*(ns(sl*vec2(5.,15.)+3.)-.5)-.26*poot(sl*vec2(5.3,8.1)+g*1.4)-.2*poot(sl*vec2(8.6,11.7)+g*2.+13.));
+      float st=peil+.16*(ns(sl*vec2(.42,.8)+40.)-.5);w=smoothstep(-.02,.045,st-h);k=aarde*(.55+.62*clamp(h,0.,1.)+.3*f*fijn)*mix(1.,.62,smoothstep(.16,.0,h-st));}
+    vec3 spiegel(vec3 n,vec3 v){vec3 r=inverseTransformDirection(reflect(-v,n),viewMatrix);float a=atan(r.z,r.x),t=.05+.1*ns(vec2(a*8.,1.))+.05*ns(vec2(a*31.,5.));return mix(vec3(1.),vec3(.2,.26,.15),smoothstep(t+.02,t-.02,r.y));}\n`;
+  const BULT = (h, m) => `{vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition),R1=cross(sY,normal),R2=cross(normal,sX);float dt=dot(sX,R1),hh=${h};normal=normalize(mix(normal,normalize(abs(dt)*normal-sign(dt)*(dFdx(hh)*R1+dFdy(hh)*R2)),${m}));}`;
+  const AARDE = zand => zand ? 'vec3(.27,.182,.1)' : 'vec3(.125,.083,.046)';
+  // de natte renstrook zelf, in de tekening van de baan (js/baan3d.js): waar de honden lopen is het gras kapot en de grond omgewoeld, erbuiten zit maar hier en daar een kale plek. De lijn komt uit Spel.spoor
+  const uN = { value: 0 }, uSp = { value: new THREE.Vector2(1.5, .7) };
+  function baanNat(s, zand) {
+    Object.assign(s.uniforms, { uNat: uN, uLijn: uSp }); s.fragmentShader = 'uniform float uNat;uniform vec2 uLijn;float mM=0.,mW=0.,mH=0.;\n' + s.fragmentShader.replace('void main() {', PRUT + 'void main() {')
+      .replace('#include <roughnessmap_fragment>', `if(uNat>.01){vec2 sl=vMapUv*2.4;float af=length(vViewPosition),px=length(fwidth(sl)),fijn=smoothstep(26.,6.,af)*smoothstep(.045,.012,px); /* px: hoeveel meter er in een beeldpunt past. Fijne sporen die daar niet in passen, geven ruis */float lj=(sl.y-uLijn.x-(ns(sl*vec2(.23,.1))-.5)*.4)/uLijn.y,druk=exp(-lj*lj*.62);
+        float g=f3(sl*vec2(.9,2.3)+11.)+(ns(sl*vec2(31.,44.))-.5)*.2*fijn,t=mix(.79,.1,druk)+(1.-uNat)*.22;mM=smoothstep(t,t+.13,g);vec3 k;float w;prut(sl,fijn,(.33+.08*druk)*uNat,${AARDE(zand)},k,w,mH);mW=w*smoothstep(.55,1.,mM);
+        diffuseColor.rgb*=1.-uNat*(${zand ? '.34+' : ''}.3*druk+.22*smoothstep(.4,.7,g));diffuseColor.rgb=mix(diffuseColor.rgb,mix(k,k*.5,mW),mM*.96);mH*=fijn;}
+        #include <roughnessmap_fragment>\nroughnessFactor=mix(mix(roughnessFactor,.46,mM),.05,mW);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nif(uNat>.01){${BULT('mH*.035', 'mM*(1.-mW)')}normal=normalize(mix(normal,normalize(vNormal),mW*.96));}`)
+      .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\nif(mW>.01)radiance*=mix(vec3(1.),spiegel(normal,normalize(vViewPosition))*1.8,mW);');
+  }
+  // een plas: een natte rand, ondiep water waar je de bodem doorheen ziet, en dieper water dat de lucht en de bomen spiegelt. Een modderplek: dezelfde prut als op de lijn, maar dieper en natter
   function mat(modder, zand) {
-    const m = new THREE.MeshStandardMaterial({ color: modder ? zand ? '#4d3823' : '#3f2f1d' : zand ? '#4a3d2b' : '#2f3226', roughness: modder ? .34 : .045, envMapIntensity: modder ? .8 : 1.35, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }); m.customProgramCacheKey = () => 'plas' + (modder ? 1 : 0);
-    m.onBeforeCompile = s => { s.uniforms.uT = uT; s.uniforms.uR = uR; s.vertexShader = 'attribute float rnd0;varying float vRd;varying vec3 wP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRd=rnd0;wP=position;');
-      s.fragmentShader = 'varying float vRd;varying vec3 wP;\n' + Baan3D.RUIS + KRING + s.fragmentShader.replace('#include <map_fragment>', modder ? `float n1=fm(wP.xz*3.1),n2=fm(wP.xz*13.),n3=ns(wP.xz*46.);float al=smoothstep(1.02,.52,vRd+(n1-.5)*.75+(n2-.5)*.3);diffuseColor.rgb*=.62+.75*n2+.2*n3;diffuseColor.a=al*.95;`
-        : `float n1=fm(wP.xz*2.4),n2=fm(wP.xz*11.);float d=vRd+(n1-.5)*.55+(n2-.5)*.2;float al=smoothstep(.97,.8,d);float spriet=smoothstep(.62,.7,ns(wP.xz*vec2(120.,95.)))*smoothstep(.4,.8,d);diffuseColor.rgb=mix(diffuseColor.rgb*(.75+.5*n2),vec3(.10,.13,.045),spriet*.8);diffuseColor.a=al*mix(.9,.62,smoothstep(.45,.85,d))*(1.-.5*spriet);`)
-        .replace('#include <roughnessmap_fragment>', modder ? '#include <roughnessmap_fragment>\nroughnessFactor=mix(.16,.62,smoothstep(.4,.62,n2));' : '#include <roughnessmap_fragment>\nroughnessFactor+=.5*spriet;')
-        .replace('#include <normal_fragment_maps>', modder ? `{float hh=(fm(wP.xz*13.)*.022+ns(wP.xz*46.)*.006)*smoothstep(26.,3.,length(vViewPosition));vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition);vec3 R1=cross(sY,normal),R2=cross(normal,sX);float dt=dot(sX,R1);normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(hh)*R1+dFdy(hh)*R2));}`
-          : `{float af=length(vViewPosition),dicht=smoothstep(22.,4.,af);vec2 k=kring(wP.xz*5.5)*uR*dicht;float a=fm(wP.xz*vec2(3.2,4.)+uT*.35),b=fm(wP.xz*vec2(3.2,4.)-uT*.3+9.);vec3 nw=normalize(vec3((a-.5)*.07+k.x*.16,1.,(b-.5)*.07+k.y*.16));normal=normalize((viewMatrix*vec4(nw,0.)).xyz);}`); };
+    const m = new THREE.MeshStandardMaterial({ color: '#fff', roughness: 1, envMapIntensity: modder ? .9 : 1.3, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }); m.customProgramCacheKey = () => 'plas' + (modder ? 1 : 0) + (zand ? 1 : 0);
+    m.onBeforeCompile = s => { s.uniforms.uT = uT; s.uniforms.uR = uR; s.vertexShader = 'attribute float rnd0;attribute vec2 sl;varying float vRd;varying vec2 vSl;varying vec3 wP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRd=rnd0;vSl=sl;wP=position;');
+      s.fragmentShader = 'varying float vRd;varying vec2 vSl;varying vec3 wP;\n' + Baan3D.RUIS + KRING + s.fragmentShader.replace('void main() {', PRUT + 'void main() {').replace('#include <map_fragment>', `float fijn=smoothstep(26.,6.,length(vViewPosition))*smoothstep(.045,.012,length(fwidth(vSl))),n1=f3(wP.xz*1.9),n2=f3(wP.xz*8.),d=vRd+(n1-.5)*${modder ? '.6' : '.75'}+(n2-.5)*.22;vec3 k;float w,h;prut(vSl,fijn,${modder ? '.5' : '.3'}-.25*smoothstep(.5,1.,d),${AARDE(zand)}${modder ? '*.82' : '*.9'},k,w,h);`
+        + (modder ? 'float al=smoothstep(.98,.72,d+(ns(vSl*vec2(31.,44.))-.5)*.25*fijn);diffuseColor=vec4(mix(k,k*.5,w),al);'
+          : `float diep=smoothstep(.82,.3,d);w=max(w*smoothstep(1.,.86,d),smoothstep(.86,.79,d+(h-.5)*.16));float al=smoothstep(1.02,.86,d);${zand ? 'float spriet=0.;' : 'float spriet=smoothstep(.6,.72,ns(wP.xz*vec2(95.,80.)))*smoothstep(.45,.85,d)*fijn;'}diffuseColor=vec4(mix(mix(k,k*.6,w),${AARDE(zand)}*.36,diep*w),al*mix(.72,.97,max(diep,1.-w)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.07,.11,.03),spriet);w*=1.-spriet;`))
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.46,.04,w);')
+        .replace('#include <normal_fragment_maps>', `${BULT('h*fijn*.045', '1.-w')}if(w>.01){vec2 kr=kring(wP.xz*5.5)*uR*smoothstep(22.,4.,length(vViewPosition));float a=ns(wP.xz*vec2(5.,6.5)+uT*.6),b=ns(wP.xz*vec2(5.,6.5)-uT*.5+9.);normal=normalize(mix(normal,(viewMatrix*vec4(normalize(vec3((a-.5)*.035+kr.x*.15,1.,(b-.5)*.035+kr.y*.15)),0.)).xyz,w));}`)
+        .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\nradiance*=mix(vec3(.6),spiegel(normal,normalize(vViewPosition)),w);'); };
     return m;
   }
 
@@ -76,14 +97,14 @@ const Regen3D = (() => {
 
   /* alles bij elkaar: b = de baan (of null in het bos), G = de baan in 3D, w = het weer. Geeft een groep met stap() en weg() */
   function maak(S, G, b, w) {
-    const U = G.userData, groep = new THREE.Group(), eigen = [], zand = b && b.grond === 'zand', k = Kwaliteit.k, veel = Kwaliteit.d.film ? 1 : k === 'licht' ? .3 : .6; S.add(groep); uR.value = w.valt;
+    const U = G.userData, groep = new THREE.Group(), eigen = [], zand = b && b.grond === 'zand', k = Kwaliteit.k, veel = Kwaliteit.d.film ? 1 : k === 'licht' ? .3 : .6; S.add(groep); uR.value = w.valt; uN.value = b ? w.nat : 0; if (b) { const l = Spel.spoor(b); uSp.value.set(l.mid, l.half); }
     if (b) { const ms = [mat(0, zand), mat(1, zand)]; Spel.plassen(b, w).forEach((p, i) => { const m = new THREE.Mesh(vlek(b, p, .0135 + i * .0004), ms[p.modder]); m.receiveShadow = true; m.renderOrder = 1; groep.add(m); }); }
     if (w.valt) { groep.add(druppels(Math.round(15000 * veel)), spetters(Math.round(1500 * veel)));
       if (b && U.publiek) { const l = []; let z = 5; const r = () => (z = z * 16807 % 2147483647) / 2147483647; for (const p of U.publiek) { const u = r(), a = r(), c = r(), d = r(); if (p[3] < .85 || p[6] > .3 || u > .3 + .42 * w.valt) continue; if (l.some(q => Math.hypot(q[0] - p[0], q[2] - p[1]) < .62)) continue; l.push([p[0] + Math.sin(p[2]) * .1, (p[6] || 0) + 1.86 * p[3] + .1 + a * .1, p[1] + Math.cos(p[2]) * .1, (c - .5) * .3, (d - .5) * .3, Math.floor(a * 90)]); } if (l.length) groep.add(paraplus(l)); } }
     const flits = w.onweer ? schicht() : null; if (flits) groep.add(flits);
     // natte grond: donkerder en glad
     for (const [m, donker, glad] of U.natMat || []) { const oud = { c: m.color.clone(), r: m.roughness, e: m.envMapIntensity }; m.color.multiplyScalar(1 - donker * w.nat); m.roughness = 1 - glad * w.nat; m.envMapIntensity = .55; eigen.push(() => { m.color.copy(oud.c); m.roughness = oud.r; m.envMapIntensity = oud.e; }); }
-    const f = V3(); return { groep, w, schicht(cam, dicht) { if (flits) flits.userData.nieuw(cam, dicht); }, flits(v) { uB.value = v; }, stap(cam, tijd, rondom) { uT.value = tijd % 3600; uC.value.copy(cam.position); cam.getWorldDirection(f); uF.value.copy(f); if (rondom) uF.value.multiplyScalar(.15); /* een hond kijkt ook opzij: dan regent het om hem heen */ }, weg() { S.remove(groep); eigen.forEach(q => q()); const v = vorm || []; groep.traverse(o => { if (o.geometry && !v.includes(o.geometry)) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); uR.value = 0; } };
+    const f = V3(); return { groep, w, schicht(cam, dicht) { if (flits) flits.userData.nieuw(cam, dicht); }, flits(v) { uB.value = v; }, stap(cam, tijd, rondom) { uT.value = tijd % 3600; uC.value.copy(cam.position); cam.getWorldDirection(f); uF.value.copy(f); if (rondom) uF.value.multiplyScalar(.15); /* een hond kijkt ook opzij: dan regent het om hem heen */ }, weg() { S.remove(groep); eigen.forEach(q => q()); const v = vorm || []; groep.traverse(o => { if (o.geometry && !v.includes(o.geometry)) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); uR.value = uN.value = 0; } };
   }
-  return { maak, licht, losseParaplu };
+  return { maak, licht, losseParaplu, baanNat };
 })();
