@@ -367,3 +367,70 @@ kbd{grid-auto-flow:column}[data-menu=reling] .opstart{background:var(--fel)}
 @media(max-width:760px){[data-menu=reling] #boek nav button{flex:1 1 auto}[data-menu=reling] #boek nav #nav-kennel:has(+[aria-pressed=true])::after,[data-menu=reling] #boek nav #nav-ren:not([aria-pressed=true])::before{border-color:var(--inkt)}}
 .vouw>summary b{flex:none;max-width:70%}.vouwen>h3{margin:16px 0 4px;font-size:19px}.vouwen>h3:first-child{margin-top:12px}[data-tv] .vouwen>h3{font-size:22px}
 .nieuws .skip.plan{margin:6px 0 0;padding-top:4px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);justify-content:space-between}.nieuws .skip.plan:first-child{border-top:0;margin-top:0}.nieuws .skip.plan button{min-height:36px}
+
+/* ==================== het echte programmaboekje (wens van Jeroen, 30-12-2026: "Laat dit meer op een echt boekje lijken") ====================
+   Het beginscherm is de gele omslag, daarna ligt het boekje open. Papier en hond komen uit zijn eigen beeld (boekje-omslag): img/gemini/papier.webp en omslag-hond.webp. Kaft = de gele omslag, papier = de bladzijde */
+[data-menu=renbaan]{--kaft:#edbf27;--kaftrand:#9c7608;--blz:#f7e9ae;--blzrand:#bda65a;--korrel:url(../img/gemini/papier.webp);--schaduw:70 48 0}
+[data-menu=renbaan][data-kleur=donker]{--kaft:#b8901a;--kaftrand:#4c3a06;--blz:#4a4022;--blzrand:#17130a;--schaduw:0 0 0}
+[data-menu=renbaan][data-kleur=grijs]{--kaft:#d9b02c;--kaftrand:#6a5210;--blz:#74777b;--blzrand:#36393d;--schaduw:0 0 0}
+[data-menu=renbaan][data-kleur=licht] #boek{--papier:#f7e6a1;--inkt:#1f1a10;--zwart:#1f1a10;--grijs:#574a1c;--lijn:#b79d4a;--vak:#fcf3cd;--fel:#fff9e0;--spoor:#e0c868;--deel:#fffbea;--leeg:#ddc56b;--ster:#a30f17;--knop:#fffbec;--knopink:#1f1a10;--band:#fffbec;--bandink:#1f1a10}
+/* de bladzijde: links de vouw met een randje van de bladzijde ernaast, rechtsonder een omgekruld hoekje, eronder de andere bladzijden en de kaft */
+[data-menu=renbaan] #boek::before{border-radius:2px 4px 5px 2px;
+background:
+linear-gradient(315deg,rgb(var(--schaduw)/0) 0 11px,rgb(var(--schaduw)/.5) 12px,var(--blz) 14px 21px,rgb(var(--schaduw)/.3) 22px,transparent 30px) 100% 100%/44px 44px no-repeat,
+linear-gradient(90deg,rgb(var(--schaduw)/.22) 0,rgb(var(--schaduw)/.05) 6px,rgb(var(--schaduw)/.3) 11px,rgb(var(--schaduw)/.75) 13px,rgb(var(--schaduw)/.34) 15px,rgb(var(--schaduw)/.13) 26px,transparent 48px),
+linear-gradient(90deg,transparent 40px,rgb(255 255 255/.16) 74px,transparent 150px,transparent 82%,rgb(var(--schaduw)/.09)),
+var(--korrel) 0 0/340px,var(--papier);background-blend-mode:normal,normal,normal,multiply,normal;
+box-shadow:1px 1px 0 var(--blzrand),3px 2px 0 var(--blz),4px 3px 0 var(--blzrand),6px 4px 0 var(--blz),7px 5px 0 var(--blzrand),11px 8px 0 var(--kaft),12px 9px 0 var(--kaftrand),4px 22px 40px rgb(0 0 0/.5)}
+/* twee nietjes in de vouw */
+[data-menu=renbaan] #boek::after{left:11px;top:22%;width:5px;height:56%;border-radius:2px;background:linear-gradient(90deg,#6f747a,#f1f3f4 45%,#7b8086) 0 0/5px 34px no-repeat,linear-gradient(90deg,#6f747a,#f1f3f4 45%,#7b8086) 0 100%/5px 34px no-repeat;filter:drop-shadow(1px 1px 0 rgb(0 0 0/.55))}
+[data-menu=renbaan] #boek .blad{padding-left:36px;scrollbar-width:thin;scrollbar-color:var(--lijn) transparent}[data-menu=renbaan] #boek .voet{padding-left:36px}
+/* drukwerk: dikke en dunne lijn onder een kop, kaders met een dubbele lijn */
+[data-menu=renbaan] #boek h2:not(.naam *){padding-bottom:7px;margin-bottom:10px;border-bottom:5px double var(--inkt)}[data-menu=renbaan] #boek .naam{border-bottom:5px double var(--inkt);padding-bottom:6px}
+[data-menu=renbaan] #boek section{border-top:1px solid var(--inkt)}[data-menu=renbaan] #boek section:has(>h2:first-child){border-top:0;padding-top:8px}
+[data-menu=renbaan] #boek .ren{border:1.5px solid var(--inkt);border-radius:0;box-shadow:inset 0 0 0 3px var(--vak),inset 0 0 0 4px var(--inkt);padding:15px 17px}
+[data-menu=renbaan] #boek :is(.nieuws,.weer){border-radius:0}[data-menu=renbaan] #boek .nieuws{border:1px solid var(--lijn);border-left:5px solid var(--rode)}
+[data-menu=renbaan] #boek :is(input,select){border-radius:0!important}[data-menu=renbaan] #boek .balk{border-radius:0}
+[data-menu=renbaan] #boek .portret img{filter:drop-shadow(0 3px 3px rgb(var(--schaduw)/.35))}
+/* knoppen als geplakte strookjes, de rode als een bedrukt kaartje */
+[data-menu=renbaan] #boek button:where(:not(.groot,nav *,.skip *,.stil)){border-radius:3px;box-shadow:1px 2px 0 rgb(var(--schaduw)/.35)}
+[data-menu=renbaan] #boek .hdeel{gap:0;border-bottom:2px solid var(--inkt)}[data-menu=renbaan] #boek .hdeel button{border-radius:6px 6px 0 0;border-bottom:0;box-shadow:none}[data-menu=renbaan] #boek .hdeel button+button{margin-left:-2px}
+[data-menu=renbaan] #boek .groot:not(:disabled){border-radius:4px;background:var(--korrel) 0 0/260px,#c2151e;background-blend-mode:multiply;border-color:#8d0c14;box-shadow:inset 0 0 0 3px #c2151e,inset 0 0 0 4.5px rgb(255 246 214/.85),1px 3px 0 #6d0a10;padding-bottom:9px}[data-menu=renbaan] #boek .groot:disabled{border-radius:4px}
+/* onderaan een afscheurstrook, met een schaartje op de stippellijn */
+[data-menu=renbaan] #boek .voet{border-top:0;padding-top:18px;position:relative;background:radial-gradient(circle,rgb(var(--schaduw)/.7) 0 1.6px,transparent 2px) 36px 3px/10px 6px repeat-x}
+[data-menu=renbaan] #boek .voet::before{content:"";position:absolute;left:17px;top:-3px;width:17px;height:17px;background:var(--grijs);-webkit-mask:var(--schaar) center/contain no-repeat;mask:var(--schaar) center/contain no-repeat;pointer-events:none}
+[data-menu=renbaan]{--schaar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='5' cy='6' r='3'/%3E%3Ccircle cx='5' cy='18' r='3'/%3E%3Cpath d='M7.500 7.800 22 17M7.500 16.200 22 7'/%3E%3C/svg%3E")}
+/* bladzijdenummer onder aan de tekst */
+[data-menu=renbaan] #boek:not([data-tab=start]) .blad::after{content:"3";display:block;text-align:center;margin-top:26px;font:400 15px/1 var(--titel);color:var(--grijs)}
+[data-menu=renbaan] #boek[data-tab=ren] .blad::after{content:"7"}[data-menu=renbaan] #boek[data-tab=fokken] .blad::after{content:"11"}[data-menu=renbaan] #boek[data-tab=kast] .blad::after{content:"15"}[data-menu=renbaan] #boek[data-tab=vrij] .blad::after{content:"19"}
+/* de tabbladen: gekleurd karton dat achter de bladzijde vandaan steekt */
+[data-menu=renbaan] #boek nav button{border:0;border-radius:7px 7px 0 0;background-image:linear-gradient(0deg,rgb(0 0 0/.42),transparent 13px),var(--korrel);background-size:auto,220px;background-blend-mode:normal,multiply;box-shadow:inset 0 1px 0 rgb(255 255 255/.4),1px 0 0 rgb(0 0 0/.35),0 -2px 8px rgb(0 0 0/.3)}
+[data-menu=renbaan] #boek nav button[aria-pressed=true]{background-image:var(--korrel);background-size:220px;background-blend-mode:multiply}
+/* de omslag */
+.omslag{display:none}
+[data-menu=renbaan] #boek .train button[aria-pressed=true] i{color:inherit}
+[data-menu=renbaan] #boek[data-tab=start]{color:var(--inkt);--papier:#edbf27;--inkt:#1a1509;--zwart:#1a1509;--grijs:#42350a;--lijn:#a07c10;--vak:#f8d961;--knop:#fffbec;--knopink:#1a1509;--rode:#a30f17;--blz:#f7e9ae;--blzrand:#bda65a;--schaduw:70 48 0}
+[data-menu=renbaan] #boek[data-tab=start]::before{background:
+linear-gradient(90deg,rgb(var(--schaduw)/.5) 0,rgb(var(--schaduw)/.06) 5px,rgb(255 255 255/.2) 9px,transparent 17px,rgb(var(--schaduw)/.32) 20px,rgb(255 255 255/.16) 23px,transparent 34px),
+linear-gradient(200deg,rgb(255 255 255/.2),transparent 30%,transparent 70%,rgb(var(--schaduw)/.2)),
+var(--korrel) 0 0/340px,var(--papier);background-blend-mode:normal,normal,multiply,normal;border-radius:2px 5px 6px 2px}
+[data-menu=renbaan] #boek[data-tab=start]::after{left:8px}
+[data-menu=renbaan] #boek[data-tab=start] .blad{padding-top:26px}
+[data-menu=renbaan] #boek[data-tab=start] h1{font-size:clamp(50px,5.2vw,84px);line-height:.9;letter-spacing:-.02em;color:#c2151e;text-shadow:2px 2px 0 #1a1509}
+[data-menu=renbaan] #boek[data-tab=start] .onder{border-block:2px solid var(--inkt);padding:7px 0;margin-top:14px;align-items:center}[data-menu=renbaan] #boek[data-tab=start] .ondertitel{margin:0}
+[data-menu=renbaan] #boek[data-tab=start] .omslag{display:block;height:0;padding-bottom:49%;margin:4px -10px 8px -4px;background:url(../img/gemini/omslag-hond.webp) center/contain no-repeat;pointer-events:none}
+/* de losse vellen: instellingen, handleiding, uitslag en de gids */
+:root[data-menu=renbaan] :is(#instel>div,#handboek>div,#uitslag>div:not(.grootbeeld,.krant)){border-radius:3px;box-shadow:1px 1px 0 var(--blzrand),3px 3px 0 var(--blz),4px 4px 0 var(--blzrand),8px 8px 0 var(--kaft),9px 9px 0 var(--kaftrand),0 18px 50px rgb(0 0 0/.5)}
+:root[data-menu=renbaan][data-kleur=licht] :is(#instel,#handboek,#uitslag,#gids,#spuitleg){--papier:#fbf2cf;--lijn:#c9b36a;--grijs:#5b4f28;--vak:#fffaea;--inkt:#1f1a10}
+:root[data-menu=renbaan] :is(#instel>div,#handboek>div,#uitslag>div:not(.grootbeeld,.krant),#gids){background:var(--korrel) 0 0/340px,var(--papier);background-blend-mode:multiply}
+:root[data-menu=renbaan] :is(#instel,#handboek) header{background:var(--korrel) 0 0/340px,#edbf27;background-blend-mode:multiply;border-bottom:5px double #1a1509}
+:root[data-menu=renbaan] #laad{background:var(--korrel) 0 0/340px,#edbf27;background-blend-mode:multiply}
+/* telefoon staand: het boekje ligt met de bovenrand in beeld. Geen vouw links, zodat de tekst alle ruimte houdt */
+@media(max-width:760px) and (orientation:portrait){
+[data-menu=renbaan] #boek::before{border-radius:4px 4px 0 0;background:linear-gradient(90deg,rgb(var(--schaduw)/.45),rgb(var(--schaduw)/.12) 7px,transparent 18px,transparent 94%,rgb(var(--schaduw)/.14)),var(--korrel) 0 0/300px,var(--papier);background-blend-mode:normal,multiply,normal;box-shadow:0 -1px 0 var(--blzrand),0 -8px 24px rgb(0 0 0/.4)}
+[data-menu=renbaan] #boek[data-tab=start]::before{background:linear-gradient(90deg,rgb(var(--schaduw)/.45),rgb(255 255 255/.18) 7px,transparent 12px,rgb(var(--schaduw)/.24) 14px,transparent 20px),var(--korrel) 0 0/300px,var(--papier);background-blend-mode:normal,multiply,normal}
+[data-menu=renbaan] #boek .blad{padding-left:20px}[data-menu=renbaan] #boek .voet{padding:15px 16px 14px 20px;background-position:30px 2px}[data-menu=renbaan] #boek .voet::before{left:9px;top:-4px}
+[data-menu=renbaan] #boek[data-tab=start] .blad{padding-top:18px}[data-menu=renbaan] #boek[data-tab=start] h1{font-size:min(60px,15.500vw)}[data-menu=renbaan] #boek[data-tab=start] .omslag{padding-bottom:40%;margin-block:2px 4px}[data-menu=renbaan] #boek[data-tab=start]:has([data-doe=verder]) .omslag{padding-bottom:29%}
+}
+@media(orientation:landscape) and (max-height:520px) and (pointer:coarse){[data-menu=renbaan] #boek .blad{padding-left:32px}[data-menu=renbaan] #boek .voet{padding:12px 18px 11px 32px;background-position:32px 1px}[data-menu=renbaan] #boek .voet::before{top:-5px;left:14px}[data-menu=renbaan] #boek[data-tab=start] h1{font-size:46px}[data-menu=renbaan] #boek[data-tab=start] .omslag{padding-bottom:34%}}
+[data-tv][data-menu=renbaan] #boek :is(.blad,.voet){padding-left:38px}[data-tv][data-menu=renbaan] #boek[data-tab=start] .omslag{padding-bottom:30%}[data-tv][data-menu=renbaan] #boek[data-tab=start] h1{font-size:66px}
