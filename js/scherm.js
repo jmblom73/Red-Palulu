@@ -912,7 +912,7 @@
   }
 
   /* ---------- Greyhounds, reuen (wens van Jeroen, 25-12-2026): ze lopen een volledig programma op de achtergrond, en jij ziet de finale, na de finales van de whippets ---------- */
-  const paapieTip = '<p><b>Let op Paapie:</b> de grote zandkleurige, zonder zwarte snoet. Hij is vaak als laatste weg, maar het is een loeisterke turbodiesel. Op de laatste 150 meter komt hij pas echt op gang, en dan is er geen hond zo snel.</p>', kanonTip = '<p><b>Let op Kanonskogel:</b> de gitzwarte. Precies het omgekeerde van Paapie, die na 1991 stopte: als eerste weg, en dan maar zien of het genoeg is.</p>';
+  const paapieTip = '<p><b>Let op Paapie:</b> de grote zandkleurige, zonder zwarte snoet. Hij is vaak een van de laatsten bij de start, maar het is een loeisterke turbodiesel. Op de laatste 150 meter komt hij pas echt op gang, en dan is hij meestal de snelste van allemaal.</p>', kanonTip = '<p><b>Let op Kanonskogel:</b> de gitzwarte. Precies het omgekeerde van Paapie, die na 1991 stopte: als eerste weg, en dan maar zien of het genoeg is.</p>';
   function greyBlok(e, bezig) {
     const b = BANEN[e.baan], m = Spel.greyAf(b), kop = '<section id="greys"><h3>Greyhounds, reuen</h3>', wint = h => { const [w, n] = Spel.wint(h); return `wint ${Math.round(w / Math.max(1, n) * 100)}%${h.fin ? `, ${h.fin} ${h.fin === 1 ? 'finale' : 'finales'} gewonnen` : ''}`; };
     if (bezig) return `${kop}${Gemini.foto('grey-en-whippet', 'Een Greyhound naast een whippet', 'laag')}<p>Vandaag lopen ${Spel.greyN(e)} Greyhounds hun eigen programma over ${m} meter${b.thuis ? ', net als de whippets op deze kleine baan' : ''}, met series, een herkansing en halve finales. Hun finale is na de finales van de whippets. Die kun je bekijken.</p></section>`;
