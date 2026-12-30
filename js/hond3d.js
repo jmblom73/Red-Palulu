@@ -156,21 +156,22 @@ const Hond3D = (() => {
   /* ---------- surface nets met blok-uitsluiting ---------- */
   // het lijf krijgt een grof net; kop en voeten een veel fijner net op hetzelfde vlak, zodat de naad onzichtbaar is
   const VAK = [[.268, .56, -.05, .5, .7, .05], [.088, -.012, -.075, .165, .05, .075], [-.274, -.012, -.08, -.2, .05, .08]];
-  function bouwHuid(h, fijn) {
-    const pos = [], idx = []; net(h, [-.36, -.012, -.099, .5, .7, .099], pos, idx, fijn ? 1 : 0); if (fijn) VAK.forEach((v, i) => net(fijn, AI && i ? [v[0], v[1], -.099, v[3], v[4], .099] : v, pos, idx, 0)); return huidAf(pos, idx);
+  const bouwHuid = (h, fijn) => { const s = huidStap(h, fijn); for (;;) { const r = s.next(); if (r.done) return r.value; } };
+  function* huidStap(h, fijn) {
+    const pos = [], idx = []; yield* net(h, [-.36, -.012, -.099, .5, .7, .099], pos, idx, fijn ? 1 : 0); if (fijn) for (const [i, v] of VAK.entries()) yield* net(fijn, AI && i ? [v[0], v[1], -.099, v[3], v[4], .099] : v, pos, idx, 0); return yield* huidAfStap(pos, idx);
   }
-  function net(h, vak, pos, idx, gaten) {
+  function* net(h, vak, pos, idx, gaten) {
     const [x0, y0, z0] = vak, nx = Math.ceil((vak[3] - x0) / h), ny = Math.ceil((vak[4] - y0) / h), nz = Math.ceil((vak[5] - z0) / h);
     const N = (nx + 1) * (ny + 1) * (nz + 1), F = new Float32Array(N).fill(1), id = (i, j, k) => i + (nx + 1) * (j + (ny + 1) * k), B = 6;
     for (let k = 0; k <= nz; k += B) for (let j = 0; j <= ny; j += B) for (let i = 0; i <= nx; i += B) {
-      const cx = x0 + (i + B / 2) * h, cy = y0 + (j + B / 2) * h, cz = Math.abs(z0 + (k + B / 2) * h), R = Math.max(B * h, .042) * .87 + .05; // ruim genomen: de afstand tot platte ellipsoïden is op afstand maar een schatting
+      if (!i) yield; const cx = x0 + (i + B / 2) * h, cy = y0 + (j + B / 2) * h, cz = Math.abs(z0 + (k + B / 2) * h), R = Math.max(B * h, .042) * .87 + .05; // ruim genomen: de afstand tot platte ellipsoïden is op afstand maar een schatting
       const l = PR.filter(p => afst(p, cx, cy, cz) < R * 1.5); if (!l.length) continue;
       for (let c = k; c < Math.min(k + B, nz + 1); c++) for (let b = j; b < Math.min(j + B, ny + 1); b++) for (let a = i; a < Math.min(i + B, nx + 1); a++)
         F[id(a, b, c)] = veld(x0 + a * h, y0 + b * h, z0 + c * h, l);
     }
     const vi = new Int32Array(N).fill(-1);
     for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-      let n = 0, sx = 0, sy = 0, sz = 0; const o = id(i, j, k);
+      if (!i && !(j & 15)) yield; let n = 0, sx = 0, sy = 0, sz = 0; const o = id(i, j, k);
       const c = [F[o], F[o + 1], F[id(i, j + 1, k)], F[id(i + 1, j + 1, k)], F[id(i, j, k + 1)], F[id(i + 1, j, k + 1)], F[id(i, j + 1, k + 1)], F[id(i + 1, j + 1, k + 1)]];
       let m = 0; for (let q = 0; q < 8; q++) if (c[q] < 0) m |= 1 << q; if (!m || m === 255) continue;
       for (const [a, b] of EDGES) if ((c[a] < 0) !== (c[b] < 0)) {
@@ -182,7 +183,7 @@ const Hond3D = (() => {
     const m = h * 2.2, weg = v => { const x = pos[v * 3], y = pos[v * 3 + 1]; return VAK.some(q => x > q[0] + m && x < q[3] - m && y > q[1] - 1 && y < q[4] - (q[1] < 0 ? m : 0) && (q[1] < 0 || y > q[1] + m)); };
     const quad = (a, b, c, d, om) => gaten && weg(a) && weg(b) && weg(c) && weg(d) ? 0 : om ? idx.push(a, c, b, a, d, c) : idx.push(a, b, c, a, c, d);
     for (let k = 1; k < nz; k++) for (let j = 1; j < ny; j++) for (let i = 1; i < nx; i++) {
-      const o = id(i, j, k), s = F[o] < 0;
+      if (i === 1 && !(j & 31)) yield; const o = id(i, j, k), s = F[o] < 0;
       if (s !== F[o + 1] < 0) quad(vi[id(i, j - 1, k - 1)], vi[id(i, j, k - 1)], vi[o], vi[id(i, j - 1, k)], !s);
       if (s !== F[id(i, j + 1, k)] < 0) quad(vi[id(i - 1, j, k - 1)], vi[id(i - 1, j, k)], vi[o], vi[id(i, j, k - 1)], !s);
       if (s !== F[id(i, j, k + 1)] < 0) quad(vi[id(i - 1, j - 1, k)], vi[id(i, j - 1, k)], vi[o], vi[id(i - 1, j, k)], !s);
@@ -191,10 +192,11 @@ const Hond3D = (() => {
   // welk deel van de kop bij de onderkaak hoort (rustmaten): onder de mondlijn, met een zachte overgang bij het kaakgewricht
   const kaakdeel = (x, y) => x > .322 && x < .466 && y > .55 && y < .5893 + (.45 - x) * .115 ? clamp((x - .322) / .03, 0, 1) : 0;
   const klem = d => { const t = clamp((d - .02) / .036, 0, 1); return 1 - t * t * (3 - 2 * t); };
-  function huidAf(pos, idx) { // punten op het vlak trekken, normalen uit het veld halen en aan het skelet hangen
+  const huidAf = (pos, idx) => { const s = huidAfStap(pos, idx); for (;;) { const r = s.next(); if (r.done) return r.value; } };
+  function* huidAfStap(pos, idx) { // punten op het vlak trekken, normalen uit het veld halen en aan het skelet hangen
     const nor = new Float32Array(pos.length), si = new Uint16Array(pos.length / 3 * 4), sw = new Float32Array(pos.length / 3 * 4);
     for (let v = 0; v < pos.length; v += 3) {
-      let x = pos[v], y = pos[v + 1], z = pos[v + 2]; const l = PR.filter(p => afst(p, x, y, Math.abs(z)) < .06);
+      if (v % 300 === 0) yield; let x = pos[v], y = pos[v + 1], z = pos[v + 2]; const l = PR.filter(p => afst(p, x, y, Math.abs(z)) < .06);
       let gx, gy, gz, L; const e = y < .05 || (x > .27 && y > .56) ? .0009 : .0022;
       for (let r = 0; r < 2; r++) {
         gx = veld(x + e, y, z, l) - veld(x - e, y, z, l); gy = veld(x, y + e, z, l) - veld(x, y - e, z, l); gz = veld(x, y, z + e, l) - veld(x, y, z - e, l);
@@ -808,12 +810,15 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
   }
   /* Een hond die alleen maar staat te kijken, voor de eigenaren langs de baan: een grove hond in een vaste houding, zonder botten, zodat er tientallen tegelijk
      getekend kunnen worden. aP = de plek op de hond in de rustvorm (voor de tekening van de vacht), aO = 1 bij de oren. nr kiest de houding */
+  const KIJK = {}; // het lijf en de oren zijn voor elke houding gelijk: één keer maken per maat
+function* lijfjeStap(maat) { const M = RAS.whippet, pr = delen('whippet'), s = huidStap(maat, 0); let huid; for (;;) { if (KIJK[maat]) return; const o = PR, a = AI; PR = pr; AI = false; const r = s.next(); PR = o; AI = a; if (r.done) { huid = r.value; break; } yield; } KIJK[maat] = { huid: inVorm(huid, M), oren: opKop(voegSamen([oor(1), oor(-1)]), M), oog: new THREE.BufferGeometry() }; } // in stukjes, voor het voorbereiden in het menu
+  const lijfje = maat => { const s = lijfjeStap(maat); while (!s.next().done); return KIJK[maat]; };
   function beeldje(nr, maat) {
-    const ras = 'whippet', M = RAS[ras], oud = G[ras]; PR = delen(ras); const huid = inVorm(bouwHuid(maat, 0), M), leeg = new THREE.BufferGeometry(); G[ras] = { huid, oren: opKop(voegSamen([oor(1), oor(-1)]), M), oog: leeg };
+    const ras = 'whippet', oud = G[ras]; G[ras] = lijfje(maat);
     const h = new Hond({ ras, grof: 1, vacht: { basis: '#b58a5a', donker: '#1f1613', gestroomd: 0, wit: 0, masker: 0, zaad: 1, neus: '#0d0b0b', naam: '' } }); if (oud) G[ras] = oud; else delete G[ras];
     h._z = 3; h.t = [1.2, 5.4, 9.8][nr % 3]; h.stand(0); if (nr === 2) { h.B.nek.rotation.z = -.62; h.B.kop.rotation.z = -.2; } h.groep.updateMatrixWorld(true);
     const P = [], N = [], A = [], O = [], I = [], v = new THREE.Vector3(), voeg = (m, o) => { const p = m.geometry.attributes.position, ix = m.geometry.index, b = P.length / 3; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); A.push(v.x, v.y, v.z); O.push(o); if (m.isSkinnedMesh) m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld); P.push(v.x, v.y, v.z); } for (let i = 0; i < ix.count; i++) I.push(b + ix.getX(i)); };
-    voeg(h.huid, 0); voeg(h.oren, 1); h.weg(); huid.dispose(); const g = new THREE.BufferGeometry(); for (const [n, l, k] of [['position', P, 3], ['aP', A, 3], ['aO', O, 1]]) g.setAttribute(n, new THREE.Float32BufferAttribute(l, k)); g.setIndex(I); g.computeVertexNormals(); return g;
+    voeg(h.huid, 0); voeg(h.oren, 1); h.weg(); const g = new THREE.BufferGeometry(); for (const [n, l, k] of [['position', P, 3], ['aP', A, 3], ['aO', O, 1]]) g.setAttribute(n, new THREE.Float32BufferAttribute(l, k)); g.setIndex(I); g.computeVertexNormals(); return g;
   }
-  return { scharnier, beeldje, hap, maskeer, opnieuw() { duwWeg(); for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } for (const i in dekTex) { dekTex[i].dispose(); delete dekTex[i]; } const h = HAARTEX.value; if (h.image?.src) { h.anisotropy = Math.min(8, Kwaliteit.d.an); h.needsUpdate = true; } }, Hond, vormen, dekTextuur, BONES };
+  return { scharnier, beeldje, lijfjeStap, hap, maskeer, opnieuw() { duwWeg(); for (const m in KIJK) { KIJK[m].huid.dispose(); KIJK[m].oren.dispose(); delete KIJK[m]; } for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } for (const i in dekTex) { dekTex[i].dispose(); delete dekTex[i]; } const h = HAARTEX.value; if (h.image?.src) { h.anisotropy = Math.min(8, Kwaliteit.d.an); h.needsUpdate = true; } }, Hond, vormen, dekTextuur, BONES };
 })();
