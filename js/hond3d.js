@@ -206,7 +206,7 @@ const Hond3D = (() => {
       const w = {}; let mn = 9, nb = 0; const ds = l.map(p => { const d = p.uit ? 9 : afst(p, x, y, Math.abs(z)); if (d < mn) { mn = d; nb = p.bot; } return d; }), st = b => b > 4 && b < 9; // de staart buigt soepel, maar trekt nooit aan de achterpoten
       l.forEach((p, q) => {
         if (p.uit) return; let b = p.bot; const naam = BONES[b]; if (/L$/.test(naam)) b = z < 0 ? b : BI[naam.slice(0, -1) + 'R'];
-        const zacht = b < 5 ? .02 : st(b) && st(nb) ? .06 : .0105; if (st(nb) ? b > 8 : st(b) && nb > 8) return; w[b] = Math.max(w[b] || 0, Math.exp(-(ds[q] - mn) / zacht) * (AI ? klem(ds[q]) : 1) * (/^(schouder|boven)/.test(naam) ? .7 : 1));
+        const zacht = b < 5 ? .02 : st(b) && st(nb) ? .06 : .0105; if (st(nb) ? b > 8 : st(b) && nb > 8) return; w[b] = Math.max(w[b] || 0, Math.exp(-(ds[q] - mn) / zacht) * (AI ? klem(ds[q]) : 1) * (/^boven/.test(naam) ? .7 : /^schouder/.test(naam) ? (AI ? 1.3 : .7) : 1));
       });
       const s4 = Object.entries(w).sort((a, b) => b[1] - a[1]).slice(0, 4), tot = s4.reduce((a, b) => a + b[1], 0);
       const kw = kaakdeel(x, y); if (kw) { const q = s4.findIndex(a => +a[0] === BI.kop); if (q >= 0) { if (kw >= 1) { s4.length = 0; s4.push([BI.kaak, tot]); } else { const a = s4[q], g = a[1]; a[1] = g * (1 - kw); if (s4.length > 3) s4.pop(); s4.push([BI.kaak, g * kw]); } } }
@@ -594,8 +594,8 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
      Zwaaifase naar Jeroens galopblad; steun achter naar metingen bij renhazewinden (Williams e.a. 2009: hak 140 -> 105 -> 155, knie 130 -> 110). */
   const RUGA = [[0, -.4, .005, 0], [.09, .3, .025, 0], [.18, .85, .04, 0], [.31, 1, .015, 0], [.45, .75, -.01, 0], [.58, -.25, -.018, 0], [.68, -.75, -.03, 0], [.8, -1, -.03, 0], [.91, -.85, -.01, 0]];
   const HA = [[0, -30, -80, -42], [.045, -46, -114, -46], [.085, -66, -138, -88], [.125, -106, -150, -124], [.19, -129, -169, -152], [.29, -127, -188, -171], [.4, -110, -202, -158], [.5, -77, -193, -101], [.59, -37, -165, -50], [.68, 7, -124, -8], [.8, 12, -91, 1], [.9, -3, -62, -10], [.95, -21, -68, -27]];
-  const HV = [[0, -79, -58, -54], [0.055, -112, -72, -60], [0.1, -128, -104, -76], [0.135, -143, -124, -112], [0.2, -153, -142, -166], [0.29, -159, -149, -214], [0.38, -150, -118, -216], [0.47, -128, -54, -190], [0.565, -98, -8, -130], [0.66, -73, 3, -66], [0.76, -60, 5, -24], [0.86, -57, -8, -8], [0.95, -67, -40, -34]];
-  const SB = [[0, 14, 0.002, 0.001], [0.1, -5, -0.002, 0], [0.2, -20, -0.007, 0], [0.3, -23, -0.007, 0], [0.44, -11, 0, 0], [0.56, 11, 0.012, 0.004], [0.68, 25, 0.022, 0.008], [0.78, 28, 0.023, 0.008], [0.89, 24, 0.014, 0.005]]; // schouderblad: [fase, draaiing in graden (vooruit is boven 0), schuiven naar voren en naar beneden langs de borstkas in meters]. Een hond heeft geen sleutelbeen: in de strekfase schuift het blad mee naar voren
+  const HV = [[0, -81, -61, -57], [0.055, -112, -72, -60], [0.1, -128, -104, -76], [0.135, -143, -124, -112], [0.2, -153, -142, -166], [0.29, -159, -149, -214], [0.38, -151, -118, -216], [0.47, -128, -54, -190], [0.565, -94, -8, -130], [0.66, -65, 2, -66], [0.76, -51, 2, -26], [0.86, -48, -13, -12], [0.95, -64, -43, -35]];
+  const SB = [[0, 17, 0.003, 0.002], [0.1, -6, -0.003, 0], [0.2, -22, -0.009, 0], [0.3, -25, -0.009, 0], [0.43, -10, 0, 0], [0.55, 18, 0.016, 0.006], [0.66, 36, 0.029, 0.013], [0.77, 40, 0.031, 0.014], [0.88, 34, 0.02, 0.009]]; // schouderblad: [fase, draaiing in graden (vooruit is boven 0), schuiven naar voren en naar beneden langs de borstkas in meters]. Een hond heeft geen sleutelbeen: in de strekfase schuift het blad mee naar voren
   const zmax = (a, b, k) => { const h = k > 1e-5 ? Math.max(k - Math.abs(a - b), 0) / k : 0; return Math.max(a, b) + h * h * k * .25; }; // vloeiend naar de grond
   const RAD = Math.PI / 180, steun = (p, uit) => { p -= Math.floor(p); return p > .5 ? zacht(p, .95, 1) : 1 - zacht(p, uit, uit + .035); };
   function baan(B, f) {
@@ -604,9 +604,10 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2), t = (f - p1[0]) / (p2[0] - p1[0]);
     return [1, 2, 3].map(c => { const h = p2[0] - p1[0], m1 = (p2[c] - p0[c]) / (p2[0] - p0[0]) * h, m2 = (p3[c] - p1[c]) / (p3[0] - p1[0]) * h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * p1[c] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * p2[c] + (t3 - t2) * m2; });
   }
+  let ZIK = false; // zacht uitstrekken: een poot die bijna recht is, schiet niet ineens recht
   let AIH = false; // de heup van ras 'ai' mag verder buigen
   function ik(sx, sy, tx, ty, a, b, richting) {
-    let dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy); d = clamp(d, Math.abs(a - b) + .012, a + b - .0025);
+    let dx = tx - sx, dy = ty - sy, d = Math.hypot(dx, dy); d = clamp(d, Math.abs(a - b) + .012, a + b - .0025); if (ZIK) { const k = .035 * (a + b), m = a + b - .0025 - k, D = Math.hypot(dx, dy); if (D > m) d = m + k * (1 - Math.exp((m - D) / k)); }
     const t = Math.atan2(dy, dx), q = Math.acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1)), a1 = t + q * richting;
     const ak = richting > 0 && a1 > (AIH ? .22 : .1) ? (AIH ? .22 : .1) : a1, kx = sx + Math.cos(ak) * a, ky = sy + Math.sin(ak) * a; return [ak, Math.atan2(sy + Math.sin(t) * d - ky, sx + Math.cos(t) * d - kx)];
   }
@@ -684,7 +685,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       this.kiep.rotation.x = helling; const af = (g, u) => Math.pow(Math.max(0, Math.cos(T * (g - u))), 2) * amp; this.sp.set(af(F.voorL, .1), af(F.voorR, .1), af(F.achterL, .08), af(F.achterR, .08));
     }
     galopHoek(f, amp, ax, start, rem, helling, strek) {
-      const B = this.B, T = 6.28318531, X = Hond3D.X || {}, rz = B.root.rotation.z; B.root.position.y = J.lende.y - (X.laag ?? .024) * amp + (X.bob ?? .009) * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * (X.bol ?? .02) : 0) - .04 * start - .045 * rem - .1 * (this.duik || 0);
+      const hs = Math.sin(helling), hc = Math.cos(helling), vloer = (g, z) => (g + z * hs) / hc; /* in de bocht hangt de hond scheef, de voeten blijven op de grond */ ZIK = true; const B = this.B, T = 6.28318531, X = Hond3D.X || {}, rz = B.root.rotation.z; B.root.position.y = J.lende.y - (X.laag ?? .024) * amp + (X.bob ?? .009) * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * (X.bol ?? .02) : 0) - .04 * start - .045 * rem - .1 * (this.duik || 0);
       const bz = rz + B.borst.rotation.z, hz = rz + B.bekken.rotation.z, lg = (this.o.laag || 0) * amp * (1 - rem);
       B.nek.rotation.z = (-.6 - .32 * strek) * amp * (1 - .6 * rem) - bz * .85 + .05 * strek - .1 * start - .13 * lg - .3 * (this.duik || 0); const nz = bz + B.nek.rotation.z; B.kop.rotation.z = -nz - .15 * amp - .09 * strek * amp - .17 * lg; B.kop.rotation.y = this.kijk * .5; B.nek.rotation.y = this.kijk * .4;
       const ry = B.root.position.y, zak = (p, q, a) => (p.x - q.x) * Math.sin(a) + (p.y - q.y) * Math.cos(a), lager = J.hip.y - ry - zak(J.hip, J.lende, hz);
@@ -692,11 +693,12 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       const voet = (tab, p, L, R) => { const q = baan(tab, p), a = [0, 1, 2].map(i => lerp(R[i], q[i] * RAD, ax)); return [Math.cos(a[0]) * L[0] + Math.cos(a[1]) * L[1] + Math.cos(a[2]) * L[2], Math.sin(a[0]) * L[0] + Math.sin(a[1]) * L[1] + Math.sin(a[2]) * L[2], a[2]]; };
       for (const s of 'LR') { const zij = s === 'L' ? 1 : -1;
         { const p = F['voor' + s], [x, y, m] = voet(HV, p, LV, RV), st = steun(p, .13), bl = baan(SB, p), sc = bz * .4 + bl[0] * RAD * ax + .05 * rem, gx = bl[1] * ax, gy = -bl[2] * ax, b0 = B['schouder' + s]; b0.rotation.z = sc - bz; b0.position.x = J.schoft.x - J.lende.x + gx; b0.position.y = J.schoft.y - J.lende.y + gy; b0.position.z = -zij * (ZV + 0 * Math.max(0, gx));
-          const grond = J.voorvoet.y - ry - zak(J.schoft, J.lende, bz) - zak(J.schouder, J.schoft, sc) - gx * Math.sin(bz) - gy * Math.cos(bz), Y = zmax(lerp(y, grond, st), grond + .004 * (1 - st), .03 * (1 - st));
+          const grond = vloer(J.voorvoet.y, -zij * ZV) - ry - zak(J.schoft, J.lende, bz) - zak(J.schouder, J.schoft, sc) - gx * Math.sin(bz) - gy * Math.cos(bz), Y = zmax(lerp(y, grond, st), grond + .004 * (1 - st), .03 * (1 - st));
           this.poot(s, true, x + .1 * rem, Y, m, sc, 1, lerp(-.25 * amp, -(m - RV[2]), st)); }
-        { const p = F['achter' + s], [x, y, m] = voet(HA, p, LA, RA), st = steun(p, .12), grond = J.achtervoet.y - J.hip.y + lager, Y = zmax(lerp(y, grond, st), grond + .004 * (1 - st), .03 * (1 - st));
+        { const p = F['achter' + s], [x, y, m] = voet(HA, p, LA, RA), st = steun(p, .12), grond = vloer(J.achtervoet.y, -zij * ZA) - J.hip.y + lager, Y = zmax(lerp(y, grond, st), grond + .004 * (1 - st), .03 * (1 - st));
           this.poot(s, false, x + .13 * rem, Y, m, hz, 1, lerp(-.2 * amp, -(m - RA[2]), st)); const w = p - Math.floor(p); B['dij' + s].rotation.x = zij * .11 * amp * zacht(w, .55, .8) * 1 + zij * .11 * amp * (w < .5 ? 1 - zacht(w, .02, .12) : 0); }
       }
+      ZIK = false; this.kiep.rotation.x = helling; this.vrij();
       this.orenPlat(.9 * amp); const st = -.92 * amp + .18 * Math.sin(T * (f - .1)) * amp; this.zet('st1', st - hz * .6); this.zet('st2', -.18 * amp + .16 * Math.sin(T * (f - .22)) * amp); this.zet('st3', -.26 * amp + .2 * Math.sin(T * (f - .34)) * amp); this.zet('st4', -.95 * amp + .22 * Math.sin(T * (f - .46)) * amp);
       this.kiep.rotation.x = helling; const af = (g, u) => Math.pow(Math.max(0, Math.cos(T * (g - u))), 2) * amp; this.sp.set(af(F.voorL, .1), af(F.voorR, .1), af(F.achterL, .08), af(F.achterR, .08));
     }
@@ -709,7 +711,23 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     }
     // vloeiend van de ene houding in de andere: bewaar de stand van alle botten en meng die er nog even doorheen
     onthoud() { this.oud = {}; for (const n in this.B) { const b = this.B[n]; this.oud[n] = [b.rotation.x, b.rotation.y, b.rotation.z, b.position.x, b.position.y]; } }
-    meng(u) { if (!this.oud) return; if (u <= 0) { this.oud = null; return; } for (const n in this.oud) { const b = this.B[n], o = this.oud[n], r = b.rotation; r.set(lerp(r.x, o[0], u), lerp(r.y, o[1], u), lerp(r.z, o[2], u)); if (n === 'root' || n === 'schouderL' || n === 'schouderR') { b.position.x = lerp(b.position.x, o[3], u); b.position.y = lerp(b.position.y, o[4], u); } } }
+    // geen poot door de grond (Jeroen, 30-12-2026: "niet de grond clippen"): wat eronder zou komen, vouwt verder op. Telt alleen in het platte vlak van de poot, dus voor rennen en starten
+    vrij() {
+      const B = this.B, r = B.root, bz = r.rotation.z + B.borst.rotation.z, hz = r.rotation.z + B.bekken.rotation.z, hel = this.kiep.rotation.x, hs = Math.sin(hel), hc = Math.cos(hel);
+      for (const s of 'LR') for (const voor of [true, false]) {
+        const L = voor ? LV : LA, R = voor ? RV : RA, n = voor ? ['boven', 'onder', 'pols', 'teen'] : ['dij', 'scheen', 'hak', 'teena'], b = n.map(q => B[q + s].rotation), z = (s === 'L' ? -1 : 1) * (voor ? ZV : ZA), vloer = g => (g + z * hs) / hc, q = B['schouder' + s];
+        const u = voor ? bz : hz, o = voor ? bz + q.rotation.z : hz, p = voor ? q.position : { x: J.hip.x - J.lende.x, y: J.hip.y - J.lende.y }, v = voor ? { x: J.schouder.x - J.schoft.x, y: J.schouder.y - J.schoft.y } : { x: 0, y: 0 };
+        const x = p.x * Math.cos(u) - p.y * Math.sin(u) + v.x * Math.cos(o) - v.y * Math.sin(o), y = r.position.y + p.x * Math.sin(u) + p.y * Math.cos(u) + v.x * Math.sin(o) + v.y * Math.cos(o);
+        let a1 = R[0] + o + b[0].z, a2 = a1 - R[0] + b[1].z + R[1], a3 = a2 - R[1] + b[2].z + R[2]; const teen = a3 - R[2] + b[3].z, g2 = vloer(voor ? .03 : .034), g3 = vloer(voor ? J.voorvoet.y : J.achtervoet.y);
+        let px = x + L[0] * Math.cos(a1) + L[1] * Math.cos(a2), py = y + L[0] * Math.sin(a1) + L[1] * Math.sin(a2); const laag = py < g2;
+        if (laag) { const dx = px - x, dy = g2 - y, d = clamp(Math.hypot(dx, dy), Math.abs(L[0] - L[1]) + .004, L[0] + L[1] - .0025), t = Math.atan2(dy, dx), h = Math.acos(clamp((L[0] * L[0] + d * d - L[1] * L[1]) / (2 * L[0] * d), -1, 1)); a1 = t + h * (voor ? -1 : 1); a2 = Math.atan2(Math.sin(t) * d - Math.sin(a1) * L[0], Math.cos(t) * d - Math.cos(a1) * L[0]); py = y + Math.sin(t) * d; }
+        const diep = py + L[2] * Math.sin(a3) < g3 - 5e-4; if (diep) { const w = Math.asin(clamp((g3 - py) / L[2], -1, 1)); a3 = Math.cos(a3) >= 0 ? w : Math.PI - w; }
+        if (laag || diep) { b[0].z = wrap(a1 - R[0] - o); b[1].z = wrap(a2 - R[1] - a1 + R[0]); b[2].z = wrap(a3 - R[2] - a2 + R[1]); }
+        // tenen: niet verder omlaag of omhoog wijzen dan er ruimte is
+        const h = Math.max(0, py + L[2] * Math.sin(a3) - g3) * hc + .003, t = wrap(teen); b[3].z = clamp(t, -Math.asin(clamp(h / .052, 0, 1)), Math.asin(clamp(h / .034, 0, 1))) - wrap(a3 - R[2]);
+      }
+    }
+    meng(u, vloer) { if (!this.oud) return; if (u <= 0) { this.oud = null; return; } for (const n in this.oud) { const b = this.B[n], o = this.oud[n], r = b.rotation; r.set(lerp(r.x, o[0], u), lerp(r.y, o[1], u), lerp(r.z, o[2], u)); if (n === 'root' || n === 'schouderL' || n === 'schouderR') { b.position.x = lerp(b.position.x, o[3], u); b.position.y = lerp(b.position.y, o[4], u); } } if (vloer) this.vrij(); }
     stand(dt, wind = 1) { // rustig staan: ademen, rondkijken, staart
       pak(this.ras); if (this.oorU) this.orenPlat(0);
       this.t += dt; this.waai(dt, .1); this.sp.set(0, 0, 0, 0); const t = this.t, B = this.B; for (const n of BONES) B[n].rotation.set(0, 0, 0); for (const s of 'LR') { const b = B['schouder' + s].position; b.x = J.schoft.x - J.lende.x; b.y = J.schoft.y - J.lende.y; b.z = s === 'L' ? -ZV : ZV; } B.root.position.y = J.lende.y; B.root.position.x = J.lende.x;

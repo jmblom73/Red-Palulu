@@ -1,14 +1,14 @@
 # Red Palulu: De gouden jaren
 
+**© 2026 Jeroen. Alle rechten voorbehouden.** Dit is geen open source: gebruik van code, beeld, geluid of tekst mag alleen met toestemming vooraf. Zie [Rechten](#rechten).
+
 Een Nederlandstalige 3D-game over windhondenrennen in Nederland en België, 1987-1991. Je runt een eigen kennel met whippets: fokken, trainen en rennen, van je eerste ren in klasse B tot de titelrennen. De ster van de kennel is Hattrick's Insulotje, roepnaam Lotje, een whippet die echt heeft bestaan.
 
 Tijdens een ren stuur je niet, maar je geeft wel een teken: een sterke hond kan één keer een boost maken of een stap opzij doen. De hond die je zelf hebt gefokt en getraind, vecht het uit tegen vijf andere honden met hun eigen gedrag. Gokken zit niet in het spel.
 
 ## Spelen
 
-Download de repo (**Code > Download ZIP**), pak hem uit en open `index.html` in een browser. Installeren of bouwen hoeft niet.
-
-Internet is daarna niet nodig: Three.js 0.160.1 en de letters zitten in de map `lib/`. Online spelen kan ook, op https://jmblom73.github.io/Red-Palulu/.
+Speel het spel op https://jmblom73.github.io/Red-Palulu/. Installeren of bouwen hoeft niet.
 
 Op je telefoon installeer je het spel als app: open die site in Chrome en kies in het menu **App installeren** of **Toevoegen aan startscherm**. Daarna werkt het ook zonder internet.
 
@@ -40,7 +40,7 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 ## Gemini-prompts
 
 - `prompts/PROMPTS.md`: alle prompts om te lezen.
-- `prompts/index.html`: dezelfde lijst met kopieerknoppen. Download het bestand en open het in een browser.
+- `prompts/index.html`: dezelfde lijst met kopieerknoppen. Alleen voor de maker.
 - Prompts wijzigen: pas `prompts/data.js` aan en draai `node prompts/bouw.js`. Dat werkt `PROMPTS.md` en `index.html` bij.
 
 Bij sommige prompts staat dat je een voorbeeldfoto moet uploaden. Die foto's staan niet in deze repo, omdat ze van anderen kunnen zijn.
@@ -57,4 +57,12 @@ De volledige lijst staat in het spel bij de prijzenkast.
 
 ## Rechten
 
-Er is nog geen licentie gekozen. Vraag toestemming voordat je code of teksten hergebruikt. De twee foto's in `img/lotje/` zijn van Cees van Arkel en staan hier met zijn toestemming. Gebruik ze niet opnieuw zonder het hem te vragen. Verder staan er geen foto's van echte honden of mensen in deze repo.
+© 2026 Jeroen. Alle rechten voorbehouden. De volledige tekst staat in [LICENSE](LICENSE).
+
+- **Mag:** het spel voor jezelf spelen op de site hierboven, ook als app op je telefoon.
+- **Mag alleen met toestemming vooraf:** kopiëren, verspreiden, aanpassen, verkopen, gebruiken in ander werk of AI ermee trainen. Dat geldt voor alles in deze repo.
+- **Van anderen:** Three.js (MIT) en de letters (SIL Open Font License) in `lib/`, en de twee foto's in `img/lotje/`. Die foto's zijn van Cees van Arkel en staan hier met zijn toestemming. Vraag hem om toestemming als je ze wilt gebruiken.
+
+Toestemming vragen: [open een issue](https://github.com/jmblom73/Red-Palulu/issues) en schrijf wat je wilt gebruiken en waarvoor. Geen antwoord betekent geen toestemming.
+
+*English: all rights reserved, not open source. No copying, modifying, redistribution or AI training without prior written permission.*

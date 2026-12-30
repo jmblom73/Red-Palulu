@@ -1,0 +1,48 @@
+RED PALULU: DE GOUDEN JAREN
+Copyright (c) 2026 Jeroen (GitHub: jmblom73). Alle rechten voorbehouden.
+All rights reserved. English summary below.
+
+Dit is geen open source. Dat je de code of de bestanden kunt zien, betekent niet dat je ze
+mag gebruiken.
+
+1. WAT MAG
+Je mag het spel voor jezelf spelen, op een plek waar de maker het zelf aanbiedt, ook als
+app op je eigen telefoon.
+
+2. WAT NIET MAG ZONDER TOESTEMMING
+Zonder schriftelijke toestemming vooraf van de maker mag je het spel, of een deel ervan, niet:
+- kopiëren, downloaden om door te geven, verspreiden of ergens anders online zetten;
+- aanpassen, vertalen, of gebruiken in een ander spel of ander werk;
+- verkopen, verhuren of op een andere manier gebruiken om geld te verdienen;
+- gebruiken om AI-modellen te trainen, of automatisch uitlezen voor tekst- en datamining.
+  Dit is een uitdrukkelijk voorbehoud als bedoeld in artikel 15o van de Auteurswet en
+  artikel 4 van Richtlijn (EU) 2019/790.
+"Het spel" is alles in deze map: code, teksten, verhalen, spelregels zoals ze hier zijn
+uitgewerkt, 3D-modellen, beelden, geluiden, muziek, handleiding en prompts.
+
+3. WAT NIET VAN DE MAKER IS
+Deze delen houden hun eigen maker en hun eigen voorwaarden:
+- Three.js: MIT-licentie, zie lib/LICENTIE-three.txt.
+- De letters in lib/: SIL Open Font License, zie lib/LICENTIE-letters.txt en
+  lib/LICENTIE-letters-stijl.txt.
+- De twee foto's in img/lotje/: van Cees van Arkel, hier geplaatst met zijn toestemming.
+  Wil je ze gebruiken, vraag het dan aan hem.
+Een deel van de beelden, geluiden, muziek, 3D-vormen, teksten en code is gemaakt met hulp
+van AI. De maker behoudt daarop alle rechten die de wet geeft.
+
+4. WAT BLIJFT GELDEN
+Wat de wet altijd toestaat, zoals citeren, blijft toegestaan. Op GitHub gelden ook de
+voorwaarden van GitHub: gebruikers mogen een openbare repository daar bekijken en binnen
+GitHub kopiëren (forken). Meer rechten krijg je daarmee niet.
+
+5. TOESTEMMING VRAGEN
+Open een issue op https://github.com/jmblom73/Red-Palulu/issues en schrijf wat je wilt
+gebruiken en waarvoor. Geen antwoord betekent geen toestemming.
+
+ENGLISH SUMMARY
+Copyright (c) 2026 Jeroen (GitHub: jmblom73). All rights reserved. This is not open source.
+You may play the game for yourself where the maker offers it. You may not copy, distribute,
+modify, publish, sell or otherwise use any part of it, or use it for AI training or text and
+data mining, without prior written permission. Three.js (MIT), the fonts (SIL OFL) and the
+two photos in img/lotje/ (Cees van Arkel) belong to their own makers. Rights that the law or
+GitHub's Terms of Service give you are not affected. To ask for permission, open an issue.
