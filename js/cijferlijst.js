@@ -129,10 +129,6 @@ OPZIJ.v|Snelheid tijdens de stap|x
 OPZIJ.dicht|Nuttig als er iemand loopt binnen|m
 LICHT.breed|Kleine stap: breedte|x
 LICHT.deel|Kleine stap: effect|x
-MINI.deel|Mini-boost: effect|x
-MINI.kans.0|Mini-boost: kleinste kans|%
-MINI.kans.1|Mini-boost: grootste kans|%
-MINI.vanaf|Mini-boost: grootste kans vanaf uithouding|p
 #stoor
 STOOR.kans|Kans op storen|%|Per seconde, voor een hond met volle aanleg om te storen.
 STOOR.ver|Zoekt een slachtoffer binnen|m
