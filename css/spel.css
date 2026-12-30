@@ -118,7 +118,7 @@ kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 
 #spuitleg>div{width:min(620px,100%)}#spuitleg .toetsen{margin:18px 0 14px;justify-content:flex-start}
 @media(max-width:760px){#bediening kbd{white-space:nowrap;font-size:12px;padding:0 5px}#bediening .tt{font-size:13px}}
 /* voorbeschouwing */
-.gids li{display:grid!important;grid-template-columns:28px minmax(0,1fr) 62px 54px 44px;gap:0 8px;align-items:center;height:auto;min-height:44px;padding-top:4px;padding-bottom:4px}.gids li>span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}.gids small{display:block;font-size:13.5px;line-height:1.2;opacity:.78}.gids .kopr{min-height:0;font-size:13.5px;line-height:1.1;align-items:end}.gids+details{margin:6px 0 10px}.gids+details summary{cursor:pointer;font-size:15px;padding:4px 0}
+.gids li{display:grid!important;grid-template-columns:28px minmax(0,1fr) 62px 54px 44px;gap:0 8px;align-items:center;height:auto;min-height:44px;padding-top:4px;padding-bottom:4px}.gids li>span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}.hokn:not(:empty)::after{content:', ';font-weight:400}.hokn.nieuw{animation:hokn .4s ease-out}@keyframes hokn{from{background:#f5c918;color:#14231b}}.gids small{display:block;font-size:13.5px;line-height:1.2;opacity:.78}.gids .kopr{min-height:0;font-size:13.5px;line-height:1.1;align-items:end}.gids+details{margin:6px 0 10px}.gids+details summary{cursor:pointer;font-size:15px;padding:4px 0}
 @media(min-width:761px) and (max-width:1700px){#knoppen{flex-wrap:nowrap}#knoppen button{padding-inline:9px;font-size:15px;white-space:nowrap}}
 @media(min-width:761px) and (max-width:1150px){#knoppen{flex-wrap:wrap}#knoppen kbd{display:none}}
 /* wedstrijddag */
