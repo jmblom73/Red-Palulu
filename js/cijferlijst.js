@@ -109,6 +109,7 @@ SPURT.vanaf|Vechtlust kan vanaf felheid|p
 INZICHT.slot|Inhalen in de eindsprint: per punt inzicht|%
 INZICHT.slotduur|Inhalen in de eindsprint: zo lang|s
 #stuur
+CRUISE.nodig|Nodig voor cruise: uithouding|p
 CRUISE.tot|Tot hier is de knop cruise, daarna boost|%
 CRUISE.laag|Cruise: lager tempo per 100 m die nog komt|%
 CRUISE.lang|Cruise: inhouden telt zwaarder op een lange baan|x
