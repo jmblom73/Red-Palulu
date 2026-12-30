@@ -1,0 +1,11 @@
+/* de knop voor cruise en boost: blauw is cruise, rood is boost. Op 85% van de ren springt hij om (js/scherm.js, knopKlas) */
+:root:not(#k#k#k#k) #hud #stuur #stuurboost.cruise:not(.op),:root:not(#k#k#k#k) #hud button#boost.cruise:not(.weg),:root:not(#k#k#k#k) #hud #samen .bo.cruise:not(.op){background:#1d5a86;color:#fff;text-shadow:none;box-shadow:inset 0 0 0 2px rgb(255 255 255/.85)}
+:root:not(#k#k#k#k) #hud #stuur #stuurboost.cruise.aan,:root:not(#k#k#k#k) #hud button#boost.cruise.aan,:root:not(#k#k#k#k) #hud #samen .bo.cruise.aan{background:#123f61;filter:none;opacity:1;box-shadow:inset 0 0 0 3px #8fd0ff}
+:root:not(#k#k#k#k) #hud :is(#stuurboost,#boost,.bo).cruise .rest{display:none}
+:root:not(#k#k#k#k) #hud #stuur #stuurboost.cruise b{white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){:root:not(#k#k#k#k) #hud :is(#stuurboost,#boost,.bo).wissel{animation:knopwissel .5s ease-out}}
+@keyframes knopwissel{0%{filter:brightness(2.2)}30%{scale:1.12}100%{filter:none;scale:1}}
+/* op of te laat: een klein grijs rondje met een bliksem, zodat het gras vrij blijft */
+:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op{align-self:center;width:34px;min-width:34px;height:34px;padding:0;margin:0 3px;border-radius:50%;background:rgb(60 62 64/.8);color:#c4c4c0;box-shadow:none;animation:none}
+:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op .flits{display:block;width:19px;height:19px;fill:currentColor}
+:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op :is(b,.adem,.rest){display:none}
