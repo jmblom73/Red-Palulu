@@ -162,6 +162,7 @@ WARMTE.sprint.acc.0|Sprintjes, goede starter: beter optrekken|%
 WARMTE.sprint.acc.1|Sprintjes, slechte starter: extra beter optrekken|%
 WARMTE.sprint.acc.2|Sprintjes, koud weer: extra beter optrekken|%
 WARMTE.sprint.e|Sprintjes: adem bij de start|x
+LOTJEINLOOP.trek|Lotje trekt aan de lijn, vergeleken met een hond met haar aard|x
 TREK.e|Adem bij de start van een hond die zich moe trok|x
 TREK.moe|Moeheid door trekken aan de lijn|p
 TREK.p|Trekken: hoe laat het pas telt|
@@ -176,6 +177,8 @@ UITLOOP.stijf|Stijf als er minder is uitgelopen dan|%
 UITLOOP.moe|Ergste moeheid voorbij na|%
 UITLOOP.reken|Uitlopen bij een uitgerekende ren|%
 #bles
+LOTJEINLOOP.koud|Lotje, niet inlopen en koude spieren: kans op een spierblessure|%
+LOTJEINLOOP.warm|Lotje, niet inlopen en nog warm: kans op een spierblessure|%
 VALKANS|Kans op een val door een misstap|%
 VALBLES|Kans op een blessure na een val|%
 TEENKANS|Kans op een dikke teen door een misstap|%

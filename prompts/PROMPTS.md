@@ -1,11 +1,12 @@
 # Gemini-prompts voor Red Palulu
 
-Dezelfde 236 prompts staan met kopieerknoppen en een werklijst op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.
+Dezelfde 237 prompts staan met kopieerknoppen en een werklijst op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.
 Lever beelden, filmpjes en muziek aan in de map "Gemini klaar" (in Red Palulu op de pc), het liefst met het nummer als naam, zoals 67 of 11 teef.
 
 ## Volgorde
-1. Omroeper: 230, 231, 232
-2. Hondenkop voor 3D: 233, 234, 235, 236
+1. Pup voor 3D: 237
+2. Omroeper: 230, 231, 232
+3. Hondenkop voor 3D: 233, 234, 235, 236
 
 Al binnen: 1, 15, 17, 20, 25, 28, 29, 43, 124, 131, 215, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 180, 181, 182, 183, 196, 199, 201, 203, 204, 205, 206, 207, 210, 211, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 10, 67, 91, 97, 197, 198, 200, 202, 218, 92
 Overslaan: 2, 3, 4, 5, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 85, 115, 116, 117, 118, 119, 120, 121, 122, 142, 143, 144, 145, 146, 152, 153, 154, 155, 176, 177, 178, 179, 189, 208, 209, 212, 213, 214
@@ -1013,28 +1014,34 @@ Natural daylight as in the screenshot, realistic 35mm colour photograph, Netherl
 Avoid: game graphics, cartoon, plastic skin, extra legs, extra dogs, changed colours or digits, other text, logos, watermark.
 
 ### 233. kop3d-zij
-Hondenkop voor 3D: van opzij. Ronde 2. Upload het beeld van Lotje met het rode rendek dat nu op haar kaart staat.
+Hondenkop voor 3D: van opzij. Ronde 3. Upload het beeld van Lotje met het rode rendek dat nu op haar kaart staat.
 
 Photograph of the head and neck of one adult whippet, made as a reference for a 3D model. Strict side view facing left, exact profile, only one eye visible. Take the exact shape of the head from the attached image, not its colours, jacket or background. The muzzle is long and sturdy, it stays deep right up to the large nose and is not pointed. The stop is soft, the skull long and gently rounded, the lower jaw clearly visible. Coat: one plain light fawn colour over the whole head and neck, without a black mask, without white and without stripes, so that every shape is easy to see. Very short, dry, smooth, matte hair. Black nose, dark brown eyes. Mouth closed, calm expression, looking straight ahead, neck gently raised. The ears are small rose ears, folded back softly against the neck, the same left and right. The neck ends in a clean, straight cut just above the shoulders, like a sculpted bust. The whole bust is inside the frame with space around it. Completely even, soft light from all sides, no shadows, plain pure white background. Long lens without distortion, camera exactly at the height of the eyes, everything sharp from nose to neck. Square 1:1 image.
 Avoid: collar, lead, muzzle, jacket, open mouth, tongue, teeth, tilted head, long whiskers, wet or shiny coat, hard shadows, text, watermark, people, second dog.
 
 ### 234. kop3d-schuin
-Hondenkop voor 3D: schuin van voren. Ronde 2. Doe dit in hetzelfde gesprek als 233. Upload jouw beeld 233 en het beeld van Lotje.
+Hondenkop voor 3D: schuin van voren. Ronde 3. Doe dit in hetzelfde gesprek als 233. Upload jouw beeld 233 en het beeld van Lotje.
 
 Photograph of the head and neck of one adult whippet, made as a reference for a 3D model. Three-quarter view from the front: the head is turned 45 degrees to the left of the camera, both eyes visible. It is the same dog as in the attached images: the same length and depth of the muzzle, the same skull, eyes, ears, neck and colour. The muzzle is long and sturdy, it stays deep right up to the large nose and is not pointed. The stop is soft, the skull long and gently rounded, the lower jaw clearly visible. Coat: one plain light fawn colour over the whole head and neck, without a black mask, without white and without stripes, so that every shape is easy to see. Very short, dry, smooth, matte hair. Black nose, dark brown eyes. Mouth closed, calm expression, looking straight ahead, neck gently raised. The ears are small rose ears, folded back softly against the neck, the same left and right. The neck ends in a clean, straight cut just above the shoulders, like a sculpted bust. The whole bust is inside the frame with space around it. Completely even, soft light from all sides, no shadows, plain pure white background. Long lens without distortion, camera exactly at the height of the eyes, everything sharp from nose to neck. Square 1:1 image.
 Avoid: collar, lead, muzzle, jacket, open mouth, tongue, teeth, tilted head, long whiskers, wet or shiny coat, hard shadows, text, watermark, people, second dog.
 
 ### 235. kop3d-voor
-Hondenkop voor 3D: recht van voren. Ronde 2. Doe dit in hetzelfde gesprek. Upload jouw beelden 233 en 234.
+Hondenkop voor 3D: recht van voren. Ronde 3. Doe dit in hetzelfde gesprek. Upload jouw beelden 233 en 234.
 
 Photograph of the head and neck of one adult whippet, made as a reference for a 3D model. Seen exactly from the front, the nose points straight at the camera, left and right side perfectly symmetrical, both eyes and both ears visible. It is the same dog as in the attached images: the same length and depth of the muzzle, the same skull, eyes, ears, neck and colour. Seen from the front the head is narrow and long, the muzzle is almost as wide at the nose as halfway. Coat: one plain light fawn colour over the whole head and neck, without a black mask, without white and without stripes, so that every shape is easy to see. Very short, dry, smooth, matte hair. Black nose, dark brown eyes. Mouth closed, calm expression, looking straight ahead, neck gently raised. The ears are small rose ears, folded back softly against the neck, the same left and right. The neck ends in a clean, straight cut just above the shoulders, like a sculpted bust. The whole bust is inside the frame with space around it. Completely even, soft light from all sides, no shadows, plain pure white background. Long lens without distortion, camera exactly at the height of the eyes, everything sharp from nose to neck. Square 1:1 image.
 Avoid: collar, lead, muzzle, jacket, open mouth, tongue, teeth, tilted head, long whiskers, wet or shiny coat, hard shadows, text, watermark, people, second dog.
 
 ### 236. kop3d-achter
-Hondenkop voor 3D: schuin van achteren. Ronde 2. Doe dit in hetzelfde gesprek. Upload jouw beelden 233 en 235.
+Hondenkop voor 3D: schuin van achteren. Ronde 3. Doe dit in hetzelfde gesprek. Upload jouw beelden 233 en 235.
 
 Photograph of the head and neck of one adult whippet, made as a reference for a 3D model. Three-quarter view from behind: the camera stands behind the left shoulder of the dog, the back of the skull, the back of both ears and the muscles of the neck are clearly visible, the muzzle points away to the left. It is the same dog as in the attached images: the same length and depth of the muzzle, the same skull, eyes, ears, neck and colour. Coat: one plain light fawn colour over the whole head and neck, without a black mask, without white and without stripes, so that every shape is easy to see. Very short, dry, smooth, matte hair. Black nose, dark brown eyes. Mouth closed, calm expression, looking straight ahead, neck gently raised. The ears are small rose ears, folded back softly against the neck, the same left and right. The neck ends in a clean, straight cut just above the shoulders, like a sculpted bust. The whole bust is inside the frame with space around it. Completely even, soft light from all sides, no shadows, plain pure white background. Long lens without distortion, camera exactly at the height of the eyes, everything sharp from nose to neck. Square 1:1 image.
 Avoid: collar, lead, muzzle, jacket, open mouth, tongue, teeth, tilted head, long whiskers, wet or shiny coat, hard shadows, text, watermark, people, second dog.
+
+### 237. pup3d-zij
+Pup voor 3D: van opzij. Ronde 1. Je hoeft niets te uploaden. Let op drie dingen: het hondje staat precies van opzij, de kijkrichting is recht vooruit, en alle vier de voeten zijn los van elkaar te zien.
+
+Photograph of one whippet puppy, eight weeks old, made as a reference for a 3D model. The whole puppy stands on its four legs, strict side view facing left, the body exactly parallel to the picture. The head is also in exact profile, looking straight ahead to the left, only one eye visible, neck gently raised. All four legs are visible and do not hide each other: the two front legs stand a small step apart, the two hind legs stand a small step apart, all feet flat on the ground. Real proportions of a puppy of eight weeks: a large round head, a short muzzle with a soft stop, small folded ears lying back against the head, a short neck, a compact body with a round soft belly and hardly any tuck-up, straight sturdy legs with large feet, a thin tail hanging down. No visible muscles, no visible ribs. Coat: one plain light fawn colour over the whole puppy, without a black mask, without white and without stripes, so that every shape is easy to see. Very short, dry, smooth, matte hair. Black nose, dark brown eyes. Mouth closed, calm expression. The whole puppy is inside the frame, from nose to tail and feet, with space around it. Completely even, soft light from all sides, only a very faint shadow under the feet, plain light grey background. Long lens without distortion, camera exactly at the height of the middle of the body, everything sharp from nose to tail. Landscape 3:2 image.
+Avoid: head turned to the camera, sitting, lying, walking, collar, lead, jacket, open mouth, tongue, teeth, long whiskers, long or fluffy hair, wet or shiny coat, hard shadows, grass, text, watermark, people, second dog.
 
 ### 141. verfijn-hond
 Maak deze whippet fijner. Hulpprompt. Stijl: @rp-hond. Alleen nodig om een bestaand beeld te repareren. Upload twee beelden bij de prompt, in deze volgorde: eerst het beeld van Gemini, daarna jouw voorbeeld van de fijne whippet.
@@ -1463,17 +1470,17 @@ Audio: A gentle, steady breeze over open grassland, soft and low, a skylark far 
 No text or logos in the picture.
 
 ### 230. geluid-omroeper-start
-Omroeper voor de start (rustig). Ronde 1. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het in alle drie de filmpjes dezelfde man.
+Omroeper voor de start (rustig). Ronde 2. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het in alle drie de filmpjes dezelfde man.
 
 Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. He leans back, smiles and welcomes the crowd, speaking the whole time. His voice fills the clip from the first to the last second, loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks playful nonsense Dutch. With the friendly, matter-of-fact cadence of a village fair announcer he says: "Goeiendag, beste moesjes, en welkem op de banevelde! De winderts staan al te popperen in de hokkeling... Nog effe gedulde, beste moesjes, nog effe gedulde!" The only sound is this one loudspeaker voice.
 
 ### 231. geluid-omroeper-ren
-Omroeper tijdens de ren (steeds sneller). Ronde 1. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het in alle drie de filmpjes dezelfde man.
+Omroeper tijdens de ren (steeds sneller). Ronde 2. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het in alle drie de filmpjes dezelfde man.
 
 Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. The race is on: he leans forward, follows it with wide eyes, swings his free hand and talks faster and faster. His voice fills the clip from the first to the last second, loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks playful nonsense Dutch. As a breathless live race commentary, climbing steadily in pitch and tempo, he calls: "En daar vloegen ze, daar vloegen ze! Rap langs de reling, rapper, rapper, de bochte in! Hij kruipt er neffe, hij kruipt er neffe! Kiek toch es an, kiek toch es an, wat een snelderij, wat een snelderij!" The only sound is this one loudspeaker voice.
 
 ### 232. geluid-omroeper-finish
-Omroeper bij de finish (juichend). Ronde 1. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het in alle drie de filmpjes dezelfde man.
+Omroeper bij de finish (juichend). Ronde 2. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het in alle drie de filmpjes dezelfde man.
 
 Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. The runners storm to the finish: he jumps up, shouts with a red face and throws his fist in the air, then drops back on his stool, laughing and out of breath. His voice fills the clip from the first to the last second, very loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks playful nonsense Dutch. At the roaring climax of a live race commentary he shouts: "Op de streep an, op de streep an! Nek an nek, nek an nek! En jaaa! Jaaaaaaaa!" Then he laughs happily and sighs: "Hahaha, ooh, wat een loperij, wat een loperij..." The only sound is this one loudspeaker voice.
 

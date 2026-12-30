@@ -117,11 +117,15 @@ self.Tv = (() => {
   // omlaag is de volgende camera; vasthouden zet de oude camera terug en opent de knoppenrij. Vasthouden blijkt uit herhaalde drukken, of uit loslaten dat uitblijft
   let neerN = 0, neerT = 0, neerWas = '', neerVast = false; const neerLang = () => { clearTimeout(neerT); if (rij || waar() !== 'koers') return; neerVast = true; spel().DOE.cam(neerWas); spel().DOE.camnaam(); openRij(); };
   function camNeer(her) { if (her) { if (++neerN === 2) neerLang(); return; } neerN = 0; neerWas = Toneel.cam; clearTimeout(neerT); spel().DOE.wisselcam(1); if (opGezien) neerT = setTimeout(neerLang, 700); }
+  // omhoog vasthouden is de verrekijker: zolang je drukt zie je je eigen hond groot. De korte druk ervoor wordt teruggedraaid
+  let opN = 0, opT = 0; const kijkOp = () => { clearTimeout(opT); if (waar() !== 'koers') return; if ($('hud').classList.contains('herhaal')) stuur('keydown', 'ArrowUp'); else scherp(false); houd('op', 'KeyV'); };
+  function kijkLang(her) { if (vast.op) { houd('op', 'KeyV'); return true; } if (her || nu() - (losT.op || -1e4) < 45) { if (++opN === 2) kijkOp(); return true; } opN = 0; clearTimeout(opT); if (opGezien) opT = setTimeout(kijkOp, 600); return false; }
   function koers(k, her) {
+    if (k === 'op' && kijkLang(her)) return; if (k === 'ok' && vast.ok) return houd('ok', 'KeyQ');
     if (k === 'speel' && !her) return spel().DOE.pauze(); if (k === 'ok' && $('ritweg')) return $('ritweg').click(); if (k === 'neer') return camNeer(her); if (k === 'terug') return spel().DOE.terug(); const band = $('hud').classList.contains('herhaal');
     if (band && (k === 'links' || k === 'rechts')) return stuur('keydown', k === 'links' ? 'ArrowLeft' : 'ArrowRight'); if (band && k === 'op') { if (!her) stuur('keydown', 'ArrowDown'); return; } // in de herhaling: spoelen, ook door vasthouden, en een andere hond
     if (k === 'links' || k === 'rechts') { if (her) return; if (!document.querySelector('#stuur .kant,#opzij')) return stuur('keydown', k === 'links' ? 'ArrowLeft' : 'ArrowRight'); const g = scherpT > nu() && !!groteStap(); scherp(false); return stuur('keydown', k === 'links' ? 'KeyA' : 'KeyD', g); }
-    if (her) return; if (k === 'op') return scherp(!(scherpT > nu()) && !!groteStap()); if (k !== 'ok' && k !== 'speel') return; if (band) return stuur('keydown', 'Space'); const b = $('stuurboost') || $('boost'); if (b && !b.hidden && !b.disabled) { stuur('keydown', 'KeyQ'); return stuur('keyup', 'KeyQ'); } // OK zet de boost aan, nog eens OK zet hem uit en bewaart de rest
+    if (her) return; if (k === 'op') return scherp(!(scherpT > nu()) && !!groteStap()); if (k !== 'ok' && k !== 'speel') return; if (band) return stuur('keydown', 'Space'); const b = $('stuurboost') || $('boost'); if (b && !b.hidden && !b.disabled) return houd('ok', 'KeyQ'); // kort OK is een klein stukje boost, vasthouden gaat door
     if (!b && document.querySelector('#knoppen [data-doe=pauze]')) return spel().DOE.pauze(); // zonder boost is OK de pauze
     $('beeld').dispatchEvent(new PointerEvent('pointerdown', { bubbles: false })); dispatchEvent(new PointerEvent('pointerup')); // voor de start: de haas komt eerder
   }
@@ -153,7 +157,7 @@ self.Tv = (() => {
     if (rij && k === 'op') { const a = document.activeElement; if (!a || !beste(plek(a), 'op', lijst().filter(x => x !== a))) { sluitRij(); return true; } } if (her && t - laatst < 130) return true; laatst = t; schuif(k); return true;
   }
   // een afstandsbediening die vasthouden doorgeeft als los en weer vast, mag niet haperen: loslaten telt pas na een zevende seconde
-  function op(e) { if (e.vanTv) return false; const k = welke(e); if (!k) return false; opGezien = true; losT[k] = nu(); if (k === 'neer') clearTimeout(neerT); delete in_[k]; if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = setTimeout(() => los(k), 140); } return !schrijft; }
+  function op(e) { if (e.vanTv) return false; const k = welke(e); if (!k) return false; opGezien = true; losT[k] = nu(); if (k === 'neer') clearTimeout(neerT); if (k === 'op') clearTimeout(opT); delete in_[k]; if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = setTimeout(() => los(k), 140); } return !schrijft; }
   const toets = e => e.type === 'keyup' ? op(e) : neer(e); for (const s of ['keydown', 'keyup']) addEventListener(s, e => { if (toets(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   addEventListener('blur', () => { allesLos(); for (const k in in_) delete in_[k]; });
   addEventListener('pointermove', e => { if (e.isTrusted && (e.movementX || e.movementY) && modus !== 'muis' && nu() - knopT > 700) zetModus('muis'); }, true);
@@ -163,7 +167,7 @@ self.Tv = (() => {
   // houdt de keuze in beeld als het boekje opnieuw getekend is, en ruimt op als een ren of training voorbij is
   function bij() {
     const w = waar(); if (uitleg()) { gewacht = true; Toneel.pauze = true; } else if (gewacht) { gewacht = false; if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = false; }
-    if (w !== 'speel' && w !== 'haas') allesLos(); if (pauze) { if (!zicht('hud') || !$('spk')) hervat(); else if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = true; } if (rij && (!zicht('hud') || !$('hud').classList.contains('koers') || (nu() - rijT > 12000 && !zicht('instel')))) sluitRij(); if (scherpT && scherpT < nu()) scherp(false);
+    if (w !== 'speel' && w !== 'haas' && !(w === 'koers' && (vast.op?.code === 'KeyV' || vast.ok?.code === 'KeyQ'))) allesLos(); if (pauze) { if (!zicht('hud') || !$('spk')) hervat(); else if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = true; } if (rij && (!zicht('hud') || !$('hud').classList.contains('koers') || (nu() - rijT > 12000 && !zicht('instel')))) sluitRij(); if (scherpT && scherpT < nu()) scherp(false);
     if (modus !== 'knop' || w === 'laad' || schrijft) return; for (const e of document.querySelectorAll('input:not([type=range],[readonly])')) e.readOnly = true; const a = document.activeElement;
     if (w !== 'menu') { if (a && a !== document.body && zicht('hud')) a.blur(); return; }
     const g = zicht('gids') ? ($('gids').querySelector('h3')?.textContent || '') + '|' + ($('gidsknop')?.textContent || '') : ''; if (g !== gidsWas) { gidsWas = g; const k = $('gidsknop'), l = g && lijst(), wijs = document.querySelector('.wijs'), d = wijs && g && l.find(e => e === wijs || wijs.contains(e)), z = g && (k && kan(k) && !(d && k.textContent === 'Overslaan') ? k : d); if (z && !zicht('instel') && !zicht('handboek')) return laagNaam() === 'uitslag' ? (z.focus({ preventScroll: true }), onthoud(z)) : naar(z); }
