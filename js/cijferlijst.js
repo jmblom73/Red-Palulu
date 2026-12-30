@@ -217,6 +217,7 @@ LOTJE87.tot|Lotjes eerste jaar: bijna sterk vanaf|mnd
 LOTJE87.eind|Lotjes eerste jaar: op volle kracht vanaf|mnd
 LOTJE87.begin|Lotjes eerste jaar: in het begin lager|%
 LOTJE87.zomer|Lotjes eerste jaar: in de zomer lager|%
+LOTJE87.start|Lotjes eerste jaar: deel van die verlaging dat voor haar start geldt|%
 LOTJE91.van|Lotjes laatste jaar: minder vanaf|mnd
 LOTJE91.tot|Lotjes laatste jaar: volledig minder vanaf|mnd
 LOTJE91.af|Lotjes laatste jaar: eigenschappen lager|%
