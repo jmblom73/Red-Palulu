@@ -6,22 +6,38 @@
    Berekend, niet verteld: vier klossen per bocht en hun plek per baan. Verzonnen: hoe het draaiershuis, de brommer en de rijder eruitzien. */
 const Haas3D = (() => {
   const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = Spel.clamp, lerp = (a, b, t) => a + (b - a) * t, zacht = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }, plek = (b, s, l) => Baan3D.plek(b, s, l);
-  const MIDDEN = 3.5, RUIM = 1, WIEL = .055, HOOG = .062, ARM = 1.9; // de draad op het rechte stuk, zo ver blijft hij minstens van de reling, straal van een klos, hoogte van de groef, en hoe ver de arm in Amsterdam naar buiten steekt
+  const MIDDEN = 3.5, RUIM = 1, KRAP = .5 /* bij eigen klossen */, WIEL = .055, HOOG = .062, ARM = 1.9; // de draad op het rechte stuk, zo ver blijft hij minstens van de reling, straal van een klos, hoogte van de groef, en hoe ver de arm in Amsterdam naar buiten steekt
 
   const maat = Spel.klos; // vier klossen per bocht, op een plek waar geen hond komt: zie KLOSPLEK in spel.js
+  /* eigen klossen uit de baaneditor: [deel, u, l]. deel 0 = de bocht na de finish, 1 = het rechte stuk aan de overkant, 2 = de bocht voor de finish, 3 = het finishrechte stuk; u = hoe ver erin (0 tot 1), l = meters buiten de reling. Zo schuiven ze mee als de baan een andere vorm krijgt */
+  const eigen = b => { const k = !b.arm && typeof BanenWerk !== 'undefined' && BanenWerk.van(b.id).klossen; return Array.isArray(k) ? k : null; };
+  const naarRing = (b, x, z) => { const H = b.L / 2, h = Math.abs(x) - H, l = Math.hypot(Math.max(0, h), z) - b.R; return h <= 0 ? z > 0 ? [3, (x + H) / b.L, l] : [1, (H - x) / b.L, l] : x > 0 ? [0, Math.atan2(h, z) / Math.PI, l] : [2, Math.atan2(h, -z) / Math.PI, l]; };
+  const vanRing = (b, [d, u, l]) => { const H = b.L / 2, r = b.R + l, a = u * Math.PI; return d === 3 ? [u * b.L - H, r] : d === 1 ? [H - u * b.L, -r] : d === 0 ? [H + Math.sin(a) * r, Math.cos(a) * r] : [-H - Math.sin(a) * r, -Math.cos(a) * r]; };
   // de weg van de draad, van het hok naar het draaiershuis. eind = begin van de bocht na de finish; huis = waar de draad naar binnen gaat
   function weg(b, s0, eind, huis) {
     const { L, R } = b, H = L + Math.PI * R, m = maat(R), m0 = Spel.m0(b), C = [], klossen = [], plekken = Spel.KLOSPLEK[b.id] || [0, 1].map(() => [0, 1, 2, 3].map(i => [(m.a + 2 * m.h * i) * 180 / Math.PI, m.o]));
     const basis = s => { if (!huis || s <= eind) { const p = plek(b, s, 0); return { x: p.x, z: p.z, nx: Math.sin(p.h), nz: Math.cos(p.h), h: p.h }; } return { x: L / 2 + s - eind, z: R, nx: 0, nz: 1, h: 0 }; };
-    /* is de baan in de baaneditor veranderd, dan schuift een klos op tot hij niet meer in de aanloop van een starthok ligt */ const loop = []; if (b.eigen || b.kort?.eigen) for (const q of new Set([b.kort || b, Spel.langs(b.kort || b)])) { const lang = q !== (b.kort || b), a = Spel.sFin(q, lang ? Spel.lang(q) : 350) - (lang ? Spel.lang(q) : Spel.kort(q)); for (let s = a - 3; s < Math.min(Spel.m0(q), a + 45); s += 1.5) { const p = plek(q, s, 3.5); loop.push([p.x, p.z]); } }
+    /* is de baan in de baaneditor veranderd, dan schuift een klos op tot hij niet meer in de aanloop van een starthok ligt */ const mijn = eigen(b), loop = []; if (mijn || b.eigen || b.kort?.eigen) for (const q of new Set([b.kort || b, Spel.langs(b.kort || b)])) { const lang = q !== (b.kort || b), a = Spel.sFin(q, lang ? Spel.lang(q) : 350) - (lang ? Spel.lang(q) : Spel.kort(q)); for (let s = a - 3; s < Math.min(Spel.m0(q), a + 45); s += 1.5) { const p = plek(q, s, 3.5); loop.push([p.x, p.z]); } }
     const schoon = (s, l) => { if (!loop.length) return s; for (const d of [0, 2, -2, 4, -4, 6, -6, 9, -9, 12, -12, 16, -16]) { const p = basis(s + d), x = p.x + p.nx * l, z = p.z + p.nz * l; if (loop.every(q => Math.hypot(q[0] - x, q[1] - z) > 4.4)) return s + d; } return null; };
     const hoek = (s, l, klos) => { const p = basis(s), q = { s, x: p.x + p.nx * l, z: p.z + p.nz * l }; if (klos) { klossen.push({ s, l: l - WIEL, x: p.x + p.nx * (l - WIEL), z: p.z + p.nz * (l - WIEL), h: p.h }); } return q; };
-    C.push(hoek(s0, MIDDEN)); for (let j = Math.floor((s0 - L) / H) - 1; L + j * H < eind; j++) for (const [gr, l] of plekken[j % 2 ? 0 : 1]) { const s = schoon(L + j * H + gr * Math.PI / 180 * R, l + WIEL); if (s != null && s > Math.max(s0 + 3, m0 + .5) && s < eind) C.push(hoek(s, l + WIEL, 1)); }
+    if (mijn) {
+      C.push(hoek(s0, MIDDEN)); for (let j = Math.floor((s0 - L) / H) - 1; L + j * H < eind; j++) for (const [d, u, l] of mijn) { if (d > 1 === !!(j % 2)) continue; const s = L + j * H + (d % 2 ? Math.PI * R + u * L : u * Math.PI * R); if (s > Math.max(s0 + 3, m0 + .5) && s < eind - .5) C.push(hoek(s, l + WIEL, 1)); }
+      C.sort((p, q) => p.s - q.s);
+    } else { C.push(hoek(s0, MIDDEN)); for (let j = Math.floor((s0 - L) / H) - 1; L + j * H < eind; j++) for (const [gr, l] of plekken[j % 2 ? 0 : 1]) { const s = schoon(L + j * H + gr * Math.PI / 180 * R, l + WIEL); if (s != null && s > Math.max(s0 + 3, m0 + .5) && s < eind) C.push(hoek(s, l + WIEL, 1)); } }
     C.push(huis ? { s: eind + huis.x - L / 2, x: huis.x, z: huis.z } : hoek(eind, MIDDEN));
     const lat = s => { let i = 0; while (i < C.length - 2 && C[i + 1].s <= s) i++; const A = C[i], B = C[i + 1], dx = B.x - A.x, dz = B.z - A.z, o = basis(s), d = o.nx * dz - o.nz * dx; return s < C[0].s || Math.abs(d) < 1e-6 ? MIDDEN : ((A.x - o.x) * dz - (A.z - o.z) * dx) / d; };
+    /* te weinig eigen klossen: dan zou de draad over de reling lopen. Op zo'n plek komt er vanzelf een klos bij (hulp), op de gewone plek als die daar is. De editor laat hem gestippeld zien */
+    let klaar = -1e9; if (mijn) for (let n = 0; n < 60; n++) {
+      const van = Math.max(m0, s0), mis = s => { const l = lat(s); return !(l > KRAP && l < 14); }; let a = Math.max(van, klaar); while (a < eind && !mis(a)) a += .5; if (a >= eind) break; let z = a, erg = a, laag = 99; for (; z < eind && mis(z); z += .5) { const l = lat(z), e = l < 14 ? l : -99; if (e < laag) { laag = e; erg = z; } } const mid = laag < -20 ? (a + z) / 2 : erg, l = []; for (let j = Math.floor((s0 - L) / H) - 1; L + j * H < eind; j++) for (const [gr, o] of plekken[j % 2 ? 0 : 1]) l.push([L + j * H + gr * Math.PI / 180 * R, o]);
+      /* niet op het finishrechte stuk, niet in de aanloop van een starthok, en niet vlak naast een andere klos */
+      const anders = b.eigen || b.kort?.eigen, vrij = (s, l, tussen, gewoon) => { const t = s - L, j = Math.floor(t / H), p = basis(s), x = p.x + p.nx * l, z = p.z + p.nz * l; return s > van + 1 && s < eind - 1 && (j % 2 || t - j * H < Math.PI * R - 2) && C.every(q => Math.abs(q.s - s) > tussen) && (gewoon && !anders || loop.every(q => Math.hypot(q[0] - x, q[1] - z) > 4.4)); };
+      let best = l.filter(q => q[0] > a - 3 && q[0] < z + 3 && vrij(...q, 5, 1)).sort((p, q) => Math.abs(p[0] - mid) - Math.abs(q[0] - mid))[0]; for (const tussen of [8, 3, 1.2]) for (let d = 0; !best && d < 40; d += .5) for (const s of [mid + d, mid - d]) for (const o of tussen < 3 ? [7, 6.4] : [m.o, 6.4, 7, 8.2]) if (!best && vrij(s, o, tussen)) { best = [s, o]; if (tussen < 3) klaar = z; } if (!best) { klaar = z; continue; }
+      const i = C.findIndex(q => q.s > best[0]); C.splice(i < 0 ? C.length - 1 : i, 0, hoek(best[0], best[1] + WIEL, 1)); klossen[klossen.length - 1].hulp = 1;
+    }
+    klossen.sort((p, q) => p.s - q.s);
     // ligt de start in de bocht, dan zou de draad van de haas naar de eerste klos over de reling kunnen lopen: daar komt er een klos bij
-    for (let s = m0; s < C[1].s && s0 < m0; s += 1) if (lat(s) < RUIM) { C.splice(1, 0, hoek(m0 + m.a * R, m.o + WIEL, 1)); break; }
-    return { b, s0, eind, huis, C, klossen, m, basis, lat, punt(s, erbij = 0) { const o = basis(s), l = lat(s) + erbij; return { x: o.x + o.nx * l, z: o.z + o.nz * l, lat: l, h: o.h }; },
+    if (!mijn) for (let s = m0; s < C[1].s && s0 < m0; s += 1) if (lat(s) < RUIM) { C.splice(1, 0, hoek(m0 + m.a * R, m.o + WIEL, 1)); break; }
+    return { b, s0, eind, huis, mijn: !!mijn, C, klossen, m, basis, lat, punt(s, erbij = 0) { const o = basis(s), l = lat(s) + erbij; return { x: o.x + o.nx * l, z: o.z + o.nz * l, lat: l, h: o.h }; },
       // de richting waarin de haas glijdt: om een klos heen draait hij in ruim een meter
       kijk(s) { const p = this.punt(s - .5), q = this.punt(s + .8); return Math.atan2(-(q.z - p.z), q.x - p.x); } };
   }
@@ -131,7 +147,7 @@ const Haas3D = (() => {
   function rit(K, H, kort) {
     const b = K.baan, w = H.w, G = brommer(), hs = K.haas.s, laatste = w.klossen[w.klossen.length - 2] || w.klossen[0], U = G.userData, zE = w.eind + H.naarZ, P = (s, l, y) => { const p = w.punt(s); return V3(p.x + w.basis(s).nx * (l - p.lat), y, p.z + w.basis(s).nz * (l - p.lat)); };
     // de baan van de brommer: overal net buiten de draad om, met een ruime boog om de klossen
-    const lijn = s => { let g = 0, n = 0; for (let i = -4; i <= 4; i++) { const q = s + i * 2; g += Math.max(w.lat(Math.max(q, w.s0)), 3.2) + NAAST; n++; } let u = 0; for (const k of w.klossen) u = Math.max(u, lerp(0, k.l + NAAST, zacht(Math.max(0, 1 - Math.abs(k.s - s) / 14) * 1.6))); return Math.min(7.2, Math.max(g / n, u)); };
+    const lijn = s => { let g = 0, n = 0; for (let i = -4; i <= 4; i++) { const q = s + i * 2; g += Math.max(w.lat(Math.max(q, w.s0)), 3.2) + NAAST; n++; } let u = 0; for (const k of w.klossen) u = Math.max(u, lerp(0, k.l + NAAST, zacht(Math.max(0, 1 - Math.abs(k.s - s) / 14) * 1.6))); return Math.min(w.mijn ? 7.4 : 7.2, Math.max(g / n, u)); };
     let neer = 0; const bijHok = s => { const uit = zacht((hs - s) / (hs - w.s0 - .5)), in_ = zacht((w.s0 - 3 - s) / 4.4); return lerp(lerp(lijn(hs), HOK, uit), 4.6, in_); }, zet = (s, ds, dt, d, terug) => { const l = q => q < hs ? bijHok(q) : lijn(q), r = terug ? 1 : -1, p = P(s, l(s), 0), q = P(s + r * .9, l(s + r * .9), 0), z = P(s + r * 1.8, l(s + r * 1.8), 0), a = Math.atan2(-(q.z - p.z), q.x - p.x), c = Math.atan2(-(z.z - q.z), z.x - q.x); G.position.copy(p); G.rotation.y = a; U.stap(ds, dt, clamp(Math.atan2(Math.sin(c - a), Math.cos(c - a)) * 1.6, -.5, .5), d, terug || neer ? 0 : 1); };
     // de rijder kijkt tegen de looprichting in, dus de klossen, de draad en de plek van de haas liggen rechts: daarom de rechtervoet
     const RIT = [], v = 10.5, t1 = 2 * 13 / v, LEG = 2.6; if (!kort) RIT.push([3, t => { const u = Math.max(0, t - .7); return zE - ZAK - 1.7 * u * u; }, t => ({ p: P(zE - ZAK - 11.6 + t * .25, .4, 1.25), l: V3(G.position.x + lerp(1.8, .3, t / 3), .85, G.position.z - .3), f: 40 })], [3, t => laatste.s + 15 - 11 * t, t => ({ p: P(laatste.s - 4.4, laatste.l - 2.3, .62), l: P(laatste.s + clamp(9 - t * 6, -3.5, 9), laatste.l + .4, .55), f: 50 })]);
@@ -147,5 +163,5 @@ const Haas3D = (() => {
       opzij() { G.visible = false; } };
     return R;
   }
-  return { rit, rondes, maat, weg, klossen, draad, huis, brommer, arm, span, maak, ARM, MIDDEN };
+  return { rit, rondes, maat, eigen, naarRing, vanRing, weg, klossen, draad, huis, brommer, arm, span, maak, ARM, MIDDEN };
 })();

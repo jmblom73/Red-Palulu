@@ -1,6 +1,6 @@
 /* BanenWerk: wat er met de baaneditor (js/baaneditor.js) aan de renbanen is veranderd (wens van Jeroen, 29-12-2026: "een editor-programmaatje om de banen mee te kunnen aanpassen en te kunnen opslaan").
    VAST: aanpassingen die voor iedereen in het spel zitten. Een eigen aanpassing in deze browser of bij het account gaat voor.
-   Een aanpassing: vorm (js/spel.js, zetBaan), reling, publiek, bomen, zonder, dingen (naam: wat er anders is, of weg) en nieuw (js/omgeving.js, bouw). Alle maten in meters. */
+   Een aanpassing: vorm (js/spel.js, zetBaan), reling, publiek, bomen, zonder, klossen, dingen (naam: wat er anders is, of weg) en nieuw (js/omgeving.js, bouw). Alle maten in meters. */
 const BanenWerk = (() => {
   const VAST = {/*VAST*/};
   const SL = 'red-palulu-banen-1', LEEG = Object.freeze({}), proef = {}; let eigen = {}, col = null;
@@ -25,6 +25,8 @@ const BanenWerk = (() => {
     { const x = getal(w.bomen, 0, 2); if (x !== undefined && x !== 1) u.bomen = x; } if (Array.isArray(w.zonder)) { const z = ['borden', 'parasols', 'vlaggen'].filter(k => w.zonder.includes(k)); if (z.length) u.zonder = z; }
     if (w.dingen && typeof w.dingen === 'object') { const q = {}; let n = 0; for (const k of Object.keys(w.dingen)) if (/^[a-z]+(\d+|@-?[\d.]+,-?[\d.]+)$/.test(k) && w.dingen[k] && typeof w.dingen[k] === 'object' && n++ < 900) q[k] = ding(w.dingen[k], k.match(/^[a-z]+/)[0]); if (n) u.dingen = q; }
     if (Array.isArray(w.nieuw)) { const l = [], ids = new Set(); for (const o of w.nieuw.slice(0, 600)) { if (!o || !SOORT.includes(o.s)) continue; const q = { ...NODIG[o.s], ...ding(o, o.s), s: o.s }; if (LIJN.includes(o.s) ? !q.p : !Number.isFinite(q.x) || !Number.isFinite(q.z)) continue; q.id = Math.round(q.id || 1); while (ids.has(q.id)) q.id++; ids.add(q.id); l.push(q); } if (l.length) u.nieuw = l; }
+    // eigen klossen (wens van Jeroen, 30-12-2026): [deel van de ronde, hoe ver erin van 0 tot 1, meters buiten de reling]. Zonder `klossen` liggen ze waar het spel ze legt (KLOSPLEK in js/spel.js)
+    if (Array.isArray(w.klossen)) u.klossen = w.klossen.filter(q => Array.isArray(q) && [0, 1, 2, 3].includes(q[0]) && Number.isFinite(q[1]) && Number.isFinite(q[2])).slice(0, 40).map(q => [q[0], getal(q[1], 0, 1), getal(q[2], .5, 9)]);
     return Object.keys(u).length ? u : null;
   }
   const lokaal = () => { try { const q = JSON.parse(localStorage.getItem(SL) || '{}'), u = {}; for (const id in q) if (Spel.BANEN[id] && q[id] && Number.isFinite(q[id].op)) u[id] = { op: q[id].op, w: schoon(q[id].w) }; return u; } catch (e) { return {}; } };
