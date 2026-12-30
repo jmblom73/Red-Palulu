@@ -4,6 +4,8 @@
 const Gemini = (() => {
   const STARTLIJN = ['startlijn', 1600, 1067, 52, 55];
   const TITEL = ['titel', 1600, 900, 58, 60, [.29, .89, .52, .78]], PLEK = { titel: TITEL, 'kennel-zomer': ['kennel-zomer', 1600, 900, 40, 60], 'kennel-winter': ['kennel-winter', 1600, 900, 40, 60], 'baan-gras': ['baan-gras', 1600, 900, 45, 60], 'baan-zand': ['baan-zand', 1600, 900, 40, 60], 'baan-polder': ['baan-polder', 1600, 900, 40, 60, [.31, .672, .63, .86]] };
+  // het filmpje bij de Volvo 240 met Lotje (wens van Jeroen, 30-12-2026), van zijn eigen Gemini-filmpje: img/gemini/auto-240.webm, en auto-240.webp is het eerste beeld ervan. De lus is gemaakt met beelden/autofilm/lus.py
+  const AUTO = ['auto-240', 1280, 720, 48, 60, [.17, .79, .17, .79]];
   // foto's tijdens het laden, op een wit randje zoals een afdruk uit 1987
   const LAAD = [['kantine', 900, 600, 50, 55], ['zandbakje', 900, 600, 50, 55], ['ere-ronde', 900, 600, 45, 60], ['laatste-bocht', 900, 506, 50, 50], ['finish', 900, 506, 50, 50], ['start', 900, 506, 50, 50], ['ren-zes', 900, 506, 50, 50], ['ren-stof', 900, 506, 50, 50], ['ren-duo', 900, 506, 50, 50], ['ren-achter-haas', 900, 506, 50, 50], ['sta-zes', 900, 506, 50, 50], ['sta-open', 900, 506, 50, 50], ['haas', 900, 506, 50, 50], ['eig-inlopen', 900, 506, 50, 50], ['eig-starthok', 900, 506, 50, 50], ['eig-aanmoedigen', 900, 506, 50, 50], ['publiek', 900, 506, 50, 50], ['parkeerplaats', 900, 506, 50, 50], ['inlopen', 900, 599, 50, 50], TITEL, STARTLIJN, ['start-blaffend', 900, 600, 50, 50], ['start-wachtend', 900, 600, 50, 50], ['start-gestroomd', 900, 600, 50, 50], ['start-gebukt', 900, 600, 50, 50]];
   // foto's bij de verhalen (de groep van 29-12-2026): [breedte, hoogte]
@@ -13,5 +15,5 @@ const Gemini = (() => {
   const KOP = ['fleur', 'bliksem', 'janssen', 'nachttrein', 'maandag', 'stormwind', 'oudgoud'], kop = r => { const n = (r.naam || '').toLowerCase().replace(/ /g, ''), k = /^d\d+$/.test(r.id || '') && KOP.find(q => n.includes(q)); return k ? `<img class="vacht foto kop" src="img/gemini/kop-${k}.webp" alt="" loading="lazy" decoding="sync">` : ''; };
   const grey = (h, v) => { const f = h.id === 'paapie' ? 'img/honden/hond-paapie' : v.wit > .25 ? 'img/gemini/grey-bont' : v.gestroomd ? 'img/gemini/grey-gestroomd' : /^zwart/.test(v.naam) ? 'img/gemini/grey-zwart' : ''; return f ? `<img class="greykaart" src="${f}.webp" alt="" loading="lazy" decoding="sync">` : '<i class="greykaart"></i>'; };
   let beurt = Math.floor(Math.random() * LAAD.length); const pad = b => `img/gemini/${b[0]}.webp`;
-  return { kop, grey, MAAT, foto, mini, PLEK, LAAD, pad, plek: k => PLEK[k] || null, laad: () => LAAD[beurt++ % LAAD.length] };
+  return { AUTO, kop, grey, MAAT, foto, mini, PLEK, LAAD, pad, plek: k => PLEK[k] || null, laad: () => LAAD[beurt++ % LAAD.length] };
 })();
