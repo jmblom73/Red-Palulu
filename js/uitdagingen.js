@@ -1,0 +1,76 @@
+/* Uitdagingen (wens van Jeroen, 30-12-2026): "Uitdagingen met bekers. Wat je haalt, komt in de Prijzenkast en blijft daar, ook als je opnieuw begint."
+   De bekers staan los van de kennel, in een eigen vak van deze browser en op claude.ai ook bij het account. Een nieuwe kennel of een volledige reset laat ze staan; bij de reset kan de speler ze apart laten wissen.
+   Of een uitdaging gehaald is, wordt steeds afgelezen uit de kennel zelf (uitslagen, bekers, ouders). Er hoeft dus niets extra's bewaard te worden, en een kennel van voor deze uitdagingen telt gewoon mee. Alle uitdagingen zijn verzonnen door Claude. */
+const Uitdaging = (() => {
+  const KIESBEGIN = false; // op true zodra de speler zijn begin kan kiezen (S.begin 'lotje', 'pups' of 'schuld'): dan verschijnen de uitdagingen met `als`
+  const jaar = t => new Date(t).getUTCFullYear(), won = b => (b.p || 1) === 1, uniek = l => [...new Set(l)], telt = (n, van, wat = '') => ({ n: Math.min(n, van), van, wat }), hoogst = l => l.reduce((a, b) => b.n > a.n ? b : a, { n: 0 });
+  const van = (S, b) => S.honden.find(h => b.id ? h.id === b.id : h.naam === b.h), zeges = (S, h) => S.bekers.filter(b => won(b) && van(S, b) === h), titels = S => S.bekers.filter(b => won(b) && b.ti);
+  const ouders = (S, h) => (h.pid || []).map(id => S.honden.find(x => x.id === id)).filter(Boolean), eigen = (S, h) => !!h && !h.echt && !h.gekocht && ouders(S, h).length > 0; // zelf gefokt: een van de ouders woont (of woonde) in deze kennel
+  const vanLotje = (S, h, n = 0) => n < 12 && ouders(S, h).some(o => o.echt || vanLotje(S, o, n + 1)), nk = b => /^Nederlands kampioenschap$/.test(b.ti), ek = b => /^Europees/.test(b.ti);
+  const eind = S => S.einde ? 9999 : jaar(S.t), jarenVan = S => { const l = []; for (let j = jaar(Spel.KAL[0].t); j <= jaar(Spel.KAL[Spel.slot(S)].t); j++) l.push(j); return l; };
+  const begin = S => S.begin || 'lotje';
+  // de zeges in finales op rij van één hond, geteld per dag dat hij liep; de vrije klasse geeft geen beker en breekt de rij niet
+  const opRij = (S, h) => { const w = new Set(zeges(S, h).map(b => b.t)); let r = 0, best = 0; for (const t of uniek(h.uitslagen.filter(u => u.kl !== 'V').map(u => u.t)).sort((a, b) => a - b)) { r = w.has(t) ? r + 1 : 0; best = Math.max(best, r); } return best; };
+  const geslacht = (S, j) => { const l = S.honden.filter(h => h.uitslagen.some(u => jaar(u.t) === j)); return { reu: l.find(h => h.sekse === 'reu'), teven: l.filter(h => h.sekse === 'teef' && zeges(S, h).some(b => jaar(b.t) === j)).length }; };
+  const reeks = (S, h) => zeges(S, h).length ? 1 + Math.max(0, ...ouders(S, h).map(o => reeks(S, o))) : 0; // hoeveel generaties achter elkaar een finale wonnen
+
+  /* id mag nooit veranderen: daaronder staat de beker bewaard. g = brons, zilver of goud. kijk(S) geeft hoe ver je bent: n van de `van`, met bij n >= van de beker. dicht = een reden waarom het in deze kennel niet meer kan. als = alleen tonen bij dit begin van de kennel */
+  const LIJST = [
+    { id: 'eigenfok', g: 1, i: 'mand', n: 'Uit eigen mand', x: 'Win een finale met een hond die je zelf fokte.', kijk: S => telt(S.honden.some(h => eigen(S, h) && zeges(S, h).length) ? 1 : 0, 1) },
+    { id: 'banen', g: 1, i: 'baan', n: 'Rondje renbaan', x: 'Win finales op zes verschillende banen.', kijk: S => telt(uniek(S.bekers.filter(won).map(b => b.b)).length, 6, 'banen') },
+    { id: 'haas', g: 1, i: 'haas', n: 'Vaste hand', x: 'Rijd zelf de haas in een echte ren, met 90% van de tijd op de goede afstand.', kijk: S => telt(S.dienst?.best || 0, 90, '%') },
+    { id: 'kas', g: 1, i: 'geld', n: 'Volle sigarenkist', x: 'Heb 2.000 gulden in kas.', kijk: S => telt(Math.max(0, Math.floor(S.kas || 0)), 2000, 'gulden') },
+    { id: 'terugweg', g: 1, i: 'pijl', n: 'De weg terug', x: 'Win een finale in klasse A met een hond die ooit in klasse C liep.', kijk: S => { const l = S.honden.filter(h => h.uitslagen.some(u => u.kl === 'C')); return telt(l.some(h => zeges(S, h).some(b => b.kl === 'A' && h.uitslagen.some(u => u.kl === 'C' && u.t < b.t))) ? 1 : 0, 1); } },
+    { id: 'hattrick', g: 2, i: 'drie', n: 'Hattrick', x: 'Win met dezelfde hond drie finales op rij.', kijk: S => telt(Math.max(0, ...S.honden.map(h => opRij(S, h))), 3, 'op rij') },
+    { id: 'dames', g: 2, i: 'teef', n: 'De damesploeg', x: 'Win in één seizoen finales met drie verschillende teven, en laat dat jaar geen reu starten.', kijk: S => { const nu = jaar(S.t), goed = jarenVan(S).filter(j => j < eind(S)).map(j => geslacht(S, j)).filter(q => !q.reu && q.teven >= 3); if (goed.length) return telt(3, 3, 'teven'); const q = geslacht(S, nu); return q.reu ? { ...telt(0, 3, 'teven'), stil: `Dit seizoen liep ${q.reu.naam} al. Volgend jaar kan het weer.` } : { ...telt(Math.min(q.teven, 3), 3, 'teven'), open: 1, stil: q.teven >= 3 ? 'De drie teven zijn er. Laat tot het eind van het jaar geen reu meer starten.' : '' }; } },
+    { id: 'nest', g: 2, i: 'nest', n: 'Een gouden nest', x: 'Laat drie pups uit hetzelfde nest elk een finale winnen.', kijk: S => { const l = {}; for (const h of S.honden) if (eigen(S, h) && zeges(S, h).length) { const k = h.pid.join() + Math.round(h.geb / 864e5); l[k] = (l[k] || 0) + 1; } return telt(Math.max(0, ...Object.values(l)), 3, 'pups'); } },
+    { id: 'oud', g: 2, i: 'klok', n: 'Een oude rot', x: 'Win een finale met een hond van zes jaar of ouder.', kijk: S => telt(S.honden.some(h => zeges(S, h).some(b => Spel.maanden(h, b.t) >= 72)) ? 1 : 0, 1) },
+    { id: 'schaduw', g: 2, i: 'zon', n: 'Uit Lotjes schaduw', x: 'Win voor 1992 een kampioenstitel met een andere hond dan Lotje.', kijk: S => { const ok = titels(S).some(b => jaar(b.t) < 1992 && !van(S, b)?.echt); return { ...telt(ok ? 1 : 0, 1), dicht: !ok && eind(S) > 1991 ? 'Het is na 1991, dus dit kan pas weer in een nieuwe kennel.' : '' }; } },
+    { id: 'schuld', g: 2, i: 'geld', n: 'Uit de rode cijfers', x: 'Begin met de kennel vol schulden en betaal alles terug.', als: 'schuld', kijk: S => ({ ...telt(S.schuldvrij ? 1 : 0, 1), stil: S.schuld > 0 ? `Nog ${Math.ceil(S.schuld)} gulden te gaan.` : '' }) },
+    { id: 'bodem', g: 3, i: 'mand', n: 'Kampioen van eigen bodem', x: 'Win een kampioenstitel met een zelf gefokte hond, zonder ooit een hond te kopen.', kijk: S => { const k = S.honden.filter(h => h.gekocht), l = titels(S).filter(b => eigen(S, van(S, b)) && !k.some(h => h.gekocht.t <= b.t)); return { ...telt(l.length ? 1 : 0, 1), dicht: !l.length && k.length ? `In deze kennel kocht je ${k[0].naam}, dus dit kan pas weer in een nieuwe kennel.` : '' }; } },
+    { id: 'dubbel', g: 3, i: 'kroon', n: 'De dubbel', x: 'Word met dezelfde hond in één jaar Nederlands en Europees kampioen.', kijk: S => { const l = titels(S), per = l.map(b => { const z = l.filter(q => jaar(q.t) === jaar(b.t) && van(S, q) && van(S, q) === van(S, b)); return { j: jaar(b.t), n: +z.some(nk) + +z.some(ek) }; }), vol = per.find(q => q.n === 2); return telt(vol ? 2 : hoogst(per.filter(q => q.j === jaar(S.t))).n, 2, 'titels dit jaar'); } },
+    { id: 'generaties', g: 3, i: 'boom', n: 'Drie generaties', x: 'Laat een hond, zijn kind en zijn kleinkind elk een finale winnen.', kijk: S => telt(Math.max(0, ...S.honden.map(h => reeks(S, h))), 3, 'generaties') },
+    { id: 'erfenis', g: 3, i: 'hart', n: 'Lotjes erfenis', x: 'Win na 1991 een kampioenstitel met een nakomeling van Lotje.', kijk: S => { const L = S.honden.some(h => h.echt); return { ...telt(titels(S).some(b => jaar(b.t) > 1991 && van(S, b) && vanLotje(S, van(S, b))) ? 1 : 0, 1), dicht: L ? '' : 'In deze kennel woont Lotje niet.' }; } },
+    { id: 'elkjaar', g: 3, i: 'ster', n: 'Elk jaar raak', x: 'Win in elk seizoen minstens één kampioenstitel, van het eerste tot en met het laatste.', kijk: S => { const J = jarenVan(S), l = J.filter(j => titels(S).some(b => jaar(b.t) === j)), mis = J.find(j => j < eind(S) && !l.includes(j)); return { ...telt(l.length, J.length, 'seizoenen'), dicht: mis ? `In ${mis} won je geen titel, dus dit kan pas weer in een nieuwe kennel.` : '' }; } },
+    { id: 'zonder', g: 3, i: 'zon', n: 'Zonder Lotje', x: 'Begin een kennel met twee onbekende pups en win een kampioenstitel.', als: 'pups', kijk: S => telt(begin(S) === 'pups' && titels(S).length ? 1 : 0, 1) }
+  ].filter(q => (!q.als || KIESBEGIN) && (q.id !== 'erfenis' || jaar(Spel.KAL.at(-1).t) > 1992)); // na 1991 een titel winnen kan pas als het spel zo ver doorloopt
+  const GRAAD = { 1: 'brons', 2: 'zilver', 3: 'goud' };
+  // hoe ver is deze kennel? Een uitdaging die bij een ander begin hoort, kan hier niet
+  function stand(S, q) {
+    if (!S) return null; if (q.als && begin(S) !== q.als) return { n: 0, van: 1, wat: '', dicht: q.als === 'pups' ? 'Kies bij een nieuwe kennel voor de twee onbekende pups.' : 'Kies bij een nieuwe kennel voor de kennel vol schulden.' };
+    try { return q.kijk(S); } catch (e) { console.warn('Uitdaging', q.id, e); return { n: 0, van: 1, wat: '' }; }
+  }
+
+  /* ---------- bewaren: { v, wis, l: { id: { op, k: kennel, t: dag in het spel } } }. wis = op dat moment zijn alle bekers gewist, zodat ze niet terugkomen vanaf een ander apparaat ---------- */
+  const SLEUTEL = 'red-palulu-uitdagingen-1', leeg = () => ({ v: 1, wis: 0, l: {} }), nieuw = []; let doc = null;
+  const schoon = p => { const r = leeg(); if (!p || p.v !== 1) return r; r.wis = Number.isFinite(p.wis) ? p.wis : 0; /* ook bekers die deze versie nog niet kent, blijven bewaard: een ander apparaat kan een nieuwere versie hebben */ for (const [id, b] of Object.entries(p.l && typeof p.l === 'object' ? p.l : {}).slice(0, 99)) { if (/^[a-z]{2,20}$/.test(id) && b && Number.isFinite(b.op) && Number.isFinite(b.t) && b.op > r.wis) r.l[id] = { op: b.op, t: b.t, k: String(b.k || '').slice(0, 40) }; } return r; };
+  const lokaal = () => { try { return schoon(JSON.parse(localStorage.getItem(SLEUTEL) || 'null')); } catch (e) { return leeg(); } };
+  const samen = (a, b) => { const r = leeg(); r.wis = Math.max(a.wis, b.wis); for (const id of uniek([...Object.keys(a.l), ...Object.keys(b.l)])) { const l = [a.l[id], b.l[id]].filter(q => q && q.op > r.wis).sort((x, y) => x.op - y.op); if (l[0]) r.l[id] = l[0]; } return r; };
+  let D = lokaal();
+  const schrijf = () => { try { localStorage.setItem(SLEUTEL, JSON.stringify(D)); return true; } catch (e) { if (typeof Fotos !== 'undefined' && Fotos.ruim()) return schrijf(); return false; } }, stuur = async () => { if (!doc) return; try { await doc.set({ json: JSON.stringify(D) }); } catch (e) { console.warn('Uitdagingen bewaren bij account lukte niet', e); } };
+  return {
+    LIJST, GRAAD, stand, nieuw,
+    get gehaald() { return D.l; }, get aantal() { return LIJST.filter(q => D.l[q.id]).length; },
+    // na elke stap in het spel: zijn er bekers bij gekomen? De oefenkennel en de vrije modus tellen niet mee
+    kijk(S) { if (!S || S.oefen || S.vrij) return; let bij = 0; for (const q of LIJST) if (!D.l[q.id]) { const s = stand(S, q); if (s && !s.dicht && !s.open && s.n >= s.van) { D.l[q.id] = { op: Math.max(Date.now(), D.wis + 1), t: S.t, k: String(S.kennel || '').slice(0, 40) }; nieuw.push(q.id); bij = 1; } } if (bij) { schrijf(); stuur(); } },
+    pak: () => JSON.parse(JSON.stringify(D)),
+    // uit een kennelbestand: wat je daar al had, komt erbij. Er gaat nooit een beker af
+    voegBij(p) { const q = schoon(p); q.wis = 0; for (const b of Object.values(q.l)) b.op = Math.max(b.op, D.wis + 1); /* zelf een bestand openen gaat voor een eerdere wis */ D = samen(D, q); schrijf(); stuur(); },
+    async wis() { D = { ...leeg(), wis: Date.now() }; nieuw.length = 0; schrijf(); await Promise.race([stuur(), new Promise(r => setTimeout(r, 4000))]); },
+    async account(klaar) { try { if (!self.claude || !claude.use) return; const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (!db || !user) return; const id = await user.id(); if (!id) return; const d = db.doc('data/users/' + id + '/uitdagingen'), s = await d.get(), ver = s.exists ? schoon(JSON.parse(s.data().json)) : leeg(), oud = JSON.stringify(D); if (s.metadata && s.metadata.fromCache) return; D = samen(D, ver); doc = d; if (JSON.stringify(D) !== oud) { schrijf(); klaar?.(); } if (JSON.stringify(D) !== JSON.stringify(ver)) await stuur(); } catch (e) { console.warn('Uitdagingen bij account niet bereikbaar', e); } }
+  };
+})();
+
+/* de bekers zelf: getekend in brons, zilver en goud, met op elke beker een eigen teken. Nog niet gehaald is een schim */
+const UitdagingBeker = (() => {
+  const KLEUR = { 1: ['#f0b98a', '#b56a35', '#6d3817'], 2: ['#ffffff', '#b4bcc4', '#66707a'], 3: ['#fff0a8', '#e2ab1f', '#8a5d08'] };
+  const T = { // het teken, in een vak van 24 bij 24
+    mand: '<path d="M3 13h18l-2 7H5z"/><path d="M6 13c0-5 3-7 6-7s6 2 6 7"/>', baan: '<rect x="2.500" y="6" width="19" height="12" rx="6"/><path d="M8 12h8"/>', haas: '<path d="M9 11C6 8 6 3 8 3s3 4 3 7M13 10c0-3 1-7 3-7s2 5-1 8"/><circle cx="12" cy="15.500" r="5.500"/>', geld: '<circle cx="12" cy="12" r="9"/><path d="M15 6.500c-3-1-4 1-4.500 4L9 18M8 11.500h6"/>',
+    pijl: '<path d="M4 19l6-7 4 3 6-9M15 6h5v5"/>', drie: '<path d="M7 5h9l-5 6c4-.5 6 2 6 4.200C17 18 14.500 20 11.500 20 9 20 7.500 19 6.500 17.500"/>', teef: '<circle cx="12" cy="8.500" r="5.500"/><path d="M12 14v8M8 18.500h8"/>', nest: '<circle cx="6" cy="9" r="3"/><circle cx="18" cy="9" r="3"/><circle cx="12" cy="7" r="3"/><path d="M3 15h18c-1 4-4 6-9 6s-8-2-9-6z"/>',
+    klok: '<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l4 2.500"/>', zon: '<circle cx="12" cy="12" r="4.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', kroon: '<path d="M3 18V7l5 5 4-7 4 7 5-5v11z"/>', boom: '<path d="M12 4v5M12 9H6v5M12 9h6v5"/><circle cx="12" cy="4" r="2"/><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/>',
+    hart: '<path d="M12 20C4 14 3 10 3 8c0-5 7-6 9-1 2-5 9-4 9 1 0 2-1 6-9 12z"/>', ster: '<path d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.300 6.700L12 17.500l-6 3.300 1.300-6.700-5-4.600 6.800-.8z"/>'
+  };
+  let nr = 0;
+  return (q, heb = true) => { const id = 'ub' + ++nr, [a, b, c] = heb ? KLEUR[q.g] : ['currentColor', 'currentColor', 'currentColor'], v = heb ? `url(#${id})` : 'none', lijn = heb ? c : 'currentColor';
+    return `<svg class="ubeker${heb ? '' : ' schim'}" viewBox="0 0 80 100" aria-hidden="true">${heb ? `<defs><linearGradient id="${id}"><stop offset="0" stop-color="${b}"/><stop offset=".28" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>` : ''}<g stroke="${lijn}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${heb ? '' : ' stroke-dasharray="3 4"'}><path d="M18 16C4 14 4 40 24 44M62 16c14-2 14 24-6 28" fill="none" stroke="${heb ? b : lijn}" stroke-width="${heb ? 5 : 2}"/><path d="M15 8h50c0 26-6 42-19 47v14h-12V55C21 50 15 34 15 8z" fill="${v}"/><path d="M27 69h26l4 9H23z" fill="${v}"/><path d="M17 78h46v14H17z" fill="${heb ? '#2b2119' : 'none'}"/></g>${heb ? `<path d="M22 13c1 16 4 26 9 32" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><path d="M27 82h26v6H27z" fill="${b}"/>` : ''}<g transform="translate(27 15) scale(1.080)" fill="none" stroke="${lijn}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${T[q.i]}</g></svg>`; };
+})();
