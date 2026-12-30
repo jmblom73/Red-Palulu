@@ -1,0 +1,17 @@
+/* Finale: het voorstellen van de zes honden en de trage finish (js/finale.js). Het paneel volgt de stijl van het spel: standaard papier van het programmaboekje, hieronder de andere drie. */
+:root{--fp:#f7e6a1;--fi:#1f1a10;--fr:#b3121b}
+:root[data-hud=renbaan][data-kleur=donker]{--fp:#2a2410;--fi:#f7dc6b;--fr:#ff8f8a}:root[data-hud=televisie]{--fp:#122f8f;--fi:#fff;--fr:#ffcf1f}:root[data-hud=reling]{--fp:#14181c;--fi:#fff;--fr:#ffb3ae}:root[data-hud=gewoon]{--fp:#1a1712;--fi:#fff;--fr:#f5c918}:root[data-kleur=grijs]{--fp:#33363c;--fi:#fff;--fr:#fff}
+/* zolang dit loopt, is de rest van de knoppen weg; Overslaan, Pauze en de datum blijven */
+:root:not(#k#k#k#k) #hud.koers.tussen>:not(#voorstel,#ritweg,#pauze,#rec){display:none!important}
+/* op een liggende telefoon verbergt de ren alles wat niet bij het sturen hoort */:root:not(#k#k#k#k) #hud.koers.tussen>#voorstel{display:grid!important}
+#voorstel{position:absolute;left:28px;bottom:28px;max-width:min(660px,calc(100vw - 270px));display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;padding:16px 22px 14px 16px;background:var(--fp);color:var(--fi);border-radius:4px;text-shadow:none;box-shadow:0 6px 24px rgb(0 0 0/.35);z-index:3}
+#voorstel.naar{grid-template-columns:1fr;padding-left:22px}
+#voorstel small{display:block;font:600 16px/1.2 var(--lees);opacity:1}#voorstel .vnaam{display:block;font:800 34px/1.05 var(--kop);margin:3px 0 6px;overflow-wrap:anywhere}#voorstel.ik .vnaam{color:var(--fr)}
+#voorstel .vdek{display:grid;place-content:center;width:84px;height:92px;font:800 62px/1 var(--kop);border:2px solid var(--fi);border-radius:4px}
+#voorstel .vdek.zes{text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}
+#voorstel ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;padding:0;font:400 16px/1.2 var(--lees)}#voorstel li b{font:800 22px/1.1 var(--kop);margin-right:6px}
+#voorstel>div>span{font:600 19px/1.4 var(--lees)}#voorstel .dk{display:inline-grid;vertical-align:-5px}
+#voorstel .vtel{grid-column:1/-1;display:flex;gap:5px;margin:8px 0 0}#voorstel .vtel i{flex:1;height:4px;border-radius:2px;background:var(--fi);opacity:.22}#voorstel .vtel .was{opacity:.6}#voorstel .vtel .nu{opacity:1;background:var(--fr)}
+:root:not(#k#k#k#k) #hud.tussen #ritweg{left:auto;right:28px;bottom:28px;transform:none;min-width:0}
+@media(max-width:760px){#voorstel{left:12px;right:12px;bottom:84px;max-width:none;padding:12px 14px;gap:4px 12px}#voorstel .vdek{width:60px;height:68px;font-size:44px}#voorstel .vnaam{font-size:26px}#voorstel small{font-size:15px}#voorstel ul{font-size:15px;gap:2px 16px}:root:not(#k#k#k#k) #hud.tussen #ritweg{right:12px;bottom:14px;min-height:52px}}
+@media(orientation:landscape) and (max-height:520px) and (pointer:coarse){#voorstel{left:max(14px,env(safe-area-inset-left));right:auto;bottom:12px;max-width:calc(100vw - 220px);padding:9px 14px 9px 10px}#voorstel .vdek{width:52px;height:58px;font-size:40px}#voorstel .vnaam{font-size:23px;margin:1px 0 3px}#voorstel .vtel{margin-top:4px}:root:not(#k#k#k#k) #hud.tussen #ritweg{right:14px;bottom:12px;min-height:50px}}
