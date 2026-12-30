@@ -7,10 +7,12 @@ const Parkeer3D = (() => {
   const LINKS = [['hatch', { kleur: '#a5181d', metaal: 0, plaat: 'HAZ.015', be: 1 }], ['combi', { kleur: '#e8e6df', metaal: 0, plaat: 'WI-24-PE' }], ['hatch', { kleur: '#d8b43a', metaal: 0, plaat: 'RE-35-NA' }], ['combi', { kleur: '#3b4f78', plaat: 'KOP.350', be: 1 }]];
   const RECHTS = [['bus', { kleur: '#a8542a', dak: '#e6dcc0', metaal: 0, plaat: 'BO-17-CH' }], ['combi', { kleur: '#7d8488', plaat: 'WHI.475', be: 1 }], ['bus', { kleur: '#33604a', dak: '#e9e4d2', metaal: 0, plaat: 'SO-22-KE' }]];
   const BAND = ['#d8a92a', '#2f6b46', '#7a4a78', '#1f1f1f'];
+  // vanaf welk jaar het gezin de bordeauxrode Volvo 940 rijdt. Sinds 30-12-2026 nooit meer (Jeroen: "vergeet de latere 940"). Zet hier 1990 om hem terug te krijgen
+  const NIEUWE_AUTO = Infinity;
   /* x: { S, G: de baan, jaar, zaad, hond(h, o), persoon(i, o), zegt(d, s, v), buren: [h, h], stil, regen, nat } */
   function maak(x) {
     const { S, G, stil, regen = 0, nat = 0, schuil = 0 } = x, /* schuil: het onweert, alle honden liggen in de auto en de buren zijn binnen */ pl = G.userData.parkeer; if (!pl) return null; const licht = ['licht', 'tv'].includes(Kwaliteit.k), a = pl.a, u = V3(Math.cos(a), 0, -Math.sin(a)), w = V3(Math.sin(a), 0, Math.cos(a)), hier = (i, j, y = 0) => V3(pl.x, y, pl.z).addScaledVector(u, i).addScaledVector(w, j), groep = new THREE.Group(); S.add(groep);
-    const zet = (o, i, j, phi) => { o.position.copy(hier(i, j)); o.rotation.y = a + phi; groep.add(o); o.updateMatrixWorld(true); return o; }, nieuw = x.jaar >= 1990 ? 1 : 0;
+    const zet = (o, i, j, phi) => { o.position.copy(hier(i, j)); o.rotation.y = a + phi; groep.add(o); o.updateMatrixWorld(true); return o; }, nieuw = x.jaar >= NIEUWE_AUTO ? 1 : 0;
     const auto = zet(Auto3D.maak(EIGEN[nieuw][0], { ...EIGEN[nieuw][1], open: 1, bench: 1 }), -.42, .45, PI / 2 + .6), bz = x.zaad, L = LINKS[bz % LINKS.length], R = RECHTS[(bz >> 1) % RECHTS.length];
     zet(Auto3D.maak(...L), -5.5, .1, PI / 2 + .1); zet(Auto3D.maak(...R), 4.9, -1.1, PI / 2 + .16);
     // spullen: een klapstoel, een koelbox en een thermoskan
