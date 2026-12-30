@@ -62,7 +62,7 @@ globalThis.Leven = (() => {
   }
 
   /* ---------- 6. rivalen: wie wint er van wie? h.tegen = { id: [gewonnen, verloren, reeks, naam] } ---------- */
-  const VAST = { rivale: { n: 'Tineke' }, esmee: { n: 'Esmée van de Eloisepolder' }, mads: { n: 'Mads el Kabal' }, insulotje: { n: "Hattrick's Insulotje" } /* alleen in een kennel zonder Lotje */ }, TEGENMAX = 14;
+  const VAST = { rivale: { n: 'Tineke' }, esmee: { n: 'Esmée van de Eloisepolder' }, mads: { n: 'Mads el Kabal' }, insulotje: { n: "Hattrick's Insulotje" } /* alleen in een kennel zonder Lotje */, ...Object.fromEntries(Object.entries(Spel.JONG).map(([id, J]) => [id, { n: J.naam }])) }, TEGENMAX = 14;
   const speciaal = r => !!(VAST[r.id] || r.terug || r.aarts);
   function duel(S, h, r, voor) { const T = h.tegen = h.tegen || {}, q = T[r.id] = T[r.id] || [0, 0, 0, r.naam]; q[3] = r.naam; q[voor ? 0 : 1]++; q[2] = voor ? Math.max(1, q[2] + 1) : Math.min(-1, q[2] - 1); const n = q[0] + q[1];
     if (!speciaal(r) && n >= 6 && Math.abs(q[0] - q[1]) <= 2 && !Object.keys(T).some(id => T[id][4])) { r.aarts = 1; q[4] = 1; q[5] = S.t; } if (r.terug) q[6] = 1; return q; }
@@ -76,6 +76,9 @@ globalThis.Leven = (() => {
       : r.id === 'esmee' ? n < 3 ? 'Klein, licht en als eerste weg. Wie haar wil hebben, moet haar inhalen.' : r.reeks >= 3 ? 'Esmée kijkt tegenwoordig over haar schouder. Dat kost haar een meter.' : r.reeks <= -3 ? 'Van Esmée ken je vooral de achterkant.' : 'Esmée weet precies waar de binnenbocht is. Je hond inmiddels ook.'
       : r.id === 'mads' ? n < 3 ? 'Gitzwart en razendsnel. Hij bemoeit zich graag met zijn buurman.' : r.reeks >= 3 ? 'Mads gromt niet meer. Mads denkt na.' : r.reeks <= -3 ? 'Mads heeft de gewoonte om net voor de finish opzij te kijken. Naar jou.' : 'Als Mads el Kabal in het veld staat, gaat iedereen een stap dichter bij de reling staan.'
       : r.id === 'insulotje' ? n < 3 ? 'Thuis heet ze gewoon Lotje. Op de baan is ze weg voor je haar naam hebt gezegd.' : r.reeks >= 3 ? 'Lotje verliest niet vaak drie keer achter elkaar. Ze kijkt alsof ze het heeft geteld.' : r.reeks <= -3 ? 'Lotje staat al in de zandbak als jouw hond nog bezig is met de laatste bocht.' : 'Lotje waait uit in de laatste bocht. Daar ligt je kans, als je er dan nog bij bent.'
+      : r.id === 'evi' ? n < 3 ? 'De dochter van Esmée. Ook als eerste weg, en ze houdt het langer vol dan haar moeder.' : r.reeks >= 3 ? 'Evi start nog steeds als eerste. Alleen komt ze niet meer als eerste aan.' : r.reeks <= -3 ? 'Evi heeft de achterkant van haar moeder. Je hond kent hem goed.' : 'Evi en je hond nemen dezelfde binnenbocht. Dat past net niet.'
+      : r.id === 'tinka' ? n < 3 ? 'De dochter van Tineke. Net zo groot en sterk, maar met een plan.' : r.reeks >= 3 ? 'Tinka loopt je hond al een paar keer achterna. Snuiven doet ze ook, dat zit in de familie.' : r.reeks <= -3 ? 'Tinka laat je eerst denken dat je gewonnen hebt.' : 'Tinka begint rustig. Je hond weet inmiddels dat dat niets betekent.'
+      : r.id === 'mikkel' ? n < 3 ? 'De zoon van Mads. Weg als een pijl, en bemoeizuchtig op zijn tijd.' : r.reeks >= 3 ? 'Mikkel gromt als zijn vader. Het helpt niet.' : r.reeks <= -3 ? 'Mikkel kijkt bij de finish opzij, precies zoals Mads dat deed.' : 'Tussen Mikkel en je hond gaat het om de eerste bocht. Wie daar voor ligt, blijft vaak voor.'
         : r.terug ? 'Uit je eigen nest. Je herkent de manier van slapen, en helaas ook de manier van winnen.' : n < 10 ? 'Steeds weer in dezelfde ren, steeds weer om een neuslengte.' : 'Niemand weet hoe het begon. Nu gaat het om de eer.';
     return `${t} ${standTekst(h, r)}`;
   }

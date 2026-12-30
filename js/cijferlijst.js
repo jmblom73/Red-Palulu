@@ -3,8 +3,8 @@
    Een getal zonder regel komt vanzelf onderaan zijn groep, dus er kan niets vergeten worden. */
 const CijferLijst = (() => {
   const EIG = Spel.EIG, EK = Spel.EK, KL = { A: 'klasse A', B: 'klasse B', C: 'klasse C', V: 'vrije klasse', T: 'titelwedstrijd' }, GES = { reu: 'reuen', teef: 'teven' };
-  const NAAM = { lotje: 'Lotje', tineke: 'Tineke', esmee: 'Esmée', mads: 'Mads', paapie: 'Paapie' }; for (const r of Spel.REUEN) NAAM[r.id] = r.naam;
-  const VAST = ['lotje', 'tineke', 'esmee', 'mads', 'paapie'], STAND = { rustig: 'Rustig inlopen', sprint: 'Met sprintjes', geen: 'Niet inlopen' };
+  const NAAM = { lotje: 'Lotje', tineke: 'Tineke', esmee: 'Esmée', mads: 'Mads', paapie: 'Paapie', evi: 'Evi', tinka: 'Tinka', mikkel: 'Mikkel' }; for (const r of Spel.REUEN) NAAM[r.id] = r.naam;
+  const VAST = ['lotje', 'tineke', 'esmee', 'mads', 'paapie', 'evi', 'tinka', 'mikkel'], STAND = { rustig: 'Rustig inlopen', sprint: 'Met sprintjes', geen: 'Niet inlopen' };
   const MOM = { superstart: 'Superstart', slechtestart: 'Slechte start', tevroeg: 'Te vroeg weg', vleugels: 'Vleugels', superbocht: 'Superbocht', wijdebocht: 'Wijde bocht', eindboost: 'Eindboost', pijpleeg: 'Pijp leeg', misstap: 'Misstap', afgeleid: 'Afgeleid', kramp: 'Spierkramp' };
   const naamVan = (o, k) => o[k]?.n || o[k]?.naam || k, MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   /* ---------- groepen: [id, naam, wat het is, de proef die erbij past] ---------- */
@@ -330,6 +330,7 @@ LOOPS|Loops duurt|d
 NALOOPS|Na de loopsheid minder in vorm|d
 NALOOPREM|Na de loopsheid langzamer|m/s
 #klas
+JAARGROEI|Tegenstanders beter, per jaar na 1991|p
 PROMO|Punten voor promotie of degradatie|st
 KENNELMAX|Plaats voor honden in je kennel|st
 DEG.half|Degradatiepunten na de halve finale|st
@@ -340,6 +341,7 @@ MADSKOMT|Kans dat Mads er is|%
 RIVALEKOMT|Kans dat Tineke er is|%
 RIVALEDOM|Tineke is eigenwijs|%|In dit deel van haar rennen wil ze niet om een ander heen.
 ESMEEKOMT|Kans dat Esmée er is|%
+JONGKOMT|Kans dat Evi, Tinka of Mikkel er is|%
 #geld
 DEKGELD.van|Dekgeld dat je betaalt, minstens|f
 DEKGELD.tot|Dekgeld dat je betaalt, gewoon|f

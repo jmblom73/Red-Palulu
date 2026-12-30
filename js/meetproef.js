@@ -4,7 +4,7 @@ const MeetBron = Spel => {
   const { EK, DAG, KAL, BANEN, clamp, dat, Koers } = Spel; let z = 1; const kopie = x => JSON.parse(JSON.stringify(x));
   const worp = () => { z = (z + 0x6D2B79F5) | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const schud = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
-  const VAST = { tineke: ['rivale', 'rivale'], esmee: ['esmee', 'esmee'], mads: ['mads', 'madsHond'] };
+  const VAST = { tineke: ['rivale', 'rivale'], esmee: ['esmee', 'esmee'], mads: ['mads', 'madsHond'], ...Object.fromEntries(Object.keys(Spel.JONG).map(id => [id, [id, 'jong']])) };
   // bij een loopbaan worden niet alle rennen bewaard als band: dat scheelt de helft van de tijd
   const kaal = K => { K.band = null; return K; };
 
@@ -12,7 +12,7 @@ const MeetBron = Spel => {
   function stal(o) {
     const T = dat(`${o.jaar}-05-20`), s = Spel.nieuw('proef'), i = KAL.findIndex(e => e.baan && !e.weg && e.t >= T); s.i = i; s.t = KAL[i].t; s.droog = KAL[i].t; s.riv = {}; Spel.poule(s); const lotje = s.honden[0], p = Spel.doel(lotje, s.t); for (const e of EK) lotje.k[e] = p[e] * .985; let f, key = 'teefA', grey = false;
     const fris = h => { if (h.sekse === 'teef') h.lc = { t0: s.t - 90 * DAG, c: 210 }; return h; }; fris(lotje);
-    if (o.hond === 'lotje') f = lotje; else if (VAST[o.hond]) { const [id, maak] = VAST[o.hond]; f = Object.values(s.riv).flat().find(h => h.id === id); if (!f) { f = Spel[maak](); s.riv[f.sekse + 'A'].push(f); } key = f.sekse + 'A'; } else if (o.hond === 'paapie') { grey = true; f = Spel.greys(s).find(h => h.turbo); } else if (o.dier) { f = kopie(o.dier); key = f.sekse + (f.klasse || 'A'); s.riv[key] = (s.riv[key] || []).filter(h => h.id !== f.id); if (f.echt) f = Object.assign(lotje, { k: f.k }); f.blessure = 0; } else if (/^kl:/.test(o.hond)) { key = o.hond.slice(3); f = null; }
+    if (o.hond === 'lotje') f = lotje; else if (VAST[o.hond]) { const [id, maak] = VAST[o.hond]; f = Object.values(s.riv).flat().find(h => h.id === id); if (!f) { f = Spel[maak](id); s.riv[f.sekse + 'A'].push(f); } key = f.sekse + 'A'; } else if (o.hond === 'paapie') { grey = true; f = Spel.greys(s).find(h => h.turbo); } else if (o.dier) { f = kopie(o.dier); key = f.sekse + (f.klasse || 'A'); s.riv[key] = (s.riv[key] || []).filter(h => h.id !== f.id); if (f.echt) f = Object.assign(lotje, { k: f.k }); f.blessure = 0; } else if (/^kl:/.test(o.hond)) { key = o.hond.slice(3); f = null; }
     // vaste nummers: aan het nummer hangen dagvorm en zwakke spieren, en zo komt dezelfde proef altijd op hetzelfde uit
     { let i = 0; for (const h of [...Object.keys(s.riv).sort().flatMap(k => s.riv[k]), ...(s.greys || [])]) if (!h.vast && h !== f) h.id = 'p' + i++; }
     if (f) fris(f); return { s, f, key, grey, lotje, t0: s.t };
@@ -20,7 +20,7 @@ const MeetBron = Spel => {
   // vijf tegenstanders: gewoon veld, met de rivalen erbij, of de sterkste vijf
   function tegen(A, o, f) {
     const { s, key, grey, lotje } = A, kan = l => l.filter(h => h !== f && !(h.rust > s.t) && Spel.loops(h, s.t).fase !== 'loops'); if (grey) return schud(s.greys.filter(h => h !== f)).slice(0, 5);
-    const pool = kan(s.riv[key] || []), vast = pool.filter(h => h.vast), rest = pool.filter(h => !h.vast); if (key === 'teefA' && f !== lotje && o.tegen !== 'zonder') vast.push(lotje);
+    const pool = kan(s.riv[key] || []), vast = pool.filter(h => h.vast), rest = pool.filter(h => !h.vast); if (key === 'teefA' && f !== lotje && o.tegen !== 'zonder' && !(o.jaar > 1991)) vast.push(lotje);
     if (o.tegen === 'rivalen') return [...vast, ...schud(rest)].slice(0, 5); if (o.tegen === 'sterk') return [...rest, ...vast].sort((a, b) => Spel.totaal(b.k) - Spel.totaal(a.k)).slice(0, 5); if (o.tegen === 'zonder') return schud(rest).slice(0, 5);
     return schud([...rest, ...vast.filter(h => Math.random() < (h === lotje ? .7 : h.komt ?? 1))]).slice(0, 5);
   }
