@@ -373,6 +373,8 @@ NAT.zand|Nat zand maakt langzamer|%
 NAT.plas|Een plas kost|%
 NAT.modder|Modder kost|%
 NAT.spoor|Slimme honden lopen om een plas heen|
+NAT.lijn|Slimme honden lopen naast de modder|
+NAT.heel|Vallen, glijden en blessures die ze daar ontlopen|%
 NAT.glij|Kans op uitglijden in een plas|%
 NAT.glijmodder|Kans op uitglijden in modder|%
 NAT.val|Uitglijden wordt een val|%

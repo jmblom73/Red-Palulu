@@ -25,11 +25,11 @@ const Regen3D = (() => {
     vec3 spiegel(vec3 n,vec3 v){vec3 r=inverseTransformDirection(reflect(-v,n),viewMatrix);float a=atan(r.z,r.x),t=.05+.1*ns(vec2(a*8.,1.))+.05*ns(vec2(a*31.,5.));return mix(vec3(1.),vec3(.2,.26,.15),smoothstep(t+.02,t-.02,r.y));}\n`;
   const BULT = (h, m) => `{vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition),R1=cross(sY,normal),R2=cross(normal,sX);float dt=dot(sX,R1),hh=${h};normal=normalize(mix(normal,normalize(abs(dt)*normal-sign(dt)*(dFdx(hh)*R1+dFdy(hh)*R2)),${m}));}`;
   const AARDE = zand => zand ? 'vec3(.27,.182,.1)' : 'vec3(.125,.083,.046)';
-  // de natte renstrook zelf, in de tekening van de baan (js/baan3d.js): waar de honden lopen is het gras kapot en de grond omgewoeld, erbuiten zit maar hier en daar een kale plek. De lijn komt uit Spel.spoor
+  // de natte renstrook zelf, in de tekening van de baan (js/baan3d.js): waar de honden lopen is het gras kapot en de grond omgewoeld, erbuiten zit maar hier en daar een kale plek. De plek komt uit Spel.modderspoor, iets smaller dan het gesleten spoor (Jeroen, 30-12-2026)
   const uN = { value: 0 }, uSp = { value: new THREE.Vector2(1.5, .7) };
   function baanNat(s, zand) {
     Object.assign(s.uniforms, { uNat: uN, uLijn: uSp }); s.fragmentShader = 'uniform float uNat;uniform vec2 uLijn;float mM=0.,mW=0.,mH=0.;\n' + s.fragmentShader.replace('void main() {', PRUT + 'void main() {')
-      .replace('#include <roughnessmap_fragment>', `if(uNat>.01){vec2 sl=vMapUv*2.4;float af=length(vViewPosition),px=length(fwidth(sl)),fijn=smoothstep(26.,6.,af)*smoothstep(.045,.012,px); /* px: hoeveel meter er in een beeldpunt past. Fijne sporen die daar niet in passen, geven ruis */float lj=(sl.y-uLijn.x-(ns(sl*vec2(.23,.1))-.5)*.4)/uLijn.y,druk=exp(-lj*lj*.62);
+      .replace('#include <roughnessmap_fragment>', `if(uNat>.01){vec2 sl=vMapUv*2.4;float af=length(vViewPosition),px=length(fwidth(sl)),fijn=smoothstep(26.,6.,af)*smoothstep(.045,.012,px); /* px: hoeveel meter er in een beeldpunt past. Fijne sporen die daar niet in passen, geven ruis */float lj=(sl.y-uLijn.x-(ns(sl*vec2(.23,.1))-.5)*.24)/uLijn.y,druk=exp(-lj*lj*.62);
         float g=f3(sl*vec2(.9,2.3)+11.)+(ns(sl*vec2(31.,44.))-.5)*.2*fijn,t=mix(.79,.1,druk)+(1.-uNat)*.22;mM=smoothstep(t,t+.13,g);vec3 k;float w;prut(sl,fijn,(.33+.08*druk)*uNat,${AARDE(zand)},k,w,mH);mW=w*smoothstep(.55,1.,mM);
         diffuseColor.rgb*=1.-uNat*(${zand ? '.34+' : ''}.3*druk+.22*smoothstep(.4,.7,g));diffuseColor.rgb=mix(diffuseColor.rgb,mix(k,k*.5,mW),mM*.96);mH*=fijn;}
         #include <roughnessmap_fragment>\nroughnessFactor=mix(mix(roughnessFactor,.46,mM),.05,mW);`)
@@ -97,7 +97,7 @@ const Regen3D = (() => {
 
   /* alles bij elkaar: b = de baan (of null in het bos), G = de baan in 3D, w = het weer. Geeft een groep met stap() en weg() */
   function maak(S, G, b, w) {
-    const U = G.userData, groep = new THREE.Group(), eigen = [], zand = b && b.grond === 'zand', k = Kwaliteit.k, veel = Kwaliteit.d.film ? 1 : k === 'licht' ? .3 : .6; S.add(groep); uR.value = w.valt; uN.value = b ? w.nat : 0; if (b) { const l = Spel.spoor(b); uSp.value.set(l.mid, l.half); }
+    const U = G.userData, groep = new THREE.Group(), eigen = [], zand = b && b.grond === 'zand', k = Kwaliteit.k, veel = Kwaliteit.d.film ? 1 : k === 'licht' ? .3 : .6; S.add(groep); uR.value = w.valt; uN.value = b ? w.nat : 0; if (b) { const l = Spel.modderspoor(b); uSp.value.set(l.mid, l.half); }
     if (b) { const ms = [mat(0, zand), mat(1, zand)]; Spel.plassen(b, w).forEach((p, i) => { const m = new THREE.Mesh(vlek(b, p, .0135 + i * .0004), ms[p.modder]); m.receiveShadow = true; m.renderOrder = 1; groep.add(m); }); }
     if (w.valt) { groep.add(druppels(Math.round(15000 * veel)), spetters(Math.round(1500 * veel)));
       if (b && U.publiek) { const l = []; let z = 5; const r = () => (z = z * 16807 % 2147483647) / 2147483647; for (const p of U.publiek) { const u = r(), a = r(), c = r(), d = r(); if (p[3] < .85 || p[6] > .3 || u > .3 + .42 * w.valt) continue; if (l.some(q => Math.hypot(q[0] - p[0], q[2] - p[1]) < .62)) continue; l.push([p[0] + Math.sin(p[2]) * .1, (p[6] || 0) + 1.86 * p[3] + .1 + a * .1, p[1] + Math.cos(p[2]) * .1, (c - .5) * .3, (d - .5) * .3, Math.floor(a * 90)]); } if (l.length) groep.add(paraplus(l)); } }
