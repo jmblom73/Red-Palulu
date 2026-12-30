@@ -110,6 +110,7 @@ INZICHT.slot|Inhalen in de eindsprint: per punt inzicht|%
 INZICHT.slotduur|Inhalen in de eindsprint: zo lang|s
 #stuur
 BOOST.duur|Boost duurt|s
+BOOST.delen|Boost: aantal korte|st
 BOOST.v|Snelheid tijdens de boost|x
 BOOST.adem|Adem die de boost kost|%
 BOOST.nodig|Nodig voor de boost: uithouding|p
