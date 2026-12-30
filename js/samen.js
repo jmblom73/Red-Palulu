@@ -1,7 +1,7 @@
 /* Samen: twee mensen op één scherm, elk met een eigen hond, in de vrije modus (keuze van Jeroen, 30-12-2026: nummer 4 uit het lijstje).
    Iedere speler heeft een hoek met drie knoppen: links, boost en rechts. Kort drukken is een stapje, vasthouden is de grote stap. Boost werkt als altijd: tikken is een korte, vasthouden is de lange.
    Pc: speler 1 links op het toetsenbord, speler 2 met de pijltjes. Telefoon: ieder een kant van het scherm. Controllers: de laatste is voor speler 2, zijn er twee dan heeft ieder er een.
-   Tv: er is maar één afstandsbediening. Die leg je tussen jullie in: links is boost voor speler 1, rechts is boost voor speler 2, omhoog en omlaag zijn hun stappen. Pakt een van de twee een controller of toetsenbord, dan is de hele afstandsbediening voor de ander.
+   Tv: speler 1 heeft de afstandsbediening, speler 2 de telefoon met de SmartThings-app (idee van Jeroen, 30-12-2026). De tv krijgt van allebei dezelfde toetsen en weet niet wie er drukt, dus ieder heeft eigen knoppen: links is boost voor speler 1, rechts is boost voor speler 2, omhoog en omlaag zijn hun stappen. Vasthouden hoeft nergens: drie tikken is ook de lange boost, en de tweede stap is vanzelf de grote. Pakt een van de twee een controller of toetsenbord, dan is de hele afstandsbediening voor de ander.
    scherm.js roept bouw, stap en dicht aan, en tv.js roept afstand aan. K.samen = welke twee honden (plek in het veld), alleen in de ren zelf en niet in de herhaling. */
 const Samen = (() => {
   const $ = i => document.getElementById(i), KLEUR = ['#f5c918', '#58c7f3'], LANG = 380; let K = null, o = null, sp = [], eigen = [false, false], pads = [], omdat = '';
@@ -25,7 +25,7 @@ const Samen = (() => {
   // wie = waar de druk vandaan komt (toets, vinger, controller): pas als alles los is, stopt de boost
   function boost(p, aan, wie) { const s = sp[p]; if (!s) return; if (aan) { if (!vrij() || K.wacht > 0) return; if (K.boost(s.i)) s.houdt.add(wie); } else if (s.houdt.delete(wie) && !s.houdt.size) K.boost(s.i, 0); knop(s); }
   function stapje(p, k, groot) { const s = sp[p]; if (!s || !vrij() || K.wacht > 0) return false; const d = K.d[s.i], g = groot && !d.opzijOp || !!d.lichtOp && !groot ? 1 : 0, ok = K.opzij(s.i, k, g); knop(s); return ok; } // is het stapje op, dan doet een korte druk de grote stap
-  // één knop voor de stap, zoals op de gedeelde afstandsbediening: de hond gaat naar de kant met de meeste ruimte
+  // één knop voor de stap, zoals op de afstandsbediening: de hond gaat naar de kant met de meeste ruimte
   function ruimte(p) { const s = sp[p]; if (!s) return; const d = K.d[s.i], g = d.lichtOp ? 1 : 0, w = (g ? Spel.OPZIJ : Spel.LICHT).breed, u = k => K.magOpzij(s.i, k, g) ? K.vrij(d, d.lat + k * w)[0] : -1, l = u(-1), r = u(1); if (l < 0 && r < 0) return; stapje(p, l >= r ? -1 : 1, g); }
   // links en rechts met een korte en een lange druk
   const druk = {}; function kant(id, p, k, aan) {
