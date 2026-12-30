@@ -220,13 +220,13 @@ const Hond3D = (() => {
   }
   // de huid bij heup, dij en schouder: de gewichten vloeien over een paar centimeter in elkaar over, zodat een ver gestrekte of opgetrokken poot geen knik of blok trekt
   function soepel(pos, idx, si, sw) {
-    const n = pos.length / 3, nb = BONES.length, maat = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; return x < -.1 ? zacht(y, .19, .25) : x < .02 ? zacht(y, .19, .25) * (1 - zacht(x, -.1, .02) * zacht(y, .36, .41)) : x < .24 ? zacht(y, ...(AI ? [.2, .25] : [.25, .3])) * .8 * (1 - zacht(y, .36, .41)) : 0; }, mee = new Int32Array(n).fill(-1), lijst = [];
+    const n = pos.length / 3, nb = BONES.length, maat = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; return x < -.1 ? zacht(y, .19, .25) : x < .02 ? zacht(y, .19, .25) * (1 - zacht(x, -.1, .02) * zacht(y, .36, .41)) : x < .24 ? zacht(y, ...(AI ? [.2, .25] : [.25, .3])) * (AI ? .9 : .8) * (1 - zacht(y, ...(AI ? [.41, .47] : [.36, .41]))) : 0; }, mee = new Int32Array(n).fill(-1), lijst = [];
     for (let i = 0; i < n; i++) if (maat(i) > 0) { mee[i] = lijst.length; lijst.push(i); }
     const k = lijst.length; let W = new Float32Array(k * nb), V = new Float32Array(k * nb); const A = new Uint8Array(k); const ed = [];
     for (let q = 0; q < k; q++) for (let c = 0; c < 4; c++) W[q * nb + si[lijst[q] * 4 + c]] += sw[lijst[q] * 4 + c];
     for (let i = 0; i < idx.length; i += 3) for (let e = 0; e < 3; e++) { const a = mee[idx[i + e]], b = mee[idx[i + (e + 1) % 3]]; if (a < 0 || b < 0) continue; ed.push(a, b); A[a]++; A[b]++; }
     if (!k) return; let m = 0; for (let i = 0; i < Math.min(ed.length, 2000); i += 2) { const a = lijst[ed[i]] * 3, b = lijst[ed[i + 1]] * 3; m += Math.hypot(pos[a] - pos[b], pos[a + 1] - pos[b + 1], pos[a + 2] - pos[b + 2]); } m /= Math.min(ed.length, 2000) / 2;
-    const keer = clamp(Math.round((SOEPEL / m) ** 2), 2, 60);
+    const keer = clamp(Math.round(((AI ? .028 : SOEPEL) / m) ** 2), 2, 60);
     for (let r = 0; r < keer; r++) { V.set(W); for (let i = 0; i < ed.length; i += 2) { const a = ed[i] * nb, b = ed[i + 1] * nb; for (let c = 0; c < nb; c++) { V[a + c] += W[b + c]; V[b + c] += W[a + c]; } } for (let q = 0; q < k; q++) { const f = 1 / (1 + A[q]); for (let c = 0; c < nb; c++) V[q * nb + c] *= f; } [W, V] = [V, W]; }
     for (let q = 0; q < k; q++) { const i = lijst[q], u = maat(i), M = {}; for (let c = 0; c < 4; c++) M[si[i * 4 + c]] = (M[si[i * 4 + c]] || 0) + sw[i * 4 + c] * (1 - u); for (let c = 0; c < nb; c++) if (W[q * nb + c] > .004) M[c] = (M[c] || 0) + W[q * nb + c] * u;
       const s = Object.entries(M).sort((a, b) => b[1] - a[1]).slice(0, 4), tot = s.reduce((a, b) => a + b[1], 0); for (let c = 0; c < 4; c++) { si[i * 4 + c] = s[c] ? +s[c][0] : 0; sw[i * 4 + c] = s[c] ? s[c][1] / tot : 0; } }
@@ -444,7 +444,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
         float volw=step(-.5,uDroog),hardb=uMas>.9?1.:volw*clamp(.62+.38*uBw.x,.2,1.);hh+=hardb*az2*(.0095*(bg(r.xy,vec2(-.185,.35),vec2(.03,.05))+.8*bg(r.xy,vec2(-.128,.33),vec2(.022,.05))+.8*bg(r.xy,vec2(-.222,.325),vec2(.018,.05))+.7*bg(r.xy,vec2(-.12,.425),vec2(.05,.018))+.8*bg(r.xy,vec2(.112,.33),vec2(.026,.045))+.7*bg(r.xy,vec2(.108,.405),vec2(.02,.04))+.6*bg(r.xy,vec2(.158,.395),vec2(.018,.045))));g=mix(g,g*1.9+lijn(r.xy,vec2(-.05,.437),vec2(-.165,.418),.0085)*.9+lijn(r.xy,vec2(-.075,.418),vec2(-.14,.375),.008)*.8+lijn(r.xy,vec2(-.095,.43),vec2(-.15,.4),.006)*.6+lijn(r.xy,vec2(-.175,.43),vec2(-.15,.345),.009)*.8+lijn(r.xy,vec2(-.215,.35),vec2(-.165,.235),.007)*.7+lijn(r.xy,vec2(.19,.5),vec2(.13,.44),.012)*.5,hardb);
         hh-=g*az2*df*.0016;float ad=smoothstep(.62,.7,sin(r.x*95.+sin(r.y*60.+r.x*40.)*1.6+r.y*70.))*smoothstep(.24,.2,r.y)*step(.05,r.y);hh+=ad*.0002;
         vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition);vec3 R1=cross(sY,normal),R2=cross(normal,sX);float dt=dot(sX,R1);vec3 gr=sign(dt)*(dFdx(hh)*R1+dFdy(hh)*R2);
-        normal=normalize(abs(dt)*normal-gr);}`);
+        normal=normalize(max(abs(dt),.6*length(cross(sX,sY)))*normal-gr);}`); // ondergrens: waar de huid ver wordt opgerekt klopt de normaal niet meer met het vlak, en ging het haar daar spikkelen
     };
     return m;
   }
@@ -594,8 +594,8 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
      Zwaaifase naar Jeroens galopblad; steun achter naar metingen bij renhazewinden (Williams e.a. 2009: hak 140 -> 105 -> 155, knie 130 -> 110). */
   const RUGA = [[0, -.4, .005, 0], [.09, .3, .025, 0], [.18, .85, .04, 0], [.31, 1, .015, 0], [.45, .75, -.01, 0], [.58, -.25, -.018, 0], [.68, -.75, -.03, 0], [.8, -1, -.03, 0], [.91, -.85, -.01, 0]];
   const HA = [[0, -30, -80, -42], [.045, -46, -114, -46], [.085, -66, -138, -88], [.125, -106, -150, -124], [.19, -129, -169, -152], [.29, -127, -188, -171], [.4, -110, -202, -158], [.5, -77, -193, -101], [.59, -37, -165, -50], [.68, 7, -124, -8], [.8, 12, -91, 1], [.9, -3, -62, -10], [.95, -21, -68, -27]];
-  const HV = [[0, -79, -58, -54], [.055, -112, -72, -60], [.1, -128, -104, -76], [.135, -143, -124, -112], [.2, -153, -142, -166], [.29, -159, -149, -214], [.38, -153, -122, -216], [.48, -134, -58, -190], [.58, -111, -10, -130], [.69, -91, 4, -66], [.79, -76, 7, -24], [.88, -67, -9, -8], [.955, -70, -42, -36]];
-  const SB = [[0, 14], [.1, -5], [.2, -20], [.3, -23], [.45, -13], [.6, 7], [.75, 22], [.88, 25]]; // schouderblad: draaiing in graden, vooruit is boven 0
+  const HV = [[0, -79, -58, -54], [0.055, -112, -72, -60], [0.1, -128, -104, -76], [0.135, -143, -124, -112], [0.2, -153, -142, -166], [0.29, -159, -149, -214], [0.38, -150, -118, -216], [0.47, -128, -54, -190], [0.565, -98, -8, -130], [0.66, -73, 3, -66], [0.76, -60, 5, -24], [0.86, -57, -8, -8], [0.95, -67, -40, -34]];
+  const SB = [[0, 14, 0.002, 0.001], [0.1, -5, -0.002, 0], [0.2, -20, -0.007, 0], [0.3, -23, -0.007, 0], [0.44, -11, 0, 0], [0.56, 11, 0.012, 0.004], [0.68, 25, 0.022, 0.008], [0.78, 28, 0.023, 0.008], [0.89, 24, 0.014, 0.005]]; // schouderblad: [fase, draaiing in graden (vooruit is boven 0), schuiven naar voren en naar beneden langs de borstkas in meters]. Een hond heeft geen sleutelbeen: in de strekfase schuift het blad mee naar voren
   const zmax = (a, b, k) => { const h = k > 1e-5 ? Math.max(k - Math.abs(a - b), 0) / k : 0; return Math.max(a, b) + h * h * k * .25; }; // vloeiend naar de grond
   const RAD = Math.PI / 180, steun = (p, uit) => { p -= Math.floor(p); return p > .5 ? zacht(p, .95, 1) : 1 - zacht(p, uit, uit + .035); };
   function baan(B, f) {
@@ -613,7 +613,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
 
   class Hond {
     constructor(o) {
-      const ras = this.ras = o.grof ? o.ras : !o.ras || o.ras === 'whippet' ? 'ai' : 'aig', g = vormen(ras); pak(ras); if (isAi(ras)) o = { ...o, vacht: { lip: 1, fijn: o.teef || 0, ...o.vacht } }; this.o = o; this.fase = Math.random(); this.t = Math.random() * 9; this.groep = new THREE.Group(); this.kiep = new THREE.Group(); this.groep.add(this.kiep);
+      const ras = this.ras = o.grof || isAi(o.ras) ? o.ras : !o.ras || o.ras === 'whippet' ? 'ai' : 'aig', g = vormen(ras); pak(ras); if (isAi(ras)) o = { ...o, vacht: { lip: 1, fijn: o.teef || 0, ...o.vacht } }; this.o = o; this.fase = Math.random(); this.t = Math.random() * 9; this.groep = new THREE.Group(); this.kiep = new THREE.Group(); this.groep.add(this.kiep);
       const bones = BONES.map(n => { const b = new THREE.Bone(); b.name = n; return b; }), B = Object.fromEntries(bones.map(b => [b.name, b])); this.B = B;
       const wp = { root: J.lende, bekken: J.lende, borst: J.lende, nek: J.nek, kop: J.kop, st1: J.staart, kaak: (q => V(q[0] + RAS[ras].hals[0], q[1] + RAS[ras].hals[1] + RAS[ras].poot))(isAi(ras) ? snuitVorm(.332, .604, 0) : [.326, .604]), ...Object.fromEntries([['st2', -.305, .33], ['st3', -.325, .245], ['st4', -.318, .165]].map(([n, x, y]) => { const u = trekVorm(RAS[ras], x, y, 0); return [n, V(u[0], u[1])]; })) }, ou = { bekken: 'root', borst: 'root', nek: 'borst', kop: 'nek', kaak: 'kop', st1: 'bekken', st2: 'st1', st3: 'st2', st4: 'st3' };
       for (const s of ['L', 'R']) { const z = s === 'L' ? -1 : 1, q = (p, d) => V(p.x, p.y, z * d); wp['schouder' + s] = q(J.schoft, ZV); wp['boven' + s] = q(J.schouder, ZV); wp['onder' + s] = q(J.elleboog, ZV); wp['pols' + s] = q(J.pols, ZV); wp['dij' + s] = q(J.hip, ZA); wp['scheen' + s] = q(J.knie, ZA); wp['hak' + s] = q(J.hak, ZA); wp['teen' + s] = q(J.teen, ZV); wp['teena' + s] = q(J.teena, ZA); Object.assign(ou, { ['teen' + s]: 'pols' + s, ['teena' + s]: 'hak' + s, ['schouder' + s]: 'borst', ['boven' + s]: 'schouder' + s, ['onder' + s]: 'boven' + s, ['pols' + s]: 'onder' + s, ['dij' + s]: 'bekken', ['scheen' + s]: 'dij' + s, ['hak' + s]: 'scheen' + s }); }
@@ -690,8 +690,8 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       const F = this.links ? { voorL: f - .45, voorR: f - .55, achterL: f - .07, achterR: f } : { voorL: f - .55, voorR: f - .45, achterL: f, achterR: f - .07 };
       const voet = (tab, p, L, R) => { const q = baan(tab, p), a = [0, 1, 2].map(i => lerp(R[i], q[i] * RAD, ax)); return [Math.cos(a[0]) * L[0] + Math.cos(a[1]) * L[1] + Math.cos(a[2]) * L[2], Math.sin(a[0]) * L[0] + Math.sin(a[1]) * L[1] + Math.sin(a[2]) * L[2], a[2]]; };
       for (const s of 'LR') { const zij = s === 'L' ? 1 : -1;
-        { const p = F['voor' + s], [x, y, m] = voet(HV, p, LV, RV), st = steun(p, .13), sc = bz * .4 + baan(SB, p)[0] * RAD * ax + .05 * rem; B['schouder' + s].rotation.z = sc - bz;
-          const grond = J.voorvoet.y - J.schouder.y + J.schouder.y - ry - zak(J.schoft, J.lende, bz) - zak(J.schouder, J.schoft, sc), Y = zmax(lerp(y, grond, st), grond + .004 * (1 - st), .03 * (1 - st));
+        { const p = F['voor' + s], [x, y, m] = voet(HV, p, LV, RV), st = steun(p, .13), bl = baan(SB, p), sc = bz * .4 + bl[0] * RAD * ax + .05 * rem, gx = bl[1] * ax, gy = -bl[2] * ax, b0 = B['schouder' + s]; b0.rotation.z = sc - bz; b0.position.x = J.schoft.x - J.lende.x + gx; b0.position.y = J.schoft.y - J.lende.y + gy; b0.position.z = -zij * (ZV + 0 * Math.max(0, gx));
+          const grond = J.voorvoet.y - ry - zak(J.schoft, J.lende, bz) - zak(J.schouder, J.schoft, sc) - gx * Math.sin(bz) - gy * Math.cos(bz), Y = zmax(lerp(y, grond, st), grond + .004 * (1 - st), .03 * (1 - st));
           this.poot(s, true, x + .1 * rem, Y, m, sc, 1, lerp(-.25 * amp, -(m - RV[2]), st)); }
         { const p = F['achter' + s], [x, y, m] = voet(HA, p, LA, RA), st = steun(p, .12), grond = J.achtervoet.y - J.hip.y + lager, Y = zmax(lerp(y, grond, st), grond + .004 * (1 - st), .03 * (1 - st));
           this.poot(s, false, x + .13 * rem, Y, m, hz, 1, lerp(-.2 * amp, -(m - RA[2]), st)); const w = p - Math.floor(p); B['dij' + s].rotation.x = zij * .11 * amp * zacht(w, .55, .8) * 1 + zij * .11 * amp * (w < .5 ? 1 - zacht(w, .02, .12) : 0); }
@@ -708,10 +708,10 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     }
     // vloeiend van de ene houding in de andere: bewaar de stand van alle botten en meng die er nog even doorheen
     onthoud() { this.oud = {}; for (const n in this.B) { const b = this.B[n]; this.oud[n] = [b.rotation.x, b.rotation.y, b.rotation.z, b.position.x, b.position.y]; } }
-    meng(u) { if (!this.oud) return; if (u <= 0) { this.oud = null; return; } for (const n in this.oud) { const b = this.B[n], o = this.oud[n], r = b.rotation; r.set(lerp(r.x, o[0], u), lerp(r.y, o[1], u), lerp(r.z, o[2], u)); if (n === 'root') { b.position.x = lerp(b.position.x, o[3], u); b.position.y = lerp(b.position.y, o[4], u); } } }
+    meng(u) { if (!this.oud) return; if (u <= 0) { this.oud = null; return; } for (const n in this.oud) { const b = this.B[n], o = this.oud[n], r = b.rotation; r.set(lerp(r.x, o[0], u), lerp(r.y, o[1], u), lerp(r.z, o[2], u)); if (n === 'root' || n === 'schouderL' || n === 'schouderR') { b.position.x = lerp(b.position.x, o[3], u); b.position.y = lerp(b.position.y, o[4], u); } } }
     stand(dt, wind = 1) { // rustig staan: ademen, rondkijken, staart
       pak(this.ras); if (this.oorU) this.orenPlat(0);
-      this.t += dt; this.waai(dt, .1); this.sp.set(0, 0, 0, 0); const t = this.t, B = this.B; for (const n of BONES) B[n].rotation.set(0, 0, 0); B.root.position.y = J.lende.y; B.root.position.x = J.lende.x;
+      this.t += dt; this.waai(dt, .1); this.sp.set(0, 0, 0, 0); const t = this.t, B = this.B; for (const n of BONES) B[n].rotation.set(0, 0, 0); for (const s of 'LR') { const b = B['schouder' + s].position; b.x = J.schoft.x - J.lende.x; b.y = J.schoft.y - J.lende.y; b.z = s === 'L' ? -ZV : ZV; } B.root.position.y = J.lende.y; B.root.position.x = J.lende.x;
       const ad = Math.sin(t * 2.1) * .006; B.borst.rotation.z = ad; for (const s of 'LR') { B['schouder' + s].rotation.z = -ad; }
       const k = Math.sin(t * .37) * .5 + Math.sin(t * .83 + 1) * .35, kn = Math.sin(t * .29 + 2) * .5; B.nek.rotation.y = -k * .3 * wind; B.kop.rotation.y = -k * .5 * wind; B.nek.rotation.z = .1 + kn * .07; B.kop.rotation.z = -.29 - kn * .06; B.kop.rotation.x = Math.sin(t * .5) * .06;
       if (!this.pup) { B.bekken.rotation.z = .07; for (const [s, d] of [['L', -.008], ['R', -.05]]) this.poot(s, false, J.achtervoet.x - J.hip.x - .05 + d + .02, J.achtervoet.y - J.hip.y + .003, RA[2] + .06, .07, 1); for (const [s, d] of [['L', .006], ['R', -.012]]) this.poot(s, true, J.voorvoet.x - J.schouder.x - .012 + d, J.voorvoet.y - J.schouder.y, RV[2], 0, 1); }
