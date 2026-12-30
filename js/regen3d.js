@@ -29,7 +29,7 @@ const Regen3D = (() => {
   const uN = { value: 0 }, uSp = { value: new THREE.Vector2(1.5, .7) };
   function baanNat(s, zand) {
     Object.assign(s.uniforms, { uNat: uN, uLijn: uSp }); s.fragmentShader = 'uniform float uNat;uniform vec2 uLijn;float mM=0.,mW=0.,mH=0.;\n' + s.fragmentShader.replace('void main() {', PRUT + 'void main() {')
-      .replace('#include <roughnessmap_fragment>', `if(uNat>.01){vec2 sl=vMapUv*2.4;float af=length(vViewPosition),px=length(fwidth(sl)),fijn=smoothstep(26.,6.,af)*smoothstep(.045,.012,px); /* px: hoeveel meter er in een beeldpunt past. Fijne sporen die daar niet in passen, geven ruis */float lj=(sl.y-uLijn.x-(ns(sl*vec2(.23,.1))-.5)*.24)/uLijn.y,druk=exp(-lj*lj*.62);
+      .replace('#include <roughnessmap_fragment>', `if(uNat>.01){vec2 sl=vMapUv*2.4;float af=length(vViewPosition),px=length(fwidth(sl)),fijn=smoothstep(26.,6.,af)*smoothstep(.045,.012,px); /* px: hoeveel meter er in een beeldpunt past. Fijne sporen die daar niet in passen, geven ruis */float lj=(sl.y-uLijn.x-(ns(sl*vec2(.23,.1))-.5)*.54*uLijn.y)/uLijn.y,druk=exp(-lj*lj*.62);
         float g=f3(sl*vec2(.9,2.3)+11.)+(ns(sl*vec2(31.,44.))-.5)*.2*fijn,t=mix(.79,.1,druk)+(1.-uNat)*.22;mM=smoothstep(t,t+.13,g);vec3 k;float w;prut(sl,fijn,(.33+.08*druk)*uNat,${AARDE(zand)},k,w,mH);mW=w*smoothstep(.55,1.,mM);
         diffuseColor.rgb*=1.-uNat*(${zand ? '.34+' : ''}.3*druk+.22*smoothstep(.4,.7,g));diffuseColor.rgb=mix(diffuseColor.rgb,mix(k,k*.5,mW),mM*.96);mH*=fijn;}
         #include <roughnessmap_fragment>\nroughnessFactor=mix(mix(roughnessFactor,.46,mM),.05,mW);`)
