@@ -1563,14 +1563,14 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['GREY.top', 82, 82], // Hoogste topsnelheid behalve Paapie
   ['GREY.stopt', 62, 62], // Een Greyhound stopt na, maanden
   ['GREY.komt', 0.85, 0.85], // Kans dat Paapie er is (in beeld 85%)
-  ['TURBO.plus', 1.05, 1.05], // Paapie: extra snelheid, m/s
+  ['TURBO.plus', 1.05, 0.8], // Paapie: extra snelheid, m/s
   ['TURBO.laag', 0.09, 0.09], // Paapie: houdt zich eerst in (in beeld 9%)
   ['TURBO.extra', 0.012, 0.012], // Paapie: extra inhouden na een slome start (in beeld 1,2%)
-  ['TURBO.rest', 150, 150], // Paapie: turbo begint op, m
-  ['TURBO.over', 55, 55], // Paapie: turbo is vol na, m
+  ['TURBO.rest', 150, 200], // Paapie: turbo begint op, m
+  ['TURBO.over', 55, 60], // Paapie: turbo is vol na, m
   ['TURBO.mee', 1, 1], // Paapie: hooguit sneller dan de snelste ander, m/s
-  ['TURBO.los.0', 0, 0], // Paapie: slome start, minstens
-  ['TURBO.los.1', 1.1, 1.1], // Paapie: slome start, hooguit
+  ['TURBO.los.0', 0, 0.2], // Paapie: slome start, minstens
+  ['TURBO.los.1', 1.1, 1.2], // Paapie: slome start, hooguit
   ['TURBO.vlug', 0.09, 0.09], // Paapie: sneller weg na een goede dag, s
   ['HITBOX.greyhound.dun', 0.38, 0.38], // Breedte bij botsen, Greyhound, m
   ['HITBOX.greyhound.stoor', 0.33, 0.33], // Breedte bij storen, Greyhound, m
