@@ -171,8 +171,9 @@ const Omgeving = (() => {
         for (const h of N) { const c = Math.cos(h.a), s = -Math.sin(h.a), grey = b.grey !== 0 && r() < .2; for (const o of [-.4, 0, .42]) pos.push([h.x + c * o, h.z + s * o, .42]); honden.push({ ...h, m: grey ? r(1.36, 1.46) : r(.95, 1.07), h: Math.floor(r(3)), v: Spel.vacht({ K: [...(r() < .34 ? 'bb' : r() < .3 ? 'Kb' : 'yy')], D: [...(r() < .14 ? 'dd' : 'DD')], S: [...(r() < .3 ? 'ss' : r() < .5 ? 'Ss' : 'SS')], M: r() < .4 ? ['M'] : [], tint: [r(), r()] }, Math.floor(r(9999))), d: dk, b: kies(RIEM), lijn }); } }
       zaad = oud; return { mensen, honden };
     }
+    const sla = n => { while (n-- > 0) r(); }; // toeval overslaan
     const klaar = () => { for (const m of [steen, hout]) if (m.P.length) G.add(m.mesh()); };
-    return { b, G, L, R, W, H, zP, fx, wit, starts, veel, bomen, mensen, lat, vrij, blok, op, huis, jury, tribune, afdak, veld, pad, vlek, haag, langs, hek, doel, lamp, water, boom, bosvak, woud, ver, caravan, auto, parkeer, parasol, tafels, hekken, podium, extra, rondom, klaar, reling, publiek, baas, honden2, vlaggen };
+    return { b, G, L, R, W, H, zP, fx, wit, starts, veel, sla, bomen, mensen, lat, vrij, blok, op, huis, jury, tribune, afdak, veld, pad, vlek, haag, langs, hek, doel, lamp, water, boom, bosvak, woud, ver, caravan, auto, parkeer, parasol, tafels, hekken, podium, extra, rondom, klaar, reling, publiek, baas, honden2, vlaggen };
   }
 
   /* ---------- per baan. extra = derde starthok op de foto: [plek voor het begin van het rechte stuk aan de overkant in meters, bocht erna in radialen, staat er een hok?] ---------- */
@@ -220,7 +221,8 @@ const Omgeving = (() => {
       t.jury({ w: 5, d: 5.4, h: 3.3, y: .7, kl: '#8f8a86', dk: '#2a3034' }); t.podium(18);
       t.huis({ x: 37, z: 62, w: 20, d: 11.6, h: 3, dak: 'golf', dk: '#c3c3b5', rh: 1.6, ramen: 6, deur: 2, naam: 'KANTINE' }); t.huis({ x: 53, z: 57.6, w: 11, d: 3.8, h: 2.4, muur: '#ddd8ca', dak: 'les', dk: '#a9aca3', rh: .5, ramen: 4 }); t.veld([[21, 63], [26, 69], [38, 69], [40, 86], [22, 88], [18, 70]], 'grind'); t.veld([[56, 53.6], [70, 53.4], [70, 60], [60, 61]], 'zand');
       t.auto(19.5, 68, 1.4, '#e9e5d8'); t.caravan(30, 82, .1); t.auto(37, 80, .3); t.auto(48, 82, .2); t.auto(42, 86, 0); for (const [x, z] of [[55, 66], [60, 71], [52, 73], [64, 66]]) t.parasol(x, z);
-      { const l = t.langs, e = t.L, B = Math.PI * t.R, h = -8.5; t.haag(l(1.5 * e + B + 33.5, 3.5 * e + 3 * B + 9.5, h), 1.05, .8, 0); } // de haag op het middenterrein, open bij de finish
+      /* hier stond tot 31-12-2026 een haag op het middenterrein, afgeleid van de luchtfoto. Jeroen: "is namelijk geen heg in het echt", en hij stond voor het beeld langs de reling. Het toeval loopt even ver door als toen, zodat elke boom blijft staan waar hij stond: eigen aanpassingen van een baan onthouden bomen op hun plek */
+      { const e = t.L, B = Math.PI * t.R, n = Math.ceil((2 * e + 2 * B - 24) / 1.6) + 1; t.sla(13 * n + 12 * Math.round(9000 * t.veel)); }
       t.vlek(-28, 0, 30, 22, 'aarde', .55); t.vlek(-38, 22, 24, 9, 'aarde', .6); t.vlek(20, -8, 24, 14, 'aarde', .4); t.pad([[-124, 24], [-90, 45], [-50, 71], [-12, 95], [30, 122]], 5, 'aarde');
       t.woud(620, (x, z) => x > 14 && x < 76 && z > 50 && z < 92 || Math.abs(z - 71 - (x + 50) * .64) < 5 && x < 20, [9, 15], 11); t.ver();
     } },

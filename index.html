@@ -6,26 +6,27 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a1712">
 <link rel="icon" href="app/icoon-192.png"><link rel="apple-touch-icon" href="app/icoon-180.png">
 <meta name="copyright" content="© 2026 Jeroen. Alle rechten voorbehouden."><meta name="tdm-reservation" content="1">
-<script src="js/tv.js?v=349d21cd64ed"></script>
-<link rel="stylesheet" href="lib/letters.css?v=349d21cd64ed"><link rel="stylesheet" href="lib/letters-stijl.css?v=349d21cd64ed">
+<script src="js/tv.js?v=42ca7866fe46"></script>
+<link rel="stylesheet" href="lib/letters.css?v=42ca7866fe46"><link rel="stylesheet" href="lib/letters-stijl.css?v=42ca7866fe46">
 <link rel="preload" as="image" href="img/gemini/titel.webp">
-<link rel="stylesheet" href="css/spel.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/uitleg.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/tv.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/samen.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/recordren.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/weekren.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/cruise.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/stijl.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/finale.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/editor.css?v=349d21cd64ed">
-<link rel="stylesheet" href="css/cijfers.css?v=349d21cd64ed">
+<link rel="stylesheet" href="css/spel.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/uitleg.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/tv.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/samen.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/recordren.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/weekren.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/cruise.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/stijl.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/plek.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/finale.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/editor.css?v=42ca7866fe46">
+<link rel="stylesheet" href="css/cijfers.css?v=42ca7866fe46">
 </head><body>
 <canvas id="beeld" role="img" aria-label="Driedimensionaal beeld van de kennel of de renbaan"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hondfilter" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values=".29 .67 .04 0 0  .29 .67 .04 0 0  0 .12 .88 0 0  0 0 0 1 0"/></filter></svg>
 <div id="gemini" aria-hidden="true" hidden></div>
 <div id="laad"><img id="laadfoto" alt="" hidden><h1>Red Palulu</h1><p id="laadtekst"></p><p class="ondertitel">De gouden jaren</p><i id="laadbalk" role="progressbar" aria-label="Het spel wordt geladen"></i></div>
-<div id="kop" hidden><b id="kopnaam"></b><span id="kopdatum"></span></div>
+<div id="kop" hidden><b id="kopnaam"></b><span id="kopdatum"></span><div id="week"></div></div>
 <button id="tand" data-doe="instel" aria-label="Instellingen" title="Instellingen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 2h4l.6 2.7 1.9.8 2.3-1.5 2.8 2.8-1.5 2.3.8 1.9L23 11.600v.8l-.1 1.6-2.700.6-.8 1.900 1.500 2.300-2.800 2.800-2.300-1.500-1.900.8L14 23h-4l-.6-2.700-1.900-.8-2.300 1.500-2.800-2.800 1.500-2.300-.8-1.900L1 14v-4l2.700-.6.8-1.900L3 5.200 5.800 2.400l2.300 1.500 1.900-.8zM12 8.200a3.800 3.800 0 1 0 0 7.600 3.800 3.800 0 0 0 0-7.600z"/></svg></button>
 <button id="hulp" data-doe="hulp" aria-label="Handleiding" title="Handleiding" hidden>?</button>
 <button id="geluidk" data-doe="geluidk" aria-label="Geluid" title="Geluid" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="aan" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="uit" d="m17 9.500 5 5m0-5-5 5"/></svg></button>
@@ -39,67 +40,67 @@
 <div id="instel" hidden role="dialog" aria-modal="true" aria-labelledby="insteltitel"></div>
 <div id="gids" role="region" aria-label="Rondleiding" aria-live="polite" hidden></div>
 <div id="handboek" hidden role="dialog" aria-modal="true" aria-labelledby="hulptitel"></div>
-<script src="lib/three.min.js?v=349d21cd64ed"></script>
-<script src="js/spel.js?v=349d21cd64ed"></script>
-<script src="js/banenwerk.js?v=349d21cd64ed"></script>
-<script src="js/leven.js?v=349d21cd64ed"></script>
-<script src="js/standaardcijfers.js?v=349d21cd64ed"></script>
-<script src="js/cijferlijst.js?v=349d21cd64ed"></script>
-<script src="js/cijferuitleg.js?v=349d21cd64ed"></script>
-<script src="js/cijferwerk.js?v=349d21cd64ed"></script>
-<script src="js/strip.js?v=349d21cd64ed"></script>
-<script src="js/krant.js?v=349d21cd64ed"></script>
-<script src="js/prikbord.js?v=349d21cd64ed"></script>
-<script src="js/instel.js?v=349d21cd64ed"></script>
-<script src="js/kwaliteit.js?v=349d21cd64ed"></script>
-<script src="js/vachthaar.js?v=349d21cd64ed"></script>
-<script src="js/aivorm.js?v=349d21cd64ed"></script>
-<script src="js/aivorm2.js?v=349d21cd64ed"></script>
-<script src="js/hond3d.js?v=349d21cd64ed"></script>
-<script src="js/grond.js?v=349d21cd64ed"></script><script src="js/natuur3d.js?v=349d21cd64ed"></script>
-<script src="js/omgeving.js?v=349d21cd64ed"></script>
-<script src="js/baan3d.js?v=349d21cd64ed"></script>
-<script src="js/regen3d.js?v=349d21cd64ed"></script>
-<script src="js/daglicht.js?v=349d21cd64ed"></script>
-<script src="js/gezicht.js?v=349d21cd64ed"></script>
-<script src="js/mens3d.js?v=349d21cd64ed"></script>
-<script src="js/training3d.js?v=349d21cd64ed"></script>
-<script src="js/haas3d.js?v=349d21cd64ed"></script>
-<script src="js/polder3d.js?v=349d21cd64ed"></script>
-<script src="js/hondspel.js?v=349d21cd64ed"></script>
-<script src="js/koersspel.js?v=349d21cd64ed"></script>
-<script src="js/film.js?v=349d21cd64ed"></script>
-<script src="js/blaf.js?v=349d21cd64ed"></script>
-<script src="js/blafecht.js?v=349d21cd64ed"></script>
-<script src="js/kant.js?v=349d21cd64ed"></script>
-<script src="js/sfeer.js?v=349d21cd64ed"></script>
-<script src="js/auto3d.js?v=349d21cd64ed"></script>
-<script src="js/parkeer3d.js?v=349d21cd64ed"></script>
-<script src="js/omroep.js?v=349d21cd64ed"></script>
-<script src="js/omroepecht.js?v=349d21cd64ed"></script>
-<script src="js/finale.js?v=349d21cd64ed"></script>
-<script src="js/toneel.js?v=349d21cd64ed"></script>
-<script src="js/muziek.js?v=349d21cd64ed"></script>
-<script src="js/klank.js?v=349d21cd64ed"></script>
-<script src="js/verslag.js?v=349d21cd64ed"></script>
-<script src="js/herhaling.js?v=349d21cd64ed"></script>
-<script src="js/kennelbestand.js?v=349d21cd64ed"></script>
-<script src="js/spelmap.js?v=349d21cd64ed"></script>
-<script src="js/laden.js?v=349d21cd64ed"></script>
-<script src="js/opslag.js?v=349d21cd64ed"></script>
-<script src="js/uitdagingen.js?v=349d21cd64ed"></script>
-<script src="js/handleiding.js?v=349d21cd64ed"></script>
-<script src="js/rondleiding.js?v=349d21cd64ed"></script>
-<script src="js/hondbeeld.js?v=349d21cd64ed"></script>
-<script src="js/gemini.js?v=349d21cd64ed"></script>
-<script src="js/beelden.js?v=349d21cd64ed"></script>
-<script src="js/baaneditor.js?v=349d21cd64ed"></script>
-<script src="js/meetproef.js?v=349d21cd64ed"></script>
-<script src="js/meting.js?v=349d21cd64ed"></script>
-<script src="js/cijfereditor.js?v=349d21cd64ed"></script>
-<script src="js/samen.js?v=349d21cd64ed"></script>
-<script src="js/recordren.js?v=349d21cd64ed"></script>
-<script src="js/weekren.js?v=349d21cd64ed"></script>
-<script src="js/scherm.js?v=349d21cd64ed"></script>
+<script src="lib/three.min.js?v=42ca7866fe46"></script>
+<script src="js/spel.js?v=42ca7866fe46"></script>
+<script src="js/banenwerk.js?v=42ca7866fe46"></script>
+<script src="js/leven.js?v=42ca7866fe46"></script>
+<script src="js/standaardcijfers.js?v=42ca7866fe46"></script>
+<script src="js/cijferlijst.js?v=42ca7866fe46"></script>
+<script src="js/cijferuitleg.js?v=42ca7866fe46"></script>
+<script src="js/cijferwerk.js?v=42ca7866fe46"></script>
+<script src="js/strip.js?v=42ca7866fe46"></script>
+<script src="js/krant.js?v=42ca7866fe46"></script>
+<script src="js/prikbord.js?v=42ca7866fe46"></script>
+<script src="js/instel.js?v=42ca7866fe46"></script>
+<script src="js/kwaliteit.js?v=42ca7866fe46"></script>
+<script src="js/vachthaar.js?v=42ca7866fe46"></script>
+<script src="js/aivorm.js?v=42ca7866fe46"></script>
+<script src="js/aivorm2.js?v=42ca7866fe46"></script>
+<script src="js/hond3d.js?v=42ca7866fe46"></script>
+<script src="js/grond.js?v=42ca7866fe46"></script><script src="js/natuur3d.js?v=42ca7866fe46"></script>
+<script src="js/omgeving.js?v=42ca7866fe46"></script>
+<script src="js/baan3d.js?v=42ca7866fe46"></script>
+<script src="js/regen3d.js?v=42ca7866fe46"></script>
+<script src="js/daglicht.js?v=42ca7866fe46"></script>
+<script src="js/gezicht.js?v=42ca7866fe46"></script>
+<script src="js/mens3d.js?v=42ca7866fe46"></script>
+<script src="js/training3d.js?v=42ca7866fe46"></script>
+<script src="js/haas3d.js?v=42ca7866fe46"></script>
+<script src="js/polder3d.js?v=42ca7866fe46"></script>
+<script src="js/hondspel.js?v=42ca7866fe46"></script>
+<script src="js/koersspel.js?v=42ca7866fe46"></script>
+<script src="js/film.js?v=42ca7866fe46"></script>
+<script src="js/blaf.js?v=42ca7866fe46"></script>
+<script src="js/blafecht.js?v=42ca7866fe46"></script>
+<script src="js/kant.js?v=42ca7866fe46"></script>
+<script src="js/sfeer.js?v=42ca7866fe46"></script>
+<script src="js/auto3d.js?v=42ca7866fe46"></script>
+<script src="js/parkeer3d.js?v=42ca7866fe46"></script>
+<script src="js/omroep.js?v=42ca7866fe46"></script>
+<script src="js/omroepecht.js?v=42ca7866fe46"></script>
+<script src="js/finale.js?v=42ca7866fe46"></script>
+<script src="js/toneel.js?v=42ca7866fe46"></script>
+<script src="js/muziek.js?v=42ca7866fe46"></script>
+<script src="js/klank.js?v=42ca7866fe46"></script>
+<script src="js/verslag.js?v=42ca7866fe46"></script>
+<script src="js/herhaling.js?v=42ca7866fe46"></script>
+<script src="js/kennelbestand.js?v=42ca7866fe46"></script>
+<script src="js/spelmap.js?v=42ca7866fe46"></script>
+<script src="js/laden.js?v=42ca7866fe46"></script>
+<script src="js/opslag.js?v=42ca7866fe46"></script>
+<script src="js/uitdagingen.js?v=42ca7866fe46"></script>
+<script src="js/handleiding.js?v=42ca7866fe46"></script>
+<script src="js/rondleiding.js?v=42ca7866fe46"></script>
+<script src="js/hondbeeld.js?v=42ca7866fe46"></script>
+<script src="js/gemini.js?v=42ca7866fe46"></script>
+<script src="js/beelden.js?v=42ca7866fe46"></script>
+<script src="js/baaneditor.js?v=42ca7866fe46"></script>
+<script src="js/meetproef.js?v=42ca7866fe46"></script>
+<script src="js/meting.js?v=42ca7866fe46"></script>
+<script src="js/cijfereditor.js?v=42ca7866fe46"></script>
+<script src="js/samen.js?v=42ca7866fe46"></script>
+<script src="js/recordren.js?v=42ca7866fe46"></script>
+<script src="js/weekren.js?v=42ca7866fe46"></script>
+<script src="js/scherm.js?v=42ca7866fe46"></script>
 <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.warn('Offline opslag lukte niet', e)));</script>
 </body></html>

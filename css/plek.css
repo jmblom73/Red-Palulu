@@ -1,0 +1,52 @@
+/* Drie plekken in het menu (Jeroen, 31-12-2026): thuis is groen, de clubzaterdag blauw en de wedstrijd rood.
+   .plekband = de band boven aan het boekje, #week = de week bovenin beeld, .weekregel = plek en week samen op één regel voor kleine schermen. De inhoud komt uit week() en plekBand() in js/scherm.js */
+#boek{--plek:#2c5f3f;--plekd:#1d4a2e}#boek[data-plek=club]{--plek:#164fae;--plekd:#0f3b85}#boek[data-plek=baan]{--plek:#c4161f;--plekd:#97101a}
+.plekband{flex:none;position:relative;z-index:1;background:var(--plek);color:#fff}
+.plekband .titel{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin:0;padding:10px 24px 9px}
+.plekband .titel b{font:var(--dik,800) 26px/1.05 var(--titel,var(--kop))}.plekband .titel small{font:600 17px/1.2 var(--kop);opacity:.95}
+.weekregel{display:none;margin:0;padding:6px 14px;font:600 14px/1.15 var(--lees);white-space:nowrap;overflow:hidden}
+.weekregel span{opacity:.86}.weekregel .nu{opacity:1}.weekregel .nu b{font:800 17px/1 var(--kop)}.weekregel .was::before{content:"✓ ";font-weight:800}
+.weekregel i{display:inline-block;width:6px;height:6px;margin:0 9px 2px 6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
+/* tabbladen: de kleur van de plek op het blad dat open is, en een randje van die kleur op de rest */
+#boek nav button[aria-pressed=true]{background-color:var(--plek)!important;color:#fff!important}
+#boek nav button:not([aria-pressed=true]){box-shadow:inset 0 4px 0 var(--plek)}
+/* de week bovenin beeld */
+#week:empty{display:none}#week{margin-top:8px}
+.week{display:flex;list-style:none;margin:0;padding:0;font:600 16px/1.15 var(--kop);color:inherit}
+.week li{position:relative;flex:1 1 0;width:146px;padding:22px 4px 0;text-align:center}
+.week li::before{content:"";position:absolute;top:7px;left:0;right:0;height:3px;background:currentColor;opacity:.45}.week li:first-child::before{left:50%}.week li:last-child::before{right:50%}
+.week li::after{content:"";position:absolute;box-sizing:border-box;top:1px;left:50%;width:15px;height:15px;margin-left:-8px;border-radius:50%;border:2px solid #d9d3bf;background:#1b1d1c}
+.week .was::after{background:#d9d3bf}.week .nu::after{top:-1px;width:19px;height:19px;margin-left:-10px;border:3px solid #1b1d1c;background:#f4c918;box-shadow:0 0 0 2px #f4c918}
+#week .week b{display:block;font:600 16px/1.15 var(--kop)}.week li:not(.nu) :is(b,small){opacity:.86}#week .week .nu b{font-weight:800;font-size:18px}.week small{display:block;font:500 14px/1.25 var(--lees)}
+
+/* programmaboekje */
+[data-menu=renbaan] #boek nav button:nth-child(n){background-color:var(--knop);color:var(--knopink)}[data-menu=renbaan] #boek nav button:nth-child(n)[aria-pressed=true] span{text-decoration:none}
+[data-menu=renbaan] #boek .plekband{margin-right:0;box-shadow:inset 10px 0 10px -8px rgb(0 0 0/.45)}[data-menu=renbaan] #boek .plekband .titel{padding-left:36px}[data-menu=renbaan] #boek:not(:has(>nav)) .plekband{border-radius:3px 8px 0 0}
+@media(min-width:1200px){[data-menu=renbaan] #kop:has(.week){grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;column-gap:24px}[data-menu=renbaan] #kop #week{grid-column:1/-1}}
+
+
+/* Sport op zondag: de week als tweede witte balk onder naam en kas */
+@media(min-width:1100px){[data-menu=televisie] #kop:has(.week){display:grid;grid-template-columns:auto 1fr;max-width:none}}
+[data-menu=televisie] #kop #week{grid-column:1/-1;display:block;margin:0;padding:7px 10px 8px;background:#fff;color:#0b1f5c;border-top:2px solid #cfdcf6}[data-menu=televisie] #kop #week:empty{display:none}
+[data-menu=televisie] #week .week b{background:none;box-shadow:none;padding:0;font-style:normal}[data-menu=televisie] .week li::after{border-color:#0b1f5c;background:#fff}[data-menu=televisie] .week .was::after{background:#0b1f5c}[data-menu=televisie] .week .nu::after{border-color:#fff;background:#ffc81f;box-shadow:0 0 0 2px #0b1f5c}
+/* De witte reling en Zoals het was hebben geen vlak achter de naam: de week krijgt een eigen donker vlak, anders valt hij weg op een lichte foto */
+:is([data-menu=reling],[data-menu=gewoon]) #week{padding:8px 6px 9px;border-radius:8px;background:rgb(22 25 28/.78);color:#fff;text-shadow:none;width:max-content}
+[data-menu=reling] #kop:has(.week){align-items:center}[data-menu=reling] #week{margin-top:0}[data-menu=reling] #week .week b{font-family:var(--kop)}
+/* in De witte reling staat de grote knop rechtsboven in de hondenkaart: onder de band dus */
+#boek:has(>.plekband){--bh:46px}[data-menu=reling] #boek[data-tab=kennel]:has(.hkop) .voet{top:calc(20px + var(--bh,0px))}
+@media(min-width:1200px){[data-menu=reling]:not([data-tv]) #boek[data-tab=kennel]{height:clamp(330px,calc(45vh + 30px),490px)}}
+@media(max-width:1199px){:root:not([data-tv]) #boek:has(>.plekband){--bh:29px}}
+@media(orientation:landscape) and (max-height:520px){[data-menu=reling] #boek[data-tab=kennel]:has(.hkop) .voet{top:calc(10px + var(--bh,0px))}}
+/* op de televisie (het spel is daar 1152 breed): iets smallere stappen, met letters die van de bank af te lezen zijn */
+[data-tv] #kop #week .week b{font-size:17px}[data-tv] #kop #week .week .nu b{font-size:19px}[data-tv] #kop #week .week small{font-size:15px}[data-tv] .week li{width:112px}[data-tv][data-menu=renbaan] .week li{width:92px;padding-inline:0}[data-tv] .plekband .titel small{font-size:19px}
+[data-tv][data-menu=renbaan] #kop:has(.week){max-width:none}
+
+/* kleine schermen: geen week bovenin beeld, wel de regel boven aan het boekje */
+@media(max-width:1199px){:root:not([data-tv]) #kop #week,:root:not([data-tv]) .plekband .titel{display:none}:root:not([data-tv]) .weekregel{display:block}}
+
+/* korte melding bij Terug: nog een keer drukken om te stoppen */
+#kortmeld{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;box-sizing:border-box;width:max-content;max-width:min(92vw,560px);padding:12px 20px;border-radius:4px;background:#1a1712;color:#fffdf3;font:600 17px/1.3 var(--kop);text-align:center;box-shadow:0 8px 30px rgb(0 0 0/.4)}#kortmeld[hidden]{display:none}
+[data-tv] #kortmeld{font-size:24px;padding:14px 26px;bottom:34px}
+@media(max-width:380px){.weekregel{padding-inline:10px}.weekregel i{margin:0 6px 2px 4px}}
+/* de voet is in de stijl Televisie donkerblauw: de link onder de rode knop moet daar wit zijn */
+[data-menu=televisie] #boek .voet .skip :is(button,span){color:#fff}
