@@ -31,6 +31,8 @@
 :root:not(#k#k#k#k#k#k) #hud .keuze button.in{filter:brightness(1.3)}
 :root:not(#k#k#k#k#k#k) #hud .keuze button:focus-visible{outline:3px solid #fff;outline-offset:2px;z-index:2}
 :root:not(#k#k#k#k#k#k) #hud .keuze button.ver.scherp{box-shadow:inset 0 0 0 3.500px #fff;z-index:1}
+/* spatie ingedrukt houden: de helft van de Versnelling loopt vol, zie spNeer in js/scherm.js */
+:root:not(#k#k#k#k#k#k) #hud .keuze.duo button.ver.houdt::after{content:"";position:absolute;inset:0;background:#fff;opacity:.6;transform-origin:left;animation:houdt .3s linear both;z-index:0}:root:not(#k#k#k#k#k#k) #hud .keuze button.ver.houdt>*{position:relative;z-index:1}
 /* de adem: één streep onder de hele knop */
 :root:not(#k#k#k#k#k#k) #hud .keuze .adem{position:absolute;left:5px;right:5px;bottom:2.500px;width:auto;height:4px;margin:0;border-radius:2px;background:rgb(0 0 0/.5);overflow:hidden;pointer-events:none;z-index:3;display:block}
 :root:not(#k#k#k#k#k#k) #hud .keuze .adem i{display:block;height:100%;background:#f5c918;border-radius:2px}
