@@ -246,8 +246,10 @@ RIJP.2.1|Volwassen hond kan zonder training|%
 LOTJE87.van|Lotjes eerste jaar: inzicht, bochten en uithouding het laagst tot|mnd
 LOTJE87.tot|Lotjes eerste jaar: niveau van de zomer vanaf|mnd
 LOTJE87.eind|Lotjes tweede jaar begint bij|mnd
-LOTJE87.begin|Lotjes eerste jaar: inzicht, bochten en uithouding lager in het begin|%
-LOTJE87.zomer|Lotjes eerste jaar: inzicht, bochten en uithouding lager in de zomer|%
+LOTJE87.begin|Lotjes eerste jaar: bochten lager in het begin|%
+LOTJE87.zomer|Lotjes eerste jaar: bochten lager in de zomer|%
+LOTJE87.beginU|Lotjes eerste jaar: inzicht en uithouding lager in het begin|%
+LOTJE87.zomerU|Lotjes eerste jaar: inzicht en uithouding lager in de zomer|%
 LOTJE87.vol|Lotjes eerste twee jaar: deel van die verlaging dat voor haar andere cijfers geldt|%
 LOTJE88.eind|Lotjes tweede jaar: op volle kracht vanaf|mnd
 LOTJE88.af|Lotjes tweede jaar: inzicht, bochten en uithouding lager|%
