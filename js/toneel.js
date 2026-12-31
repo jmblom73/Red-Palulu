@@ -597,7 +597,7 @@ const Toneel = (() => {
   let wandel = null; const TEMPO = 1.2, TREKKER = { langer: 6, ver: .98, hang: .25 };
   function uitlopen(h, b, o) {
     bos(b, o.weer); const G = new THREE.Group(), d = maakHond(h, { dek: o.dek, halsband: h.echt ? '#c4222c' : undefined }), p = Training3D.persoon(3, { fijn: 1 }), lijn = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, 1, 6), new THREE.MeshStandardMaterial({ color: '#5a2f1d', roughness: .7 }));
-    d.d = null; if (o.weer && o.weer.nat) d.natVuil(o.vuil ?? .3, .4 * o.weer.nat); honden.push(d); S.add(d.groep); lijn.castShadow = true; G.add(p, lijn); S.add(G); const x0 = 12;
+    d.d = null; d.mnd ??= 99; /* leeftijd voor de hoogte van het piepen; zonder dit was er bij trekken geen geluid */ if (o.weer && o.weer.nat) d.natVuil(o.vuil ?? .3, .4 * o.weer.nat); honden.push(d); S.add(d.groep); lijn.castShadow = true; G.add(p, lijn); S.add(G); const x0 = 12;
     wandel = { G, d, p, lijn, o, t: 0, op: 1, x: x0, x0, z: Baan3D.bosPad(x0) - .2, xb: x0, r: -99, kracht: clamp(o.trek || 0, 0, 1), T: o.duur + (o.trek ? TREKKER.langer : 0), q: 0, v: TEMPO, vb: TEMPO, fase: 0, shot: -1 }; stapWandel(0);
   }
   /* Het aaien. De hond staat stil, de baas stapt nog naar zijn schouder, draait zich om en gaat op één knie. Dan strijkt de hand over de echte vacht:
