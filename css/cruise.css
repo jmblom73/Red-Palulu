@@ -12,6 +12,7 @@
 /* één knop met een toets: het icoontje links, de naam en de toets rechts onder elkaar */
 :root:not(#k#k#k#k#k#k) #hud .keuze:not(.duo,.op) button:has(kbd:not([hidden])),:root:not(#k#k#k#k#k#k) #hud .keuze .omslag:has(kbd){display:grid;grid-template:auto auto/auto auto;place-content:center;align-items:center;justify-items:center;gap:3px 9px}
 :root:not(#k#k#k#k#k#k) #hud .keuze:not(.duo,.op) button:has(kbd:not([hidden])) .kic,:root:not(#k#k#k#k#k#k) #hud .keuze .omslag:has(kbd) .kic{grid-area:1/1/3/2}
+:root:not(#k#k#k#k#k#k) #hud .keuze:not(.duo,.op) .kic{width:calc(var(--ki) + 5px);height:calc(var(--ki) + 5px)}
 /* twee helften: icoontje met de toets ernaast, de naam eronder */
 :root:not(#k#k#k#k#k#k) #hud .keuze.duo button{display:grid;grid-template:auto auto/auto auto;place-content:center;align-items:center;justify-items:center;gap:2px 4px;padding:1px 2px 9px}
 :root:not(#k#k#k#k#k#k) #hud .keuze.duo button b{grid-area:2/1/3/3;font-size:var(--kt)}
