@@ -17,14 +17,32 @@ const Hond3D = (() => {
   /* Het lijf wordt getekend in de maten hierboven (de rusthouding) en daarna in de echte verhoudingen getrokken: gemeten op zijfoto's.
      Zo houden vacht, spieren, dek en korf hun plek, ook als een ras andere verhoudingen heeft. */
   const zacht = (x, a, b) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const isAi = r => r === 'ai' || r === 'aig';
-  const RAS = { aig: { snuit: 1, lang: .056, hals: [-.006, -.026], kop: [.775, .93, .87], poot: .02, borst: .012, dij: 1.12, rug: -.004 },  whippet: { lang: .05, hals: [-.024, -.058], kop: [.75, 1.06, .98], poot: 0, borst: 0, dij: 1, rug: 0 }, ai: { snuit: 1, lang: .05, hals: [-.024, -.058], kop: [.75, 1.06, .98], poot: 0, borst: 0, dij: 1, rug: 0 }, greyhound: { lang: .056, hals: [-.004, -.022], kop: [.77, .92, .86], poot: .02, borst: .012, dij: 1.2, rug: -.005 } };
-  const opKopDeel = (x, y, a, b) => zacht((x - .262) * .957 + (y - .668) * .291, a, b) * zacht(y, .47, .5); // 0 op de hals, 1 op de kop
-  function kopT(x, y) { const R = AIKOP.R, c = AIKOP.cT, n = R.length; let u = c[n][0] + c[n + 1][0] * x + c[n + 2][0] * y, v = c[n][1] + c[n + 1][1] * x + c[n + 2][1] * y; for (let i = 0; i < n; i++) { const q = (x - R[i][0]) ** 2 + (y - R[i][1]) ** 2; if (q > 1e-14) { const f = q * Math.log(q) * .5; u += c[i][0] * f; v += c[i][1] * f; } } return [u, v]; }
-  function snuitVorm(x, y, z) { // rustmaten van het spel -> de kop van de AI
-    const w = opKopDeel(x, y, KOPB[0], KOPB[1]); if (w <= 0) return [x, y, z]; const [u, v] = kopT(x, y); return [x + (u - x) * w, y + (v - y) * w, z * (1 + (AIKOP.breed - 1) * w)];
+  const isAi = r => r === 'ai' || r === 'aig' || r in PUPS;
+  /* Greyhound (aig) en pup hebben een eigen lijf uit een eigen model (aivorm2.js); de pup ook een eigen kop met hangoren.
+     Een pup groeit in drie stappen naar de volwassen hond toe: 1 = jonge pup, daaronder een mengvorm van pup en volwassen hond. */
+  const PUPS = { pup3: 1, pup2: .66, pup1: .33 }, pupRas = p => p > .8 ? 'pup3' : p > .45 ? 'pup2' : p > .1 ? 'pup1' : 'ai';
+  const RAS = { aig: { snuit: 1, lang: .056, hals: [-.006, -.026], kop: [.775, .93, .87], poot: .02, borst: 0, dij: 1, rug: 0 },  whippet: { lang: .05, hals: [-.024, -.058], kop: [.75, 1.06, .98], poot: 0, borst: 0, dij: 1, rug: 0 }, ai: { snuit: 1, lang: .05, hals: [-.024, -.058], kop: [.75, 1.06, .98], poot: 0, borst: 0, dij: 1, rug: 0 }, greyhound: { lang: .056, hals: [-.004, -.022], kop: [.77, .92, .86], poot: .02, borst: .012, dij: 1.2, rug: -.005 } };
+  for (const r in PUPS) RAS[r] = RAS.ai;
+  const opKopDeel = (x, y, a, b, c = .47, d = .5) => zacht((x - .262) * .957 + (y - .668) * .291, a, b) * zacht(y, c, d); // 0 op de hals, 1 op de kop
+  const leesVeld = g => ({ ...g, v: Int8Array.from(atob(g.d), c => c.charCodeAt(0)) }), KOPPEN = {};
+  function kopVan(ras) { // de kop die bij een ras hoort: vervorming, breedte, ogen, oren en het veld (of twee velden met een mengdeel)
+    if (KOPPEN[ras]) return KOPPEN[ras]; const w = PUPS[ras]; if (w == null) return KOPPEN[ras] = ras === 'ai' ? { ...AIKOP, velden: [leesVeld(AIKOP.rooster)], or: .0138, B: [-.06, .008, .47, .5] } : kopVan('ai');
+    const p = KOPPEN.pup ||= { ...AIPUPKOP, velden: [leesVeld(AIPUPKOP.rooster)], or: .0152, schuif: .068 }; if (w === 1) return KOPPEN[ras] = p;
+    const a = kopVan('ai'), m = (x, y) => lerp(x, y, w), K = { R: a.R, cT: a.cT.map((r, i) => r.map((q, j) => m(q, p.cT[i][j]))), breed: m(a.breed, p.breed), B: a.B.map((q, i) => m(q, p.B[i])), oog: [m(a.oog[0], p.oog[0])], velden: [a.velden[0], p.velden[0]], w, or: m(a.or, p.or) };
+    const o = w > .5 ? p : a, u = kopT(.2925, .645, K), q = kopT(.2925, .645, o), k = lerp(w > .5 ? 1.12 : 1, 1, w), z = K.breed * K.oog[0] / (o.breed * o.oog[0]), V = o.oor.v.slice(); for (let i = 0; i < V.length; i += 3) { V[i] = u[0] + (V[i] - q[0]) * k; V[i + 1] = u[1] + (V[i + 1] - q[1]) * k; V[i + 2] *= z; }
+    K.oor = { ...o.oor, v: V }; K.schuif = o.schuif || 0; return KOPPEN[ras] = K;
   }
-  const KOPB = [-.06, .008], KOPV = [-.055, 0], AIK = (g => ({ ...g, v: Int8Array.from(atob(g.d), c => c.charCodeAt(0)) }))(AIKOP.rooster);
+  function oogRand(K) { // rand om het oog van een pup: ovaal in echte maten, buitenhoek iets lager
+    const e = 1e-4, f = (x, y) => kopT(x, y, K), a = f(.3402 + e, .6396), b = f(.3402 - e, .6396), c = f(.3402, .6396 + e), d = f(.3402, .6396 - e), q = RAS.ai.kop, h = .1, C = Math.cos(h), S = Math.sin(h), uit = [];
+    for (const [u, v] of [[a[0] - b[0], a[1] - b[1]], [c[0] - d[0], c[1] - d[1]]]) { const X = u / 2 / e * q[0], Y = v / 2 / e * q[1]; uit.push((X * C + Y * S) / .0168, (Y * C - X * S) / .0138); } return uit;
+  }
+  let KP; // de kop van het ras dat nu aan de beurt is
+  const kopVeld = (x, y, z) => { const f = uitRooster(KP.velden[0], x, y, z) ?? .03; return KP.velden[1] ? lerp(f, uitRooster(KP.velden[1], x, y, z) ?? .03, KP.w) : f; };
+  function kopT(x, y, K = KP) { const R = K.R, c = K.cT, n = R.length; let u = c[n][0] + c[n + 1][0] * x + c[n + 2][0] * y, v = c[n][1] + c[n + 1][1] * x + c[n + 2][1] * y; for (let i = 0; i < n; i++) { const q = (x - R[i][0]) ** 2 + (y - R[i][1]) ** 2; if (q > 1e-14) { const f = q * Math.log(q) * .5; u += c[i][0] * f; v += c[i][1] * f; } } return [u, v]; }
+  function snuitVorm(x, y, z) { // rustmaten van het spel -> de kop van de AI
+    const w = opKopDeel(x, y, ...KP.B); if (w <= 0) return [x, y, z]; const [u, v] = kopT(x, y); return [x + (u - x) * w, y + (v - y) * w, z * (1 + (KP.breed - 1) * w)];
+  }
+  const KOPV = [-.055, 0]; // waar het veld van hals naar kop overgaat
   function snuitOud(x, y, z) { // Lotje: de snuit loopt minder spits toe en is langer; t = 0 bij het oog, 1 bij de bek
     if (x < .325 || y < .54) return [x, y, z]; const t = zacht(x, .335, .425), m = .6165 - (x - .34) * .1, dy = y - m, on = .5 - .5 * Math.tanh(dy / .006), u = zacht(x, .452, .46), X = x + .0135 * zacht(x, .335, .465);
     let Y = m + dy * (1 + t * lerp(.03, .17, on)) + .0012 * t * (1 - on), Z = z * (1 + .13 * t); if (u) { const nx = X - .4795, ny = Y - (m - .001); return [X + nx * .06 * u, Y + ny * .02 * u, Z * (1 + .02 * u)]; } return [X, Y, Z];
@@ -133,18 +151,26 @@ const Hond3D = (() => {
   const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * .25; };
   // gespiegeld in z: reken met |z|; romp-delen staan op z=0
   let AI = false; // staat aan zolang de vormen van ras 'ai' worden gebouwd
-  const AIG = AIVORM.map(g => ({ ...g, v: Int8Array.from(atob(g.d), c => c.charCodeAt(0)) }));
+  // het lijf per ras: de whippet uit aivorm.js, Greyhound en pup uit aivorm2.js (die hebben ook hun eigen hals)
+  const LIJF = {}, lijfVan = ras => LIJF[ras] ||= (AILIJF[ras] || AIVORM).map(leesVeld); let LV0, LV1, LW = 0; // lijf dat nu gebouwd wordt, het lijf van de pup erbij, en hoeveel pup
+  const zetLijf = ras => { const w = PUPS[ras]; KP = kopVan(ras); LV0 = w === 1 ? null : lijfVan(ras === 'aig' ? ras : 'ai'); LV0 && (LV0.hals = ras === 'aig'); LV1 = w ? lijfVan('pup') : null; LW = w || 0; };
   function uitRooster(g, x, y, z) { // gladde tussenwaarde: driemaal een kwadratische B-spline
     const [nx, ny, nz] = g.n, fx = (x - g.o[0]) / g.h, fy = (y - g.o[1]) / g.h, fz = (z - g.o[2]) / g.h, i = Math.round(fx), j = Math.round(fy), k = Math.round(fz); if (i < 1 || j < 1 || k < 1 || i > nx - 2 || j > ny - 2 || k > nz - 2) return null;
     const w = t => [.5 * (.5 - t) ** 2, .75 - t * t, .5 * (.5 + t) ** 2], a = w(fx - i), b = w(fy - j), c = w(fz - k); let s = 0;
     for (let r = 0; r < 3; r++) for (let q = 0; q < 3; q++) { const o = i - 1 + nx * (j - 1 + q + ny * (k - 1 + r)), m = b[q] * c[r]; s += m * (a[0] * g.v[o] + a[1] * g.v[o + 1] + a[2] * g.v[o + 2]); } return s * (g.q || .00025);
   }
-  function aiVeld(x, y, z) { let r = uitRooster(AIG[0], x, y, z); if (y < .062) for (const g of [AIG[1], AIG[2]]) { const f = uitRooster(g, x, y, z); if (f != null) { const u = zacht(y, .045, .06); r = r == null ? f : f * (1 - u) + r * u; } } return r ?? .03; }
+  function aiVeld(x, y, z, L = LV0) { let r = uitRooster(L[0], x, y, z); if (y < .062) for (const g of [L[1], L[2]]) { const f = uitRooster(g, x, y, z); if (f != null) { const u = zacht(y, .045, .06); r = r == null ? f : f * (1 - u) + r * u; } } return r ?? .03; }
   // hoeveel van de hals en kop van het spel erin zit: 0 op de romp, 1 vanaf halverwege de hals
   const naarKop = (x, y) => zacht((x - .15) * .55 + (y - .425) * .82, HALS[0], HALS[1]) * zacht(y, .4, .47) * zacht(x, .1, .17), HALS = [.02, .15];
   function veld(x, y, z, lijst) {
     if (!AI) return veldSpel(x, y, z, lijst); z = Math.abs(z);
-    const kk = opKopDeel(x, y, KOPV[0], KOPV[1]); if (kk > 0) { const f = uitRooster(AIK, x, y, z) ?? .03; return kk >= 1 ? f : lerp(veldSpel(x, y, z, lijst), f, kk); } const k = naarKop(x, y); if (k <= 0) return aiVeld(x, y, z); const s = veldSpel(x, y, z, lijst); return k >= 1 ? s : lerp(aiVeld(x, y, z), s, k);
+    const kk = opKopDeel(x, y, KOPV[0], KOPV[1]); if (kk > 0) { const f = kopVeld(x, y, z); return kk >= 1 ? f : lerp(lijfVeld(x, y, z, lijst, 1), f, kk); } return lijfVeld(x, y, z, lijst, 0);
+  }
+  function lijfVeld(x, y, z, lijst, hoog) {
+    if (LV1) { const p = aiVeld(x, y, z, LV1); return LV0 ? lerp(volVeld(x, y, z, lijst, hoog), p, LW) : p; } return volVeld(x, y, z, lijst, hoog);
+  }
+  function volVeld(x, y, z, lijst, hoog) {
+    if (LV0.hals) return aiVeld(x, y, z); if (hoog) return veldSpel(x, y, z, lijst); const k = naarKop(x, y); if (k <= 0) return aiVeld(x, y, z); const s = veldSpel(x, y, z, lijst); return k >= 1 ? s : lerp(aiVeld(x, y, z), s, k);
   }
   function veldSpel(x, y, z, lijst) {
     z = Math.abs(z); let d = 9;
@@ -158,7 +184,7 @@ const Hond3D = (() => {
   const VAK = [[.268, .56, -.05, .5, .7, .05], [.088, -.012, -.075, .165, .05, .075], [-.274, -.012, -.08, -.2, .05, .08]];
   const bouwHuid = (h, fijn) => { const s = huidStap(h, fijn); for (;;) { const r = s.next(); if (r.done) return r.value; } };
   function* huidStap(h, fijn) {
-    const pos = [], idx = []; yield* net(h, [-.36, -.012, -.099, .5, .7, .099], pos, idx, fijn ? 1 : 0); if (fijn) for (const [i, v] of VAK.entries()) yield* net(fijn, AI && i ? [v[0], v[1], -.099, v[3], v[4], .099] : v, pos, idx, 0); return yield* huidAfStap(pos, idx);
+    const pos = [], idx = []; const bz = AI && LV1 ? .121 : .099; yield* net(h, [-.36, -.012, -bz, .5, .7, bz], pos, idx, fijn ? 1 : 0); if (fijn) for (const [i, v] of VAK.entries()) yield* net(fijn, AI && i ? [v[0], v[1], -.099, v[3], v[4], .099] : v, pos, idx, 0); return yield* huidAfStap(pos, idx);
   }
   function* net(h, vak, pos, idx, gaten) {
     const [x0, y0, z0] = vak, nx = Math.ceil((vak[3] - x0) / h), ny = Math.ceil((vak[4] - y0) / h), nz = Math.ceil((vak[5] - z0) / h);
@@ -311,10 +337,10 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
   }
   function oorKop(z) { // oor uit het AI-model, al in de maten van de kop
-    const g = new THREE.BufferGeometry(), v = AIKOP.oor.v.slice(), f = AIKOP.oor.f.slice(); if (z < 0) { for (let i = 2; i < v.length; i += 3) v[i] *= -1; for (let i = 0; i < f.length; i += 3) [f[i], f[i + 1]] = [f[i + 1], f[i]]; }
+    const g = new THREE.BufferGeometry(), v = KP.oor.v.slice(), f = KP.oor.f.slice(); if (z < 0) { for (let i = 2; i < v.length; i += 3) v[i] *= -1; for (let i = 0; i < f.length; i += 3) [f[i], f[i + 1]] = [f[i + 1], f[i]]; }
     g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(f); g.computeVertexNormals(); return g;
   }
-  const schelp = g => { const b = AIKOP.oor.b; g.setAttribute('schelp', new THREE.Float32BufferAttribute([...b, ...b], 1)); return g; };
+  const schelp = g => { const b = KP.oor.b; g.setAttribute('schelp', new THREE.Float32BufferAttribute([...b, ...b], 1)); return g; };
   function oorAi(z) { // rozenoor naar Lotje: smaller, met een schelp die naar buiten openstaat en een punt die naar achteren omvouwt
     const c = new THREE.CatmullRomCurve3([[.2925, .649, .0195], [.286, .6585, .0275], [.2755, .663, .0355], [.262, .6595, .0425], [.248, .648, .0465], [.2345, .6335, .0475]].map(q => new THREE.Vector3(...q))), P = [], I = [], N = 28, M = 24, t = new THREE.Vector3(), q = new THREE.Vector3(), b = new THREE.Vector3(), n = new THREE.Vector3();
     for (let i = 0; i <= N; i++) { const u = i / N; c.getPoint(u, q); c.getTangent(u, t); n.set(.25, .5 - u * .5, 1).normalize(); b.crossVectors(n, t).normalize(); n.crossVectors(t, b).normalize(); const w = .0132 * Math.pow(Math.sin(Math.PI * Math.min(1, .3 + u * .695)), .85) + .0005, d = .0010 * (1 - u * .4) + .003 * Math.max(0, .12 - u) * 8, vouw = zacht(u, .2, .75), k = lerp(.0085, -.0065, vouw) * Math.min(1, w / .0125);
@@ -361,9 +387,9 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
   function vachtMat(vacht, sp, schil, bw, bek, oor) {
     const m = new THREE.MeshPhysicalMaterial({ roughness: .5, clearcoat: .26, clearcoatRoughness: .4, sheen: .38, sheenRoughness: .4, sheenColor: new THREE.Color(vacht.basis).lerp(new THREE.Color('#fff'), .45), envMapIntensity: .75 }), git = vacht.naam === 'gitzwart'; if (git) { m.sheen = .12; m.sheenColor.set('#4b525e'); m.clearcoat = .1; m.envMapIntensity = .5; m.specularColor.set('#7f9ccc'); m.specularIntensity = .8; } // gitzwart: geen bruine gloed, wel een koele glans
     m.customProgramCacheKey = () => 'vacht' + (schil ? 's' : ''); m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader;
-      Object.assign(s.uniforms, { uVuil: vuilVan(bw), uHaar: HAARTEX, uPlaat: Grond.platen, uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') }, uGit: { value: git ? 1 : 0 }, uOor: { value: oor ? 1 + (vacht.oor || 0) : 0 }, uDroog: { value: vacht.droog || (m.userData.pup ? -1 : 0) }, uSnuit: { value: vacht.snuit || 0 }, uLip: { value: vacht.lip || 0 }, uFijn: { value: vacht.fijn || 0 }, uPt: { value: new THREE.Vector4(...(vacht.punt || [0, 0, 0, 0])) }, uBl: { value: vacht.snoet || 0 } });
+      Object.assign(s.uniforms, { uVuil: vuilVan(bw), uHaar: HAARTEX, uPlaat: Grond.platen, uBek: bek || { value: 0 }, uBw: { value: bw || new THREE.Vector4() }, uSp: { value: sp || new THREE.Vector4() }, uB: { value: new THREE.Color(vacht.basis) }, uD: { value: new THREE.Color(vacht.donker) }, uWit: { value: vacht.wit }, uStr: { value: +vacht.gestroomd || 0 }, uMas: { value: vacht.masker || 0 }, uZ: { value: vacht.zaad || 0 }, uN: { value: new THREE.Color(vacht.neus || '#0d0b0b') }, uGit: { value: git ? 1 : 0 }, uOor: { value: oor ? 1 + (vacht.oor || 0) : 0 }, uDroog: { value: vacht.droog || (m.userData.pup ? -1 : 0) }, uSnuit: { value: vacht.snuit || 0 }, uLip: { value: vacht.lip || 0 }, uFijn: { value: vacht.fijn || 0 }, uPt: { value: new THREE.Vector4(...(vacht.punt || [0, 0, 0, 0])) }, uBl: { value: vacht.snoet || 0 }, uOg: { value: new THREE.Vector4(...(vacht.og || [0, 0, 0, 0])) } });
       s.vertexShader = 'varying vec3 vR;varying float vK;attribute float schelp;varying float vSch;attribute vec3 rust;uniform float uSnuit,uLip,uFijn;\n' + SPIER + BOUW + (schil ? HAAR + 'attribute float laag;varying float vL;\n' : '') + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;vSch=schelp;vK=step(.5893+(.45-rust.x)*.115,rust.y);transformed+=normal*spier(rust)+bouw(rust,normal);/* Lotjes snuit is iets steviger (Jeroen, 26-12-2026), het meest bij de bek */transformed-=normal*uFijn*.0011*smoothstep(.34,.4,rust.x)*smoothstep(.55,.57,rust.y);transformed+=normal*uSnuit*(1.-uLip)*.0034*smoothstep(.345,.385,rust.x)*smoothstep(.462,.44,rust.x)*smoothstep(.55,.57,rust.y)*(1.+.35*smoothstep(.6,.585,rust.y));/* en iets langer (Jeroen, 27-12-2026) */transformed.x+=uSnuit*(1.-uLip)*.0085*smoothstep(.365,.445,rust.x)*smoothstep(.5,.52,rust.y);' + (schil ? 'vL=laag;{float hl=haarl(rust);vec3 km=vec3(-1.,mix(-1.3,-.3,smoothstep(.2,.4,rust.y)),0.);km=normalize(km-normal*dot(km,normal)+1e-5);transformed+=normal*hl*(laag*.8+.04)+km*hl*laag*laag*1.5;}' : ''));
-      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying float vSch;varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ,uGit,uOor,uDroog,uSnuit,uLip,uBl;uniform vec4 uPt;uniform vec3 uN;uniform vec2 uVuil;\nfloat bg(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;return exp(-dot(d,d));}\n' + LIJN + RUIS + VACHTTEX + s.fragmentShader
+      s.fragmentShader = (schil ? 'varying float vL;\n' + HAAR : '') + 'varying float vSch;varying vec3 vR;varying float vK;uniform float uBek;uniform vec4 uBw;uniform vec3 uB,uD;uniform float uWit,uStr,uMas,uZ,uGit,uOor,uDroog,uSnuit,uLip,uBl;uniform vec4 uPt,uOg;uniform vec3 uN;uniform vec2 uVuil;\nfloat bg(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;return exp(-dot(d,d));}\n' + LIJN + RUIS + VACHTTEX + s.fragmentShader
         .replace('#include <color_fragment>', `
         vec3 r=vR;float az=abs(r.z);if(uBek>.06&&r.x>.353&&r.y>.55&&(uLip>.5?(vK<.97||r.y<.5893+(.45-r.x)*.115+.0028)&&r.x<.462:vK>.03&&vK<.97))discard;vec3 q=r+uZ*vec3(1.7,.9,1.3);
         vec3 col=uB;
@@ -371,7 +397,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
         col*=.9+.2*fb(q*9.);
         // natuurlijk verloop: donkerder zadel over de rug, bleke buik, keel, billen en binnenkant van de poten
         float rug=smoothstep(.39,.475,r.y)*smoothstep(-.26,-.12,r.x)*smoothstep(.3,.12,r.x);col*=1.-(.1+.16*vn(vec3(uZ*3.,1.,2.)))*rug*(.6+.8*fb(q*11.));
-        float bleek=max(smoothstep(.335,.27,r.y)*smoothstep(.055,.02,az)*smoothstep(.2,.24,r.y),smoothstep(-.225,-.255,r.x)*smoothstep(.2,.3,r.y)*smoothstep(.44,.38,r.y));col=mix(col,col*.55+vec3(.4,.34,.26),bleek*.5);
+        float bleek=max(mix(.15,1.,smoothstep(.01,.06,uB.g))*smoothstep(.335,.27,r.y)*smoothstep(.055,.02,az)*smoothstep(.2,.24,r.y),smoothstep(-.225,-.255,r.x)*smoothstep(.2,.3,r.y)*smoothstep(.44,.38,r.y));col=mix(col,col*.55+vec3(.4,.34,.26),bleek*.5);
         col=mix(col,col*vec3(1.1,.97,.86),(fb(q*5.+9.)-.4)*.9);
         // stroming: dunne, gebroken strepen met rafelige randen
         if(uStr>.5){float raf=vn(vec3(r.x*380.,r.y*95.,r.z*320.));vec3 w=vec3(r.x+r.y*.22+(fb(q*9.)-.5)*.055,r.y,r.z);
@@ -418,7 +444,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
         col=mix(col,vec3(.86,.83,.77),wt);
         float haar=vn(vec3(r.x*170.+r.y*60.,r.y*420.,r.z*420.));float ver=length(vViewPosition);float fijn=vn(vec3(r.x*330.+r.y*150.,r.y*1100.-r.x*260.,r.z*1100.));float kaal=smoothstep(.4585,.4605,r.x-(r.y-.6035)*.18)*smoothstep(.589,.592,r.y),hv=echt(r)*(1.-kaal)*(1.-.4*smoothstep(.27,.32,r.x)*smoothstep(.53,.58,r.y));col*=.96+.07*haar+(fijn-.5)*.04*smoothstep(3.2,1.,ver)+hv*1.7;
         // kop: ooglijn, mondlijn, donkere lippen en roze binnenrand; tenen onder aan de poot
-        float og=length((r.xy-mix(vec2(.3415,.6394),vec2(.3392,.6408),uLip))/mix(vec2(.0132,.0098),vec2(.0108,.0074),uLip));mk=max(mk,uLip*smoothstep(1.05,.85,og)*step(.012,az));col=mix(col,vec3(.03,.022,.018),smoothstep(1.,.8,og)*step(.012,az)*.94);
+        float og=uOg.x>0.?length(mat2(uOg.xy,uOg.zw)*(r.xy-vec2(.3402,.6396))):length((r.xy-mix(vec2(.3415,.6394),vec2(.3392,.6408),uLip))/mix(vec2(.0132,.0098),vec2(.0108,.0074),uLip));mk=max(mk,uLip*smoothstep(1.05,.85,og)*step(.012,az));col=mix(col,vec3(.03,.022,.018),smoothstep(1.,.8,og)*step(.012,az)*.94);
         float mo=abs(r.y-(.5893+(.45-r.x)*.115));if(uLip>0.){float ml=r.y-(.5893+(.45-r.x)*.115+.0035*smoothstep(.385,.35,r.x)),lb=smoothstep(.0145,.004,ml)*smoothstep(-.0005,.0015,ml)*smoothstep(.35,.4,r.x)*smoothstep(.4585,.452,r.x),ob=smoothstep(-.012,-.003,ml)*smoothstep(-.0004,-.0016,ml)*smoothstep(.36,.4,r.x)*smoothstep(.45,.44,r.x);
           col=mix(col,vec3(.2,.175,.16)*(.8+.4*fb(q*60.)),uLip*(lb*.42+ob*.3)*(1.-.75*mk));vec2 sp=vec2((r.x-.4)*210.-floor(ml*260.)*.5,ml*260.);vec2 sf=fract(sp)-.5;float sk=h3(vec3(floor(sp),3.));sf+=(vec2(sk,h3(vec3(floor(sp),7.)))-.5)*.62;sf*=1.+step(.55,sk)*9.;col=mix(col,vec3(.02,.016,.015),uLip*smoothstep(.2,.1,length(sf))*lb*step(.003,ml)*step(.405,r.x)*.75);
           col=mix(col,vec3(.02,.012,.012),uLip*smoothstep(.0019,.0007,abs(ml))*smoothstep(.343,.36,r.x)*step(r.x,.457)*.95);}
@@ -437,14 +463,14 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.sheenColor*=1.-.9*mk;material.specularColor*=1.-.55*mk;material.clearcoat*=1.-.8*mk;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a*=1.-uMasker;').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.44+.1*haar-hv*.25,.4,ns);roughnessFactor=mix(mix(roughnessFactor,.27,uVuil.y*.7),.62,mod);')
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {float rb=smoothstep(.0,.03,r.x+.055)*smoothstep(.12,.09,r.x)*smoothstep(.27,.31,r.y)*smoothstep(.43,.4,r.y);
-        float hh=sin((r.x*1.-r.y*.3)*300.)*rb*(.00038-.0003*uBw.x)+haar*.00004+hv*.0002;
+        float pp=step(uDroog,-.5),hh=sin((r.x*1.-r.y*.3)*300.)*rb*(.00038-.0003*uBw.x)*(1.-.75*pp)+haar*.00004+hv*.0002;
         // spierlijnen: schouderblad, bovenarm, dijspieren, achillespees en de rand van de ribbenkast
         float az2=smoothstep(.022,.04,abs(r.z)),df=.62+.38*abs(uBw.x)+.35*max(uBw.x,0.);
         float g=lijn(r.xy,vec2(.092,.452),vec2(.148,.362),.0085)*.9+lijn(r.xy,vec2(.142,.345),vec2(.092,.29),.007)+lijn(r.xy,vec2(.06,.35),vec2(.082,.278),.008)*.8
           +lijn(r.xy,vec2(-.195,.405),vec2(-.152,.292),.0095)+lijn(r.xy,vec2(-.232,.385),vec2(-.182,.275),.008)*.85+lijn(r.xy,vec2(-.155,.395),vec2(-.125,.33),.009)*.7
           +lijn(r.xy,vec2(-.23,.205),vec2(-.258,.16),.0045)*.7+lijn(r.xy,vec2(-.062,.425),vec2(-.03,.335),.009)*.6;
         float volw=step(-.5,uDroog),hardb=uMas>.9?1.:volw*clamp(.62+.38*uBw.x,.2,1.);hh+=hardb*az2*(.0095*(bg(r.xy,vec2(-.185,.35),vec2(.03,.05))+.8*bg(r.xy,vec2(-.128,.33),vec2(.022,.05))+.8*bg(r.xy,vec2(-.222,.325),vec2(.018,.05))+.7*bg(r.xy,vec2(-.12,.425),vec2(.05,.018))+.8*bg(r.xy,vec2(.112,.33),vec2(.026,.045))+.7*bg(r.xy,vec2(.108,.405),vec2(.02,.04))+.6*bg(r.xy,vec2(.158,.395),vec2(.018,.045))));g=mix(g,g*1.9+lijn(r.xy,vec2(-.05,.437),vec2(-.165,.418),.0085)*.9+lijn(r.xy,vec2(-.075,.418),vec2(-.14,.375),.008)*.8+lijn(r.xy,vec2(-.095,.43),vec2(-.15,.4),.006)*.6+lijn(r.xy,vec2(-.175,.43),vec2(-.15,.345),.009)*.8+lijn(r.xy,vec2(-.215,.35),vec2(-.165,.235),.007)*.7+lijn(r.xy,vec2(.19,.5),vec2(.13,.44),.012)*.5,hardb);
-        hh-=g*az2*df*.0016;float ad=smoothstep(.62,.7,sin(r.x*95.+sin(r.y*60.+r.x*40.)*1.6+r.y*70.))*smoothstep(.24,.2,r.y)*step(.05,r.y);hh+=ad*.0002;
+        hh-=g*az2*df*.0016*(1.-.6*pp);float ad=smoothstep(.62,.7,sin(r.x*95.+sin(r.y*60.+r.x*40.)*1.6+r.y*70.))*smoothstep(.24,.2,r.y)*step(.05,r.y);hh+=ad*.0002;
         vec3 sX=dFdx(-vViewPosition),sY=dFdy(-vViewPosition);vec3 R1=cross(sY,normal),R2=cross(normal,sX);float dt=dot(sX,R1);vec3 gr=sign(dt)*(dFdx(hh)*R1+dFdy(hh)*R2);
         normal=normalize(max(abs(dt),.6*length(cross(sX,sY)))*normal-gr);}`); // ondergrens: waar de huid ver wordt opgerekt klopt de normaal niet meer met het vlak, en ging het haar daar spikkelen
     };
@@ -531,7 +557,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     const rij = op => { const l = []; for (const z of [-1, 1]) { l.push(tand(op ? .437 : .431, z * .0066, op ? .0088 : .0105, op)); for (let i = 0; i < 6; i++) { const x = .418 - i * .0095; l.push(tand(x, z * br(x) * .94, .0042 + (i > 2 ? .001 : 0), op)); } for (const q of [.0012, .0036]) l.push(tand(op ? .444 : .447, z * q, .0034, op)); } return voegSamen(l); };
     return bekG = { boven: ei(.394, .5995, .055, .0045, .0118, -.115), onder: ei(.388, .5935, .054, .0042, .0098, -.115), tong: ei(.4, .5985, .044, .0032, .0078, -.03), tandB: rij(0), tandO: rij(1) };
   }
-  let bekGA = null; const bekAi = () => { if (!bekGA) { const b = bekVorm(); bekGA = {}; for (const k in b) bekGA[k] = opSnuit(b[k].clone()); bekGA.kaak = kaakHuid(); } return bekGA; };
+  const bekGA = new Map(), bekAi = () => { let g = bekGA.get(KP); if (!g) { const b = bekVorm(); g = {}; for (const k in b) g[k] = opSnuit(b[k].clone()); g.kaak = kaakHuid(); bekGA.set(KP, g); } return g; };
   const G = {};
   // elke vorm onthoudt zijn rusthouding (rust): daar rekenen vacht, spieren en dek mee
   function inVorm(g, M, rond) {
@@ -540,11 +566,12 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       p.setXYZ(i, ...o); n.setXYZ(i, N[0] / l, N[1] / l, N[2] / l); }
     return g;
   }
+  const oorKleur = g => { if (AI && KP.schuif) { const r = g.attributes.rust; for (let i = 0; i < r.count; i++) r.setX(i, r.getX(i) - KP.schuif); } return g; }; // het hangoor van een pup is groter: zo valt een donker oor er helemaal in
   const opKop = (g, M) => { const [hx, hy] = [M.hals[0], M.hals[1] + M.poot]; g.setAttribute('rust', g.attributes.position.clone()); g.translate(hx, hy, 0); return g; };
   function vormen(ras = 'whippet') {
-    if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; AI = isAi(ras); try { PR = delen(ras); const huid = bouwHuid(q.hond, q.fijn), dek = inVorm(bouwDek(q.hond < .006), M); inVorm(huid, M); let schil = null;
+    if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; AI = isAi(ras); zetLijf(AI ? ras : 'ai'); try { PR = delen(ras); const huid = bouwHuid(q.hond, q.fijn), dek = inVorm(bouwDek(q.hond < .006), M); inVorm(huid, M); let schil = null;
     if (q.schil) { const b = inVorm(bouwHuid(q.schilnet, .0034), M); schil = new THREE.InstancedBufferGeometry(); for (const k in b.attributes) schil.setAttribute(k, b.attributes[k]); schil.setIndex(b.index); schil.setAttribute('laag', new THREE.InstancedBufferAttribute(new Float32Array([...Array(q.schil)].map((_, i) => (i + 1) / q.schil)), 1)); schil.instanceCount = q.schil; }
-    const [band, ring] = bouwBand(M, q.fijn ? 72 : 44); return G[ras] = { huid, schil, dek, band, ring, korf: opKop(AI ? korfAi() : korf(), M), oren: opKop(AI ? schelp(voegSamen([oorKop(1), oorKop(-1)])) : voegSamen([oor(1), oor(-1)]), M), oog: new THREE.SphereGeometry(.0107, 32, 24) }; } finally { AI = false; }
+    const [band, ring] = bouwBand(M, q.fijn ? 72 : 44); return G[ras] = { huid, schil, dek, band, ring, korf: opKop(AI ? korfAi() : korf(), M), oren: oorKleur(opKop(AI ? schelp(voegSamen([oorKop(1), oorKop(-1)])) : voegSamen([oor(1), oor(-1)]), M)), oog: new THREE.SphereGeometry(.0107, 32, 24) }; } finally { AI = false; }
   }
 
   /* De dij duwt de stof van het dek opzij. Eenmaal per ras: de huid door de galop buigen, per stand van de dij opmeten hoe ver hij buiten het dek komt,
@@ -583,7 +610,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     LV: [len(q.schouder, q.elleboog), len(q.elleboog, q.pols), len(q.pols, q.voorvoet)], LA: [len(q.hip, q.knie), len(q.knie, q.hak), len(q.hak, q.achtervoet)],
     RV: [ang(q.schouder, q.elleboog), ang(q.elleboog, q.pols), ang(q.pols, q.voorvoet)], RA: [ang(q.hip, q.knie), ang(q.knie, q.hak), ang(q.hak, q.achtervoet)] }; }
   // het skelet van de hond die nu aan de beurt is
-  let J, LV, LA, RV, RA; const SK = {}, pak = ras => { ({ J, LV, LA, RV, RA } = SK[ras] ||= skelet(ras)); };
+  let J, LV, LA, RV, RA; const SK = {}, pak = ras => { KP = kopVan(isAi(ras) ? ras : 'ai'); ({ J, LV, LA, RV, RA } = SK[ras] ||= skelet(ras)); };
   const wrap = a => { while (a > Math.PI) a -= 6.28318531; while (a < -Math.PI) a += 6.28318531; return a; };
 
   /* Banen van de voeten ten opzichte van schouder of heup: [fase, x, y, hoek middenvoet]. Fase 0 = de voet raakt de grond, hij staat tot .15.
@@ -624,7 +651,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
 
   class Hond {
     constructor(o) {
-      const ras = this.ras = o.grof || isAi(o.ras) ? o.ras : !o.ras || o.ras === 'whippet' ? 'ai' : 'aig', g = vormen(ras); pak(ras); if (isAi(ras)) o = { ...o, vacht: { lip: 1, fijn: o.teef || 0, ...o.vacht } }; this.o = o; this.fase = Math.random(); this.t = Math.random() * 9; this.groep = new THREE.Group(); this.kiep = new THREE.Group(); this.groep.add(this.kiep);
+      const ras = this.ras = o.grof || isAi(o.ras) ? o.ras : !o.ras || o.ras === 'whippet' ? pupRas(o.pup || 0) : 'aig', g = vormen(ras); pak(ras); if (isAi(ras)) o = { ...o, vacht: { lip: 1, fijn: o.teef || 0, og: ras in PUPS ? oogRand(KP) : 0, ...o.vacht } }; this.o = o; this.fase = Math.random(); this.t = Math.random() * 9; this.groep = new THREE.Group(); this.kiep = new THREE.Group(); this.groep.add(this.kiep);
       const bones = BONES.map(n => { const b = new THREE.Bone(); b.name = n; return b; }), B = Object.fromEntries(bones.map(b => [b.name, b])); this.B = B;
       const wp = { root: J.lende, bekken: J.lende, borst: J.lende, nek: J.nek, kop: J.kop, st1: J.staart, kaak: (q => V(q[0] + RAS[ras].hals[0], q[1] + RAS[ras].hals[1] + RAS[ras].poot))(isAi(ras) ? snuitVorm(.332, .604, 0) : [.326, .604]), ...Object.fromEntries([['st2', -.305, .33], ['st3', -.325, .245], ['st4', -.318, .165]].map(([n, x, y]) => { const u = trekVorm(RAS[ras], x, y, 0); return [n, V(u[0], u[1])]; })) }, ou = { bekken: 'root', borst: 'root', nek: 'borst', kop: 'nek', kaak: 'kop', st1: 'bekken', st2: 'st1', st3: 'st2', st4: 'st3' };
       for (const s of ['L', 'R']) { const z = s === 'L' ? -1 : 1, q = (p, d) => V(p.x, p.y, z * d); wp['schouder' + s] = q(J.schoft, ZV); wp['boven' + s] = q(J.schouder, ZV); wp['onder' + s] = q(J.elleboog, ZV); wp['pols' + s] = q(J.pols, ZV); wp['dij' + s] = q(J.hip, ZA); wp['scheen' + s] = q(J.knie, ZA); wp['hak' + s] = q(J.hak, ZA); wp['teen' + s] = q(J.teen, ZV); wp['teena' + s] = q(J.teena, ZA); Object.assign(ou, { ['teen' + s]: 'pols' + s, ['teena' + s]: 'hak' + s, ['schouder' + s]: 'borst', ['boven' + s]: 'schouder' + s, ['onder' + s]: 'boven' + s, ['pols' + s]: 'onder' + s, ['dij' + s]: 'bekken', ['scheen' + s]: 'dij' + s, ['hak' + s]: 'scheen' + s }); }
@@ -636,7 +663,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       this.huid = mk(g.huid, mat); if (g.schil) { this.schil = mk(g.schil, vachtMat(o.vacht, sp, 1, bw, bekU)); this.schil.castShadow = false; this.schil.visible = false; }
       if (o.dek != null) { const dt = isAi(ras) ? duwTabel(ras) : null, du = dt && { value: new THREE.Vector4(0, 0, dt.lo, dt.st) }; this.dek = mk(g.dek, dekMat(o.dek, bw, this.wap, dt && { t: dt.t, u: du })); if (dt) this.dek.onBeforeRender = () => { du.value.x = B.dijL.rotation.z; du.value.y = B.dijR.rotation.z; }; }
       const aanKop = (geo, m, x = 0, y = 0, z = 0) => { const s = new THREE.Mesh(geo, m); s.position.set(x - J.kop.x, y - J.kop.y, z); s.castShadow = true; B.kop.add(s); return s; };
-      this.oren = aanKop(g.oren, vachtMat(o.vacht, sp, 0, bw, bekU, 1)); const oog = oogMat(isAi(ras)); for (const z of [-1, 1]) { const oa = isAi(ras) ? snuitVorm(.34, .6394, AIKOP.oog[0]) : [.3373, .639, .0212], or = .0138; if (isAi(ras)) oa[2] -= (or - .001) / RAS[ras].kop[2];
+      this.oren = aanKop(g.oren, vachtMat(o.vacht, sp, 0, bw, bekU, 1)); const oog = oogMat(isAi(ras)); for (const z of [-1, 1]) { const oa = isAi(ras) ? snuitVorm(.34, .6394, KP.oog[0]) : [.3373, .639, .0212], or = KP.or; if (isAi(ras)) oa[2] -= (or - .001) / RAS[ras].kop[2];
         const e = aanKop(g.oog, oog, oa[0] + RAS[ras].hals[0], oa[1] + RAS[ras].hals[1] + RAS[ras].poot, z * oa[2]); if (isAi(ras)) e.scale.set(or / .0107 / RAS[ras].kop[0], or / .0107 / RAS[ras].kop[1], z * or / .0107 / RAS[ras].kop[2]); else e.scale.z = z; e.castShadow = false; }
       { // binnenkant van de bek: gehemelte, keel, tanden en tong. Alleen te zien als de bek open is
         const hx = RAS[ras].hals[0], hy = RAS[ras].hals[1] + RAS[ras].poot, m = bekMat(), b = isAi(ras) ? bekAi() : bekVorm(), aan = (geo, mt, bot) => { const s = new THREE.Mesh(geo, mt), j = bot === 'kop' ? J.kop : wp.kaak; s.position.set(hx - j.x, hy - j.y, 0); s.visible = false; B[bot].add(s); return s; };
@@ -649,11 +676,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     }
     kopMaat(k) { const q = RAS[this.ras].kop, t = isAi(this.ras) ? this.o.teef || 0 : 0; this.B.kop.scale.set(q[0] * k * (1 - .012 * t), q[1] * k * (1 - .055 * t), q[2] * k * (1 - .06 * t)); }
     maakPup(p) { // p 0..1: hoe jong
-      const B = this.B; if (isAi(this.ras)) { // korte snuit, grote oren, dikke poten met grote voeten, ronde buik en nog geen spieren
-        const q = RAS[this.ras].kop, k = 1 + .4 * p; B.kop.scale.set(q[0] * k * (1 - .2 * p), q[1] * k * (1 - .03 * p), q[2] * k * (1 + .06 * p)); B.nek.scale.set(1 + .05 * p, 1 + .02 * p, 1 + .12 * p);
-        for (const s of 'LR') { for (const b of ['onder', 'scheen']) B[b + s].scale.set(1 + .2 * p, 1, 1 + .22 * p); for (const b of ['pols', 'hak']) B[b + s].scale.set(1 + .12 * p, 1 + .1 * p, 1 + .12 * p); for (const b of ['teen', 'teena']) B[b + s].scale.setScalar(1 + .12 * p); }
-        B.st1.scale.set(1 - .12 * p, 1 - .1 * p, 1 - .12 * p); this.bw.set(this.bw.x + .2 * p, this.bw.y + .4 * p, this.bw.z - 2.8 * p, this.bw.w - .2 * p); this.pup = p; return;
-      }
+      const B = this.B; if (this.ras in PUPS) { this.bw.multiplyScalar(1 - .6 * p); this.pup = p; return; } if (isAi(this.ras)) { this.pup = p; return; } // de vorm zit al in het model; een pup heeft nog weinig spieren
       this.kopMaat(1 + .42 * p); B.nek.scale.setScalar(1 + .05 * p); for (const s of 'LR') { for (const b of ['boven', 'dij']) B[b + s].scale.set(1, 1 - .0 * p, 1); for (const b of ['pols', 'hak']) B[b + s].scale.setScalar(1 + .3 * p); } this.pup = p;
     }
     // hoeveel beeldpunten een meter hond krijgt: van dichtbij komen de losse haren erbij
@@ -743,7 +766,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       this.t += dt; this.waai(dt, .1); this.sp.set(0, 0, 0, 0); const t = this.t, B = this.B; for (const n of BONES) B[n].rotation.set(0, 0, 0); for (const s of 'LR') { const b = B['schouder' + s].position; b.x = J.schoft.x - J.lende.x; b.y = J.schoft.y - J.lende.y; b.z = s === 'L' ? -ZV : ZV; } B.root.position.y = J.lende.y; B.root.position.x = J.lende.x;
       const ad = Math.sin(t * 2.1) * .006; B.borst.rotation.z = ad; for (const s of 'LR') { B['schouder' + s].rotation.z = -ad; }
       const k = Math.sin(t * .37) * .5 + Math.sin(t * .83 + 1) * .35, kn = Math.sin(t * .29 + 2) * .5; B.nek.rotation.y = -k * .3 * wind; B.kop.rotation.y = -k * .5 * wind; B.nek.rotation.z = .1 + kn * .07; B.kop.rotation.z = -.29 - kn * .06; B.kop.rotation.x = Math.sin(t * .5) * .06;
-      if (!this.pup) { B.bekken.rotation.z = .07; for (const [s, d] of [['L', -.008], ['R', -.05]]) this.poot(s, false, J.achtervoet.x - J.hip.x - .05 + d + .02, J.achtervoet.y - J.hip.y + .003, RA[2] + .06, .07, 1); for (const [s, d] of [['L', .006], ['R', -.012]]) this.poot(s, true, J.voorvoet.x - J.schouder.x - .012 + d, J.voorvoet.y - J.schouder.y, RV[2], 0, 1); }
+      if ((!this.pup || this.ras in PUPS)) { B.bekken.rotation.z = .07; for (const [s, d] of [['L', -.008], ['R', -.05]]) this.poot(s, false, J.achtervoet.x - J.hip.x - .05 + d + .02, J.achtervoet.y - J.hip.y + .003, RA[2] + .06, .07, 1); for (const [s, d] of [['L', .006], ['R', -.012]]) this.poot(s, true, J.voorvoet.x - J.schouder.x - .012 + d, J.voorvoet.y - J.schouder.y, RV[2], 0, 1); }
       const kw = Math.sin(t * 7) * clamp(Math.sin(t * .31) * 2, 0, 1) * .16; B.st1.rotation.x = kw; B.st2.rotation.x = kw * .7; B.st1.rotation.z = .02; B.st3.rotation.z = -.28; B.st4.rotation.z = -.55; this.kiep.rotation.x = 0;
       if (this.pup) { B.nek.rotation.z += -.1 * this.pup; }
       if (this.bekZ) this.bek(0);
@@ -772,13 +795,13 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       ZIK = false; this.kiep.rotation.x = helling; this.vrij(); this.sp.set(last.vL, last.vR, last.aL, last.aR); return f0;
     }
     loop(dt, v) { // stappen: elke poot apart, romp stil en kop licht knikkend
-      if (isAi(this.ras) && !this.pup) { this.stand(dt, .1); this.waai(dt, .3); const f = this.gang(STAP, dt, v), B = this.B; B.nek.rotation.z += Math.sin((f - .06) * 12.566) * .035 - .1; B.kop.rotation.z += .05 - Math.sin((f - .06) * 12.566) * .02; B.st1.rotation.x += Math.sin(f * 6.283) * .09; B.st2.rotation.x += Math.sin(f * 6.283 - .5) * .08; return; }
+      if (isAi(this.ras) && (!this.pup || this.ras in PUPS)) { this.stand(dt, .1); this.waai(dt, .3); const f = this.gang(STAP, dt, v), B = this.B; B.nek.rotation.z += Math.sin((f - .06) * 12.566) * .035 - .1; B.kop.rotation.z += .05 - Math.sin((f - .06) * 12.566) * .02; B.st1.rotation.x += Math.sin(f * 6.283) * .09; B.st2.rotation.x += Math.sin(f * 6.283 - .5) * .08; return; }
       this.stand(dt, .1); this.waai(dt, .3); this.stapF = ((this.stapF || 0) + dt * v / .62) % 1; const B = this.B, L = .15, z = B.root.position; z.y -= .008; for (const [s, voor, o] of [['L', 1, 0], ['R', 1, .5], ['L', 0, .75], ['R', 0, .25]]) { const f = (this.stapF + o) % 1, st = f < .62, u = st ? f / .62 : (f - .62) / .38, x = st ? L - 2 * L * u : -L + 2 * L * (u * u * (3 - 2 * u)), h = st ? 0 : Math.sin(u * Math.PI) * .055, j = voor ? J.schouder : J.hip, p = voor ? J.voorvoet : J.achtervoet; this.poot(s, !!voor, p.x - j.x + x * .8, p.y - j.y + .008 + h, (voor ? RV : RA)[2] - x * 1.1 - h * 7, 0, 1); }
       B.nek.rotation.z += Math.sin(this.stapF * 12.566) * .04 - .06;
     }
     // draf: de poten gaan kruislings, linksvoor met rechtsachter en rechtsvoor met linksachter, met een korte zweef tussen elke wissel. De rug blijft vlak en de kop rustig (wens van Jeroen: naast de fiets draaft een hond)
     draf(dt, v, helling = 0) {
-      if (isAi(this.ras) && !this.pup) { this.stand(dt, 0); this.waai(dt, .35); const kr = clamp(v / 2.4, 0, 1), T = 6.28318531, f = this.gang(DRAF, dt, v, helling), B = this.B, bz = B.root.rotation.z - .01, hz = bz + .07, w = Math.sin(T * 2 * (f - .2)) * kr, sch = Math.cos(T * f) * kr;
+      if (isAi(this.ras) && (!this.pup || this.ras in PUPS)) { this.stand(dt, 0); this.waai(dt, .35); const kr = clamp(v / 2.4, 0, 1), T = 6.28318531, f = this.gang(DRAF, dt, v, helling), B = this.B, bz = B.root.rotation.z - .01, hz = bz + .07, w = Math.sin(T * 2 * (f - .2)) * kr, sch = Math.cos(T * f) * kr;
         B.nek.rotation.z = -.16 - bz * .8 + .025 * w; B.kop.rotation.z = -.1 - .03 * w; B.nek.rotation.y = this.kijk * .4; B.kop.rotation.y = this.kijk * .5; B.kop.rotation.x = 0; this.orenPlat(.4 * kr); B.st1.rotation.z = -.2 - hz * .5; B.st1.rotation.x = .1 * sch; B.st2.rotation.x = .1 * sch; return; }
       this.stand(dt, 0); const B = this.B, T = 6.28318531, S = this.S, D = .37, fr = Math.max(1.1, 1.62 + .25 * v / Math.sqrt(S)), f0 = this.fase = (this.fase + dt * (v < .3 ? 0 : fr)) % 1, kr = clamp(v / 2.4, 0, 1), W = Math.min(.31, v * D / fr / 2 / S), op = .021 * Math.cos(T * 2 * (f0 - .5 * D - .25)) * kr, rz = .012 * Math.sin(T * 2 * (f0 - .1)) * kr, bk = .06, sch = Math.cos(T * f0); this.waai(dt, .35);
       const ry = J.lende.y - .012 * kr + op; B.root.position.y = ry; B.root.rotation.z = rz; B.bekken.rotation.z = bk; B.borst.rotation.z = -.01; B.bekken.rotation.y = .035 * sch * kr; B.borst.rotation.y = -.03 * sch * kr; const bz = rz - .01, hz = rz + bk;
@@ -826,7 +849,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       B.borst.rotation.x = borst * .24; B.bekken.rotation.x = bek * .22; for (const s of 'LR') { B['schouder' + s].rotation.x = -borst * .24; B['dij' + s].rotation.x = -bek * .22; } B.st1.rotation.x = st * .8; B.st2.rotation.x = st * .5; B.st1.rotation.z += .25; this.orenPlat(.5 + .5 * Math.abs(kop)); this.sp.set(.4, .4, .4, .4);
     }
     trek(dt) { // trekken aan de sok: schrap staan, naar achteren hangen en met de kop schudden
-      if (isAi(this.ras) && !this.pup) { // de nieuwe hond zakt door zijn achterhand, zet de voorpoten gestrekt voor zich en verzet telkens een poot
+      if (isAi(this.ras) && (!this.pup || this.ras in PUPS)) { // de nieuwe hond zakt door zijn achterhand, zet de voorpoten gestrekt voor zich en verzet telkens een poot
         this.stand(dt, 0); const t = this.t, B = this.B, k = Math.sin(t * 9) * (.5 + .5 * Math.sin(t * 1.3)), a = Math.abs(k), rz = B.root.rotation.z = .05 + k * .01, bk = B.bekken.rotation.z = .2, bb = B.borst.rotation.z = -.09, x0 = B.root.position.x = J.lende.x - .075 + k * .01, y0 = B.root.position.y = J.lende.y - .058 - a * .007, c = Math.cos, s1 = Math.sin, om = (p, o, h) => { const x = p.x - o.x, y = p.y - o.y; return [x * c(h) - y * s1(h), x * s1(h) + y * c(h)]; };
         B.root.rotation.y = s1(t * 9 + .5) * .025; B.bekken.rotation.y = -s1(t * 9 - .4) * .05; B.borst.rotation.y = s1(t * 9) * .04; const hz = rz + bk, bz = rz + bb, H = om(J.hip, J.lende, hz), sc = .24, S0 = om({ x: J.schoft.x + .012, y: J.schoft.y }, J.lende, bz), S1 = om(J.schouder, J.schoft, bz + sc), los = {}; ZIK = true;
         ['vL', 'aR', 'vR', 'aL'].forEach((n, i) => { const p = t * .8 + i * .27, m = Math.floor(p), q = p - m, w = clamp(q / .11, 0, 1), plek = m => s1(m * 12.99 + i * 4.1) * .03, x = lerp(plek(m - 1), plek(m), w * w * (3 - 2 * w)), op = q < .11 ? s1(Math.PI * w) * .035 : 0, s = n[1]; los[n] = op ? .3 : 1;

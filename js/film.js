@@ -121,7 +121,7 @@ class Band {
   constructor(R) {
     this.R = R; this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.sc = new THREE.Scene(); this.maat = new THREE.Vector2(); this.t = 0; this.tr = -1; this.ta = 0; this.duur = 0; this.wacht = 9; this.beurt = 0;
     const N = () => ({ value: 0 }); this.un = { t: { value: null }, tv: { value: null }, r: { value: new THREE.Vector2(1, 1) }, lh: N(), f: N(), s: N(), tr: N(), ta: N(), st: N(), ru: N(), vs: N() };
-    this.m = new THREE.ShaderMaterial({ uniforms: this.un, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D t,tv;uniform vec2 r;uniform float lh,f,s,tr,ta,st,ru,vs; // vs: 0 voor een goede band, zonder strepen, uitval en rafelrand; 1 voor een versleten band
+    this.m = new THREE.ShaderMaterial({ uniforms: this.un, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D t,tv;uniform vec2 r;uniform float lh,f,s,tr,ta,st,ru,vs; // vs: hoe versleten de band is, van .2 (goede band, met een vleugje slijtage) tot 1 (versleten)
       float h1(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
       float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
       float vl(float p){float i=floor(p),x=fract(p);x=x*x*(3.-2.*x);return mix(h1(i),h1(i+1.),x);}
@@ -149,10 +149,10 @@ class Band {
         float x=u.x*r.x/lh,z=1.2-.62*Y;Y+=((ruis(x*.78+h1(f)*97.,l+f*61.)-.5)*.17+(ruis(x*.24+h1(f+7.)*53.,l+f*37.)-.5)*.1)*z*s*(1.-.24*vs);
         float l2=floor(l*.5);k+=(vec2(ruis(x*.075+h1(f+1.)*31.,l2+f*17.),ruis(x*.075+h1(f+2.)*29.,l2+f*23.+300.))-.5)*.085*z*s*(1.-.2*vs);
         // uitval: korte witte streepjes, meer in de strook en in de rafelrand
-        if(vs>.5&&h2(vec2(l,f*3.+11.))<.003*s*ru+sp*.2+kw*.1){float q=(u.x-h2(vec2(l,f+77.))*1.1+.05)/(.02+.17*h2(vec2(l,f+5.)));if(q>0.&&q<1.)Y=mix(Y,1.05,(1.-q)*(.55+.45*ruis(x*.5,l+f)));}
+        if(h2(vec2(l,f*3.+11.))<.003*s*ru*vs+sp*.2+kw*.1){float q=(u.x-h2(vec2(l,f+77.))*1.1+.05)/(.02+.17*h2(vec2(l,f+5.)));if(q>0.&&q<1.)Y=mix(Y,1.05,(1.-q)*(.55+.45*ruis(x*.5,l+f)));}
         float sn=ruis(x*.42+h1(f)*41.,l+f*29.),gat=smoothstep(.3,.6,vl(y*150.+f*1.7));Y=mix(Y,Y*.4+sn*1.15,sp*gat*.85);
         // witte ruis (wens van Jeroen, 25-12-2026): sneeuw over het hele beeld, die aanzwelt in banen en in de storingsstrook bijna alles bedekt
-        if(vs>.5){float nx=floor(x*.62),sg=smoothstep(.45,.95,vl(y*5.-f*.21+60.)*.7+vl(f*.09+31.)*.42),dk2=(.009+.052*sg+.4*sp)*ru,wr=h2(vec2(nx+h1(f+5.)*907.,l+f*83.)),wl=.5+.5*h2(vec2(nx+f,l+13.));Y=mix(Y,1.02,step(1.-dk2,wr)*(.5+.5*wl));k*=1.-step(1.-dk2,wr)*.8;Y+=(h2(vec2(floor(x*1.1)+f*17.,l+f*29.))-.5)*(.045+.085*sg)*ru;}
+        {float nx=floor(x*.62),sg=smoothstep(.45,.95,vl(y*5.-f*.21+60.)*.7+vl(f*.09+31.)*.42),dk2=(.009+.052*sg+.4*sp)*ru*vs,wr=h2(vec2(nx+h1(f+5.)*907.,l+f*83.)),wl=.5+.5*h2(vec2(nx+f,l+13.));Y=mix(Y,1.02,step(1.-dk2,wr)*(.5+.5*wl));k*=1.-step(1.-dk2,wr)*.8;Y+=(h2(vec2(floor(x*1.1)+f*17.,l+f*29.))-.5)*(.045+.085*sg)*ru*vs;}
         Y=mix(Y,Y*.7+sn*.34,kw*.6);k*=(1.-sp*.6)*(1.-kw*.5);
         Y=.05*s+Y*(1.-.07*s);Y-=max(0.,Y-.8)*.35*s;k=k*(1.-.08*s)+vec2(.005,.004)*s;
         vec3 c=vec3(Y+1.402*k.y,Y-.344*k.x-.714*k.y,Y+1.772*k.x);c*=1.-.1*s*mix(.3,1.,vs)*mod(l,2.);c*=1.-smoothstep(.45,.95,length((u-.5)*vec2(1.,.92)))*.34*s;
@@ -161,13 +161,14 @@ class Band {
   }
   weg() { if (this.b) this.b.forEach(t => t.dispose()); this.b = null; }
   stoot(d = 1) { this.duur = this.d0 = d; this.tr = .15 + Math.random() * .7; } // de band schrikt even: bij het begin van een opname
-  // s: hoe sterk. Een goede band (onder .7) is de tussenstap (wens van Jeroen, 25-12-2026): zachte kleuren en lichte korrel, maar geen storingen. Boven .7 is hij versleten; o: { sprong, tempo, rustig, kalm }
+  // s: hoe sterk. Een goede band (onder .7) is de tussenstap (wens van Jeroen, 25-12-2026): zachte kleuren en lichte korrel. Sinds 31-12-2026 ietsje versletener (Jeroen: "maar nog steeds veel beter dan VHS versleten"): een vleugje van alles wat een versleten band heeft, en af en toe een korte, flauwe storing. Boven .7 is hij versleten; o: { sprong, tempo, rustig, kalm }
   teken(s, dt, o) {
     const R = this.R, m = R.getDrawingBufferSize(new THREE.Vector2()), U = this.un; if (!this.b || !m.equals(this.maat)) { this.weg(); this.maat.copy(m); this.b = [0, 1].map(() => { const t = new THREE.FramebufferTexture(m.x, m.y); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; }); o.sprong = true; }
     this.beurt ^= 1; const nu = this.b[this.beurt], oud = this.b[1 - this.beurt]; R.copyFramebufferToTexture(new THREE.Vector2(0, 0), nu); this.t += Math.min(dt, .1);
-    const traag = o.tempo < 1, vs = s > .7 ? 1 : 0; if (o.rustig || !vs) this.ta = 0; else if (o.tempo === 0) { this.tr = .78 + .02 * Math.sin(this.t * .7); this.ta = .95; } else if (traag) { this.tr -= dt * .2; if (this.tr < -.1 || this.ta < .1) this.tr = 1.1; this.ta = .8; }
-    else { if (this.duur > 0) { this.duur -= dt; this.tr -= dt * .16; this.ta = Math.min(1, this.duur * 3, (this.d0 - this.duur) * 6 + .3) * (.65 + .35 * s); } else this.ta = 0; this.wacht -= dt; if (this.wacht < 0) { this.wacht = 2 + Math.random() * 4.5; if (!o.kalm) this.stoot(Math.random() < .4 ? .3 + Math.random() * .3 : .8 + Math.random() * 1.7); /* een versleten band hapert vaak (wens van Jeroen): soms een korte tik, soms een strook die voorbijtrekt */ } }
-    U.t.value = nu; U.tv.value = o.sprong ? nu : oud; U.r.value.copy(m); { const z = Math.min(m.x, m.y); U.lh.value = z < 560 ? 1 : Math.max(2, Math.round(z / 500)); } U.f.value = Math.floor(this.t * (o.rustig ? 8 : 25)) % 250; U.s.value = s; U.tr.value = this.tr; U.ta.value = Math.max(0, this.ta); U.st.value = o.tempo === 0 && !o.rustig ? 1 : 0; U.ru.value = o.rustig ? .15 : vs ? 1 : .4; U.vs.value = vs;
+    const traag = o.tempo < 1, oud_ = s > .7, vs = oud_ ? 1 : Band.GOED; if (o.rustig || !oud_ && traag) this.ta = 0; else if (o.tempo === 0) { this.tr = .78 + .02 * Math.sin(this.t * .7); this.ta = .95; } else if (traag) { this.tr -= dt * .2; if (this.tr < -.1 || this.ta < .1) this.tr = 1.1; this.ta = .8; }
+    else { if (this.duur > 0) { this.duur -= dt; this.tr -= dt * .16; this.ta = Math.min(1, this.duur * 3, (this.d0 - this.duur) * 6 + .3) * (.65 + .35 * s); } else this.ta = 0; this.wacht -= dt; if (this.wacht < 0) { this.wacht = oud_ ? 2 + Math.random() * 4.5 : 11 + Math.random() * 13; if (!o.kalm) this.stoot(!oud_ ? .3 + Math.random() * .4 : Math.random() < .4 ? .3 + Math.random() * .3 : .8 + Math.random() * 1.7); /* een versleten band hapert vaak (wens van Jeroen): soms een korte tik, soms een strook die voorbijtrekt */ } }
+    U.t.value = nu; U.tv.value = o.sprong ? nu : oud; U.r.value.copy(m); { const z = Math.min(m.x, m.y); U.lh.value = z < 560 ? 1 : Math.max(2, Math.round(z / 500)); } U.f.value = Math.floor(this.t * (o.rustig ? 8 : 25)) % 250; U.s.value = s; U.tr.value = this.tr; U.ta.value = Math.max(0, this.ta) * (oud_ ? 1 : .4); U.st.value = o.tempo === 0 && !o.rustig ? 1 : 0; U.ru.value = o.rustig ? .15 : oud_ ? 1 : .5; U.vs.value = vs;
     const a = R.autoClear; R.autoClear = false; R.setRenderTarget(null); R.render(this.sc, this.cam); R.autoClear = a;
   }
 }
+Band.GOED = .22; // hoe versleten een goede band is, naast 1 voor de versleten band

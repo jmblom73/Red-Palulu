@@ -42,11 +42,17 @@ const Natuur3D = (() => {
     const mat = new THREE.MeshStandardMaterial({ roughness: .84 }); mat.onBeforeCompile = s => {
       Object.assign(s.uniforms, klok, { uFoto: { value: Mens3D.bladT() }, uHuid: { value: MensGezicht.huid.map(h => V3(...h)) } });
       // iA: kleur en soort van de bovenkleding, iB: tweede kleur en soort broek, iC: broek en gezicht, iD: haar en huidtint, iV: toeval, iS: schoenen en baard, iP: pet en soort onder de kraag, iQ: kleur onder de kraag
-      s.vertexShader = `attribute vec3 rust;attribute float aDl;attribute vec4 iA,iB,iC,iD,iV;varying vec3 vR,vNr;varying float vDl;varying vec4 vA,vB,vC,vD,vV;uniform float uT,uE;\n` + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-        vR=rust;vNr=normal;vDl=aDl;vA=iA;vB=iB;vC=iC;vD=iD;vV=iV;float hy=smoothstep(.3,1.6,position.y),fa=iV.x*6.28;
+      s.vertexShader = `attribute vec3 rust;attribute float aDl;attribute vec4 aTw;attribute vec4 iA,iB,iC,iD,iV;varying vec3 vR,vNr;varying float vDl;varying vec4 vA,vB,vC,vD,vV;uniform float uT,uE;\n` + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        vR=rust;vNr=normal;vDl=aDl;vA=iA;vB=iB;vC=iC;vD=iD;vV=iV;float fa=iV.x*6.28,hy=smoothstep(.3,1.6,position.y);
+        { /* de armen gaan heen en weer tussen twee standen (aTw, soort in aTw.w), ieder in zijn eigen tempo: hoe spannender, hoe drukker */ float so=aTw.w,ei=.8+.45*iV.y,w,druk=smoothstep(.1,.5,uE),bui=smoothstep(-.25,.3,sin(uT*(.33+.2*iV.w)+fa*3.)+uE*1.3);
+          if(so<1.5)w=mix(.18+.1*sin(uT*.8+fa),pow(abs(sin(uT*(8.6+1.6*iV.y)+fa)),.8),bui);
+          else if(so<2.5)w=mix(.75+.2*sin(uT*.7+fa),.5+.5*sin(uT*(6.+3.*iV.y)+fa),max(druk,bui*.6));
+          else if(so<3.5)w=.5+.5*sin(uT*(3.2+4.*uE)*ei+fa);
+          else if(so<4.5)w=smoothstep(.2,.8,.5+.5*sin(uT*.45*ei+fa)+.12*sin(uT*1.7*ei+fa*2.));
+          else w=smoothstep(-.1,.7,sin(uT*.6*ei+fa))+.12*sin(uT*4.*ei+fa);
+          transformed+=(aTw.xyz-position)*w;transformed.y+=w*(1.-w)*.12*step(.0005,distance(aTw.xyz,position))*step(so,2.5)*step(1.5,so); }
         transformed.x+=sin(uT*(.7+iV.y*.5)+fa)*.022*hy;transformed.z+=sin(uT*.6+fa*2.)*.014*hy;
-        float ju=uE*step(.35,iV.y);transformed.y+=abs(sin(uT*(5.5+iV.y*2.)+fa))*.085*ju;
-        float am=smoothstep(.2,.26,abs(position.x))*smoothstep(1.35,1.75,position.y);transformed.x+=sin(uT*(3.+7.*uE)+fa)*.09*am;`);
+        float ju=uE*step(.35,iV.y);transformed.y+=abs(sin(uT*(5.5+iV.y*2.)+fa))*.085*ju;`);
       s.fragmentShader = `uniform sampler2D uFoto;uniform vec3 uHuid[${MensGezicht.huid.length}];varying vec3 vR,vNr;varying float vDl;varying vec4 vA,vB,vC,vD,vV;\n` + Mens3D.GLSL + s.fragmentShader.replace('#include <color_fragment>', `
         float ver=length(vViewPosition),dl=floor(vDl+.5),bij=smoothstep(26.,14.,ver);vec3 c;
         if(dl<.5||(dl<1.5&&dl>.5)){float hemd=step(.5,dl);vec3 k3=mix(vA.rgb*.3+.55,vB.rgb,.0);c=hemd<.5?kleedTop(vR,floor(vA.w+.5),vA.rgb,vB.rgb,k3,smoothstep(7.,3.,ver)):mix(vec3(.72,.7,.64),vB.rgb,step(.5,vV.z));float vw=.5;if(bij>0.)vw=mix(.5,vouwTrui(vR),bij);c*=.66+.5*smoothstep(.12,.72,vw);}
@@ -64,7 +70,7 @@ const Natuur3D = (() => {
       for (let i = 0; i < n; i++) { const eigen = rn() < .4, li = .85 + rn() * .3, a = lin(eigen ? W.t[1] : kies(KL.top)).multiplyScalar(li), tw = lin(eigen || W.t[0] === 6 || W.t[0] === 7 ? W.t[2] : kies(KL.top)), b = lin(eigen || W.b[0] === 4 ? W.b[1] : kies(KL.broek)).multiplyScalar(.85 + rn() * .3), donker = !W.v && rn() < .16, hk = lin(donker ? '#1a1310' : W.hk).multiplyScalar(.8 + rn() * .5), soort = eigen ? W.t[0] : { 0: kies([0, 8, 9]), 1: 1, 2: 2, 5: kies([5, 9]), 8: kies([0, 8]), 9: kies([0, 9]) }[W.t[0]] ?? W.t[0];
         K.iA.push(a.r, a.g, a.b, soort); K.iB.push(tw.r, tw.g, tw.b, W.b[0]); K.iC.push(b.r, b.g, b.b, W.g); K.iD.push(hk.r, hk.g, hk.b, donker ? .32 + rn() * .3 : .88 + rn() * .2); K.iV.push(rn(), rn(), rn(), rn()); }
       l.forEach((p, i) => { const h = p[3] * W.m, br = 1 + (p[4] - 1.03) * .45; q.position.set(p[0], p[6] || 0, p[1]); q.rotation.y = p[2]; q.scale.set(h * br, h, h * br); q.updateMatrix(); q.matrix.toArray(M, i * 16); P.push(p[0], (p[6] || 0) + .95 * h, p[1], 1.15 * h); });
-      const maak = maat => { const g0 = Mens3D.beeldje(wie, houding, maat), g = new THREE.InstancedBufferGeometry(); g.index = g0.index; for (const a of ['position', 'normal', 'rust', 'aDl']) g.setAttribute(a, g0.attributes[a]); for (const a in K) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(K[a]), 4)); const m = new THREE.InstancedMesh(g, mat, n); m.instanceMatrix.array.set(M); return m; };
+      const maak = maat => { const g0 = Mens3D.beeldje(wie, houding, maat), g = new THREE.InstancedBufferGeometry(); g.index = g0.index; for (const a of ['position', 'normal', 'rust', 'aDl', 'aTw']) g.setAttribute(a, g0.attributes[a]); for (const a in K) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(K[a]), 4)); const m = new THREE.InstancedMesh(g, mat, n); m.instanceMatrix.array.set(M); return m; };
       kudde(G, P, MAAT.map((x, i) => [maak(x), MAAT.length === 3 ? [170, 62, 0][i] : [90, 0][i]]), maak(2)); }
     return G;
   }
