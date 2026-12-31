@@ -367,6 +367,7 @@ DEKGELD.eigen|Dekgeld voor je eigen reu|f
 PUP.prijs|Een pup levert op|f
 PUP.kosten|Een nest kost|f
 AANVRAAG.van|Dekgeld voor je eigen reu bij een ander, minstens|f
+AANVRAAG.tot|Dekgeld voor je eigen reu bij een ander, hooguit|f
 AANVRAAG.kans|Kans op een dekaanvraag|%
 AANVRAAG.extra|Extra kans bij een bekende reu|%
 AANVRAAG.rust|Dagen tussen twee dekkingen|d

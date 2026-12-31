@@ -484,12 +484,12 @@ const SpelBron = globalThis => {
   // een pup met groot talent die je weggaf, loopt later bij een ander: spijt
   /* pups verkopen en dekken voor andere kennels (Jeroen, 26-12-2026): "Honden uit het nest verkopen levert 350 gulden per pup op. Met kosten eraf blijft er 50 gulden winst per pup over" en
      "Eigen topreuen kunnen gevraagd worden om te dekken. dat kan geld opleveren (max 500 gulden)". De kansen en de kennels die vragen, zijn verzonnen */
-  const PUP = { prijs: 350, kosten: 300 }, AANVRAAG = { van: 200, kans: .08, extra: .1, rust: 28 };
+  const PUP = { prijs: 350, kosten: 300 }, AANVRAAG = { van: 200, tot: 500 /* "max 500 gulden" (Jeroen, 26-12-2026), ook nu een topreu voor jou tot 750 kost */, kans: .08, extra: .1, rust: 28 };
   // hoe gewild is een eigen reu? 0 = nog niet, daarna van .01 tot 1: gewonnen finales in klasse A en titels tellen
   const gewild = h => { if (h.sekse !== 'reu') return 0; const w = h.uitslagen.filter(u => u.r === 3 && u.p === 1 && !u.dis && !u.val && (u.kl === 'A' || u.ti)), t = w.filter(u => u.ti).length; return w.length < 2 && !t ? 0 : clamp(.05 * (w.length - 1) + .22 * t, .01, 1); };
   function vraagDek(S) {
     delete S.aanvraag; for (const h of schud(S.honden.filter(h => gewild(h) && maanden(h, S.t) >= 15 && !(h.blessure > 0) && S.t - (h.dekteT || 0) > AANVRAAG.rust * DAG))) { const g = gewild(h); if (Math.random() > AANVRAAG.kans + AANVRAAG.extra * g) continue;
-      const teef = vrijeNaam(NAMEN.filter(past('teef')), bezette(S)), van = kies(KENNELS); S.aanvraag = { h: h.id, teef, van, geld: Math.round((AANVRAAG.van + (DEKGELD.top - AANVRAAG.van) * g) / 25) * 25 }; return [`Kennel ${van} wil ${h.naam} als dekreu voor teef ${teef}. Ja of nee?`]; }
+      const teef = vrijeNaam(NAMEN.filter(past('teef')), bezette(S)), van = kies(KENNELS); S.aanvraag = { h: h.id, teef, van, geld: Math.round((AANVRAAG.van + (AANVRAAG.tot - AANVRAAG.van) * g) / 25) * 25 }; return [`Kennel ${van} wil ${h.naam} als dekreu voor teef ${teef}. Ja of nee?`]; }
     return [];
   }
   function dekUit(S, ja) {

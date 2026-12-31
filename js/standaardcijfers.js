@@ -1447,6 +1447,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['PUP.prijs', 350, 350], // Een pup levert op, gulden
   ['PUP.kosten', 300, 300], // Een nest kost, gulden
   ['AANVRAAG.van', 200, 200], // Dekgeld voor je eigen reu bij een ander, minstens, gulden
+  ['AANVRAAG.tot', 500, 500], // Dekgeld voor je eigen reu bij een ander, hooguit, gulden
   ['AANVRAAG.kans', 0.08, 0.08], // Kans op een dekaanvraag (in beeld 8%)
   ['AANVRAAG.extra', 0.1, 0.1], // Extra kans bij een bekende reu (in beeld 10%)
   ['AANVRAAG.rust', 28, 28], // Dagen tussen twee dekkingen, dagen

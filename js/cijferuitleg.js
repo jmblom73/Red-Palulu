@@ -343,12 +343,13 @@ LOTJEGAST.komt|Begon je een kennel zonder Lotje, dan kom je haar als tegenstande
 DEKGELD.van|Een gewone reu van de baan kost zo veel. Hoe beter de reu, hoe duurder. De vaste dekreuen hebben elk een eigen prijs.|Fokken wordt duurder.
 DEKGELD.tot|Een reu van de baan die net geen topreu is, kost zo veel.|Fokken wordt duurder.
 DEKGELD.topvan|Een topreu kost minstens zo veel. Mads vraagt dit ook.|Toppers worden duurder.
-DEKGELD.top|De allerbeste topreu kost zo veel. Het is ook het meeste wat een andere kennel voor jouw reu betaalt.|Toppers worden duurder, en een eigen topreu levert meer op.
+DEKGELD.top|De allerbeste topreu kost zo veel.|Toppers worden duurder.
 DEKGELD.vanaf|Vanaf deze gemiddelde aanleg telt een dekreu als topreu.|Minder reuen kosten de topprijs.
 DEKGELD.eigen|Ook een nest van je eigen reu kost geld. Dit is hoeveel.|Fokken met een eigen reu wordt duurder.
 PUP.prijs|Zo veel levert een pup op die niet in de kennel blijft.|Een nest levert meer op.
 PUP.kosten|Zo veel kost een pup die je verkoopt aan voer en verzorging. Het gaat van de verkoopprijs af.|Een nest levert minder op.
 AANVRAAG.van|Zo veel betaalt een andere kennel minstens als jouw reu daar mag dekken. Hoe bekender je reu, hoe meer.|Een eigen goede reu levert meer op.
+AANVRAAG.tot|Zo veel betaalt een andere kennel hooguit, voor een heel beroemde reu van jou.|Een eigen topreu levert meer op.
 AANVRAAG.kans|De kans, telkens als je naar de volgende wedstrijd gaat, dat een andere kennel je reu wil laten dekken. Je reu moet eerst een finale in klasse A of een titel hebben gewonnen.|Je verdient vaker dekgeld.
 AANVRAAG.extra|Bij een beroemde reu komt er zo veel kans bij.|Een beroemde reu levert meer op.
 AANVRAAG.rust|Zo lang zit er minstens tussen twee dekkingen van dezelfde reu.|Een reu wordt minder vaak gevraagd.
