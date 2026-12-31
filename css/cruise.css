@@ -5,6 +5,14 @@
 :root:not(#k#k#k#k) #hud #stuur #stuurboost.cruise b{white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){:root:not(#k#k#k#k) #hud :is(#stuurboost,#boost,.bo).wissel{animation:knopwissel .5s ease-out}}
 @keyframes knopwissel{0%{filter:brightness(2.2)}30%{scale:1.12}100%{filter:none;scale:1}}
+/* van cruise naar Eindboost, tussen 84% en 85% van de ren: --p loopt van 0 naar 1 (js/scherm.js, omslag) */
+:root:not(#k#k#k#k) #hud button .omslag{position:absolute;inset:0;box-sizing:border-box;display:inherit;flex-direction:inherit;align-items:inherit;align-content:inherit;justify-content:inherit;justify-items:inherit;gap:inherit;padding:inherit;border-radius:inherit;box-shadow:inherit;background:var(--bo,#c2151e);color:#fff;white-space:nowrap;overflow:hidden;pointer-events:none;clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
+#hud .omslag::after{content:"";position:absolute;top:0;bottom:0;width:26px;left:calc(var(--p)*100% - 26px);background:linear-gradient(90deg,transparent,rgb(255 255 255/.9))}
+:root:not(#k#k#k#k) #hud button .omslag .rest{display:block!important}
+@media(prefers-reduced-motion:reduce){:root:not(#k#k#k#k) #hud button .omslag{display:none}}
+/* het langere woord Eindboost past ook op de ronde knop van De witte reling */
+:root[data-hud=reling]:not(#k#k#k#k) #hud button#boost:not(.cruise,.weg)>b,:root[data-hud=reling]:not(#k#k#k#k) #hud button#boost .omslag b{white-space:normal;font-size:17px;max-width:106px;overflow-wrap:normal;word-break:normal}
+@media(max-width:760px),(max-height:520px){:root[data-hud=reling]:not([data-tv]):not(#k#k#k#k) #hud button#boost:not(.cruise,.weg)>b,:root[data-hud=reling]:not([data-tv]):not(#k#k#k#k) #hud button#boost .omslag b{font-size:14.500px;max-width:80px}}
 /* op of te laat: een klein grijs rondje met een bliksem, zodat het gras vrij blijft */
 :root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op{align-self:center;width:34px;min-width:34px;height:34px;padding:0;margin:0 3px;border-radius:50%;background:rgb(60 62 64/.8);color:#c4c4c0;box-shadow:none;animation:none}
 :root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op .flits{display:block;width:19px;height:19px;fill:currentColor}

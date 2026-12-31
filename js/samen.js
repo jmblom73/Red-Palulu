@@ -68,7 +68,7 @@ const Samen = (() => {
   }
   let kn = -9; function stap(plek) {
     if (!K || !$('samen')) return; speelPads(); const nu = performance.now(); if (nu - kn > 90) { kn = nu; const st = K.wacht > 0 ? null : K.stand(); sp.forEach(s => { knop(s); const d = K.d[s.i], x = !st ? '' : d.val ? 'gevallen' : `${st.indexOf(d) + 1}e`; if (s.pl.textContent !== x) s.pl.textContent = x; }); }
-    const z = sp.map(s => plaats(plek(s.i, true))); if (z[0] && z[1]) { const dx = Math.abs(z[0].x - z[1].x), dy = Math.abs(z[0].y - z[1].y), nodig = 2 * z[0].r + 6; if (dx < nodig && dy < nodig) { const b = z[0].y <= z[1].y ? 0 : 1; z[b].y = Math.max(z[b].r + 12, z[1 - b].y - nodig); } } // de wijzers schuiven boven elkaar als de honden vlak bij elkaar lopen
+    sp.forEach(s => o.omslag(K, K.d[s.i], s.bo, '', () => knop(s))); const z = sp.map(s => plaats(plek(s.i, true))); if (z[0] && z[1]) { const dx = Math.abs(z[0].x - z[1].x), dy = Math.abs(z[0].y - z[1].y), nodig = 2 * z[0].r + 6; if (dx < nodig && dy < nodig) { const b = z[0].y <= z[1].y ? 0 : 1; z[b].y = Math.max(z[b].r + 12, z[1 - b].y - nodig); } } // de wijzers schuiven boven elkaar als de honden vlak bij elkaar lopen
     sp.forEach((s, p) => { const q = z[p], e = s.w; e.style.display = q ? '' : 'none'; if (!q) return; e.style.transform = `translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; e.style.setProperty('--a', q.a.toFixed(1) + 'deg'); });
   }
   function plaats(p) { if (!p) return null; const r = self.Tv?.aan ? 25 : 19, m = r + 12, y0 = p[1] - r * 1.42 - 5, x = Spel.clamp(p[0], m, innerWidth - m), y = Spel.clamp(y0, m, innerHeight - m), rand = x !== p[0] || Math.abs(y - y0) > r; return { x, y, r, a: rand ? Math.atan2(p[1] - y, p[0] - x) * 57.296 - 45 : 45 }; }
