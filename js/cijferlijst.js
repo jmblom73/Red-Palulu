@@ -412,6 +412,8 @@ REGEN.veel|Keuze Veel regen|x
 REGEN.altijd|Keuze Altijd regen|x
 REGEN.geen|Keuze Geen regen|x
 ONWEER.vanaf|Onweer kan bij buien vanaf|%
+OVER.kans|Finale overdoen: kans op vermoeide benen|%
+OVER.rem|Finale overdoen: met vermoeide benen langzamer|%
 BREUK.kans|Kans dat de haas kapotgaat|%
 BREUK.moe|Overlopen maakt moe|p
 BREUK.rem.touw|Gebroken touw: de haas stopt na|m
