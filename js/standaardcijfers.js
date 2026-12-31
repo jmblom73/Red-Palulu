@@ -955,8 +955,8 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['MOMENT.superbocht.duur', 3.2, 3.2], // Superbocht: duurt, s
   ['MOMENT.wijdebocht.v', 0.985, 0.985], // Wijde bocht: snelheid, ×
   ['MOMENT.wijdebocht.duur', 1.6, 1.6], // Wijde bocht: duurt, s
-  ['MOMENT.eindboost.v', 1.028, 1.028], // Eindboost: snelheid, ×
-  ['MOMENT.eindboost.duur', 9, 9], // Eindboost: duurt, s
+  ['MOMENT.eindboost.v', 1.028, 1.028], // Tweede adem: snelheid, ×
+  ['MOMENT.eindboost.duur', 9, 9], // Tweede adem: duurt, s
   ['MOMENT.pijpleeg.v', 0.97, 0.97], // Pijp leeg: snelheid, ×
   ['MOMENT.pijpleeg.duur', 9, 9], // Pijp leeg: duurt, s
   ['MOMENT.misstap.v', 0.9, 0.9], // Misstap: snelheid, ×
@@ -971,7 +971,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['MOMX.vleugels', 1, 1], // Vleugels: hoe vaak, ×
   ['MOMX.superbocht', 1, 1], // Superbocht: hoe vaak, ×
   ['MOMX.wijdebocht', 1, 1], // Wijde bocht: hoe vaak, ×
-  ['MOMX.eindboost', 1, 1], // Eindboost: hoe vaak, ×
+  ['MOMX.eindboost', 1, 1], // Tweede adem: hoe vaak, ×
   ['MOMX.pijpleeg', 1, 1], // Pijp leeg: hoe vaak, ×
   ['MOMX.misstap', 1, 1], // Misstap: hoe vaak, ×
   ['MOMX.afgeleid', 1, 1], // Afgeleid: hoe vaak, ×
@@ -979,25 +979,18 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
 
   /* ----- Boost en stap opzij ----- */
   ['CRUISE.nodig', 55, 55], // Nodig voor cruise: uithouding
-  ['CRUISE.tot', 0.85, 0.85], // Tot hier is de knop cruise, daarna boost (in beeld 85%)
+  ['CRUISE.tot', 0.85, 0.85], // Tot hier is de knop cruise, daarna Eindboost (in beeld 85%)
   ['CRUISE.laag', 0.0067, 0.0067], // Cruise: lager tempo per 100 m die nog komt (in beeld 0,67%)
   ['CRUISE.lang', 0.6, 0.6], // Cruise: inhouden telt zwaarder op een lange baan, ×
   ['CRUISE.spaar', 0.27, 0.27], // Cruise: zoveel minder inzakken (in beeld 27%)
   ['CRUISE.adem', 0, 0], // Cruise: extra adem gespaard (in beeld 0%)
   ['CRUISE.in', 1, 1], // Cruise gaat in binnen, s
   ['CRUISE.rit', 2.5, 2.5], // Cruise stopt als je hond zo lang vastzit, s
-  ['CRUISE.vooraf', 12, 12], // Net te vroeg voor de boost: zo ver ervoor wacht de hond, m
-  ['BOOST.kort', 1.5, 1.5], // Kortste boost, s
-  ['BOOST.lang', 3.5, 3.5], // Langste boost, s
-  ['BOOST.zwak', 55, 55], // Boost: kortst tot uithouding
-  ['BOOST.sterk', 90, 90], // Boost: langst vanaf uithouding
-  ['BOOST.moe', 60, 60], // Boost: kortst vanaf vermoeidheid
-  ['BOOST.vormlaag', 40, 40], // Boost: kortst tot vorm
-  ['BOOST.vormtop', 95, 95], // Boost: langst vanaf vorm
-  ['BOOST.samen', 2.5, 2.5], // Boost bij Samen spelen, s
-  ['BOOST.v', 1.0495, 1.0495], // Snelheid tijdens de boost, ×
-  ['BOOST.hijg', 0.015, 0.015], // Adem per seconde boost (in beeld 1,5%)
-  ['BOOST.nodig', 65, 65], // Nodig voor de boost: uithouding
+  ['CRUISE.vooraf', 12, 12], // Net te vroeg voor de Eindboost: zo ver ervoor wacht de hond, m
+  ['BOOST.kracht', 0.18, 0.18], // Eindboost: sneller per eenheid adem over, met 50 m te gaan (in beeld 18%)
+  ['BOOST.max', 0.08, 0.08], // Eindboost: hooguit zoveel sneller (in beeld 8%)
+  ['BOOST.samen', 0.24, 0.24], // Eindboost bij Samen spelen: adem over (in beeld 24%)
+  ['BOOST.nodig', 65, 65], // Nodig voor de Eindboost: uithouding
   ['OPZIJ.nodig', 65, 65], // Nodig voor de stap opzij: koersinzicht
   ['OPZIJ.breed', 0.87, 0.87], // Hoe ver opzij, m
   ['OPZIJ.duur', 2.4, 2.4], // Zo lang, s
@@ -1333,7 +1326,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['PERKS.kanon.mom.tevroeg', 0.7, 0.7], // Kanonstart: hoe vaak te vroeg weg, ×
   ['PERKS.rails.mom.superbocht', 2.4, 2.4], // Op rails: hoe vaak superbocht, ×
   ['PERKS.rails.mom.wijdebocht', 0.3, 0.3], // Op rails: hoe vaak wijde bocht, ×
-  ['PERKS.diesel.mom.eindboost', 2.4, 2.4], // Dieselmotor: hoe vaak eindboost, ×
+  ['PERKS.diesel.mom.eindboost', 2.4, 2.4], // Dieselmotor: hoe vaak tweede adem, ×
   ['PERKS.diesel.mom.pijpleeg', 0.3, 0.3], // Dieselmotor: hoe vaak pijp leeg, ×
   ['PERKS.raket.mom.vleugels', 2.4, 2.4], // Raket: hoe vaak vleugels, ×
   ['PERKS.haasgek.mom.afgeleid', 0, 0], // Haasgek: hoe vaak afgeleid, ×
@@ -1351,7 +1344,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['PERKS.wijd.mom.wijdebocht', 2.8, 2.8], // Bochtenvrees: hoe vaak wijde bocht, ×
   ['PERKS.wijd.mom.superbocht', 0.3, 0.3], // Bochtenvrees: hoe vaak superbocht, ×
   ['PERKS.tankje.mom.pijpleeg', 2.4, 2.4], // Kleine tank: hoe vaak pijp leeg, ×
-  ['PERKS.tankje.mom.eindboost', 0.3, 0.3], // Kleine tank: hoe vaak eindboost, ×
+  ['PERKS.tankje.mom.eindboost', 0.3, 0.3], // Kleine tank: hoe vaak tweede adem, ×
   ['PERKS.dromer.mom.afgeleid', 3, 3], // Rondkijker: hoe vaak afgeleid, ×
   ['PERKS.zenuw.trek', 2, 2], // Zenuwpees: trekken aan de lijn, ×
   ['PERKS.zenuw.mom.tevroeg', 1.9, 1.9], // Zenuwpees: hoe vaak te vroeg weg, ×
@@ -1363,7 +1356,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['TIJDELIJK.duinbenen.d', 28, 28], // Duinbenen: duurt, dagen
   ['TIJDELIJK.duinbenen.mom.superstart', 1.8, 1.8], // Duinbenen: hoe vaak superstart, ×
   ['TIJDELIJK.longen.d', 28, 28], // Grote longen: duurt, dagen
-  ['TIJDELIJK.longen.mom.eindboost', 1.8, 1.8], // Grote longen: hoe vaak eindboost, ×
+  ['TIJDELIJK.longen.mom.eindboost', 1.8, 1.8], // Grote longen: hoe vaak tweede adem, ×
   ['TIJDELIJK.longen.mom.pijpleeg', 0.5, 0.5], // Grote longen: hoe vaak pijp leeg, ×
   ['TIJDELIJK.bochtvast.d', 28, 28], // Vast in de bocht: duurt, dagen
   ['TIJDELIJK.bochtvast.mom.superbocht', 1.8, 1.8], // Vast in de bocht: hoe vaak superbocht, ×
@@ -1379,7 +1372,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['TIJDELIJK.los.mom.slechtestart', 0.6, 0.6], // Lekker los: hoe vaak slechte start, ×
   ['TIJDELIJK.los.bles', 0.5, 0.5], // Lekker los: kans op blessure, ×
   ['TIJDELIJK.tank.d', 14, 14], // Volle tank: duurt, dagen
-  ['TIJDELIJK.tank.mom.eindboost', 1.3, 1.3], // Volle tank: hoe vaak eindboost, ×
+  ['TIJDELIJK.tank.mom.eindboost', 1.3, 1.3], // Volle tank: hoe vaak tweede adem, ×
   ['TIJDELIJK.tank.mom.pijpleeg', 0.5, 0.5], // Volle tank: hoe vaak pijp leeg, ×
   ['TIJDELIJK.stijf.d', 1, 1], // Stijve poten: duurt, dagen
   ['TIJDELIJK.stijf.v', -0.035, -0.035], // Stijve poten: m/s harder, m/s

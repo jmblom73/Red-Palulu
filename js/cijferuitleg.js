@@ -114,25 +114,18 @@ SPURT.vanaf|Vanaf deze felheid kan een hond in de laatste meters vechtlust tonen
 HAP|Een hond die de haas heeft gepakt, is in zijn volgende ren beter in haasvastheid en felheid. Bij 1,02 is dat 2%.|Een hap van de haas levert meer op.
 HAPKANS|De kans dat de hond die als eerste in de zandbak is, de haas echt te pakken krijgt. Bij een haasvaste en felle hond is de kans groter.|Er wordt vaker een haas gepakt.
 CRUISE.nodig|Een hond heeft minstens deze uithouding nodig om cruise te kunnen gebruiken.|Minder honden kunnen het.
-CRUISE.tot|Tot dit deel van de ren is de knop cruise, daarna is hij boost. Bij 85% is dat 53 meter voor de finish op 350 meter, en 71 meter op 475 meter.|De boost kan pas later.|De boost kan eerder.
+CRUISE.tot|Tot dit deel van de ren is de knop cruise, daarna is hij Eindboost. Bij 85% is dat 53 meter voor de finish op 350 meter, en 71 meter op 475 meter.|De Eindboost kan pas later.|De Eindboost kan eerder.
 CRUISE.laag|Met cruise loopt een hond iets langzamer dan zijn top. Dit gaat eraf voor elke 100 meter die hij na zijn top nog moet.|Cruise kost meer snelheid.|Cruise kost minder snelheid en wordt dus sterker.
 CRUISE.lang|Op een lange baan houdt een hond met cruise wat meer in. Dit is hoe sterk. Bij 0 maakt de lengte niets uit.|Cruise kost op 475 meter meer snelheid.
 CRUISE.spaar|Zo veel minder zakt een hond met cruise op het eind in.|Cruise wordt sterker.
 CRUISE.adem|Met cruise verbruikt een hond al minder adem, omdat hij rustiger loopt. Dit komt daar nog bij.|Cruise wordt sterker.
 CRUISE.in|Zo lang duurt het voordat cruise na het drukken helemaal werkt.|Cruise begint geleidelijker.
 CRUISE.rit|Zit je hond na het drukken zo lang achter een ander vast, dan stopt cruise. Bij 0 stopt het nooit.|Cruise houdt het in de drukte langer vol.
-CRUISE.vooraf|Druk je net te vroeg voor de boost, dan wacht je hond die paar meter en krijgt hij gewoon zijn boost. Dit is hoe ver voor de grens dat nog kan.|Je mag eerder drukken.
-BOOST.kort|Zo kort duurt de boost bij een hond met weinig uithouding, of bij een hond die moe of uit vorm is.|Ook zwakke honden krijgen een goede boost.
-BOOST.lang|Zo lang duurt de boost bij een hond met heel veel uithouding die fris en in vorm is.|Sterke honden krijgen een langere boost.
-BOOST.zwak|Tot deze uithouding is de boost op zijn kortst. Daarboven wordt hij langer.|Er is meer uithouding nodig voor een lange boost.
-BOOST.sterk|Vanaf deze uithouding is de boost op zijn langst, als de hond ook fris en in vorm is.|Er is meer uithouding nodig voor de langste boost.
-BOOST.moe|Bij deze vermoeidheid is de boost op zijn kortst. Een hond die minder moe is, heeft een langere boost.|Moeheid kost minder van de boost.
-BOOST.vormlaag|Tot deze vorm is de boost op zijn kortst. Daarboven wordt hij langer.|Een goede vorm is belangrijker.
-BOOST.vormtop|Vanaf deze vorm is de boost op zijn langst, als de hond ook fris is en genoeg uithouding heeft.|Een goede vorm is belangrijker.
-BOOST.samen|Bij Samen spelen heeft elke hond een even lange boost, zodat het eerlijk is.|De boost duurt voor beide spelers langer.
-BOOST.v|Hiermee wordt de snelheid vermenigvuldigd zolang de boost duurt. Bij 1,05 loopt de hond 5% harder.|De boost wordt sterker.
-BOOST.hijg|Zo veel extra adem kost elke seconde boost.|Na een boost is een hond eerder leeg.
-BOOST.nodig|Een hond heeft minstens deze uithouding nodig voor de boost. Met een vaardigheid als Dieselmotor of Grote longen mag het ook met minder.|Minder honden kunnen het.
+CRUISE.vooraf|Druk je net te vroeg voor de Eindboost, dan wacht je hond die paar meter en krijgt hij gewoon zijn Eindboost. Dit is hoe ver voor de grens dat nog kan.|Je mag eerder drukken.
+BOOST.kracht|Aan het begin van de Eindboost telt wat je hond aan adem over heeft, boven wat hij tot de finish nodig heeft. Dit is hoe goed hij die adem omzet in snelheid. Bij 18% loopt een hond met een kwart adem over en nog 50 meter te gaan ongeveer 4,5% harder.|De Eindboost wordt sterker.
+BOOST.max|Harder dan dit kan een hond met de Eindboost niet, hoeveel adem hij ook over heeft. Zet je hem heel laat in, dan loop je tegen deze grens aan en blijft er adem ongebruikt.|Laat inzetten wordt beter.
+BOOST.samen|Bij Samen spelen heeft elke hond bij de Eindboost evenveel adem over, anders is het niet eerlijk. Dit is hoeveel.|De Eindboost is bij Samen spelen sterker.
+BOOST.nodig|Een hond heeft minstens deze uithouding nodig voor de Eindboost. Met Dieselmotor, Grote longen of Volle tank kan het ook met minder.|Minder honden kunnen het.
 OPZIJ.nodig|Een hond heeft minstens dit koersinzicht nodig voor de grote stap opzij. Met de vaardigheid Wedstrijdinzicht mag het ook met minder.|Minder honden kunnen het.
 OPZIJ.breed|Zo ver gaat je hond met de grote stap naar links of rechts.|Hij komt makkelijker om een ander heen.
 OPZIJ.duur|Zo lang houdt je hond zijn nieuwe plek vast na een stap opzij, ook na de kleine stap.|De stap werkt langer door.

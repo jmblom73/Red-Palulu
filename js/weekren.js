@@ -4,7 +4,7 @@
    In het berichtje staat een link met de week, de tijd, wat de speler wanneer deed en de naam die hij zelf koos. Het spel van de ander loopt die ren na en ziet zo of de tijd klopt. Verder gaat er niets mee.
    Een week heet hier '2026-53': jaar en weeknummer, van maandag tot en met zondag in Nederlandse tijd. */
 const WeekRen = (() => {
-  const SL = 'red-palulu-week-1', DAG = 864e5, EERSTE = 2973, SITE = 'https://jmblom73.github.io/Red-Palulu/', MAXFAM = 20, MAXWEKEN = 60, ADEMOP = .28, T = Date.UTC(1989, 5, 18);
+  const SL = 'red-palulu-week-1', DAG = 864e5, EERSTE = 2973, SITE = 'https://jmblom73.github.io/Red-Palulu/', MAXFAM = 20, MAXWEKEN = 60, T = Date.UTC(1989, 5, 18);
   const WEER = { droog: ['Droog', null], nat: ['Natte baan', [0, .4]], miezer: ['Miezer', [.3, .35]], regen: ['Regen', [.6, .7]], stort: ['Stortbui', [.95, 1]] }, UUR = { ochtend: ['ochtend', 0], middag: ['middag', 7], avond: ['late middag', 15] }, TIJD = { lente: ['voorjaar', Date.UTC(1989, 3, 9)], zomer: ['zomer', T], herfst: ['najaar', Date.UTC(1989, 9, 15)] };
   /* ---------- weken: nr = het aantal weken sinds maandag 5 januari 1970 ---------- */
   const vandaag = () => { try { const [j, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number); if (j) return Date.UTC(j, m - 1, d); } catch (e) { /* dan de klok van dit apparaat */ } const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); };
@@ -28,8 +28,8 @@ const WeekRen = (() => {
       }
       schud(l); return { nr, naam: naam(nr), week: week(nr), baan: id, afstand, ras: grey ? 'greyhound' : 'whippet', w, uur, tijd, honden: l, mij: l.indexOf(mij), hok: Spel.lotHok(l.length), weer: { ...(WEER[w][1] ? { valt: WEER[w][1][0], nat: WEER[w][1][1], soort: w, z: zaad } : Spel.DROOG), u: UUR[uur][1], dag: TIJD[tijd][1] } };
     }); W.zaad = zaad;
-    // de hond van de speler krijgt genoeg adem voor een hele boost. Anders raakt hij daarna buiten adem, en dan is niets doen bijna altijd de snelste ren (gemeten op 30-12-2026)
-    W.adem = 1; { const K = koers(W, []), d = K.d[W.mij]; while (!d.f && !K.over) K.stap(); W.adem = Math.min(1, Math.max(0, 1 - (d.e - ADEMOP - Spel.BOOST.hijg * d.boostDuur))); } cache.set(nr, W); return W;
+    // de hond van de speler krijgt zoveel adem dat hij aan de finish precies genoeg over heeft voor een goede Eindboost, elke week evenveel
+    W.adem = 1; { const K = koers(W, []), d = K.d[W.mij]; while (!d.f && !K.over) K.stap(); W.adem = Math.min(1, Math.max(0, 1 - (d.e - Spel.BOOST.samen))); } cache.set(nr, W); return W;
   }
   function koers(W, speel) { return Spel.metLot(`${W.zaad}|hok`, () => { const veld = Object.assign(structuredClone(W.honden), { hok: [...W.hok] }), K = new Spel.Koers(veld, Spel.BANEN[W.baan], W.afstand, T, { weer: { ...W.weer }, ras: W.ras, veilig: true, samen: 1, hand: h => h === veld[W.mij] }); K.dag = T; K.d[W.mij].e += W.adem; return K.zetKlokVast(W.zaad, W.mij, speel); }); }
   // hoe een gelopen ren voor de speler afliep: tijd in honderdsten, 0 = telt niet

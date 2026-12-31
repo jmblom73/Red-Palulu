@@ -58,11 +58,11 @@ const Verslag = (() => {
         if (cru === 1 && at(j, i, 'cruiseOp') === 2) { cru = 2; bij(b.t[j], 5, 0, `Met nog ${rest(b.t[j])} meter te gaan stopte de cruise, want je hond werd gehinderd`); }
         if (at(j, i, 'uitgevlogen') > at(j - 1, i, 'uitgevlogen')) { const v = eens.wijd; if (v && b.t[j] - v.t < 4) { v.z = '{N} vloog twee keer uit de krappe binnenbocht'; v.t2 = b.t[j]; } else { bij(b.t[j], v ? 3 : 4, -1, v ? '{N} vloog opnieuw uit de krappe binnenbocht' : '{N} vloog uit de krappe binnenbocht'); eens.wijd = ev[ev.length - 1]; } }
         if (at(j, i, 'ingesloten') > at(j - 1, i, 'ingesloten')) { const q = K.d.map((x, y) => y).filter(y => y !== i && !at(j, y, 'val') && at(j, y, 's') > at(j, i, 's')).sort((a, c) => Math.hypot(at(j, a, 's') - at(j, i, 's'), 2 * (at(j, a, 'lat') - at(j, i, 'lat'))) - Math.hypot(at(j, c, 's') - at(j, i, 's'), 2 * (at(j, c, 'lat') - at(j, i, 'lat'))))[0]; if (q != null) { let v = vast[q]; if (!v || b.t[j] - v.z > 3) klem.push(v = vast[q] = { a: b.t[j], n: 0, w: q }); v.z = b.t[j]; v.n += b.t[j] - b.t[j - 1]; } }
-        if (at(j, i, 'boostAan')) { if (!bst || b.t[j] - bst.z > 1.5) boosts.push(bst = { a: b.t[j], v: at(j - 1, i, 'boostT') || d.boostDuur || 2.6 }); bst.z = b.t[j]; bst.r = at(j, i, 'boostT'); }
-        if (!op && b.d[j][i][X.e] < .12) { op = 1; if (rest(b.t[j]) > 12 && !eens.pijpleeg) bij(b.t[j], 3, -1, `Met nog ${rest(b.t[j])} meter te gaan was de adem op`); }
+        if (at(j, i, 'boostAan')) { if (!bst || b.t[j] - bst.z > 1.5) boosts.push(bst = { a: b.t[j] }); bst.z = b.t[j]; }
+        if (!op && b.d[j][i][X.e] < .12) { op = 1; if (rest(b.t[j]) > 12 && !eens.pijpleeg && !at(j, i, 'boostAan')) bij(b.t[j], 3, -1, `Met nog ${rest(b.t[j])} meter te gaan was de adem op`); }
       }
       for (const q of klem.filter(x => x.n > .6).sort((a, c) => c.n - a.n).slice(0, 2)) bij(q.a, q.n > 2.5 ? 4 : q.n > 1.2 ? 3 : 2, -1, `{N} zat ${q.n > 1.75 ? `${Math.round(q.n)} seconden` : q.n > 1.4 ? 'anderhalve seconde' : 'even'} klem achter ${nmI(q.w)}`, { duur: q.z - q.a + 1.2, klem: q.w });
-      const B = 'boost'; boosts.forEach((q, n) => { const g = (q.v - q.r) / (d.boostDuur || 2.6), m = `Met nog ${rest(q.a)} meter te gaan`; bij(q.a, n && n < boosts.length - 1 ? 2 : 5, 1, !n ? g > .8 || boosts.length < 2 ? `${m} zette je de ${B} in` : `${m} gaf je een stukje ${B}` : q.r < .15 ? `${m} ging de rest van de ${B} erin` : `${m} kwam er nog een stukje ${B} bij`, { boost: 1 }); });
+      for (const q of boosts.slice(0, 1)) bij(q.a, 5, 1, d.boostX < .006 ? `Met nog ${rest(q.a)} meter te gaan zette je de Eindboost in, maar er was bijna geen adem meer over` : `Met nog ${rest(q.a)} meter te gaan zette je de Eindboost in, tot de laatste adem`, { boost: 1 });
     }
     ev.sort((a, c) => a.t - c.t); const st = stukken(K); { const deel = e => { const s = at(J(e.t), i, 's'); return st.findIndex((q, n) => s < q.tot || n === st.length - 1); }, vol = {}, r = [...ev].sort((a, c) => c.g - a.g || a.t - c.t), goed = new Set(r.filter(e => (e.g > 2 || r.filter(x => x.g > 2).length < (e.g > 1 ? 5 : 3)) && (vol.n = (vol.n || 0) + 1) <= HEEL && (vol[deel(e)] = (vol[deel(e)] || 0) + 1) <= (e.g > 5 ? 9 : 2))); for (let n = ev.length - 1; n >= 0; n--) if (!goed.has(ev[n])) ev.splice(n, 1); }
 
@@ -112,7 +112,7 @@ const Verslag = (() => {
         const na = u.slice(p).find(x => x.f && !x.storen); if (p === 1) z.push(na ? `{N} won met ${maat(ver(d, na))} voor ${nmI(K.d.indexOf(na))}` : '{N} won, als enige zonder pech'); else { const g = ver(w, d); z.push(g < .75 ? `{N} werd ${RANG[p]}: ${p === 2 ? `${nmI(W)} was maar ${maat(g)} eerder` : `maar ${maat(g)} achter winnaar ${nmI(W)}`}` : `{N} kwam als ${p > 3 && p === K.d.length ? 'laatste' : RANG[p]} binnen, ${maat(g)} achter winnaar ${nmI(W)}`); } if (fout.length) z.push(`${fout.map(x => nmI(K.d.indexOf(x))).join(' en ')} ${fout.length > 1 ? 'waren' : 'was'} nog eerder over de streep, maar ${fout.length > 1 ? 'stoorden en tellen' : 'stoorde en telt'} niet mee`); }
       delen.push({ n: 'Finish', z: z.map((x, y) => vul(y ? x : x.replace('{N}', naamK)) + '.').join(' '), p: d.storen ? 0 : p });
     }
-    return { delen, vroeg: d.boostOp && d.e < .06 && d.boostS > 90 };
+    return { delen };
   }
   return { maak, stukken };
 })();

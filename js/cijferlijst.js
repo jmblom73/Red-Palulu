@@ -7,7 +7,7 @@ const CijferLijst = (() => {
   const EIG = Spel.EIG, EK = Spel.EK, KL = { A: 'klasse A', B: 'klasse B', C: 'klasse C', V: 'vrije klasse', T: 'titelwedstrijd' }, GES = { reu: 'reuen', teef: 'teven' };
   const NAAM = { lotje: 'Lotje', tineke: 'Tineke', esmee: 'Esmée', mads: 'Mads', paapie: 'Paapie', evi: 'Evi', tinka: 'Tinka', mikkel: 'Mikkel', kanon: 'Kanonskogel', whippet: 'Alle whippets', greyhound: 'Alle Greyhounds' }; for (const r of Spel.REUEN) NAAM[r.id] = r.naam;
   const VAST = ['lotje', 'tineke', 'esmee', 'mads', 'paapie', 'evi', 'tinka', 'mikkel', 'kanon'], STAND = { rustig: 'Rustig inlopen', sprint: 'Met sprintjes', geen: 'Niet inlopen' };
-  const MOM = { superstart: 'Superstart', slechtestart: 'Slechte start', tevroeg: 'Te vroeg weg', vleugels: 'Vleugels', superbocht: 'Superbocht', wijdebocht: 'Wijde bocht', eindboost: 'Eindboost', pijpleeg: 'Pijp leeg', misstap: 'Misstap', afgeleid: 'Afgeleid', kramp: 'Spierkramp' };
+  const MOM = { superstart: 'Superstart', slechtestart: 'Slechte start', tevroeg: 'Te vroeg weg', vleugels: 'Vleugels', superbocht: 'Superbocht', wijdebocht: 'Wijde bocht', eindboost: 'Tweede adem', pijpleeg: 'Pijp leeg', misstap: 'Misstap', afgeleid: 'Afgeleid', kramp: 'Spierkramp' };
   const naamVan = (o, k) => o[k]?.n || o[k]?.naam || k, MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   /* ---------- groepen: [id, naam, wat het is, de proef die erbij past] ---------- */
   const GROEP = [['honden', 'Honden', 'De eigenschappen van elke hond, van 0 tot 99. Kies alle whippets of alle Greyhounds tegelijk, of één hond.', 'rennen'], ['eig', 'Gewicht van eigenschappen', 'Wat één punt van een eigenschap waard is in de ren.', 'rennen'], ['snel', 'Snelheid en adem', 'Hoe hard de honden lopen, en hoe dat over de baan verloopt.', 'rennen'], ['start', 'Start', 'De klep van het hok en de eerste sprongen.', 'rennen'], ['bocht', 'Bochten en veld', 'Lijn langs de reling, achterstand en inhalen.', 'rennen'], ['eind', 'Eindsprint', 'De laatste meters.', 'rennen'], ['mom', 'Momenten', 'Meevallers en tegenvallers tijdens de ren.', 'rennen'], ['stuur', 'Boost en stap opzij', 'Wat jij tijdens de ren kunt doen.', ''], ['stoor', 'Storen en duwen', 'Als honden elkaar raken.', 'rennen'], ['inloop', 'Inlopen, moeheid en vorm', 'Wat er voor de ren gebeurt.', 'rennen'], ['bles', 'Blessures', 'Kansen en rustdagen.', 'rennen'], ['train', 'Training', 'Wat elke training oplevert en kost.', 'opgroeien'], ['voer', 'Voer', 'Wat elk voer doet.', 'opgroeien'], ['groei', 'Groei en leeftijd', 'Opgroeien, beste jaren en ouder worden.', 'opgroeien'], ['fok', 'Fokken', 'Nesten, aanleg en bijzondere honden.', 'nesten'], ['buff', 'Buffs', 'Blijvende en tijdelijke extra’s van een hond.', 'rennen'], ['klas', 'Klassen en tegenstanders', 'Hoe sterk de anderen zijn en hoe je promoveert.', 'rennen'], ['geld', 'Geld', 'Prijzengeld, dekgeld en kopen.', 'loopbaan'], ['leven', 'Leven naast de baan', 'Leermeesters, vriendschap en verveling. Dit telt in het spel, maar niet in de proefrennen.', ''], ['weer', 'Weer', 'Regen, plassen en onweer.', 'weer'], ['grey', 'Greyhounds en Paapie', 'De finale van de grote honden.', 'rennen'], ['kans', 'Verwachting op het programma', 'Alleen de kansen die het spel vooraf laat zien. De ren zelf verandert niet.', '']];
@@ -112,25 +112,18 @@ INZICHT.slot|Inhalen in de eindsprint: per punt inzicht|%
 INZICHT.slotduur|Inhalen in de eindsprint: zo lang|s
 #stuur
 CRUISE.nodig|Nodig voor cruise: uithouding|p
-CRUISE.tot|Tot hier is de knop cruise, daarna boost|%
+CRUISE.tot|Tot hier is de knop cruise, daarna Eindboost|%
 CRUISE.laag|Cruise: lager tempo per 100 m die nog komt|%
 CRUISE.lang|Cruise: inhouden telt zwaarder op een lange baan|x
 CRUISE.spaar|Cruise: zoveel minder inzakken|%
 CRUISE.adem|Cruise: extra adem gespaard|%
 CRUISE.in|Cruise gaat in binnen|s
 CRUISE.rit|Cruise stopt als je hond zo lang vastzit|s
-CRUISE.vooraf|Net te vroeg voor de boost: zo ver ervoor wacht de hond|m
-BOOST.kort|Kortste boost|s
-BOOST.lang|Langste boost|s
-BOOST.zwak|Boost: kortst tot uithouding|p
-BOOST.sterk|Boost: langst vanaf uithouding|p
-BOOST.moe|Boost: kortst vanaf vermoeidheid|p
-BOOST.vormlaag|Boost: kortst tot vorm|p
-BOOST.vormtop|Boost: langst vanaf vorm|p
-BOOST.samen|Boost bij Samen spelen|s
-BOOST.v|Snelheid tijdens de boost|x
-BOOST.hijg|Adem per seconde boost|%
-BOOST.nodig|Nodig voor de boost: uithouding|p
+CRUISE.vooraf|Net te vroeg voor de Eindboost: zo ver ervoor wacht de hond|m
+BOOST.kracht|Eindboost: sneller per eenheid adem over, met 50 m te gaan|%
+BOOST.max|Eindboost: hooguit zoveel sneller|%
+BOOST.samen|Eindboost bij Samen spelen: adem over|%
+BOOST.nodig|Nodig voor de Eindboost: uithouding|p
 OPZIJ.nodig|Nodig voor de stap opzij: koersinzicht|p
 OPZIJ.breed|Hoe ver opzij|m
 OPZIJ.duur|Zo lang|s
