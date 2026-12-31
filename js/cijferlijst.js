@@ -110,17 +110,24 @@ INZICHT.slot|Inhalen in de eindsprint: per punt inzicht|%
 INZICHT.slotduur|Inhalen in de eindsprint: zo lang|s
 #stuur
 CRUISE.nodig|Nodig voor cruise: uithouding|p
-CRUISE.tot|Tot hier is de knop cruise, daarna boost|%
+CRUISE.minst|Boost kan op elke baan zeker de laatste|m
 CRUISE.laag|Cruise: lager tempo per 100 m die nog komt|%
 CRUISE.lang|Cruise: inhouden telt zwaarder op een lange baan|x
 CRUISE.spaar|Cruise: zoveel minder inzakken|%
 CRUISE.adem|Cruise: extra adem gespaard|%
 CRUISE.in|Cruise gaat in binnen|s
 CRUISE.rit|Cruise stopt als je hond zo lang vastzit|s
-CRUISE.wacht|Net te vroeg voor de boost: wachten in plaats van cruise|%
-BOOST.duur|Boost duurt|s
+CRUISE.vooraf|Net te vroeg voor de boost: zo ver ervoor wacht de hond|m
+BOOST.kort|Kortste boost|s
+BOOST.lang|Langste boost|s
+BOOST.zwak|Boost: kortst tot uithouding|p
+BOOST.sterk|Boost: langst vanaf uithouding|p
+BOOST.moe|Boost: kortst vanaf vermoeidheid|%0
+BOOST.vormlaag|Boost: kortst tot vorm|%0
+BOOST.vormtop|Boost: langst vanaf vorm|%0
+BOOST.samen|Boost bij Samen spelen|s
 BOOST.v|Snelheid tijdens de boost|x
-BOOST.adem|Adem die de boost kost|%
+BOOST.hijg|Adem per seconde boost|%
 BOOST.nodig|Nodig voor de boost: uithouding|p
 OPZIJ.nodig|Nodig voor de stap opzij: koersinzicht|p
 OPZIJ.breed|Hoe ver opzij|m

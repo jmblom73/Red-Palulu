@@ -29,7 +29,7 @@ const WeekRen = (() => {
       schud(l); return { nr, naam: naam(nr), week: week(nr), baan: id, afstand, ras: grey ? 'greyhound' : 'whippet', w, uur, tijd, honden: l, mij: l.indexOf(mij), hok: Spel.lotHok(l.length), weer: { ...(WEER[w][1] ? { valt: WEER[w][1][0], nat: WEER[w][1][1], soort: w, z: zaad } : Spel.DROOG), u: UUR[uur][1], dag: TIJD[tijd][1] } };
     }); W.zaad = zaad;
     // de hond van de speler krijgt genoeg adem voor een hele boost. Anders raakt hij daarna buiten adem, en dan is niets doen bijna altijd de snelste ren (gemeten op 30-12-2026)
-    W.adem = 1; { const K = koers(W, []), d = K.d[W.mij]; while (!d.f && !K.over) K.stap(); W.adem = Math.min(1, Math.max(0, 1 - (d.e - ADEMOP - Spel.BOOST.adem))); } cache.set(nr, W); return W;
+    W.adem = 1; { const K = koers(W, []), d = K.d[W.mij]; while (!d.f && !K.over) K.stap(); W.adem = Math.min(1, Math.max(0, 1 - (d.e - ADEMOP - Spel.BOOST.hijg * d.boostDuur))); } cache.set(nr, W); return W;
   }
   function koers(W, speel) { return Spel.metLot(`${W.zaad}|hok`, () => { const veld = Object.assign(structuredClone(W.honden), { hok: [...W.hok] }), K = new Spel.Koers(veld, Spel.BANEN[W.baan], W.afstand, T, { weer: { ...W.weer }, ras: W.ras, veilig: true, samen: 1, hand: h => h === veld[W.mij] }); K.dag = T; K.d[W.mij].e += W.adem; return K.zetKlokVast(W.zaad, W.mij, speel); }); }
   // hoe een gelopen ren voor de speler afliep: tijd in honderdsten, 0 = telt niet
