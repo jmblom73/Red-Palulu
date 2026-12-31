@@ -131,6 +131,13 @@ globalThis.Leven = (() => {
     if (BANEN[ev.baan].grond === 'zand') return { f: 'ren-zes', k: 'Zand in de schoenen', x: 'Van een zandbaan neem je altijd een stukje mee naar huis. Meestal ligt het daarna op de achterbank.', o: 'Zes dekken op een droge zandbaan.' };
     const nr = S.bladnr || 0; if (nr % 2) return null; const [f, k, x, o] = SFEER[(nr / 2 + (S.sfnr ??= Math.floor(Math.random() * SFEER.length))) % SFEER.length]; return { f, k, x, o };
   }
+  // persfoto's in zwart-wit (Jeroens Gemini-beelden van 31-12-2026), hooguit één per nummer en dezelfde pas na vier nummers weer (de finishfoto na acht, en alleen bij een finale in A of met een eigen hond die op hooguit 0,02 s beslist is). Geen naam van een hond en geen uitslag, want de foto is niet van die dag zelf. De drie van de baanploeg zijn verzonnen: Wim, Tante Riet en Patrick uit het clubleven
+  const PERS = { finish: { f: 'pers-finish', k: 'Op een neuslengte', x: 'De een zag de voorste hond, de ander zag de achterste. De man met de stopwatch zag vooral dat hij te laat drukte.', o: 'Uit ons archief: zo dicht kan het bij elkaar liggen.' }, winnaar: { f: 'pers-winnaar', k: 'Bloemen voor de baas', x: 'De bloemen zijn voor de baas en de beker is voor de kast. De winnaar zelf had liever een plakje worst.', o: 'Uit ons archief: winnen doe je samen.' }, ploeg: { f: 'pers-baanploeg', k: 'Zonder hen geen ren', x: 'Wim harkt, Tante Riet kookt en Patrick let op de haas. Die is er al eens vandoor gegaan. Lachen doen ze na afloop.', o: 'De voltallige baanploeg. Op de voorgrond de bewaking.' } };
+  function persFoto(S, ev, T, los, sf) {
+    const nr = S.bladnr, w = S.pers = S.pers || {}, mag = (k, n = 4) => !w[k] || nr - w[k] >= n, gras = BANEN[ev.baan].grond !== 'zand', fin = T.filter(t => t.eind && t.eind.length > 1);
+    const k = gras && mag('finish', 8) && fin.some(({ kl, mijn, eind: [a, b] }) => (kl === 'A' || mijn?.length) && b.f - a.f <= .02) ? 'finish' : sf ? '' : mag('ploeg', los.some(q => /hark|soep/i.test(q[0])) ? 4 : 8) ? 'ploeg' : gras && fin.length && mag('winnaar') ? 'winnaar' : '';
+    if (!k) return null; w[k] = nr; return PERS[k];
+  }
   function blad(S, ev, oudT, winst) {
     const l = (S.kop || []).filter(q => q.t === oudT); delete S.kop; if (!ev.baan) { if (S.oefen || !globalThis.Krant) return null; const w = Krant.winter(S, ev, oudT); S.bladnr = (S.bladnr || 0) + 1; return S.blad = { nr: S.bladnr, ...w }; } const b = BANEN[ev.baan].n, T = Object.values(S.toer || {}), eigen = new Set(S.honden.map(h => h.id));
     for (const t of T) { if (!t.eind || !t.eind.length || t.kijk && t.kl !== 'A') continue; const w = Spel.vind(S, t, t.eind[0].id); if (!w) continue; const ik = eigen.has(w.id), ti = ev.titel;
@@ -140,7 +147,7 @@ globalThis.Leven = (() => {
     if (S.breuk && S.breuk.t === oudT) l.push({ g: 56, k: S.breuk.soort === 'klos' ? `Haas haakt achter een klos in ${b}` : `Touw breekt tijdens een ren in ${b}`, x: `Het hele veld stond om de haas heen en niemand wilde weg. De ren is overgelopen voor wie wilde${S.breuk.n ? `, en ${S.breuk.n > 1 ? S.breuk.n + ' honden bleven' : 'één hond bleef'} aan de kant` : ''}.` });
     if (S.onweer && S.onweer.t === oudT) l.push({ g: 57, k: `Onweer legt rennen in ${b} stil`, x: 'Iedereen schuilde, de haas bleef op de baan staan. Daarna is alles netjes overgelopen.' });
     l.sort((p, q) => q.g - p.g); const top = l.slice(0, 3), hoeveel = top.length > 2 ? 1 : 2, los = globalThis.Krant ? Krant.los(S, LOS, hoeveel) : [...LOS].sort(() => Math.random() - .5).slice(0, hoeveel), r = S.oefen ? null : globalThis.Krant?.rubrieken(S, ev, oudT);
-    const val = valFoto(S, T, eigen, ev); S.bladnr = (S.bladnr || 0) + 1; return S.blad = { nr: S.bladnr, t: oudT, b: ev.baan, ...(val ? { val } : (sf => sf ? { sf } : {})(sfeerFoto(S, ev, oudT))), k: [...top.map(({ k, x }) => ({ k, x })), ...los.map(([k, x]) => ({ k, x, los: 1 }))], ...(r ? { r } : {}), nw: 1 };
+    const val = valFoto(S, T, eigen, ev); S.bladnr = (S.bladnr || 0) + 1; const sf = val ? null : sfeerFoto(S, ev, oudT), pf = val || S.oefen ? null : persFoto(S, ev, T, los, sf); return S.blad = { nr: S.bladnr, t: oudT, b: ev.baan, ...(val ? { val } : pf ? { pf } : sf ? { sf } : {}), k: [...top.map(({ k, x }) => ({ k, x })), ...los.map(([k, x]) => ({ k, x, los: 1 }))], ...(r ? { r } : {}), nw: 1 };
   }
 
   /* ---------- 7. het plakboek: foto's en mijlpalen. S.album = [{ t, s: soort, x: bijschrift, f: foto, h: hond }]; de foto's zelf staan in Fotos ---------- */
