@@ -1,0 +1,24 @@
+/* Opdracht van de dag en de rozetten (js/opdracht.js), en de leenhond (js/leenhond.js). Kaarten van Jeroen, 31-12-2026 */
+.rozet{display:block;width:46px;height:63px}.rozet.schim{color:var(--grijs)}
+.opd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:start;margin:12px 0;padding:12px 14px 10px 12px;background:var(--fel);color:var(--inkt);border:1px solid var(--lijn)}
+.opd small{display:block;font:600 14px/1.2 var(--lees)}.opd>div>b{display:block;font:800 22px/1.12 var(--kop);margin:1px 0 2px;text-wrap:balance}.opd p{margin:.25em 0;font-size:15px;line-height:1.4}
+/* na de ren */
+.opd.uit{margin:0 0 14px;background:#fff;color:#1a1712;border-color:#cfc7b2}.opd.uit.ja{background:#e6f3df;border-color:#8bb47c}.opd.uit .rozet.schim{color:#6a6356}.opd.uit.ja .rozet{transform-origin:50% 0;animation:rozet .7s .25s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes rozet{from{transform:scale(.2) rotate(-24deg);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.opd.uit.ja .rozet{animation:none}}
+/* in de Prijzenkast */
+.rozetten{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;text-align:center}.rozetten .rozet{margin:0 auto 4px}.rozetten b{display:block;font:600 16px/1.1 var(--kop)}.rozetten small{font-size:14px;color:var(--grijs)}
+/* het regeltje tijdens de ren: midden boven, op een kleine telefoon onder de naam van de ronde */
+#opd{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 14px;font:600 18px/1.2 var(--kop);background:var(--fp);color:var(--fi);border-radius:4px;text-shadow:none;white-space:nowrap;box-shadow:0 3px 10px rgb(0 0 0/.3);pointer-events:none;font-variant-numeric:tabular-nums}
+#opd b{font-weight:800;min-width:46px;text-align:right}#opd b:empty{display:none}#opd.op{box-shadow:inset 0 -4px 0 #3f9a4a,0 3px 10px rgb(0 0 0/.3)}#opd.ja{background:#2f6b46;color:#fff}#opd.nee{opacity:.82}#opd.nee span{text-decoration:line-through;text-decoration-thickness:1px}
+[data-tv] #opd{font-size:23px;padding:8px 18px;top:26px}:root[data-tv]:not([data-ruim]) #opd{top:78px}
+/* staande telefoon: rechts naast de naam van de ronde. Liggend: eronder */
+@media(max-width:760px),(orientation:landscape) and (max-height:520px){#opd{left:auto;right:max(12px,env(safe-area-inset-right));top:55px;transform:none;padding:3px 9px;gap:7px;font-size:14px;border-radius:3px}#opd b{min-width:0}}
+@media(orientation:landscape) and (max-height:520px){#opd{right:auto;left:max(14px,env(safe-area-inset-left));top:48px}#hud.koers.toon #opd{display:none}}
+/* grote HUD: daar staat midden boven soms al de tijd of de omroeper, en op de telefoon het kaartje rechtsboven */
+@media(min-width:761px) and (min-height:521px){:root[data-ruim][data-hud=televisie] #opd{top:66px}:root[data-ruim][data-hud=reling] #opd{top:78px}:root[data-tv][data-ruim][data-hud=reling] #opd{top:102px}:root[data-tv][data-ruim][data-hud=televisie] #opd{top:86px}}
+@media(max-width:760px){:root[data-ruim] #opd{top:146px}:root[data-ruim][data-hud=reling] #opd{top:62px}}
+@media(orientation:landscape) and (max-height:520px){:root[data-ruim] #opd{left:calc(max(12px,env(safe-area-inset-left)) + 102px);top:52px}}
+#hud.koers.stil #opd,#hud.herhaal #opd{display:none}
+/* de leenhond: de vraag, de keuze en het spaarbalkje */
+.logee{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:center}.logee>:first-child{width:104px}.logee p{margin:0}.logeer>p{margin:10px 0 12px}.logeer .rij{flex-wrap:wrap}
+.spaar{margin:10px 0 14px;padding:10px 14px;background:var(--vak);border:1px solid var(--lijn)}.spaar p{margin:0 0 6px}.spaar .klein{margin:4px 0 0}

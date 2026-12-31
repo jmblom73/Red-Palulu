@@ -365,6 +365,13 @@ SCHULD.deel|Zolang er schuld is, houdt de bank dit deel van al het geld dat binn
 SCHULD.rente|Elk nieuw jaar komt er zo veel bij de schuld.|Lang wachten met betalen wordt duurder.
 SCHULD.roem|Met zo veel aanzien begint een oude kennel. Hoe meer aanzien, hoe betere dekreuen je mag vragen.|Je kunt eerder een goede dekreu vragen.
 SCHULD.vrij|Zo veel aanzien komt erbij als de hele schuld is betaald.|Aflossen wordt meer beloond.
+OPDRACHT.finale|Heeft je hond minstens deze kans om de finale te winnen, dan geeft de club een opdracht mee.|Je krijgt in finales minder vaak een opdracht.|Je krijgt ook een opdracht in finales die spannend zijn.
+OPDRACHT.ronde|Heeft je hond in een serie, herkansing of halve finale minstens deze kans om door te gaan, dan geeft de club een opdracht mee.|Je krijgt minder vaak een opdracht.|Je krijgt vaker een opdracht.
+OPDRACHT.geld|Zo veel geld krijg je van de club als de opdracht lukt.|Je spaart sneller.
+LEEN.niveau|De aanleg van de jonge hond die je in het begin mag lenen. Bij {LEEN.niveau} wint hij ongeveer 4 van de 10 rennen in klasse B. Geldt voor een hond die nog moet komen.|De leenhond is beter.
+LEEN.maand|Hoe oud de leenhond is als hij komt. Vanaf 15 maanden mag een hond rennen.|Hij is verder in zijn groei en loopt sneller.
+LEEN.dagen|Na zo veel wedstrijden kies je of je de leenhond koopt of teruggeeft.|Je hebt langer de tijd om te sparen.
+LEEN.prijs|Zo veel betaal je om de leenhond te houden.|Je moet langer sparen.
 LES.vanaf|Vanaf deze leeftijd kan een hond leermeester zijn voor een jonge hond.|Je hebt later een leermeester.
 LES.inzicht|Een leermeester moet minstens dit koersinzicht hebben.|Minder honden kunnen lesgeven.
 LES.jong.0|Vanaf deze leeftijd kan een jonge hond in de leer.|Pups beginnen later.

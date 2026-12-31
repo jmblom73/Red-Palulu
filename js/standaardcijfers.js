@@ -1477,6 +1477,13 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['PRIJS.int.5', 15, 15], // Internationaal, plaats 6, gulden
 
   /* ----- Leven naast de baan ----- */
+  ['OPDRACHT.finale', 0.6, 0.6], // Opdracht: een finale is makkelijk vanaf deze kans om te winnen (in beeld 60%)
+  ['OPDRACHT.ronde', 0.8, 0.8], // Opdracht: een andere ren is makkelijk vanaf deze kans om door te gaan (in beeld 80%)
+  ['OPDRACHT.geld', 10, 10], // Opdracht gehaald: geld van de club, gulden
+  ['LEEN.niveau', 67, 67], // Leenhond: aanleg
+  ['LEEN.maand', 17, 17], // Leenhond: leeftijd, maanden
+  ['LEEN.dagen', 3, 3], // Leenhond: zo veel wedstrijden blijft hij
+  ['LEEN.prijs', 350, 350], // Leenhond: houden kost, gulden
   ['LES.vanaf', 42, 42], // Leermeester vanaf, maanden
   ['LES.inzicht', 66, 66], // Leermeester vanaf koersinzicht
   ['LES.jong.0', 5, 5], // Leerling vanaf, maanden

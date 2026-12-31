@@ -389,6 +389,13 @@ SCHULD.rente|Schuld: rente per nieuw jaar|%
 SCHULD.roem|Aanzien van de oude kennel bij het begin|
 SCHULD.vrij|Aanzien erbij als de schuld is betaald|
 #leven
+OPDRACHT.finale|Opdracht: een finale is makkelijk vanaf deze kans om te winnen|%
+OPDRACHT.ronde|Opdracht: een andere ren is makkelijk vanaf deze kans om door te gaan|%
+OPDRACHT.geld|Opdracht gehaald: geld van de club|f
+LEEN.niveau|Leenhond: aanleg|p
+LEEN.maand|Leenhond: leeftijd|mnd
+LEEN.dagen|Leenhond: zo veel wedstrijden blijft hij|st
+LEEN.prijs|Leenhond: houden kost|f
 LES.vanaf|Leermeester vanaf|mnd
 LES.inzicht|Leermeester vanaf koersinzicht|p
 LES.jong.0|Leerling vanaf|mnd
