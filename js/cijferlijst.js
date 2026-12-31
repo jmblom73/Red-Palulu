@@ -112,7 +112,7 @@ INZICHT.slot|Inhalen in de eindsprint: per punt inzicht|%
 INZICHT.slotduur|Inhalen in de eindsprint: zo lang|s
 #stuur
 CRUISE.nodig|Nodig voor cruise: uithouding|p
-CRUISE.minst|Boost kan op elke baan zeker de laatste|m
+CRUISE.tot|Tot hier is de knop cruise, daarna boost|%
 CRUISE.laag|Cruise: lager tempo per 100 m die nog komt|%
 CRUISE.lang|Cruise: inhouden telt zwaarder op een lange baan|x
 CRUISE.spaar|Cruise: zoveel minder inzakken|%

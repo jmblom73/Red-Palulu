@@ -114,7 +114,7 @@ SPURT.vanaf|Vanaf deze felheid kan een hond in de laatste meters vechtlust tonen
 HAP|Een hond die de haas heeft gepakt, is in zijn volgende ren beter in haasvastheid en felheid. Bij 1,02 is dat 2%.|Een hap van de haas levert meer op.
 HAPKANS|De kans dat de hond die als eerste in de zandbak is, de haas echt te pakken krijgt. Bij een haasvaste en felle hond is de kans groter.|Er wordt vaker een haas gepakt.
 CRUISE.nodig|Een hond heeft minstens deze uithouding nodig om cruise te kunnen gebruiken.|Minder honden kunnen het.
-CRUISE.minst|De knop verspringt van cruise naar boost bij het begin van het laatste rechte stuk. Is dat stuk korter dan dit, dan verspringt hij zo veel meter voor de finish.|Op banen met een kort laatste stuk kan de boost eerder.
+CRUISE.tot|Tot dit deel van de ren is de knop cruise, daarna is hij boost. Bij 85% is dat 53 meter voor de finish op 350 meter, en 71 meter op 475 meter.|De boost kan pas later.|De boost kan eerder.
 CRUISE.laag|Met cruise loopt een hond iets langzamer dan zijn top. Dit gaat eraf voor elke 100 meter die hij na zijn top nog moet.|Cruise kost meer snelheid.|Cruise kost minder snelheid en wordt dus sterker.
 CRUISE.lang|Op een lange baan houdt een hond met cruise wat meer in. Dit is hoe sterk. Bij 0 maakt de lengte niets uit.|Cruise kost op 475 meter meer snelheid.
 CRUISE.spaar|Zo veel minder zakt een hond met cruise op het eind in.|Cruise wordt sterker.

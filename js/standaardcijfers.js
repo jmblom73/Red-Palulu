@@ -979,7 +979,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
 
   /* ----- Boost en stap opzij ----- */
   ['CRUISE.nodig', 55, 55], // Nodig voor cruise: uithouding
-  ['CRUISE.minst', 35, 35], // Boost kan op elke baan zeker de laatste, m
+  ['CRUISE.tot', 0.85, 0.85], // Tot hier is de knop cruise, daarna boost (in beeld 85%)
   ['CRUISE.laag', 0.0067, 0.0067], // Cruise: lager tempo per 100 m die nog komt (in beeld 0,67%)
   ['CRUISE.lang', 0.6, 0.6], // Cruise: inhouden telt zwaarder op een lange baan, ×
   ['CRUISE.spaar', 0.27, 0.27], // Cruise: zoveel minder inzakken (in beeld 27%)
