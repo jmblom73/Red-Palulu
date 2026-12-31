@@ -1198,11 +1198,11 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['LOTJE87.van', 27, 27], // Lotjes eerste jaar: inzicht, bochten en uithouding het laagst tot, maanden
   ['LOTJE87.tot', 30, 30], // Lotjes eerste jaar: niveau van de zomer vanaf, maanden
   ['LOTJE87.eind', 36, 36], // Lotjes tweede jaar begint bij, maanden
-  ['LOTJE87.begin', 0.08, 0.08], // Lotjes eerste jaar: inzicht, bochten en uithouding lager in het begin (in beeld 8%)
-  ['LOTJE87.zomer', 0.06, 0.06], // Lotjes eerste jaar: inzicht, bochten en uithouding lager in de zomer (in beeld 6%)
+  ['LOTJE87.begin', 0.04, 0.04], // Lotjes eerste jaar: inzicht, bochten en uithouding lager in het begin (in beeld 4%)
+  ['LOTJE87.zomer', 0.03, 0.03], // Lotjes eerste jaar: inzicht, bochten en uithouding lager in de zomer (in beeld 3%)
   ['LOTJE87.vol', 0, 0], // Lotjes eerste twee jaar: deel van die verlaging dat voor haar andere cijfers geldt (in beeld 0%)
   ['LOTJE88.eind', 48, 48], // Lotjes tweede jaar: op volle kracht vanaf, maanden
-  ['LOTJE88.af', 0.05, 0.05], // Lotjes tweede jaar: inzicht, bochten en uithouding lager (in beeld 5%)
+  ['LOTJE88.af', 0.03, 0.03], // Lotjes tweede jaar: inzicht, bochten en uithouding lager (in beeld 3%)
   ['LOTJE91.van', 71, 71], // Lotjes laatste jaar: minder vanaf, maanden
   ['LOTJE91.tot', 75.3, 75.3], // Lotjes laatste jaar: volledig minder vanaf, maanden
   ['LOTJE91.af', 0.1, 0.1], // Lotjes laatste jaar: eigenschappen lager (in beeld 10%)
@@ -1213,12 +1213,12 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['NEST.max', 0.3, 0.3], // Minder na nesten, hooguit (in beeld 30%)
   ['LOTJEGROEI.0.0', 27.5, 27.5], // Lotjes groei, punt 1: leeftijd, maanden
   ['LOTJEGROEI.0.1', -0.004, -0.004], // Lotjes groei, punt 1: alle eigenschappen lager (in beeld −0,4%)
-  ['LOTJEGROEI.0.2', 0.05, 0.05], // Lotjes groei, punt 1: bochten en inzicht lager (in beeld 5%)
+  ['LOTJEGROEI.0.2', 0.02, 0.02], // Lotjes groei, punt 1: bochten en inzicht lager (in beeld 2%)
   ['LOTJEGROEI.1.0', 39.5, 39.5], // Lotjes groei, punt 2: leeftijd, maanden
   ['LOTJEGROEI.1.1', -0.003, -0.003], // Lotjes groei, punt 2: alle eigenschappen lager (in beeld −0,3%)
   ['LOTJEGROEI.1.2', 0.01, 0.01], // Lotjes groei, punt 2: bochten en inzicht lager (in beeld 1%)
   ['LOTJEGROEI.2.0', 51.5, 51.5], // Lotjes groei, punt 3: leeftijd, maanden
-  ['LOTJEGROEI.2.1', 0.024, 0.024], // Lotjes groei, punt 3: alle eigenschappen lager (in beeld 2,4%)
+  ['LOTJEGROEI.2.1', -0.002, -0.002], // Lotjes groei, punt 3: alle eigenschappen lager (in beeld −0,2%)
   ['LOTJEGROEI.2.2', 0.002, 0.002], // Lotjes groei, punt 3: bochten en inzicht lager (in beeld 0,2%)
   ['LOTJEGROEI.3.0', 63.5, 63.5], // Lotjes groei, punt 4: leeftijd, maanden
   ['LOTJEGROEI.3.1', -0.001, -0.001], // Lotjes groei, punt 4: alle eigenschappen lager (in beeld −0,1%)
