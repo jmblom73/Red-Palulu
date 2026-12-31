@@ -1,8 +1,9 @@
 /* Muziek van Jeroen (gemaakt in Gemini): het menunummer van het beginscherm tot aan de starthokken (26-12-2026), een eigen nummer op de wedstrijddag en een kort nummer als jouw hond bij de prijsuitreiking wint (29-12-2026).
    Zacht onder de hondengeluiden, weg zodra de honden naar de starthokken gaan, en na de ren verder waar het gebleven was. Bij een ander nummer sterft het oude eerst weg.
-   menu en start zijn een lus op de maat: de uitklank van het einde ligt al onder het begin. winst speelt één keer. */
+   Elke plek heeft zijn eigen nummer (werklijst punt 5, 31-12-2026): thuis de radio, op de clubzaterdag een accordeon, op de renbaan de fanfare. Staat je eigen hond in de finale, dan klinkt daarvoor het nummer voor de start.
+   Alles behalve winst is een lus op de maat: de uitklank van het einde ligt al onder het begin. winst speelt één keer. */
 const Muziek = (() => {
-  const BRON = { menu: 'audio/muziek-menu.mp3', start: 'audio/muziek-voor-de-start.mp3', winst: 'audio/muziek-winst.mp3' }, /* elke plek een eigen nummer (werklijst punt 5): zolang Jeroens nieuwe muziek er nog niet is, klinkt het nummer van vroeger. Komt er een bestand, zet het dan in BRON */ ANDERS = { thuis: 'menu', club: 'menu', fanfare: 'start' }, waar = { menu: 0, start: 0, winst: 0 }, IN = 2.6, UIT = 2.2; // seconden om op te komen en weg te sterven
+  const BRON = { menu: 'audio/muziek-menu.mp3', start: 'audio/muziek-voor-de-start.mp3', winst: 'audio/muziek-winst.mp3', thuis: 'audio/muziek-thuis.mp3', club: 'audio/muziek-club.mp3', fanfare: 'audio/muziek-fanfare.mp3' }, waar = { menu: 0, start: 0, winst: 0, thuis: 0, club: 0, fanfare: 0 }, IN = 2.6, UIT = 2.2; // seconden om op te komen en weg te sterven
   let a = null, ac = null, knop = null, aan = true, sterkte = 0, nu = 0, wil = false, magNiet = false, klok = 0, nr = 'menu', feest = 0, zelf = null;
   const $ = id => document.getElementById(id);
   function maak() {
@@ -11,7 +12,7 @@ const Muziek = (() => {
     if (a.volume !== .5 && location.protocol !== 'file:') try { ac = new (self.AudioContext || self.webkitAudioContext)(); knop = ac.createGain(); ac.createMediaElementSource(a).connect(knop).connect(ac.destination); } catch (e) { ac = knop = null; }
     zet(0);
   }
-  const gewenst = () => { const n = feest ? 'winst' : zelf && zelf.kies ? zelf.kies() : 'menu'; return BRON[n] ? n : ANDERS[n] || 'menu'; };
+  const gewenst = () => { const n = feest ? 'winst' : zelf && zelf.kies ? zelf.kies() : 'menu'; return BRON[n] ? n : 'menu'; };
   function wissel(n) { a.pause(); if (nr !== 'winst') waar[nr] = a.currentTime; nr = n; a.loop = n !== 'winst'; a.src = BRON[n]; if (waar[n]) a.addEventListener('loadedmetadata', () => { a.currentTime = waar[n]; }, { once: true }); }
   const zet = v => { nu = v; const x = Math.min(1, v * v * sterkte); if (knop) knop.gain.value = x; else if (a) a.volume = x; };
   // in de menu's en in het filmpje bij aankomst wel, in de ren, de trainingen, het uitlopen en de prijsuitreiking niet. Bij het laden en bij de uitslag blijft het zoals het was
@@ -30,7 +31,7 @@ const Muziek = (() => {
   for (const n of ['pointerup', 'keydown', 'click']) addEventListener(n, wek, true);
   document.addEventListener('visibilitychange', stap);
   return zelf = {
-    kies: null, // welk nummer er buiten de ren klinkt: menu, thuis, club of fanfare
+    kies: null, // welk nummer er buiten de ren klinkt: menu, thuis, club, fanfare of start
     winst(w) { feest = w ? 1 : 0; },
     // v: 0..1 van de regelaar voor muziek, m: 0..1 van het volume van het hele spel
     stel(m, v, hoofd) { aan = m; sterkte = Math.pow(v, 1.5) * hoofd; if (a) zet(nu); if (!klok) klok = setInterval(stap, 50); },

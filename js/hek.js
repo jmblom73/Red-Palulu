@@ -104,7 +104,7 @@ globalThis.Hek = (() => {
   }
 
   /* ---------- de uitdaging ---------- */
-  const open = S => S.hek?.ui || null, uiZin = S => { const u = open(S), h = u && S.honden.find(y => y.id === u.h); return h ? { h, n: roep(h), r: kort(u.rn), w: u.w } : null; };
+  const open = S => S.cor === S.t ? null /* ome Cor is mee en jij niet: de revanche wacht op jou */ : S.hek?.ui || null, uiZin = S => { const u = open(S), h = u && S.honden.find(y => y.id === u.h); return h ? { h, n: roep(h), r: kort(u.rn), w: u.w } : null; };
   // een nieuwe wedstrijd: de andere hond doet ook mee, als hij kan
   function veld(S, key, eigen, l) {
     const u = open(S); if (!u || !eigen.some(h => h.id === u.h) || l.some(h => h.id === u.r)) return; const kl = key.slice(-1), r = ['reu', 'teef'].flatMap(s => S.riv[s + kl] || []).find(h => h.id === u.r); if (!r || !key.startsWith('mix') && r.sekse !== key.slice(0, -1) || !Spel.startklaar(S, [r]).length) return;
@@ -133,7 +133,7 @@ globalThis.Hek = (() => {
   /* ---------- naar de volgende dag ---------- */
   function dag(S) {
     const q = S.hek; if (!q) return []; delete q.nu; const n = []; if (q.pup) q.pup = q.pup.filter(p => { const h = S.honden.find(y => y.id === p.h); return h && (h.sekse === 'reu' || maanden(h, S.t) <= 100); });
-    if (q.ui) { const u = q.ui, h = S.honden.find(y => y.id === u.h); u.over--; if (!h || h.pensioen) delete q.ui; else if (u.over <= 0) { delete q.ui; n.push(`${u.w.n} en ${kort(u.rn)} kom je voorlopig niet tegen. De revanche gaat niet door.`); } } return n;
+    if (q.ui) { const u = q.ui, h = S.honden.find(y => y.id === u.h); if (S.cor == null) u.over--; if (!h || h.pensioen) delete q.ui; else if (u.over <= 0) { delete q.ui; n.push(`${u.w.n} en ${kort(u.rn)} kom je voorlopig niet tegen. De revanche gaat niet door.`); } } return n;
   }
   return { HEK, DING, DINGEN, plaat, wie, roep, kort, les, beste, komt, tekst, antwoord, open, uiZin, veld, serie, opd, na, wacht, extra, neemt, dag };
 })();

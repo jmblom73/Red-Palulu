@@ -9,11 +9,12 @@ const Groei = (() => {
   const nestGeld = S => Math.min(...[...Spel.REUEN, ...Spel.baanReuen(S), ...eigen(S).filter(h => h.sekse === 'reu' && Spel.maanden(h, S.t) >= 15)].filter(r => (r.roem || 0) <= S.roem).map(r => Leven.dekking(S, r).geld));
   // in deze volgorde. x = de zin bij het nieuws, naar = het blad dat opengaat
   const DEEL = {
-    training: { als: liep, n: 'Training en voeding', x: () => 'De eerste wedstrijd zit erop. Je kunt nu kiezen wat je hond traint en eet.' },
+    training: { als: liep, n: 'Training', x: () => 'De eerste wedstrijd zit erop. Vanaf nu kies je wat je hond traint.' },
     kast: { als: liep, n: 'Prijzenkast', naar: 'kast', x: () => 'Daar staan je bekers, je rozetten en de records.' },
     krant: { als: S => S.i > 0 },
     kantine: { als: S => S.i > 0, n: 'Kantine', naar: 'kantine', x: () => 'Daar hangt het prikbord en ligt het clubblad.' },
     ren: { als: S => S.i > 1 || S.i > 0 && thuis(S), n: 'Agenda', naar: 'ren', x: () => 'Daar staan alle wedstrijden van het jaar en de ranglijst.' },
+    voeding: { als: S => S.i > 1 || S.i > 0 && thuis(S), n: 'Voeding', x: () => 'Vanaf nu kies je ook wat je hond eet. Dat staat onder de trainingen.' },
     fokken: { als: S => S.kas >= nestGeld(S) || S.honden.some(h => h.drachtig) || !!S.nestIn, n: 'Fokken', naar: 'fokken', x: S => `Er zit ${gulden(S.kas)} in kas. Dat is genoeg voor een nest.` },
     kopen: { als: S => S.kas >= Spel.KOOP.van && !(S.schuld > 0), n: 'Hond kopen', naar: 'kopen', x: S => `Er zit ${gulden(S.kas)} in kas. Dat is genoeg voor een jonge hond.` }
   }, LIJST = Object.keys(DEEL);
@@ -25,7 +26,7 @@ const Groei = (() => {
     // na drie seizoenen mag je opnieuw beginnen met je beste pup (punt 4 van zijn werklijst): één keer een bericht, de knop staat in de Prijzenkast
     if (!S.rondeMeld && !S.einde && !S.oefen && !S.vrij && Spel.rondeMag(S) && Spel.stam(S).length) { S.rondeMeld = 1; (S.nieuws = S.nieuws || []).push(`${Spel.seizoenen(S) === Spel.REG.OPNIEUW.na ? 'Het derde seizoen zit erop. ' : ''}Je kunt nu opnieuw beginnen in 1987, met Lotje en je beste eigen pup. Dat kan in de Prijzenkast, wanneer jij wilt. Deze kennel blijft dan bewaard.`); }
     if (!S.deel) return; for (const k of LIJST) if (!S.deel[k] && DEEL[k].als(S)) { S.deel[k] = S.t; if (DEEL[k].n) S.deelNw = [...(S.deelNw || []), k]; }
-    if (S.deelNw?.includes('training') && S.deel.training !== S.t) gezien(S, 'training');
+    for (const k of ['training', 'voeding']) if (S.deelNw?.includes(k) && S.deel[k] !== S.t) gezien(S, k); // staan op de kaart van je hond, dus na een dag zijn ze gezien
     if (LIJST.every(k => S.deel[k]) && !(S.deelNw || []).length) alles(S);
   }
   const gezien = (S, k) => { if (S.deelNw?.includes(k)) S.deelNw = S.deelNw.filter(q => q !== k); }, isNieuw = (S, k) => !!S.deelNw?.includes(k) && mee();

@@ -2,7 +2,7 @@
 :root{--fp:#f7e6a1;--fi:#1f1a10;--fr:#b3121b}
 :root[data-hud=renbaan][data-kleur=donker]{--fp:#2a2410;--fi:#f7dc6b;--fr:#ff8f8a}:root[data-hud=televisie]{--fp:#122f8f;--fi:#fff;--fr:#ffcf1f}:root[data-hud=reling]{--fp:#14181c;--fi:#fff;--fr:#ffb3ae}:root[data-hud=gewoon]{--fp:#1a1712;--fi:#fff;--fr:#f5c918}:root[data-kleur=grijs]{--fp:#33363c;--fi:#fff;--fr:#fff}
 /* zolang dit loopt, is de rest van de knoppen weg; Overslaan, Pauze en de datum blijven */
-:root:not(#k#k#k#k) #hud.koers.tussen>:not(#voorstel,#ritweg,#pauze,#rec){display:none!important}
+:root:not(#k#k#k#k) #hud.koers.tussen>:not(#voorstel,#ritweg,#ritcam,#pauze,#rec){display:none!important}
 /* op een liggende telefoon verbergt de ren alles wat niet bij het sturen hoort */:root:not(#k#k#k#k) #hud.koers.tussen>#voorstel{display:grid!important}
 #voorstel{position:absolute;left:28px;bottom:28px;max-width:min(660px,calc(100vw - 270px));display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;padding:16px 22px 14px 16px;background:var(--fp);color:var(--fi);border-radius:4px;text-shadow:none;box-shadow:0 6px 24px rgb(0 0 0/.35);z-index:3}
 #voorstel.naar{grid-template-columns:1fr;padding-left:22px}
@@ -15,3 +15,11 @@
 :root:not(#k#k#k#k) #hud.tussen #ritweg{left:auto;right:28px;bottom:28px;transform:none;min-width:0}
 @media(max-width:760px){#voorstel{left:12px;right:12px;bottom:84px;max-width:none;padding:12px 14px;gap:4px 12px}#voorstel .vdek{width:60px;height:68px;font-size:44px}#voorstel .vnaam{font-size:26px}#voorstel small{font-size:15px}#voorstel ul{font-size:15px;gap:2px 16px}:root:not(#k#k#k#k) #hud.tussen #ritweg{right:12px;bottom:14px;min-height:52px}}
 @media(orientation:landscape) and (max-height:520px) and (pointer:coarse){#voorstel{left:max(14px,env(safe-area-inset-left));right:auto;bottom:12px;max-width:calc(100vw - 220px);padding:9px 14px 9px 10px}#voorstel .vdek{width:52px;height:58px;font-size:40px}#voorstel .vnaam{font-size:23px;margin:1px 0 3px}#voorstel .vtel{margin-top:4px}:root:not(#k#k#k#k) #hud.tussen #ritweg{right:14px;bottom:12px;min-height:50px}}
+/* tijdens het filmpje met de brommer en het voorstellen: hoe kijk je straks naar de ren (werklijst van Jeroen, 31-12-2026, punt 16) */
+#ritcam{position:absolute;left:50%;transform:translateX(-50%);bottom:216px;min-width:200px;min-height:56px;padding:7px 22px 8px;background:rgb(255 255 255/.94);border:2px solid #1a1712;color:#1a1712;font:600 16px/1.15 var(--kop);text-align:center;text-shadow:none;touch-action:manipulation;z-index:3}
+#ritcam small{display:block;font:600 15px/1.2 var(--lees);opacity:.85}#ritcam b{display:block;font:800 20px/1.15 var(--kop);white-space:nowrap}#ritcam:hover{background:var(--geel,#f5c918)}
+:root:not(#k#k#k#k) #hud.tussen #ritcam{left:auto;right:28px;bottom:96px;transform:none}
+@media(max-width:760px){#ritcam{bottom:366px}:root:not(#k#k#k#k) #hud.tussen #ritcam{left:12px;right:auto;bottom:14px;min-height:52px;min-width:0;padding:5px 16px 6px}}
+@media(max-width:760px){#hud.koers:not(.toon) #ritweg{bottom:150px}#hud.koers:not(.toon) #ritcam{bottom:216px}}
+[data-tv] #ritweg{bottom:176px}[data-tv] #ritcam{bottom:244px}
+@media(orientation:landscape) and (max-height:520px){#hud:not(.tussen) #ritcam{bottom:14px;left:calc(50% - 108px)}#hud:not(.tussen):has(#ritcam) #ritweg{left:calc(50% + 108px)}:root:not(#k#k#k#k) #hud.tussen #ritcam{right:14px;bottom:70px;min-width:0;min-height:50px;padding:4px 14px 5px}}

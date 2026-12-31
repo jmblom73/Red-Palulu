@@ -1,0 +1,30 @@
+/* Woorden van de renbaan (js/woorden.js): het stippellijntje, het kaartje en de lijst in de handleiding. Werklijst van Jeroen, 31-12-2026, punt 18 */
+.wrd{cursor:pointer;text-decoration:underline dotted var(--ster,#c4161f);text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none;-webkit-tap-highlight-color:transparent}
+/* al eens bekeken: het lijntje blijft, maar valt minder op */
+.wrd.ken{text-decoration-color:var(--grijs,#857c69);text-decoration-thickness:1px}
+@media(hover:hover){.wrd:hover{background:#ffe27a;color:#1a1712;box-shadow:0 0 0 2px #ffe27a;border-radius:1px}}
+.wrd:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px;border-radius:2px}
+.wplaat{display:block;width:100%;height:auto;font:800 16px var(--kop)}
+/* het kaartje heeft vaste kleuren: wit papier en inkt, dus even leesbaar in elke menustijl, ook donker en grijs */
+#woord{position:fixed;inset:0;z-index:60}#woord[hidden]{display:none}#woord .wdoek{position:absolute;inset:0;background:rgb(15 13 10/.45)}
+#woord .wvel{position:absolute;left:0;right:0;bottom:0;background:#fffdf6;color:#1a1712;border-top:7px solid #f2c230;box-shadow:0 -6px 30px rgb(0 0 0/.4);animation:wvel .2s cubic-bezier(.2,.8,.3,1)}
+#woord .wplaat{max-height:46dvh;background:#f8efd6;border-bottom:1px solid #d8ccad}
+#woord .wtxt{padding:12px 18px calc(14px + env(safe-area-inset-bottom))}#woord h3{margin:0;padding:0;border:0;background:none;color:#1a1712;font:800 28px/1.1 var(--kop);text-shadow:none;letter-spacing:0;text-transform:none}#woord p{margin:4px 0 12px;font:400 18px/1.4 var(--lees);color:#1a1712;text-wrap:pretty}
+#woord .rij{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0}#woord .rij button{flex:0 1 auto;width:auto;min-height:44px;margin:0;padding:6px 16px;border:2px solid #1a1712;border-radius:4px;background:#fffdf6;color:#1a1712;font:600 17px/1.2 var(--kop);text-shadow:none;box-shadow:none}#woord .rij .wsluit{background:#1a1712;color:#fff}
+/* op een groot scherm staat het kaartje naast het woord, zonder dat de rest donker wordt */
+#woord:has(.los) .wdoek{background:none}#woord .wvel.los{right:auto;bottom:auto;width:372px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 2px #1a1712,0 12px 34px rgb(0 0 0/.45)}#woord .los h3{font-size:26px}#woord .los p{font-size:17px}
+/* telefoon op zijn kant: de tekening links, de tekst rechts */
+@media(orientation:landscape) and (max-height:520px){#woord .wvel{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:center;max-height:96dvh;overflow:auto;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}#woord .wplaat{max-height:78dvh;border-bottom:0;border-right:1px solid #d8ccad}}
+@keyframes wvel{from{transform:translateY(24px);opacity:0}}@media(prefers-reduced-motion:reduce){#woord .wvel{animation:none}}
+/* de hele lijst, in de handleiding */
+.wlijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:16px 0}.wlijst>div{border:1px solid var(--lijn);border-radius:4px;overflow:hidden;background:var(--vak)}.wlijst p{margin:9px 13px 13px;font-size:16px;line-height:1.38}.wlijst b{display:block;font:800 21px/1.2 var(--kop);margin-bottom:2px}
+@media(max-width:560px){.wlijst{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wlijst p{margin:7px 9px 10px;font-size:15px;line-height:1.32}.wlijst b{font-size:18px}}
+[data-tv] .wlijst{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}[data-tv] .wlijst p{font-size:20px}
+/* beginscherm: ken je de sport al? Twee kaartjes naast elkaar, met de tekening bovenaan */
+.train.beginrij.tweeluik{grid-template-columns:repeat(2,minmax(0,1fr))!important}.train.beginrij.tweeluik button:not(#k#k){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;padding:0;min-height:0}.train.beginrij.tweeluik .op{grid-column:1;padding:7px 11px 10px}.tweeluik .wplaat{border-bottom:1px solid var(--lijn)}
+/* de grote knop wees deze kaartjes aan: er moet eerst iets gekozen worden */
+@keyframes kijkhier{0%,100%{box-shadow:0 0 0 0 rgb(196 22 31/0)}25%,75%{box-shadow:0 0 0 5px var(--rood)}}.kijkhier>button{animation:kijkhier .9s ease 2}@media(prefers-reduced-motion:reduce){.kijkhier>button{animation:none;box-shadow:0 0 0 4px var(--rood)}}
+/* de eenvoudige kaartjes bij het inlopen, voor wie het voor het eerst doet */
+.train.drie.simpel button{grid-template-rows:auto;grid-row:auto;align-content:start}.train.drie.simpel small{display:block}.train.drie.simpel .raad{display:inline-block;justify-self:start;margin-top:4px;padding:2px 9px 1px;border-radius:3px;background:#2f7a45;color:#fff;font:600 15px/1.35 var(--kop)}
+/* echte verhalen van toen (js/toen.js) */
+.toen{margin:12px 0;padding:10px 14px 9px;background:var(--fel);color:var(--inkt);border-left:5px solid var(--rood)}.toen p{margin:0;line-height:1.42}.toen small{display:block;margin-top:4px;color:var(--grijs);font-size:14px}
