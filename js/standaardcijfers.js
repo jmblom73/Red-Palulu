@@ -1501,6 +1501,8 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['OPDRACHT.finale', 0.6, 0.6], // Opdracht: een finale is makkelijk vanaf deze kans om te winnen (in beeld 60%)
   ['OPDRACHT.ronde', 0.8, 0.8], // Opdracht: een andere ren is makkelijk vanaf deze kans om door te gaan (in beeld 80%)
   ['OPDRACHT.geld', 10, 10], // Opdracht gehaald: geld van de club, gulden
+  ['OPDRACHT.zonder', 0.6, 0.6], // Opdracht: zo vaak lukt hij zonder knop, in de serie en als je knop al op is (in beeld 60%)
+  ['OPDRACHT.met', 0.45, 0.45], // Opdracht: zo vaak lukt hij zonder knop, als je de knop nog hebt (in beeld 45%)
   ['LEEN.niveau', 67, 67], // Leenhond: aanleg
   ['LEEN.maand', 17, 17], // Leenhond: leeftijd, maanden
   ['LEEN.dagen', 3, 3], // Leenhond: zo veel wedstrijden blijft hij

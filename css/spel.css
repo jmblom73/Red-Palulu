@@ -125,7 +125,7 @@ kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 
 .dagp table{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font:600 15px/1.15 var(--kop)}.dagp th{padding:4px 2px;text-align:center;font-weight:600}.dagp tr>:first-child{width:52px}.dagp td{height:34px;padding:4px;text-align:center;background:var(--leeg);color:var(--grijs);border-radius:3px;overflow-wrap:anywhere}.dagp .niks{background:transparent}.dagp .af{background:var(--deel);color:#1a1712}.dagp .jij{box-shadow:inset 0 0 0 2px var(--lijn);color:inherit}.dagp .nu{background:var(--zwart);color:var(--geel)}.dagp p{margin:4px 0 0}.ingroep{margin:14px 0 0}.ingroep+.heat{border-top:0;margin-top:0}@media(max-width:760px){.dagp table{font-size:13px;border-spacing:2px}.dagp tr>:first-child{width:44px}}
 .rondes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0;padding:0;font:600 15px/1.1 var(--kop)}.rondes li{padding:7px 4px;text-align:center;background:var(--leeg);color:var(--grijs);border-radius:3px}.rondes .af{background:var(--deel);color:#1a1712}.rondes [aria-current]{background:var(--zwart);color:var(--geel)}
 .heat{border-top:1px dashed var(--lijn);margin-top:12px;padding-top:2px}.veld.dicht li{padding:4px 0}.veld.dicht li.ik{padding-inline:8px}.ren details{margin-top:12px}.ren summary{cursor:pointer;font-weight:600;min-height:32px}.stil{margin-top:12px;font-size:16px}
-.kal .nu{background:var(--fel)}.echt{font-size:.72em;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.75;vertical-align:1px}.kal .oud{opacity:.6}.kal td:first-child{white-space:nowrap;padding-right:12px}
+.kal .nu{background:var(--fel)}.echt{font-size:max(11.5px,.72em);font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.75;vertical-align:1px}.kal .oud{opacity:.6}.kal td:first-child{white-space:nowrap;padding-right:12px}
 .ren .veld li.ik{margin-inline:0}@media(max-width:760px){.rondes{font-size:13px}.rondes li{padding:6px 1px}}
 button.breed{width:100%}
 .oefcams{flex-wrap:wrap;margin-bottom:12px}@media(max-width:760px){#hud.speel #spk{left:12px;right:12px;gap:4px;justify-content:flex-end}#hud.speel #spk button{font-size:14px;padding:6px 9px;min-height:44px;white-space:nowrap}#spk i,#hud.speel #spk kbd{display:none}}
@@ -140,7 +140,6 @@ button.breed{width:100%}
 /* herhaling: bediening in twee rijen */
 .herhaal #knoppen{flex-direction:column;align-items:center}.herhaal #knoppen>div{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.herhaal #omroep{bottom:136px}
 @media(max-width:760px){.herhaal #knoppen{align-items:stretch;overflow:visible}.herhaal #knoppen>div{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.herhaal #denk{display:none}.herhaal #omroep{bottom:126px}}
-@media(max-width:760px){.rij.uit:has([data-doe=herhaal]){flex-direction:column}.rij.uit:has([data-doe=herhaal])>*{flex:none;width:100%}}
 /* spoelen in de herhaling */
 #knoppen #spoel{align-items:center;flex-wrap:nowrap;width:min(760px,92vw);gap:10px;pointer-events:auto}#spoel>span{position:relative;flex:1;min-width:0;height:44px;display:grid;align-items:center}#spoel input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}
 #spoel input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--geel) calc(var(--v,0)*100%),rgb(255 253 246/.75) 0)}#spoel input::-moz-range-track{height:10px;border-radius:5px;background:rgb(255 253 246/.75)}#spoel input::-moz-range-progress{height:10px;border-radius:5px;background:var(--geel)}
@@ -358,3 +357,28 @@ img.vacht.kop{object-fit:cover;aspect-ratio:1;width:92px;height:92px;border-radi
 
 /* de finale overdoen: lucht tot het kopje Uitlopen */
 #uitslag .overdoen{margin-bottom:18px}
+
+/* de knoppen onder een uitslag staan altijd in beeld, ook als de uitslag langer is dan het scherm (js/scherm.js, bij herKnop) */
+#uitslag{--rand-in:24px}#uitslag:has(>div>.in>.rij.uit){padding-bottom:0}#uitslag>div:has(>.in>.rij.uit){overflow:clip;margin-bottom:16px}
+#uitslag .in>.rij.uit{position:sticky;bottom:0;z-index:2;margin:16px calc(-1*var(--rand-in)) 0;padding:10px var(--rand-in) max(10px,env(safe-area-inset-bottom));background:var(--papier);box-shadow:0 -1px 0 var(--lijn),0 -10px 16px -12px rgb(0 0 0/.45)}
+#uitslag .in>.rij.uit:last-child{margin-bottom:-24px;padding-bottom:16px}
+.her{display:contents}#uitslag .rij.uit>.hermeld{flex:1 1 100%;margin:2px 0 0}#uitslag .rij.uit .her button{padding-inline:12px;font-size:17px}
+[data-tv] #uitslag{--rand-in:30px}[data-tv] #uitslag>div:has(>.in>.rij.uit){margin-bottom:28px}[data-tv] #uitslag .in>.rij.uit:last-child{margin-bottom:-30px}
+@media(max-width:760px){#uitslag{--rand-in:16px}#uitslag .in>.rij.uit{flex-wrap:nowrap;gap:8px}#uitslag .in>.rij.uit>button{flex:1 1 0;min-width:0;padding-inline:8px;text-wrap:balance}#uitslag .in>.rij.uit>.groot:not(:only-child){flex:1.5 1 0;font-size:19px}#uitslag .in>.rij.uit:last-child{margin-bottom:-16px}
+}
+.in>.her{display:flex;gap:8px;margin-top:14px}.in>.her button{flex:1;min-height:40px;padding:4px 8px;font-size:16px}
+@media(orientation:landscape) and (max-height:520px){#uitslag .in>.rij.uit{padding-block:6px}#uitslag .in>.rij.uit button{min-height:40px;padding-block:4px}}
+
+/* een laag venster op de pc: de stapknoppen lager en zonder regel erboven, anders vallen ze over de klok */
+@media(min-width:761px) and (max-height:600px) and (pointer:fine){:root:not(#k#k):not([data-tv]) #hud.koers:not(.herhaal) #opzij{gap:10px}#hud.koers #opzij small{display:none}#hud.koers #opzij .stap{margin:0}#hud.koers #opzij button{min-height:40px}}
+
+/* de prijzenkast (js/scherm.js, planken): een houten kast, per jaar een plank. De plank loopt door tot de zijkant, ook als de rij niet vol is */
+.planken{margin:14px 0}.plank{margin:0 0 10px;padding:6px;border-radius:5px;overflow:hidden;color:#fbf1d8;background:repeating-linear-gradient(90deg,rgb(0 0 0/.17) 0 1px,transparent 1px 52px),linear-gradient(#48290f,#5c3819);box-shadow:inset 0 0 0 5px #7d4f2b,inset 0 0 0 6px #2a180b,inset 0 26px 26px -10px rgb(0 0 0/.55),0 2px 5px rgb(0 0 0/.35)}
+.plank>summary{display:flex;gap:4px 10px;align-items:center;min-height:44px;margin:-6px -6px 0;padding:4px 14px;cursor:pointer;list-style:none;background:linear-gradient(#8f5d34,#74471f);box-shadow:0 1px 0 #2a180b;font-size:15px}.plank>summary::-webkit-details-marker{display:none}
+.plank>summary b{font:800 21px/1 var(--kop)}.plank>summary::after{content:'';flex:none;width:9px;height:9px;margin:0 2px 4px auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.plank[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}.plank:not([open]){padding-bottom:0}.plank:not([open])>summary{margin-bottom:0;box-shadow:none}
+.plank .kast{list-style:none;padding:0;margin:0;gap:0;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));overflow:hidden;font-size:13px;line-height:1.2}
+.plank li{position:relative;display:grid;grid-template-rows:98px 18px;grid-auto-rows:auto;justify-items:center;align-content:start;padding:0 4px 14px;background:radial-gradient(58px 62px at 50% 62px,rgb(255 214 140/.3),transparent)}
+.plank li::before{content:'';position:absolute;left:0;right:0;top:98px;height:9px;background:linear-gradient(#c08a55,#8e5c31 45%,#6a4220);box-shadow:0 6px 8px rgb(0 0 0/.5)}.plank li:last-child::before{right:-200vw}
+.plank .kast img.cup{align-self:end;width:auto;max-width:78px;height:84px;margin:0;filter:drop-shadow(0 2px 2px rgb(0 0 0/.55))}.plank .kast svg{align-self:end;width:62px;height:70px;margin:0 0 4px;filter:drop-shadow(0 2px 2px rgb(0 0 0/.5))}
+.plank li b{grid-row:3;max-width:100%;padding:2px 6px;border-radius:2px;font-size:13px;color:#2a1a08;background:linear-gradient(#f0dc9f,#c9a24d);box-shadow:0 1px 2px rgb(0 0 0/.5)}.plank li span{grid-row:4;margin-top:5px}.plank li small{grid-row:5;font-size:12px;opacity:.82}
+[data-tv] .plank .kast{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));font-size:16px}[data-tv] .plank li b{font-size:16px}[data-tv] .plank li small{font-size:15px}[data-tv] .plank>summary{min-height:56px;font-size:18px}[data-tv] .plank>summary b{font-size:25px}

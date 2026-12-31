@@ -391,6 +391,8 @@ SCHULD.vrij|Zo veel aanzien komt erbij als de hele schuld is betaald.|Aflossen w
 OPDRACHT.finale|Heeft je hond minstens deze kans om de finale te winnen, dan geeft de club een opdracht mee.|Je krijgt in finales minder vaak een opdracht.|Je krijgt ook een opdracht in finales die spannend zijn.
 OPDRACHT.ronde|Heeft je hond in een serie, herkansing of halve finale minstens deze kans om door te gaan, dan geeft de club een opdracht mee.|Je krijgt minder vaak een opdracht.|Je krijgt vaker een opdracht.
 OPDRACHT.geld|Zo veel geld krijg je van de club als de opdracht lukt.|Je spaart sneller.
+OPDRACHT.zonder|De club kiest een opdracht die ongeveer zo vaak lukt zonder cruise, Versnelling of Eindboost. Dit geldt in de serie en de herkansing, en later op de dag als je die knop al gebruikte.|De opdrachten worden makkelijker.|De opdrachten worden zwaarder.
+OPDRACHT.met|Hetzelfde, maar dan in de halve finale en de finale als je de knop nog hebt. Met de knop lukt de opdracht vaker dan dit.|De opdrachten worden makkelijker.|De opdrachten worden zwaarder.
 LEEN.niveau|De aanleg van de jonge hond die je in het begin mag lenen. Bij {LEEN.niveau} wint hij ongeveer 4 van de 10 rennen in klasse B. Geldt voor een hond die nog moet komen.|De leenhond is beter.
 LEEN.maand|Hoe oud de leenhond is als hij komt. Vanaf 15 maanden mag een hond rennen.|Hij is verder in zijn groei en loopt sneller.
 LEEN.dagen|Na zo veel wedstrijden kies je of je de leenhond koopt of teruggeeft.|Je hebt langer de tijd om te sparen.

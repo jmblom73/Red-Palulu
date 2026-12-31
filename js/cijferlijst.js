@@ -419,6 +419,8 @@ SCHULD.vrij|Aanzien erbij als de schuld is betaald|
 OPDRACHT.finale|Opdracht: een finale is makkelijk vanaf deze kans om te winnen|%
 OPDRACHT.ronde|Opdracht: een andere ren is makkelijk vanaf deze kans om door te gaan|%
 OPDRACHT.geld|Opdracht gehaald: geld van de club|f
+OPDRACHT.zonder|Opdracht: zo vaak lukt hij zonder knop, in de serie en als je knop al op is|%
+OPDRACHT.met|Opdracht: zo vaak lukt hij zonder knop, als je de knop nog hebt|%
 LEEN.niveau|Leenhond: aanleg|p
 LEEN.maand|Leenhond: leeftijd|mnd
 LEEN.dagen|Leenhond: zo veel wedstrijden blijft hij|st
