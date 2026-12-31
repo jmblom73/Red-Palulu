@@ -1168,6 +1168,8 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['ZATERDAG.haas', 10, 10], // Achter de haas maakt moe
   ['ZATERDAG.start', 4, 4], // Starthok oefenen maakt moe
   ['ZATERDAG.proef', 8, 8], // Proefren maakt moe
+  ['ZATERDAG.jeugd', 3, 3], // Jeugdloopje maakt moe
+  ['ZATERDAG.jeugdVer', 200, 200], // Lengte van het jeugdloopje, m
   ['ZATERDAG.licht', 4, 4], // Lichte training vlak voor een wedstrijd maakt moe
   ['ZATERDAG.maten', 3, 3], // Clubgenoten in de proefren, hooguit
   ['ZATERDAG.lichtDeel', 0.5, 0.5], // Een lichte training levert op, ×
@@ -1177,6 +1179,8 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['OEFENING.haas.w', 12, 12], // Achter de haas kan vanaf, maanden
   ['OEFENING.start.w', 12, 12], // Starthok oefenen kan vanaf, maanden
   ['OEFENING.proef.w', 15, 15], // Proefren kan vanaf, maanden
+  ['OEFENING.jeugd.w', 10, 10], // Jeugdloopje kan vanaf, maanden
+  ['OEFENING.jeugd.tot', 15, 15], // Jeugdloopje kan tot, maanden
   ['OEFENING.haas.e.hart', 0.06, 0.06], // Achter de haas: haasvastheid (in beeld 6%)
   ['OEFENING.haas.e.top', 0.03, 0.03], // Achter de haas: topsnelheid (in beeld 3%)
   ['OEFENING.haas.e.bocht', 0.03, 0.03], // Achter de haas: bochten (in beeld 3%)
@@ -1187,6 +1191,8 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['OEFENING.proef.e.inzicht', 0.06, 0.06], // Proefren: koersinzicht (in beeld 6%)
   ['OEFENING.proef.e.duur', 0.05, 0.05], // Proefren: uithouding (in beeld 5%)
   ['OEFENING.proef.e.bocht', 0.03, 0.03], // Proefren: bochten (in beeld 3%)
+  ['OEFENING.jeugd.e.hart', 0.04, 0.04], // Jeugdloopje: haasvastheid (in beeld 4%)
+  ['OEFENING.jeugd.e.inzicht', 0.02, 0.02], // Jeugdloopje: koersinzicht (in beeld 2%)
   ['RIJP.0.0', 4, 4], // Pup vanaf, maanden
   ['RIJP.0.1', 0.5, 0.5], // Pup kan al (in beeld 50%)
   ['RIJP.1.0', 15, 15], // Jonge hond vanaf, maanden
@@ -1494,6 +1500,8 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['JAARDOEL.opdracht', 8, 8], // Doel voor het seizoen: opdrachten van de dag in een heel jaar
   ['JAARDOEL.spaar', 300, 300], // Doel voor het seizoen: zo veel sparen, gulden
   ['OPNIEUW.na', 3, 3], // Opnieuw in 1987 met een eigen pup: na zo veel seizoenen
+  ['ROL.max', 24, 24], // Foto's op het rolletje van een seizoen
+  ['ROL.mis', 3, 3], // Mislukte foto's op een vol rolletje
   ['LES.vanaf', 42, 42], // Leermeester vanaf, maanden
   ['LES.inzicht', 66, 66], // Leermeester vanaf koersinzicht
   ['LES.jong.0', 5, 5], // Leerling vanaf, maanden

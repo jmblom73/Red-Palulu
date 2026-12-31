@@ -223,6 +223,8 @@ ZATERDAG.max|Oefeningen per hond op een clubzaterdag|st
 ZATERDAG.haas|Achter de haas maakt moe|p
 ZATERDAG.start|Starthok oefenen maakt moe|p
 ZATERDAG.proef|Proefren maakt moe|p
+ZATERDAG.jeugd|Jeugdloopje maakt moe|p
+ZATERDAG.jeugdVer|Lengte van het jeugdloopje|m
 ZATERDAG.licht|Lichte training vlak voor een wedstrijd maakt moe|p
 ZATERDAG.maten|Clubgenoten in de proefren, hooguit|st
 ZATERDAG.lichtDeel|Een lichte training levert op|x
@@ -232,6 +234,8 @@ ZATERDAG.kans|Kans op een voorval op zaterdag|%
 OEFENING.haas.w|Achter de haas kan vanaf|mnd
 OEFENING.start.w|Starthok oefenen kan vanaf|mnd
 OEFENING.proef.w|Proefren kan vanaf|mnd
+OEFENING.jeugd.w|Jeugdloopje kan vanaf|mnd
+OEFENING.jeugd.tot|Jeugdloopje kan tot|mnd
 OEFENING.haas.e.hart|Achter de haas: haasvastheid|%|Dit deel van wat een hond nog kan leren, komt erbij bij een volle score.
 OEFENING.haas.e.top|Achter de haas: topsnelheid|%
 OEFENING.haas.e.bocht|Achter de haas: bochten|%
@@ -242,6 +246,8 @@ OEFENING.start.e.fel|Starthok oefenen: felheid|%
 OEFENING.proef.e.inzicht|Proefren: koersinzicht|%
 OEFENING.proef.e.duur|Proefren: uithouding|%
 OEFENING.proef.e.bocht|Proefren: bochten|%
+OEFENING.jeugd.e.hart|Jeugdloopje: haasvastheid|%
+OEFENING.jeugd.e.inzicht|Jeugdloopje: koersinzicht|%
 RIJP.0.0|Pup vanaf|mnd
 RIJP.0.1|Pup kan al|%
 RIJP.1.0|Jonge hond vanaf|mnd
@@ -412,6 +418,8 @@ JAARDOEL.rivaal|Doel voor het seizoen: zo vaak eerder binnen dan een rivaal|st
 JAARDOEL.opdracht|Doel voor het seizoen: opdrachten van de dag in een heel jaar|st
 JAARDOEL.spaar|Doel voor het seizoen: zo veel sparen|f
 OPNIEUW.na|Opnieuw in 1987 met een eigen pup: na zo veel seizoenen|st
+ROL.max|Foto's op het rolletje van een seizoen|st
+ROL.mis|Mislukte foto's op een vol rolletje|st
 LES.vanaf|Leermeester vanaf|mnd
 LES.inzicht|Leermeester vanaf koersinzicht|p
 LES.jong.0|Leerling vanaf|mnd

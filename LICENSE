@@ -26,6 +26,8 @@ Deze delen houden hun eigen maker en hun eigen voorwaarden:
 - Three.js: MIT-licentie, zie lib/LICENTIE-three.txt.
 - De letters in lib/: SIL Open Font License, zie lib/LICENTIE-letters.txt en
   lib/LICENTIE-letters-stijl.txt.
+- Het handschrift in css/fotorol.css (Reenie Beanie, van James Grieshaber): SIL Open Font
+  License 1.1, zie lib/LICENTIE-letters-handschrift.txt.
 Een deel van de beelden, geluiden, muziek, 3D-vormen, teksten en code is gemaakt met hulp
 van AI. De maker behoudt daarop alle rechten die de wet geeft.
 
