@@ -122,9 +122,9 @@ BOOST.kort|Kortste boost|s
 BOOST.lang|Langste boost|s
 BOOST.zwak|Boost: kortst tot uithouding|p
 BOOST.sterk|Boost: langst vanaf uithouding|p
-BOOST.moe|Boost: kortst vanaf vermoeidheid|%0
-BOOST.vormlaag|Boost: kortst tot vorm|%0
-BOOST.vormtop|Boost: langst vanaf vorm|%0
+BOOST.moe|Boost: kortst vanaf vermoeidheid|p
+BOOST.vormlaag|Boost: kortst tot vorm|p
+BOOST.vormtop|Boost: langst vanaf vorm|p
 BOOST.samen|Boost bij Samen spelen|s
 BOOST.v|Snelheid tijdens de boost|x
 BOOST.hijg|Adem per seconde boost|%
@@ -227,6 +227,7 @@ ZATERDAG.haas|Achter de haas maakt moe|p
 ZATERDAG.start|Starthok oefenen maakt moe|p
 ZATERDAG.proef|Proefren maakt moe|p
 ZATERDAG.licht|Lichte training vlak voor een wedstrijd maakt moe|p
+ZATERDAG.maten|Clubgenoten in de proefren, hooguit|st
 ZATERDAG.lichtDeel|Een lichte training levert op|x
 ZATERDAG.club|Score als de club het doet|%
 ZATERDAG.vorm|Vorm die een goede clubzaterdag geeft|p
