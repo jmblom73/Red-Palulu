@@ -8,6 +8,8 @@ Een nieuw spel begint meteen met een ren. Verlies je, dan komt de baas van de wi
 
 Tijdens een wedstrijd kun je zelf foto's maken: 24 per seizoen, en in de winter zijn ze ontwikkeld. Een eigen pup van tien maanden mag op de clubzaterdag al een keer alleen achter de haas, zonder uitslag.
 
+Drie keer per jaar is er op zo'n zaterdag een bijzondere dag: een avondren onder de lampen, een landenren tegen België en een dag voor jonge honden. Alle drie zijn verzonnen.
+
 Tijdens een ren stuur je niet, maar je geeft wel een teken: je laat hem een stap opzij doen, en je kiest één keer per wedstrijddag: een gelijkmatig tempo (Cruise), een versnelling onderweg (Versnelling) of alles geven in het laatste stuk (Eindboost). De hond die je zelf hebt gefokt en getraind, vecht het uit tegen vijf andere honden met hun eigen gedrag. Gokken zit niet in het spel.
 
 ## Spelen

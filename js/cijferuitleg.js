@@ -236,6 +236,29 @@ ZATERDAG.lichtDeel|Een lichte training levert dit deel op van een gewone oefenin
 ZATERDAG.club|Laat je de training aan de club over, dan telt die als deze score.|Het aan de club overlaten levert meer op.
 ZATERDAG.vorm|Zo veel vorm geeft een clubzaterdag met alle oefeningen en een volle score.|Je hond komt sneller in vorm.
 ZATERDAG.kans|De kans dat er op een clubzaterdag iets bijzonders gebeurt, zoals een tip of een bui.|Er gebeurt vaker iets.
+BIJZ.roem|Zo veel aanzien krijgt je kennel als je een bijzondere dag wint: de avond onder de lampen, de ren tegen België of de dag voor jonge honden.|Winnen levert meer op.
+BIJZ.tweede|Zo veel aanzien geeft de tweede plaats op de lampenavond of de dag voor jonge honden.|Tweede worden levert meer op.
+BIJZ.mee|Zo veel aanzien geeft meedoen, ook als je niet bij de eerste twee zit.|Meedoen levert meer op.
+BIJZ.vorm|Zo veel vorm krijgt een hond die meeloopt op een bijzondere dag.|Je hond komt sneller in vorm.
+BIJZ.samen|Een hond die meeloopt, went aan andere honden. Zo veel gaat zijn groepsgedrag omhoog.|Honden leren sneller netjes te lopen in een groep.
+BIJZ.moe|Zo veel moeheid geeft een bijzondere dag.|De dag maakt meer moe.
+BIJZ.tussen|Op de lampenavond worden alle honden elke ronde een beetje moe. Zo veel komt er per ronde bij.|De finale loopt langzamer, en uithouding telt zwaarder.
+BIJZ.mee2|Zo veel eigen honden mag je hooguit meenemen naar de lampenavond.|Je kunt met meer honden meedoen.
+BIJZ.zwaar|Het spel zoekt Belgische honden die aan die van jou gewaagd zijn. Gemiddeld lopen ze zo veel seconden sneller.|De landenren wordt moeilijker.
+BIJZ.licht|Het spel zoekt voor de lampenavond honden die aan die van jou gewaagd zijn. Zo veel seconden zijn ze gemiddeld langzamer.|De lampenavond wordt makkelijker.
+BIJZ.jongVan|Zo oud moet een hond zijn voor de dag voor jonge honden.|Je moet langer wachten met een pup.
+BIJZ.jongTot|Tot en met deze leeftijd mag een hond meedoen aan de dag voor jonge honden.|Een hond kan langer meedoen.
+BIJZ.jongVer|Zo ver is een loopje op de dag voor jonge honden. Het spel zoekt daar een recht stuk bij om te starten.|De loopjes zijn langer.
+BIJZ.straf|Stoort een hond of valt hij op de dag voor jonge honden of in de landenren, dan krijgt hij de tijd van de langzaamste hond en komt dit erbij.|Storen kost meer.
+BIJZ.roep|Op de dag voor jonge honden kun je je hond roepen in het laatste stuk. Zo lang is dat stuk.|Je kunt eerder roepen.
+BIJZ.lok|Elke jonge hond komt ergens het liefst voor: worst, de piepende eend of een fluitje. Kies je dat goed, dan versnelt hij zo veel keer harder.|Goed kiezen levert meer op.
+BIJZ.lokMis|Kies je iets waar de hond niets om geeft, dan werkt het roepen nog maar voor dit deel.|Verkeerd kiezen kost minder.
+BIJZLEER.hart|Dit deel van wat een hond nog kan leren aan haasvastheid, leert hij op een bijzondere dag.|Je hond leert er meer van.
+BIJZLEER.inzicht|Dit deel van wat een hond nog kan leren aan koersinzicht, leert hij op een bijzondere dag.|Je hond leert er meer van.
+BIJZLEER.duur|Dit deel van wat een hond nog kan leren aan uithouding, leert hij op een bijzondere dag.|Je hond leert er meer van.
+BIJZLEER.start|Dit deel van wat een hond nog kan leren aan de start, leert hij op een bijzondere dag.|Je hond leert er meer van.
+BIJZLEER.bocht|Dit deel van wat een hond nog kan leren aan bochtenwerk, leert hij op een bijzondere dag.|Je hond leert er meer van.
+BIJZLEER.top|Dit deel van wat een hond nog kan leren aan topsnelheid, leert hij op een bijzondere dag.|Je hond leert er meer van.
 RIJP.0.0|Tot deze leeftijd kan een pup alleen het deel hieronder. Daarna groeit hij door.|Pups beginnen later met groeien.
 RIJP.0.1|Dit deel van zijn aanleg kan een pup al, zonder training.|Pups zijn eerder goed.
 RIJP.1.0|Op deze leeftijd kan een hond het deel hieronder.|Jonge honden worden later goed.

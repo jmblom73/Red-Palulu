@@ -1176,6 +1176,29 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['ZATERDAG.club', 0.4, 0.4], // Score als de club het doet (in beeld 40%)
   ['ZATERDAG.vorm', 8, 8], // Vorm die een goede clubzaterdag geeft
   ['ZATERDAG.kans', 0.4, 0.4], // Kans op een voorval op zaterdag (in beeld 40%)
+  ['BIJZ.roem', 8, 8], // Bijzondere dag: aanzien voor de winnaar
+  ['BIJZ.tweede', 4, 4], // Bijzondere dag: aanzien voor de tweede plaats
+  ['BIJZ.mee', 1, 1], // Bijzondere dag: aanzien voor meedoen
+  ['BIJZ.vorm', 8, 8], // Bijzondere dag: vorm erbij
+  ['BIJZ.samen', 0.04, 0.04], // Bijzondere dag: beter in groepsgedrag (in beeld 4%)
+  ['BIJZ.moe', 5, 5], // Bijzondere dag maakt moe
+  ['BIJZ.tussen', 9, 9], // Lampenavond: moeheid erbij per ronde
+  ['BIJZ.mee2', 2, 2], // Lampenavond: eigen honden, hooguit
+  ['BIJZ.zwaar', 0.12, 0.12], // Landenren: zo veel sneller zijn de Belgen, s
+  ['BIJZ.licht', 0.15, 0.15], // Lampenavond: zo veel langzamer zijn de anderen, s
+  ['BIJZ.jongVan', 15, 15], // Dag voor jonge honden vanaf, maanden
+  ['BIJZ.jongTot', 24, 24], // Dag voor jonge honden tot en met, maanden
+  ['BIJZ.jongVer', 250, 250], // Dag voor jonge honden: lengte van een loopje, m
+  ['BIJZ.straf', 1.5, 1.5], // Bijzondere dag: tijd erbij na storen of vallen, s
+  ['BIJZ.roep', 85, 85], // Dag voor jonge honden: roepen kan in de laatste, m
+  ['BIJZ.lok', 1.7, 1.7], // Dag voor jonge honden: roepen met het lievelingsding, ×
+  ['BIJZ.lokMis', 0.45, 0.45], // Dag voor jonge honden: roepen met het verkeerde, ×
+  ['BIJZLEER.hart', 0.05, 0.05], // Bijzondere dag: haasvastheid (in beeld 5%)
+  ['BIJZLEER.inzicht', 0.05, 0.05], // Bijzondere dag: koersinzicht (in beeld 5%)
+  ['BIJZLEER.duur', 0.04, 0.04], // Bijzondere dag: uithouding (in beeld 4%)
+  ['BIJZLEER.start', 0.04, 0.04], // Bijzondere dag: start (in beeld 4%)
+  ['BIJZLEER.bocht', 0.04, 0.04], // Bijzondere dag: bochtenwerk (in beeld 4%)
+  ['BIJZLEER.top', 0.02, 0.02], // Bijzondere dag: topsnelheid (in beeld 2%)
   ['OEFENING.haas.w', 12, 12], // Achter de haas kan vanaf, maanden
   ['OEFENING.start.w', 12, 12], // Starthok oefenen kan vanaf, maanden
   ['OEFENING.proef.w', 15, 15], // Proefren kan vanaf, maanden

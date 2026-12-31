@@ -14,8 +14,11 @@ const Daglicht = (() => {
   }
   // hoe laat het dan op de klok is, in minuten. Zomertijd liep in die jaren van eind maart tot eind september
   const klok = (u, t) => { const d = dagNr(t); return Math.round((zon(u, t).uur + .64 + (d > 86 && d < 270 ? 1 : 0)) * 60); };
+  // de avondren (js/nacht3d.js): het licht van de masten komt van boven, alles buiten de baan zakt weg in het donker. laag = de maan
+  const TVLAMP = { kracht: 1.15, hs: 1.2 }; // op een tv ligt er geen kleed van licht en donker over het gras (js/nacht3d.js), dus dan zelf wat donkerder
+  const LAMPEN = { a: 1.9, h: 1.2, zon: '#f6f2ea', kracht: 1.55, hemel: '#9aa9cf', grond: '#4a4a44', hs: 2, boven: '#050917', onder: '#1a2342', mist: '#0a0f1e', wolk: .3, wolkLicht: .09, dichtbij: 38, ver: 230, nacht: 1, waas: 0 };
   function van(li, w, t) {
-    if (!w || w.u == null) return li; const z = zon(w.u, w.dag || t), vroeg = z.uur < 12, laag = 1 - glad(LAAGST, .7, z.h), d = dagNr(w.dag || t), najaar = glad(235, 290, d), voorjaar = 1 - glad(80, 135, d), wolkig = clamp((li.wolk - .5) * 2, 0, 1);
+    if (w?.lamp) return { ...li, ...LAMPEN, ...(typeof Kwaliteit !== 'undefined' && Kwaliteit.d.zuinig ? TVLAMP : {}) }; if (!w || w.u == null) return li; const z = zon(w.u, w.dag || t), vroeg = z.uur < 12, laag = 1 - glad(LAAGST, .7, z.h), d = dagNr(w.dag || t), najaar = glad(235, 290, d), voorjaar = 1 - glad(80, 135, d), wolkig = clamp((li.wolk - .5) * 2, 0, 1);
     const r = meng(li, vroeg ? OCHTEND : GOUD, laag * (1 - .22 * wolkig)), dauw = vroeg ? laag * (.45 + .55 * Math.max(najaar, voorjaar)) : 0;
     // de zon draait mee: 's ochtends van de ene kant, 's middags van voren, 's avonds van de andere kant
     r.a = 1.5 - .78 * z.deel; r.h = Math.max(li.laagst || LAAGST, Math.min(z.h, 1)); r.wolk = li.wolk * (1 - .25 * laag); r.waas = vroeg ? dauw * .7 : laag * .45; r.dichtbij = 75 - 42 * dauw - 15 * laag * !vroeg; r.ver = 720 - 330 * dauw - 90 * laag * !vroeg; r.laag = laag; r.kracht *= 1 + .5 * laag; r.hs *= 1 + .38 * laag; /* een lage zon schijnt schuin op de grond: iets sterker, anders wordt het gras te donker */ return r;

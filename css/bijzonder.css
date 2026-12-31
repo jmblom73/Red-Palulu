@@ -1,0 +1,47 @@
+/* De drie bijzondere dagen (js/bijzonder.js en js/bijzscherm.js; werklijst van Jeroen, 31-12-2026, punt 21): nacht met goud voor de lampenavond, twee vlaggen voor de landenren, groen met geel voor de jonge honden.
+   De vakken hebben eigen kleuren, dus ze zien er in elke menustijl hetzelfde uit */
+.bz-lamp{--bzi:#f7f0dd;--bzg:#c3cce2;--bzl:#3b4a70;--bzv:#1b2747;--bzf:#33301a;--bza:#ffd24a;--bzb:radial-gradient(circle at 12% 9%,#fff 0 1px,transparent 1.600px),radial-gradient(circle at 41% 5%,#fff9 0 1px,transparent 1.600px),radial-gradient(circle at 66% 13%,#fffb 0 1px,transparent 1.600px),radial-gradient(circle at 88% 6%,#fff 0 1px,transparent 1.600px),radial-gradient(circle at 27% 18%,#fff8 0 1px,transparent 1.600px),linear-gradient(180deg,#080e1e,#131d38)}
+.bz-ploeg{--bzi:#23201a;--bzg:#5d5747;--bzl:#d6cdb7;--bzv:#fffdf6;--bzf:#ffe9cf;--bza:#d9620c;--bzb:linear-gradient(#f6f0e1,#f6f0e1)}
+.bz-jong{--bzi:#1c2b18;--bzg:#4b5c45;--bzl:#c2d6b4;--bzv:#fbfef6;--bzf:#fff3bf;--bza:#2f8f4a;--bzb:linear-gradient(#eaf5de,#eaf5de)}
+:is(.bzk,.bz,.bzuits .in){--inkt:var(--bzi);--grijs:var(--bzg);--lijn:var(--bzl);--vak:var(--bzv);--fel:var(--bzf);--knop:var(--bzv);--knopink:var(--bzi)}
+:is(.bzk,.bz){position:relative;background:var(--bzb);color:var(--bzi);border-radius:6px;overflow:hidden}:is(.bzk,.bz) :is(h2,h3,h4,p,li,small){color:inherit}
+/* de streep bovenaan: twee vlaggen naast elkaar, of een lint */
+:is(.bzk,.bz):is(.bz-ploeg,.bz-jong)::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:linear-gradient(#c8202b 0 33%,#fff 33% 67%,#22499a 67%) 0 0/50% 100% no-repeat,linear-gradient(90deg,#1b1b1d 0 33.300%,#f4c918 33.300% 66.600%,#c8202b 66.600%) 100% 0/50% 100% no-repeat}
+:is(.bzk,.bz).bz-jong::before{height:8px;background:repeating-linear-gradient(90deg,#f4c918 0 22px,#2f8f4a 22px 44px)}
+.bzp{display:block;width:72px;height:96px;overflow:visible}
+.bzk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;margin:0 0 18px;padding:16px 18px 14px;box-shadow:0 3px 12px rgb(0 0 0/.22)}.bzk:is(.bz-ploeg,.bz-jong){padding-top:24px}
+:root #boek:not([data-tab=start]) .blad :is(.bz,.bzk) :is(h2,h3,h4)::before{content:none}:root #boek:not([data-tab=start]) .blad :is(.bz,.bzk) :is(h2,h3,h4){padding-left:0;text-indent:0}.bzk small{display:block;font:600 15px/1.25 var(--lees)}.bzk h3{margin:0;font:800 28px/1.05 var(--kop);text-wrap:balance}.bzk p{margin:6px 0 10px}.bzk.af p{margin-bottom:0}.bzk .bzkn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 8px}.bzk .groot{margin:0;width:auto;padding-inline:28px}
+.bzv{display:inline-block;padding:2px 9px 3px;border:1px solid currentColor;border-radius:99px;font:600 14px/1.2 var(--lees);white-space:nowrap;opacity:.85}
+/* het blad van de dag */
+.bz{padding:18px 20px 16px;margin-bottom:6px}.bz:is(.bz-ploeg,.bz-jong){padding-top:26px}
+.bzh{display:flex;gap:16px;align-items:center;margin:0 0 8px}.bzh>div{flex:1;min-width:0}.bzh h2{margin:0;font:800 32px/1.02 var(--kop);text-wrap:balance}.bzh p{margin:3px 0 0;font-size:16px;opacity:.9}.bzh .bzp{width:54px;height:72px}.bzh .bzv{align-self:flex-start}
+.bzr{margin:8px 0 12px;padding:0;list-style:none}.bzr li{position:relative;margin:6px 0;padding-left:24px;line-height:1.35}.bzr li::before{content:"";position:absolute;left:3px;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--bza)}
+.bzn{margin:8px 0;padding:9px 12px;background:var(--bzf);border-radius:4px;font-weight:600}.bzq{margin:14px 0 6px;font:700 20px/1.15 var(--kop)}.bzst{margin:14px 0 6px;font-size:17px}.bzst b{font:800 21px/1.1 var(--kop);margin-right:6px}
+.bzkies{flex-wrap:wrap}.bz button[aria-pressed=true]{outline:3px solid var(--bza);outline-offset:-1px;background:var(--bzf);color:var(--bzi)}
+.bzf{display:block;width:76px}.bzf .vacht{display:block;width:100%;height:auto;margin:0}.bzf span.vacht{height:30px;border-radius:14px}.bzf.om .vacht{transform:scaleX(-1)}
+.bz .nm{min-width:0}.bz .nm b{display:block;font:700 18px/1.12 var(--kop);overflow-wrap:break-word}.bz .nm small{display:block;font:500 14px/1.25 var(--lees);opacity:.9}
+.bzl{list-style:none;margin:6px 0 10px;padding:0}.bzl li{display:grid;grid-template-columns:18px 76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:5px 10px;border-top:1px solid var(--bzl)}.bzl li.ik{background:var(--bzf);box-shadow:inset 5px 0 0 var(--bza)}.bzl li.uit{opacity:.62}.bzl .nr{font:800 20px/1 var(--kop);font-style:normal;text-align:center}.bzl .tt{font:700 18px/1.2 var(--kop);text-align:right;font-variant-numeric:tabular-nums}
+.lampje{display:inline-block;width:14px;height:14px;border-radius:50%;background:#48516a;box-shadow:inset 0 0 0 2px #6d7791}.lampje.aan{background:#ffe48a;box-shadow:0 0 0 3px rgb(255 210 74/.28),0 0 14px 5px rgb(255 186 40/.7)}
+/* de landenren: twee ploegen tegenover elkaar */
+.bzvl{width:30px;height:20px;display:inline-block;vertical-align:middle;border-radius:2px;box-shadow:0 0 0 1px rgb(0 0 0/.25)}
+.bzsc{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;gap:2px 18px;margin:12px 0 8px;text-align:center}.bzsc .bzvl{width:48px;height:32px}.bzsc b{font:800 48px/1 var(--kop);font-variant-numeric:tabular-nums}.bzsc i{font-style:normal;opacity:.5;margin:0 8px}.bzsc small{grid-column:1/-1;font:600 16px/1.2 var(--lees)}
+.bzuit{margin:6px 0 10px}.bzd{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}.bzd li{display:grid;grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);gap:6px;align-items:stretch}
+:is(.bzd,.bzbank) :is(.nl,.be){display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:3px;margin:0;padding:7px 8px;min-height:62px;background:var(--bzv);color:var(--bzi);border:1px solid var(--bzl);border-radius:4px;box-shadow:none;text-align:center;font:inherit}.bz :is(.bzd,.bzbank) .nm b{font-size:17px}
+:is(.bzd,.bzbank) button.nl{cursor:pointer}:root .bz :is(.bzd,.bzbank) .nl{border-left:5px solid #d9620c!important}:root .bz .bzbank .nl{border-left-color:#b9ae95!important}.bzd .be{border-right:5px solid #1b1b1d}.bz .bzd .win{background:#dcefcf;border-color:#7fae68}.bz .bzd .mis{opacity:.66}
+.bzd .tus{display:grid;align-content:center;justify-items:center;gap:4px;text-align:center}.bzd .tus small{font:600 14px/1.1 var(--lees)}.bzpijl{width:44px;height:20px}.bzd li.nu .tus small{font-weight:800;color:#a34405}
+.bzbank{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:12px}
+/* waarmee roep je? */
+.bzlok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 8px}.bzlok button{display:grid;justify-items:center;align-content:start;gap:4px;padding:10px 6px;text-align:center;white-space:normal;color:var(--bzi)}.bzlok svg{width:64px;height:40px}.bzlok b{font:700 18px/1.1 var(--kop)}.bzlok small{font:500 14px/1.2 var(--lees)}
+/* de prijs */
+.bzwin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin:14px 0}.bzwin .bzp{width:114px;height:152px}.bzwin h3{margin:0;font:800 30px/1.04 var(--kop);text-wrap:balance}.bzwin p{margin:8px 0 0}.bzwin.ja .bzp{animation:bzop .9s cubic-bezier(.2,1.4,.4,1) both}.bz .bzwin .klein{color:var(--bzg)}
+@keyframes bzop{from{transform:translateY(26px) scale(.4);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.bzwin.ja .bzp{animation:none}}
+.bzuits p b{white-space:nowrap}
+/* na een ren, over het beeld heen */
+#uitslag>.bzuits{background:none}.bzuits .in{background:var(--bzb);color:var(--bzi)}.bzuits .in :is(h2,p,li){color:inherit}.bzuits .veld li.ik{background:var(--bzf)}.bzuits .veld .lampje{margin-left:12px;vertical-align:-1px}
+/* in de Prijzenkast en in de kalender */
+.bzkast{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;text-align:center}.bzkast .bzp{margin:0 auto 4px}.bzkast .nog .bzp{filter:grayscale(1);opacity:.45}.bzkast b{display:block;font:700 18px/1.1 var(--kop)}.bzkast small{font-size:14px;color:var(--grijs);overflow-wrap:anywhere}
+/* het licht op de achtergrond gaat uit zolang de lampenavond openstaat */
+#gemini{transition:filter .8s}:root[data-bijz=lamp] #gemini{filter:brightness(.34) saturate(.6) contrast(1.1) hue-rotate(12deg)}
+@media(max-width:760px),(orientation:landscape) and (max-height:520px){.bzk{gap:0 12px;padding:14px 12px 12px}.bzk h3{font-size:24px}.bzp{width:60px;height:80px}.bz{padding:14px 12px}.bzh h2{font-size:26px}.bzh{gap:10px;flex-wrap:wrap}.bzh .bzp{width:42px;height:56px}.bzl li{grid-template-columns:16px 60px minmax(0,1fr) auto;gap:8px;padding:5px 6px}.bzf{width:60px}:is(.bzd,.bzbank) :is(.nl,.be){gap:2px;padding:5px}.bzwin{gap:14px}.bzwin .bzp{width:84px;height:112px}.bzwin h3{font-size:25px}}
+@media(max-width:480px){.bzd li{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:4px}.bz .bzd .nm b{font-size:16px}.bzpijl{width:38px}.bzbank{grid-template-columns:1fr 1fr}}
+[data-tv] .bz .nm b{font-size:23px}[data-tv] :is(.bz .nm small,.bzd .tus small,.bzlok small,.bzv,.bzkast small,.bzk small,.bzh p,.bzsc small){font-size:19px}[data-tv] .bzl .tt{font-size:23px}[data-tv] .bzk h3{font-size:36px}[data-tv] .bzh h2{font-size:40px}[data-tv] .bzq{font-size:25px}[data-tv] .bzlok b{font-size:23px}

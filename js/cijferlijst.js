@@ -231,6 +231,29 @@ ZATERDAG.lichtDeel|Een lichte training levert op|x
 ZATERDAG.club|Score als de club het doet|%
 ZATERDAG.vorm|Vorm die een goede clubzaterdag geeft|p
 ZATERDAG.kans|Kans op een voorval op zaterdag|%
+BIJZ.roem|Bijzondere dag: aanzien voor de winnaar|p
+BIJZ.tweede|Bijzondere dag: aanzien voor de tweede plaats|p
+BIJZ.mee|Bijzondere dag: aanzien voor meedoen|p
+BIJZ.vorm|Bijzondere dag: vorm erbij|p
+BIJZ.samen|Bijzondere dag: beter in groepsgedrag|%
+BIJZ.moe|Bijzondere dag maakt moe|p
+BIJZ.tussen|Lampenavond: moeheid erbij per ronde|p
+BIJZ.mee2|Lampenavond: eigen honden, hooguit|st
+BIJZ.zwaar|Landenren: zo veel sneller zijn de Belgen|s
+BIJZ.licht|Lampenavond: zo veel langzamer zijn de anderen|s
+BIJZ.jongVan|Dag voor jonge honden vanaf|mnd
+BIJZ.jongTot|Dag voor jonge honden tot en met|mnd
+BIJZ.jongVer|Dag voor jonge honden: lengte van een loopje|m
+BIJZ.straf|Bijzondere dag: tijd erbij na storen of vallen|s
+BIJZ.roep|Dag voor jonge honden: roepen kan in de laatste|m
+BIJZ.lok|Dag voor jonge honden: roepen met het lievelingsding|x
+BIJZ.lokMis|Dag voor jonge honden: roepen met het verkeerde|x
+BIJZLEER.hart|Bijzondere dag: haasvastheid|%
+BIJZLEER.inzicht|Bijzondere dag: koersinzicht|%
+BIJZLEER.duur|Bijzondere dag: uithouding|%
+BIJZLEER.start|Bijzondere dag: start|%
+BIJZLEER.bocht|Bijzondere dag: bochtenwerk|%
+BIJZLEER.top|Bijzondere dag: topsnelheid|%
 OEFENING.haas.w|Achter de haas kan vanaf|mnd
 OEFENING.start.w|Starthok oefenen kan vanaf|mnd
 OEFENING.proef.w|Proefren kan vanaf|mnd

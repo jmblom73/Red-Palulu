@@ -92,7 +92,7 @@ const Fotorol = (() => {
   function druk() {
     if (!nu || $('hud').hidden || nu.K.film || nu.b.hidden || Toneel.pauze || Toneel.scene) return; const t = performance.now(); if (t - laatst < 420) return; laatst = t; /* de film moet eerst doordraaien */
     const { K, S, b } = nu, r = rol(S, 1); b.classList.remove('nu'); void b.offsetWidth; b.classList.add('nu'); b.querySelector('.tip')?.remove(); nu.tip = 1; if (r.l.length >= MAX()) { Toneel.Geluid.sluiter(true); return tip('Het rolletje is vol.'); }
-    const [x, p] = zin(K), q = { i: nieuwId(), t: S.t, b: K.baan.id, x: (nu.naam ? nu.naam + '. ' : '') + x, ...(p ? { p } : {}) }; r.l.push(q); vuil = 1; teller(); Toneel.Geluid.sluiter(); if (!over(S)) tip('Dat was de laatste. Het rolletje is vol.');
+    const [x, p] = zin(K), q = { i: nieuwId(), t: K.bijz ? K.dag : S.t, b: K.baan.id, x: (nu.naam ? nu.naam + '. ' : '') + x, ...(p ? { p } : {}) }; r.l.push(q); vuil = 1; teller(); Toneel.Geluid.sluiter(); if (!over(S)) tip('Dat was de laatste. Het rolletje is vol.');
     Toneel.rolfoto(r.l.length, c => c && c.toBlob(async u => { if (u) Bak.zet(q.i, await u.arrayBuffer()); }, 'image/jpeg', .9));
   }
   addEventListener('keydown', e => { if (e.code !== 'KeyF' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !nu || $('hud').hidden || !$('instel').hidden) return; e.preventDefault(); druk(); });
