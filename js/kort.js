@@ -33,6 +33,9 @@ self.Kort = (() => {
   const zoek = (S, ok) => { const st = begin(S); for (let i = S.i + 1; i <= Spel.slot(S); i++) if (halt(S, i, st) && ok(i)) return KAL[i]; return null; };
   const halte = S => zoek(S, () => true), volgende = (S, na) => !na && KAL[S.i].baan && S.avond !== S.t && zelf(S) ? KAL[S.i] : zoek(S, i => !!KAL[i].baan);
 
+  // de wedstrijden waar je dit jaar nog zelf heen gaat, vandaag meegerekend, zoals het er nu naar uitziet (voor de bijzondere dagen)
+  const komend = (S, j) => { const st = begin(S), l = KAL[S.i].baan && zelf(S) ? [S.i] : []; for (let i = S.i + 1; i <= Spel.slot(S) && jaar(KAL[i].t) <= j; i++) if (halt(S, i, st) && KAL[i].baan) l.push(i); return l; };
+
   // wie gaat er vandaag met ome Cor mee?
   function wie(S) {
     const e = KAL[S.i], n = halte(S), dicht = n?.baan && (n.t - S.t) / DAG < RUIM; if (!e.baan || S.avond === S.t) return [];
@@ -55,5 +58,5 @@ self.Kort = (() => {
   const verder = S => { for (const _ of reis(S)); return S.nieuws; };
   // de uitslag van één hond op één dag, in een paar woorden
   const RIJ = ['uit in de serie', 'uit in de herkansing', 'in de halve finale'], uitslag = q => `${q.n} ${q.r === 'dis' ? 'gediskwalificeerd' : q.r === 3 ? `${q.p}e` : RIJ[q.r] || 'niet gefinisht'}`;
-  return { DAGEN, dagen, groot, aan, halte, zelf, volgende, wie, cor, reis, verder, uitslag };
+  return { DAGEN, dagen, groot, aan, halte, zelf, volgende, komend, wie, cor, reis, verder, uitslag };
 })();

@@ -15,7 +15,7 @@ self.BijzScherm = G => {
 
   /* ---------- de kaart op het blad van de clubzaterdag ---------- */
   function kaart(z) {
-    const S = G.S, k = B.van(S, z); if (!k) return ''; const T = B.SOORT[k], u = B.uitslag(S, z, k), n = S.bijzNu, bezig = n && n.t === z.t && n.k === k && n.r && !n.af;
+    const S = G.S, k = B.van(S, z); if (!k) return ''; if (k === 'lamp') Beelden.leg('avond'); const T = B.SOORT[k], u = B.uitslag(S, z, k), n = S.bijzNu, bezig = n && n.t === z.t && n.k === k && n.r && !n.af;
     if (u) return `<section class="bzk bz-${k} af">${B.prijs(k, u.p === 1, k === 'jong' ? B.jaarVan(u.t) : 0)}<div><h3>${slot(k, u)[0]}</h3><p>${T.n}, vandaag in ${BANEN[u.b].n}.</p></div></section>`;
     return `<section class="bzk bz-${k}">${B.prijs(k)}<div><small>${bezig ? 'Je bent al begonnen' : 'Alleen vandaag'}</small><h3>${T.n}</h3><p>${T.x}</p><p class="bzkn"><button class="groot" id="bijzin" data-doe="bijz">${bezig ? 'Ga verder' : 'Meedoen'}</button><span class="bzv" title="${B.VERZONNEN}">Verzonnen</span></p>${bezig ? '' : '<small>Dit telt als de hele training van vandaag.</small>'}</div></section>`;
   }

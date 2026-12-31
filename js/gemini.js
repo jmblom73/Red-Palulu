@@ -6,9 +6,11 @@ const Gemini = (() => {
   const TITEL = ['titel', 1600, 900, 58, 60, [.29, .89, .52, .78]], PLEK = { titel: TITEL, 'kennel-zomer': ['kennel-zomer', 1600, 900, 40, 60], 'kennel-winter': ['kennel-winter', 1600, 900, 40, 60], 'baan-gras': ['baan-gras', 1600, 900, 45, 60], 'baan-zand': ['baan-zand', 1600, 900, 40, 60], 'baan-polder': ['baan-polder', 1600, 900, 40, 60, [.31, .672, .63, .86]],
     // zes honden in de regen (90) en op een droge zandbaan (148). Jeroen, 30-12-2026: "Gebruik ook deze in het spel, voor regenraces en zandbanen". Op 148 is de 6 op het gestreepte dek hersteld met beelden/gemini/bron/dek6.py. De strook bomen bovenaan is erbij gemaakt met hoger.py, zodat de honden ook naast een breed menu passen
     // de club op zaterdag, mist boven het gras (253, Jeroen, 31-12-2026)
-    'baan-zaterdag': ['baan-zaterdag', 1600, 900, 45, 60, [.31, .765, .39, .87]], 'ren-regen': ['ren-regen', 1600, 1200, 50, 70, [.118, .94, .55, .869]], 'ren-zand': ['ren-zand', 1600, 1200, 50, 65, [.042, .94, .527, .816]] };
+    'baan-zaterdag': ['baan-zaterdag', 1600, 900, 45, 60, [.31, .765, .39, .87]],
+    // de lampenavond: Jeroens polderbaan, door Claude donker gemaakt met lichtmasten erbij (beelden/gemini/bron/avond.py, 1-1-2027)
+    'baan-avond': ['baan-avond', 1600, 900, 45, 60, [.31, .675, .36, .87]], 'ren-regen': ['ren-regen', 1600, 1200, 50, 70, [.118, .94, .55, .869]], 'ren-zand': ['ren-zand', 1600, 1200, 50, 65, [.042, .94, .527, .816]] };
   // op het laadscherm past de foto bij de ren: om de beurt uit dit rijtje, null is een gewone laadfoto
-  const BIJ = { regen: ['laatste-bocht', 'foto-regen'], zand: ['ren-zes', null] };
+  const BIJ = { regen: ['laatste-bocht', 'foto-regen'], zand: ['ren-zes', null], avond: ['baan-avond'] };
   // foto's tijdens het laden, op een wit randje zoals een afdruk uit 1987
   const LAAD = [['kantine', 900, 600, 50, 55], ['zandbakje', 900, 600, 50, 55], ['ere-ronde', 900, 600, 45, 60], ['finish', 900, 506, 50, 50], ['start', 900, 506, 50, 50], ['ren-zes', 900, 506, 50, 50], ['ren-stof', 900, 506, 50, 50], ['ren-duo', 900, 506, 50, 50], ['ren-achter-haas', 900, 506, 50, 50], ['sta-zes', 900, 506, 50, 50], ['sta-open', 900, 506, 50, 50], ['haas', 900, 506, 50, 50], ['eig-inlopen', 900, 506, 50, 50], ['eig-starthok', 900, 506, 50, 50], ['eig-aanmoedigen', 900, 506, 50, 50], ['publiek', 900, 506, 50, 50], ['parkeerplaats', 900, 506, 50, 50], ['inlopen', 900, 599, 50, 50], TITEL, STARTLIJN, ['start-blaffend', 900, 600, 50, 50], ['start-wachtend', 900, 600, 50, 50], ['start-gestroomd', 900, 600, 50, 50], ['start-gebukt', 900, 600, 50, 50]];
   // foto's bij de verhalen (de groep van 29-12-2026): [breedte, hoogte]

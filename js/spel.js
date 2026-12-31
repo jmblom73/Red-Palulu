@@ -407,7 +407,7 @@ const SpelBron = globalThis => {
     start: { n: 'Starthok oefenen', x: 'Jij opent de klep, precies als de haas ver genoeg weg is.', e: { start: .09, sterk: .03, fel: .02 }, w: 12 },
     proef: { n: 'Proefren op de klok', x: 'Een ren tegen één, twee of drie clubgenoten, zonder rendek. De tijd komt in het trainingsboekje.', e: { inzicht: .06, duur: .05, bocht: .03 }, w: 15 }
   };
-  function zaterdag(S) { const n = KAL[S.i + 1]; if (S.einde || S.i >= slot(S) || !n?.baan) return null; const d = Math.round((n.t - S.t) / DAG); if (d < 7) return null; const licht = d < ZATERDAG.voor + 2; return { t: n.t - (licht ? 1 : ZATERDAG.voor) * DAG, na: licht ? 1 : ZATERDAG.voor, licht, volgt: n, max: licht ? 1 : ZATERDAG.max }; }
+  function zaterdag(S) { const n = KAL[S.i + 1]; if (S.einde || S.i >= slot(S) || !n?.baan) return null; const d = Math.round((n.t - S.t) / DAG); if (d < 7) return null; const licht = d < ZATERDAG.voor + 2, w = new Date(n.t).getUTCDay(), na = Math.max(1, (licht ? 1 : ZATERDAG.voor) + (w === 6 ? -1 : w)); /* een ren op tweede pinksterdag of op een zaterdag: de clubdag blijft op zaterdag */ return { t: n.t - na * DAG, na, licht, volgt: n, max: licht ? 1 : ZATERDAG.max }; }
   // onthoudt per zaterdag wat elke hond deed
   const zatVan = (h, z) => h.zat && h.zat.t === z.t ? h.zat : { t: z.t, n: [], moe: 0, vorm: 0 }, zatMoe = (w, z) => z.licht ? ZATERDAG.licht : ZATERDAG[w];
   // hoe moe hij er op de wedstrijddag nog van is

@@ -40,8 +40,7 @@
 #uitslag>.bzuits{background:none}.bzuits .in{background:var(--bzb);color:var(--bzi)}.bzuits .in :is(h2,p,li){color:inherit}.bzuits .veld li.ik{background:var(--bzf)}.bzuits .veld .lampje{margin-left:12px;vertical-align:-1px}
 /* in de Prijzenkast en in de kalender */
 .bzkast{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;text-align:center}.bzkast .bzp{margin:0 auto 4px}.bzkast .nog .bzp{filter:grayscale(1);opacity:.45}.bzkast b{display:block;font:700 18px/1.1 var(--kop)}.bzkast small{font-size:14px;color:var(--grijs);overflow-wrap:anywhere}
-/* het licht op de achtergrond gaat uit zolang de lampenavond openstaat */
-#gemini{transition:filter .8s}:root[data-bijz=lamp] #gemini{filter:brightness(.34) saturate(.6) contrast(1.1) hue-rotate(12deg)}
+/* achter de lampenavond staat een eigen avondfoto (baan-avond), dus die hoeft niet donkerder */
 @media(max-width:760px),(orientation:landscape) and (max-height:520px){.bzk{gap:0 12px;padding:14px 12px 12px}.bzk h3{font-size:24px}.bzp{width:60px;height:80px}.bz{padding:14px 12px}.bzh h2{font-size:26px}.bzh{gap:10px;flex-wrap:wrap}.bzh .bzp{width:42px;height:56px}.bzl li{grid-template-columns:16px 60px minmax(0,1fr) auto;gap:8px;padding:5px 6px}.bzf{width:60px}:is(.bzd,.bzbank) :is(.nl,.be){gap:2px;padding:5px}.bzwin{gap:14px}.bzwin .bzp{width:84px;height:112px}.bzwin h3{font-size:25px}}
 @media(max-width:480px){.bzd li{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:4px}.bz .bzd .nm b{font-size:16px}.bzpijl{width:38px}.bzbank{grid-template-columns:1fr 1fr}}
 [data-tv] .bz .nm b{font-size:23px}[data-tv] :is(.bz .nm small,.bzd .tus small,.bzlok small,.bzv,.bzkast small,.bzk small,.bzh p,.bzsc small){font-size:19px}[data-tv] .bzl .tt{font-size:23px}[data-tv] .bzk h3{font-size:36px}[data-tv] .bzh h2{font-size:40px}[data-tv] .bzq{font-size:25px}[data-tv] .bzlok b{font-size:23px}

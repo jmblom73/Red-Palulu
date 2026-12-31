@@ -28,10 +28,20 @@ self.Bijzonder = (() => {
     KAL.forEach((e, i) => { const n = KAL[i + 1]; if (i >= sl || !n?.baan || jaarVan(n.t) !== j || kort && !Kort.groot(i)) return; const z = Spel.zaterdag({ i, t: e.t, einde: 0, honden: [], oud: S.oud }); if (z && !z.licht) l.push(z.t); }); memo.set(sleutel, l); return l;
   }
   // per jaar krijgt elke soort de zaterdag die het dichtst bij zijn plek in het jaar ligt
-  function plan(S, j) { const l = zaterdagen(S, j), uit = {}; for (const k of SOORTEN) { const wil = Date.UTC(j, ...DOEL[k], 12), v = l.filter(t => !Object.values(uit).includes(t)).sort((a, b) => Math.abs(a - wil) - Math.abs(b - wil))[0]; if (v) uit[k] = v; } return uit; }
+  /* kort seizoen (1-1-2027): op welke zaterdagen je komt, hangt ervan af wie er in een kampioenschap mag starten. Zonder hond in klasse A viel tot twee van de drie dagen weg. Daarom wordt er steeds opnieuw gekeken
+     welke zaterdagen er dit jaar nog komen, en krijgt elke soort die nog moet de zaterdag die het beste past, in de vaste volgorde. S.bijzd = { j, soort: dag }: wat dit jaar al aan de beurt was. In 1987 niet voor 10 mei: dan leer je het spel */
+  const BEGIN = Date.UTC(1987, 4, 10);
+  function planKort(S, j) {
+    const uit = {}, al = S.bijzd?.j === j ? S.bijzd : {}; for (const k of SOORTEN) { const t = S.bijz?.[j]?.[k]?.t || al[k]; if (t) uit[k] = t; }
+    const l = Kort.komend(S, j).map(i => Spel.zaterdag({ i, t: KAL[i].t, einde: 0, honden: [], oud: S.oud })).filter(z => z && !z.licht && jaarVan(z.t) === j && z.t >= BEGIN && !Object.values(uit).includes(z.t)).map(z => z.t);
+    const rest = SOORTEN.filter(k => !uit[k]), ver = (k, t) => Math.abs(t - Date.UTC(j, ...DOEL[k], 12)) / Spel.DAG; let best = { n: -1 };
+    (function leg(a, b, n, som, q) { if (n > best.n || n === best.n && som < best.som) best = { n, som, q }; for (let i = a; i < rest.length; i++) for (let m = b; m < l.length; m++) leg(i + 1, m + 1, n + 1, som + ver(rest[i], l[m]), { ...q, [rest[i]]: l[m] }); })(0, 0, 0, 0, {});
+    return { ...uit, ...best.q };
+  }
+  function plan(S, j) { if (globalThis.Kort?.aan(S)) return planKort(S, j); const l = zaterdagen(S, j), uit = {}; for (const k of SOORTEN) { const wil = Date.UTC(j, ...DOEL[k], 12), v = l.filter(t => !Object.values(uit).includes(t)).sort((a, b) => Math.abs(a - wil) - Math.abs(b - wil))[0]; if (v) uit[k] = v; } return uit; }
   const uitslag = (S, z, k) => S.bijz?.[jaarVan(z.t)]?.[k] || null;
   // de soort van deze zaterdag, of ''. Was hij dit jaar al op een andere dag (na wisselen van lang naar kort seizoen), dan niet nog een keer
-  function van(S, z = S && Spel.zaterdag(S)) { if (!S || S.oefen || S.vrij || S.einde || !z || z.licht) return ''; const p = plan(S, jaarVan(z.t)), k = SOORTEN.find(q => p[q] === z.t) || '', u = k && uitslag(S, z, k); return u && u.t !== z.t ? '' : k; }
+  function van(S, z = S && Spel.zaterdag(S)) { if (!S || S.oefen || S.vrij || S.einde || !z || z.licht) return ''; const j = jaarVan(z.t), p = plan(S, j), k = SOORTEN.find(q => p[q] === z.t) || '', u = k && uitslag(S, z, k); if (k && globalThis.Kort?.aan(S) && Spel.zaterdag(S)?.t === z.t) { if (S.bijzd?.j !== j) S.bijzd = { j }; S.bijzd[k] = z.t; } return u && u.t !== z.t ? '' : k; }
   // de drie dagen van een jaar, voor de agenda: [soort, dag]
   const agenda = (S, j) => S.oefen || S.vrij ? [] : Object.entries(plan(S, j)).filter(([k, t]) => { const u = S.bijz?.[j]?.[k]; return !u || u.t === t; });
 
