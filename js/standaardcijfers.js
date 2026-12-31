@@ -1484,6 +1484,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['LEEN.maand', 17, 17], // Leenhond: leeftijd, maanden
   ['LEEN.dagen', 3, 3], // Leenhond: zo veel wedstrijden blijft hij
   ['LEEN.prijs', 350, 350], // Leenhond: houden kost, gulden
+  ['OPNIEUW.na', 3, 3], // Opnieuw in 1987 met een eigen pup: na zo veel seizoenen
   ['LES.vanaf', 42, 42], // Leermeester vanaf, maanden
   ['LES.inzicht', 66, 66], // Leermeester vanaf koersinzicht
   ['LES.jong.0', 5, 5], // Leerling vanaf, maanden

@@ -19,3 +19,6 @@
 [data-tv] #boek .doelr{font-size:19px;min-height:40px}[data-tv] #boek .doelr .ver{width:120px;height:10px}
 /* zolang er nog maar één blad is, vult dat tabblad niet de hele breedte */
 #boek nav button:only-child{flex:0 0 auto;min-width:150px;max-width:220px}#boek nav:has(>button:only-child){justify-content:flex-start}
+/* het bericht na Er klopt iets niet */
+#misvak{position:fixed;z-index:90;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 28px));box-sizing:border-box;padding:11px 16px;border-radius:9px;background:#14171b;color:#fff;font-size:15px;line-height:1.4;box-shadow:0 6px 22px rgb(0 0 0/.45);overflow-wrap:anywhere}
+#misvak[hidden]{display:none}

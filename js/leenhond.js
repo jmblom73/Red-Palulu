@@ -9,7 +9,7 @@ const Leenhond = (() => {
   const van = S => S.honden.find(h => h.leen);
   // de vraag of de hond mag komen: alleen in een nieuwe kennel met Lotje, na haar eerste wedstrijd
   function aanbod(S, wacht) {
-    if (S.leen === 1 || S.oefen || S.vrij || S.einde) return null; if (S.leen) return S.leen; if (wacht || (S.begin || 'lotje') !== 'lotje' || S.i > 1 || S.honden.length !== 1 || !S.honden[0].echt || !S.honden[0].uitslagen.length) return null;
+    if (S.leen === 1 || S.oefen || S.vrij || S.einde) return null; if (S.leen) { if (S.i < LEEN.dagen) return S.leen; S.leen = 1; return null; } /* te lang geen antwoord gegeven */ if (wacht || (S.begin || 'lotje') !== 'lotje' || S.i > 1 || S.honden.length !== 1 || !S.honden[0].echt || !S.honden[0].uitslagen.length) return null;
     const e = laatste(S, LEEN.dagen); if (!e) return null; S.leen = { h: Spel.maakLeen(S, LEEN.niveau, LEEN.maand) }; return S.leen;
   }
   function neem(S) { const L = S.leen, e = laatste(S, LEEN.dagen); if (!L || !L.h || !e) return null; const h = L.h; S.leen = 1; h.leen = { t: S.t, tot: e.t, b: e.baan }; S.honden.push(h); return h; }

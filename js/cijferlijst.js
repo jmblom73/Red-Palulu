@@ -396,6 +396,7 @@ LEEN.niveau|Leenhond: aanleg|p
 LEEN.maand|Leenhond: leeftijd|mnd
 LEEN.dagen|Leenhond: zo veel wedstrijden blijft hij|st
 LEEN.prijs|Leenhond: houden kost|f
+OPNIEUW.na|Opnieuw in 1987 met een eigen pup: na zo veel seizoenen|st
 LES.vanaf|Leermeester vanaf|mnd
 LES.inzicht|Leermeester vanaf koersinzicht|p
 LES.jong.0|Leerling vanaf|mnd

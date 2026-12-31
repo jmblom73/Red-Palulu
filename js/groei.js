@@ -22,6 +22,8 @@ const Groei = (() => {
   const open = (S, k) => !S || !S.deel || !mee() || !!S.deel[k];
   // kijkt of er iets bij komt. Klaar als alles er is en bekeken is
   function kijk(S) {
+    // na drie seizoenen mag je opnieuw beginnen met je beste pup (punt 4 van zijn werklijst): één keer een bericht, de knop staat in de Prijzenkast
+    if (!S.rondeMeld && !S.einde && !S.oefen && !S.vrij && Spel.rondeMag(S) && Spel.stam(S).length) { S.rondeMeld = 1; (S.nieuws = S.nieuws || []).push(`${Spel.seizoenen(S) === Spel.REG.OPNIEUW.na ? 'Het derde seizoen zit erop. ' : ''}Je kunt nu opnieuw beginnen in 1987, met Lotje en je beste eigen pup. Dat kan in de Prijzenkast, wanneer jij wilt. Deze kennel blijft dan bewaard.`); }
     if (!S.deel) return; for (const k of LIJST) if (!S.deel[k] && DEEL[k].als(S)) { S.deel[k] = S.t; if (DEEL[k].n) S.deelNw = [...(S.deelNw || []), k]; }
     if (S.deelNw?.includes('training') && S.deel.training !== S.t) gezien(S, 'training');
     if (LIJST.every(k => S.deel[k]) && !(S.deelNw || []).length) alles(S);

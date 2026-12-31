@@ -372,6 +372,7 @@ LEEN.niveau|De aanleg van de jonge hond die je in het begin mag lenen. Bij {LEEN
 LEEN.maand|Hoe oud de leenhond is als hij komt. Vanaf 15 maanden mag een hond rennen.|Hij is verder in zijn groei en loopt sneller.
 LEEN.dagen|Na zo veel wedstrijden kies je of je de leenhond koopt of teruggeeft.|Je hebt langer de tijd om te sparen.
 LEEN.prijs|Zo veel betaal je om de leenhond te houden.|Je moet langer sparen.
+OPNIEUW.na|Na zo veel hele seizoenen mag je opnieuw beginnen in 1987, met Lotje en één hond die je zelf fokte.|Je moet langer wachten.
 LES.vanaf|Vanaf deze leeftijd kan een hond leermeester zijn voor een jonge hond.|Je hebt later een leermeester.
 LES.inzicht|Een leermeester moet minstens dit koersinzicht hebben.|Minder honden kunnen lesgeven.
 LES.jong.0|Vanaf deze leeftijd kan een jonge hond in de leer.|Pups beginnen later.
