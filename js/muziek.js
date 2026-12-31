@@ -34,6 +34,7 @@ const Muziek = (() => {
     winst(w) { feest = w ? 1 : 0; },
     // v: 0..1 van de regelaar voor muziek, m: 0..1 van het volume van het hele spel
     stel(m, v, hoofd) { aan = m; sterkte = Math.pow(v, 1.5) * hoofd; if (a) zet(nu); if (!klok) klok = setInterval(stap, 50); },
+    get klinkt() { return !!a && !a.paused && nu > .05 && sterkte > 0; },
     get _test() { return { a, nr, feest, nu, wil, magNiet, sterkte }; }
   };
 })();

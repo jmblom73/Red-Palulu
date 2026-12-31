@@ -905,6 +905,9 @@
   // op de renbaan zingt bij droog weer af en toe een leeuwerik (geluid van Jeroen, Gemini)
   setInterval(() => { const h = $('hud'); if (S && !document.hidden && (h.classList.contains('aankomst') && !h.hidden || h.hidden && $('uitslag').hidden && tab === 'ren' && opTerrein()) && Math.random() < .45 && new Date(S.t).getUTCMonth() > 1 && new Date(S.t).getUTCMonth() < 8 && !(Spel.weer(S, ev(), blokNu()).valt > 0)) Klank.speel('leeuwerik', .3); }, 11000);
 
+  // het prikbord hangt in de kantine: zolang je ervoor staat, hoor je zacht de mensen, de kopjes en de radio (geluid van Jeroen, Gemini, 31-12-2026). Scrol je verder of doe je het dicht, dan sterft het weg
+  setInterval(() => { const q = document.querySelector('.vouw[data-v=club][open]'); let v = 0; if (q && S && !document.hidden && $('uitslag').hidden && $('hud').hidden && $('laad').hidden) { const r = q.getBoundingClientRect(), b = q.closest('.blad')?.getBoundingClientRect() || { top: 0, bottom: innerHeight }, zicht = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top); v = r.height ? Spel.clamp(zicht / Math.min(r.height, b.bottom - b.top) * 1.6 - .1, 0, 1) : 0; } Toneel.Geluid.kantine(v, Muziek.klinkt); }, 250);
+
   /* ---------- prijsuitreiking ---------- */
   let prijsFoto = null;
   function prijs(k) {
