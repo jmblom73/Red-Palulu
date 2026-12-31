@@ -258,60 +258,60 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['HOND.d6.sterk', 81.6, 81.6], // Oud Goud: Kracht
   ['HOND.d6.stoor.0', 6, 6], // Oud Goud: Aanleg om te storen (1)
   ['HOND.d6.stoor.1', 4, 4], // Oud Goud: Aanleg om te storen (2)
-  ['DEKREU.d1.geld', 230, 230], // Bliksem van de Polderdijk: Dekgeld, gulden
+  ['DEKREU.d1.geld', 120, 120], // Bliksem van de Polderdijk: Dekgeld, gulden
   ['DEKREU.d1.maat', 0.997332238867, 0.997332238867], // Bliksem van de Polderdijk: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d1.bouw', 0.5, 0.5], // Bliksem van de Polderdijk: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d2.geld', 200, 200], // Meneer Janssen: Dekgeld, gulden
+  ['DEKREU.d2.geld', 160, 160], // Meneer Janssen: Dekgeld, gulden
   ['DEKREU.d2.maat', 1.03427046994, 1.03427046994], // Meneer Janssen: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d2.bouw', -0.4, -0.4], // Meneer Janssen: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d3.geld', 250, 250], // Nachttrein naar Luik: Dekgeld, gulden
+  ['DEKREU.d3.geld', 140, 140], // Nachttrein naar Luik: Dekgeld, gulden
   ['DEKREU.d3.maat', 1.05479170942, 1.05479170942], // Nachttrein naar Luik: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d3.bouw', 0.6, 0.6], // Nachttrein naar Luik: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d7.geld', 205, 205], // Professor Pluis: Dekgeld, gulden
+  ['DEKREU.d7.geld', 125, 125], // Professor Pluis: Dekgeld, gulden
   ['DEKREU.d7.maat', 0.995280114919, 0.995280114919], // Professor Pluis: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d7.bouw', -0.3, -0.3], // Professor Pluis: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d8.geld', 215, 215], // Zakhorloge: Dekgeld, gulden
+  ['DEKREU.d8.geld', 110, 110], // Zakhorloge: Dekgeld, gulden
   ['DEKREU.d8.maat', 0.968602503591, 0.968602503591], // Zakhorloge: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d8.bouw', -0.7, -0.7], // Zakhorloge: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d9.geld', 210, 210], // Trouwe Hendrik: Dekgeld, gulden
+  ['DEKREU.d9.geld', 150, 150], // Trouwe Hendrik: Dekgeld, gulden
   ['DEKREU.d9.maat', 1.01374923045, 1.01374923045], // Trouwe Hendrik: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d9.bouw', 0.1, 0.1], // Trouwe Hendrik: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d10.geld', 240, 240], // Beer van de Brug: Dekgeld, gulden
+  ['DEKREU.d10.geld', 150, 150], // Beer van de Brug: Dekgeld, gulden
   ['DEKREU.d10.maat', 1.05889595732, 1.05889595732], // Beer van de Brug: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d10.bouw', 0.85, 0.85], // Beer van de Brug: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d11.geld', 210, 210], // Jantje Doorsnee: Dekgeld, gulden
+  ['DEKREU.d11.geld', 100, 100], // Jantje Doorsnee: Dekgeld, gulden
   ['DEKREU.d11.maat', 1.00554073466, 1.00554073466], // Jantje Doorsnee: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d11.bouw', 0, 0], // Jantje Doorsnee: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d12.geld', 260, 260], // Regen in Ieper: Dekgeld, gulden
+  ['DEKREU.d12.geld', 225, 225], // Regen in Ieper: Dekgeld, gulden
   ['DEKREU.d12.regen', 0.9, 0.9], // Regen in Ieper: Regenhond (in beeld 90%)
   ['DEKREU.d12.roem', 10, 10], // Regen in Ieper: Roem nodig
   ['DEKREU.d12.maat', 1.03016622204, 1.03016622204], // Regen in Ieper: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d12.bouw', -0.2, -0.2], // Regen in Ieper: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d13.geld', 270, 270], // Zilveren Dirk: Dekgeld, gulden
+  ['DEKREU.d13.geld', 250, 250], // Zilveren Dirk: Dekgeld, gulden
   ['DEKREU.d13.roem', 18, 18], // Zilveren Dirk: Roem nodig
   ['DEKREU.d13.maat', 1.00143648676, 1.00143648676], // Zilveren Dirk: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d13.bouw', 0.3, 0.3], // Zilveren Dirk: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d4.geld', 280, 280], // Blauwe Maandag: Dekgeld, gulden
+  ['DEKREU.d4.geld', 300, 300], // Blauwe Maandag: Dekgeld, gulden
   ['DEKREU.d4.roem', 25, 25], // Blauwe Maandag: Roem nodig
   ['DEKREU.d4.maat', 0.989123743074, 0.989123743074], // Blauwe Maandag: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d4.bouw', -0.1, -0.1], // Blauwe Maandag: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d14.geld', 290, 290], // Graaf van Gisteren: Dekgeld, gulden
+  ['DEKREU.d14.geld', 375, 375], // Graaf van Gisteren: Dekgeld, gulden
   ['DEKREU.d14.roem', 40, 40], // Graaf van Gisteren: Roem nodig
   ['DEKREU.d14.maat', 1.04658321363, 1.04658321363], // Graaf van Gisteren: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d14.bouw', -0.4, -0.4], // Graaf van Gisteren: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d15.geld', 300, 300], // Donderslag: Dekgeld, gulden
+  ['DEKREU.d15.geld', 475, 475], // Donderslag: Dekgeld, gulden
   ['DEKREU.d15.roem', 50, 50], // Donderslag: Roem nodig
   ['DEKREU.d15.maat', 1.06300020521, 1.06300020521], // Donderslag: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d15.bouw', 0.9, 0.9], // Donderslag: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d5.geld', 500, 500], // Kapitein Stormwind: Dekgeld, gulden
+  ['DEKREU.d5.geld', 600, 600], // Kapitein Stormwind: Dekgeld, gulden
   ['DEKREU.d5.roem', 60, 60], // Kapitein Stormwind: Roem nodig
   ['DEKREU.d5.maat', 1.04247896573, 1.04247896573], // Kapitein Stormwind: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d5.bouw', 0.6, 0.6], // Kapitein Stormwind: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d16.geld', 500, 500], // Stille Willem: Dekgeld, gulden
+  ['DEKREU.d16.geld', 675, 675], // Stille Willem: Dekgeld, gulden
   ['DEKREU.d16.roem', 85, 85], // Stille Willem: Roem nodig
   ['DEKREU.d16.maat', 1.02195772625, 1.02195772625], // Stille Willem: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d16.bouw', 0.2, 0.2], // Stille Willem: Bouw, van fijn (-1) tot stevig (1)
-  ['DEKREU.d6.geld', 500, 500], // Oud Goud: Dekgeld, gulden
+  ['DEKREU.d6.geld', 750, 750], // Oud Goud: Dekgeld, gulden
   ['DEKREU.d6.roem', 110, 110], // Oud Goud: Roem nodig
   ['DEKREU.d6.maat', 1.02606197414, 1.02606197414], // Oud Goud: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d6.bouw', 0.2, 0.2], // Oud Goud: Bouw, van fijn (-1) tot stevig (1)
@@ -1298,6 +1298,13 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['KRACHTLIJN.kg', 1.18, 1.18], // Krachtlijn, van beide ouders: zwaarder, ×
   ['KRACHTLIJN.scheur', 2.5, 2.5], // Krachtlijn, van beide ouders: spierblessures, ×
   ['KRACHTLIJN.kramp', 0.4, 0.4], // Krachtlijn, van beide ouders: kans op kramp in een ren (in beeld 40%)
+  ['NESTGELUK.ruis', 3.6, 3.6], // Verschil tussen pups uit één nest
+  ['NESTGELUK.terug', 0.25, 0.25], // Pups vallen terug naar de gewone whippet (in beeld 25%)
+  ['NESTGELUK.midden', 66, 66], // Aanleg van een gewone whippet
+  ['NESTGELUK.kans', 0.012, 0.012], // Kans op een klapper bij gewone ouders, per pup (in beeld 1,2%)
+  ['NESTGELUK.van', 80, 80], // Aanleg van een klapper, minstens
+  ['NESTGELUK.tot', 87, 87], // Aanleg van een klapper, hooguit
+  ['NESTGELUK.tophond', 80, 80], // Telt als tophond vanaf
   ['GEHEIM.pup', 0.04, 0.04], // Kans op een verborgen supertalent (in beeld 4%)
   ['GEHEIM.erft', 0.25, 0.25], // Kans dat een verborgen supertalent erft (in beeld 25%)
   ['GEHEIM.hint', 0.5, 0.5], // Kans op een goede hint in het nest (in beeld 50%)
@@ -1431,13 +1438,15 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['STOPT.V', 66, 66], // Een tegenstander stopt na, vrije klasse, maanden
 
   /* ----- Geld ----- */
-  ['DEKGELD.van', 200, 200], // Dekgeld dat je betaalt, minstens, gulden
-  ['DEKGELD.tot', 300, 300], // Dekgeld dat je betaalt, gewoon, gulden
-  ['DEKGELD.top', 500, 500], // Dekgeld van een topreu, gulden
+  ['DEKGELD.van', 100, 100], // Dekgeld van een gewone reu, gulden
+  ['DEKGELD.tot', 475, 475], // Dekgeld net onder een topreu, gulden
+  ['DEKGELD.topvan', 600, 600], // Dekgeld van een topreu, minstens, gulden
+  ['DEKGELD.top', 750, 750], // Dekgeld van een topreu, hooguit, gulden
   ['DEKGELD.vanaf', 81, 81], // Topreu vanaf gemiddeld
   ['DEKGELD.eigen', 100, 100], // Dekgeld voor je eigen reu, gulden
   ['PUP.prijs', 350, 350], // Een pup levert op, gulden
   ['PUP.kosten', 300, 300], // Een nest kost, gulden
+  ['AANVRAAG.van', 200, 200], // Dekgeld voor je eigen reu bij een ander, minstens, gulden
   ['AANVRAAG.kans', 0.08, 0.08], // Kans op een dekaanvraag (in beeld 8%)
   ['AANVRAAG.extra', 0.1, 0.1], // Extra kans bij een bekende reu (in beeld 10%)
   ['AANVRAAG.rust', 28, 28], // Dagen tussen twee dekkingen, dagen

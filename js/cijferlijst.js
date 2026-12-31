@@ -316,6 +316,13 @@ KRACHTLIJN.ruim|Krachtlijn: telt vol tot zo veel punten onder 97|p
 KRACHTLIJN.kg|Krachtlijn, van beide ouders: zwaarder|x
 KRACHTLIJN.scheur|Krachtlijn, van beide ouders: spierblessures|x
 KRACHTLIJN.kramp|Krachtlijn, van beide ouders: kans op kramp in een ren|%
+NESTGELUK.ruis|Verschil tussen pups uit één nest|p
+NESTGELUK.terug|Pups vallen terug naar de gewone whippet|%
+NESTGELUK.midden|Aanleg van een gewone whippet|p
+NESTGELUK.kans|Kans op een klapper bij gewone ouders, per pup|%
+NESTGELUK.van|Aanleg van een klapper, minstens|p
+NESTGELUK.tot|Aanleg van een klapper, hooguit|p
+NESTGELUK.tophond|Telt als tophond vanaf|p
 GEHEIM.pup|Kans op een verborgen supertalent|%
 GEHEIM.erft|Kans dat een verborgen supertalent erft|%
 GEHEIM.hint|Kans op een goede hint in het nest|%
@@ -351,13 +358,15 @@ RIVALEDOM|Tineke is eigenwijs|%|In dit deel van haar rennen wil ze niet om een a
 ESMEEKOMT|Kans dat Esmée er is|%
 JONGKOMT|Kans dat Evi, Tinka of Mikkel er is|%
 #geld
-DEKGELD.van|Dekgeld dat je betaalt, minstens|f
-DEKGELD.tot|Dekgeld dat je betaalt, gewoon|f
-DEKGELD.top|Dekgeld van een topreu|f
+DEKGELD.van|Dekgeld van een gewone reu|f
+DEKGELD.tot|Dekgeld net onder een topreu|f
+DEKGELD.topvan|Dekgeld van een topreu, minstens|f
+DEKGELD.top|Dekgeld van een topreu, hooguit|f
 DEKGELD.vanaf|Topreu vanaf gemiddeld|p
 DEKGELD.eigen|Dekgeld voor je eigen reu|f
 PUP.prijs|Een pup levert op|f
 PUP.kosten|Een nest kost|f
+AANVRAAG.van|Dekgeld voor je eigen reu bij een ander, minstens|f
 AANVRAAG.kans|Kans op een dekaanvraag|%
 AANVRAAG.extra|Extra kans bij een bekende reu|%
 AANVRAAG.rust|Dagen tussen twee dekkingen|d

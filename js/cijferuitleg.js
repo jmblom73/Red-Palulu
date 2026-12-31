@@ -303,6 +303,13 @@ KRACHTLIJN.ruim|Een hond die al bijna 97 haalt, krijgt minder extra. Zit hij er 
 KRACHTLIJN.kg|Zo veel keer zwaarder is een hond met de krachtlijn van beide ouders.|Zo'n hond is zwaarder.
 KRACHTLIJN.scheur|Zo veel keer vaker heeft een hond met de krachtlijn van beide ouders een spierblessure.|Fokken met twee dragers is een groter risico.
 KRACHTLIJN.kramp|De kans dat een hond met de krachtlijn van beide ouders in een ren kramp krijgt.|Zo'n hond verliest vaker.
+NESTGELUK.ruis|Hoeveel de pups uit één nest in totale aanleg van elkaar verschillen. Bij 0 lijken ze allemaal op het midden van hun ouders.|Er zitten vaker toppers in een gewoon nest, en vaker tegenvallers in een duur nest.
+NESTGELUK.terug|Pups van heel goede ouders vallen meestal iets terug, en pups van zwakke ouders vallen iets mee. Dit deel van het verschil met een gewone whippet gaat eraf.|Een topreu geeft minder zekerheid.
+NESTGELUK.midden|Naar deze aanleg vallen pups terug. Na 1991 schuift hij mee omhoog met de tegenstanders.|Alle nesten worden iets beter.
+NESTGELUK.kans|De kans per pup op een klapper: een tophond die niemand zag aankomen, wie de ouders ook zijn.|Ook uit gewone nesten komt vaker een tophond.
+NESTGELUK.van|Een klapper heeft minstens deze aanleg.|Een klapper is nog beter.
+NESTGELUK.tot|Een klapper heeft hooguit deze aanleg.|Een klapper is nog beter.
+NESTGELUK.tophond|Vanaf deze aanleg noemt het spel een pup een tophond, bij de kans die je onder Fokken ziet. Aan de honden zelf verandert dit niets.|De kans die je bij Fokken ziet, wordt kleiner.
 GEHEIM.pup|De kans dat er in een pup een supertalent zit dat niemand nog ziet.|Er zijn meer verborgen talenten.
 GEHEIM.erft|De kans dat een nog niet ontdekt talent van een ouder overgaat op de pup.|Het blijft vaker in de familie.
 GEHEIM.hint|De kans dat iemand bij het nest iets over zo'n pup zegt.|Je weet vaker welke pup je moet houden.
@@ -333,13 +340,15 @@ RIVALEDOM|In dit deel van haar rennen wil Tineke niet om een ander heen en blijf
 TEGENSTAND.licht|Koos je bij het begin voor lichte tegenstanders, dan komt dit bij al hun eigenschappen. Onder nul gaat het eraf.|De tegenstanders zijn sterker.|De tegenstanders zijn zwakker.
 TEGENSTAND.zwaar|Koos je bij het begin voor zware tegenstanders, dan komt dit bij al hun eigenschappen.|De tegenstanders zijn sterker.|De tegenstanders zijn zwakker.
 LOTJEGAST.komt|Begon je een kennel zonder Lotje, dan kom je haar als tegenstander tegen. Op zo veel van de wedstrijden is ze er.|Je komt haar vaker tegen.
-DEKGELD.van|De goedkoopste dekreu kost zo veel. Hoe beter de reu, hoe duurder.|Fokken wordt duurder.
-DEKGELD.tot|Een goede gewone dekreu kost zo veel.|Fokken wordt duurder.
-DEKGELD.top|Een topreu kost zo veel. Het is ook het meeste wat een andere kennel voor jouw reu betaalt.|Toppers worden duurder, en een eigen topreu levert meer op.
+DEKGELD.van|Een gewone reu van de baan kost zo veel. Hoe beter de reu, hoe duurder. De vaste dekreuen hebben elk een eigen prijs.|Fokken wordt duurder.
+DEKGELD.tot|Een reu van de baan die net geen topreu is, kost zo veel.|Fokken wordt duurder.
+DEKGELD.topvan|Een topreu kost minstens zo veel. Mads vraagt dit ook.|Toppers worden duurder.
+DEKGELD.top|De allerbeste topreu kost zo veel. Het is ook het meeste wat een andere kennel voor jouw reu betaalt.|Toppers worden duurder, en een eigen topreu levert meer op.
 DEKGELD.vanaf|Vanaf deze gemiddelde aanleg telt een dekreu als topreu.|Minder reuen kosten de topprijs.
 DEKGELD.eigen|Ook een nest van je eigen reu kost geld. Dit is hoeveel.|Fokken met een eigen reu wordt duurder.
 PUP.prijs|Zo veel levert een pup op die niet in de kennel blijft.|Een nest levert meer op.
 PUP.kosten|Zo veel kost een pup die je verkoopt aan voer en verzorging. Het gaat van de verkoopprijs af.|Een nest levert minder op.
+AANVRAAG.van|Zo veel betaalt een andere kennel minstens als jouw reu daar mag dekken. Hoe bekender je reu, hoe meer.|Een eigen goede reu levert meer op.
 AANVRAAG.kans|De kans, telkens als je naar de volgende wedstrijd gaat, dat een andere kennel je reu wil laten dekken. Je reu moet eerst een finale in klasse A of een titel hebben gewonnen.|Je verdient vaker dekgeld.
 AANVRAAG.extra|Bij een beroemde reu komt er zo veel kans bij.|Een beroemde reu levert meer op.
 AANVRAAG.rust|Zo lang zit er minstens tussen twee dekkingen van dezelfde reu.|Een reu wordt minder vaak gevraagd.
