@@ -33,13 +33,16 @@ const CijferWerk = (() => {
     if (anders) { schrijfV(); hoor?.(); }
   }
   return {
-    versies, std, MAX, naamVan, VAST, hoor(f) { hoor = f; },
+    versies, std, MAX, naamVan, VAST, hoor(f) { hoor = f; }, /* twee standen vergelijken */ zelfde: a => JSON.stringify(Object.entries(schoon(a)).map(([p, x]) => [p, +x.toPrecision(9)]).sort((a, b) => a[0] < b[0] ? -1 : 1)),
+    // voor de map op de pc (Cijfermap in js/spelmap.js) en Cijfers laden (js/laden.js): de opgeslagen cijfers en elke versie. neemVersie zet een nieuwere of onbekende versie in het spel
+    voorMap: () => [...(eigen ? [{ op: eigen.op, w: eigen.w }] : []), ...versies()],
+    neemVersie(k, q) { const oud = V.l[k], x = VID.test(k) && versie(q); if (!x || x.weg || !(oud && !oud.weg) && versies().length >= MAX) return false; V.l[k] = x; if (!schrijfV()) { if (oud) V.l[k] = oud; else delete V.l[k]; return false; } stuurV(k); return true; },
     // geeft { hoe: 'account', 'hier', 'vol' of 'veel', id }. Met k wordt die versie vervangen
     async zetVersie(naam, w, k) { if (!k && versies().length >= MAX) return { hoe: 'veel' }; k ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'); const oud = V.l[k]; V.l[k] = versie({ op: Date.now(), naam: naamVan(naam) || 'Versie', w: w || {} }); if (!schrijfV()) { if (oud) V.l[k] = oud; else delete V.l[k]; return { hoe: 'vol' }; } return { hoe: await stuurV(k), id: k }; },
     async wegVersie(k) { if (!V.l[k]) return; const was = std() === k; V.l[k] = { op: Date.now(), weg: 1 }; if (was) { V.std = 'spel'; V.op = Date.now(); } schrijfV(); await stuurV(k); if (was) await stuurStd(); },
     async zetStd(k) { const oud = [V.std, V.op]; V.std = k; V.op = Date.now(); if (!schrijfV()) { [V.std, V.op] = oud; return 'vol'; } return stuurStd(); },
     gewoon(aan) { if (gewoon === !!aan) return; gewoon = !!aan; pas(); },
-    schoon, get nu() { return nu(); }, get aantal() { return Object.keys(nu()).length; }, pas,
+    schoon, get nu() { return nu(); }, get bewaard() { return eigen ? eigen.w : VAST; }, get aantal() { return Object.keys(nu()).length; }, pas,
     // geeft 'account', 'hier' of 'vol'
     async bewaar(w) { eigen = { op: Date.now(), w: schoon(w) }; pas(); if (!schrijf()) return 'vol'; return naar(); },
     // roept klaar() aan als er op een ander apparaat later iets is veranderd

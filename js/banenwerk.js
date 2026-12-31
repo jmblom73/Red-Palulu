@@ -58,14 +58,17 @@ const BanenWerk = (() => {
     if (anders) { schrijfV(); hoor?.(); }
   }
   return {
-    versies, std, MAX, VAST: id => VAST[id] || LEEG, naamVan, hoor(f) { hoor = f; }, metVersies: () => Object.keys(V).filter(id => versies(id).length),
+    versies, std, MAX, VAST: id => VAST[id] || LEEG, naamVan, /* twee aanpassingen vergelijken */ zelfde: a => JSON.stringify(schoon(a) || {}), hoor(f) { hoor = f; }, metVersies: () => Object.keys(V).filter(id => versies(id).length),
+    // voor de map op de pc (Banenmap in js/spelmap.js) en Renbaan laden (js/laden.js): elke opgeslagen baan en elke versie. neemVersie zet een nieuwere of onbekende versie uit de map in het spel
+    voorMap: () => [...Object.keys(eigen).map(id => ({ baan: id, op: eigen[id].op, w: eigen[id].w || {} })), ...Object.keys(V).flatMap(id => versies(id).map(q => ({ baan: id, id: q.id, naam: q.naam, op: q.op, w: q.w })))],
+    neemVersie(id, k, q) { const v = vak(id), oud = v.l[k], x = VID.test(k) && versie(q); if (!x || x.weg || !(oud && !oud.weg) && versies(id).length >= MAX) return false; v.l[k] = x; if (!schrijfV()) { if (oud) v.l[k] = oud; else delete v.l[k]; return false; } stuurV(id, k); return true; },
     // geeft { hoe: 'account', 'hier', 'vol' of 'veel', id }. Met k wordt die versie vervangen
     async zetVersie(id, naam, w, k) { const v = vak(id); if (!k && versies(id).length >= MAX) return { hoe: 'veel' }; k ||= Date.now().toString(36) + Math.random().toString(36).slice(2, 6).padEnd(4, '0'); const oud = v.l[k]; v.l[k] = versie({ op: Date.now(), naam: naamVan(naam) || 'Versie', w }); if (!schrijfV()) { if (oud) v.l[k] = oud; else delete v.l[k]; return { hoe: 'vol' }; } return { hoe: await stuurV(id, k), id: k }; },
     async wegVersie(id, k) { const v = vak(id), was = std(id) === k; if (!v.l[k]) return; v.l[k] = { op: Date.now(), weg: 1 }; if (was) { v.std = 'spel'; v.op = Date.now(); } schrijfV(); await stuurV(id, k); if (was) await stuurStd(id); },
     async zetStd(id, k) { const v = vak(id), oud = { ...v }; v.std = k; v.op = Date.now(); if (!schrijfV()) { v.std = oud.std; v.op = oud.op; return 'vol'; } return stuurStd(id); },
     // zonder eigen aanpassingen, tot het weer uit gaat. Geeft waar als er daardoor een baan anders is
     gewoon(aan) { if (gewoon === !!aan) return false; gewoon = !!aan; for (const id in Spel.BANEN) pas(id); return Object.keys(eigen).some(id => eigen[id].w || VAST[id]); },
-    van, schoon, SOORT, LIJN, get eigen() { return Object.keys(eigen).filter(id => eigen[id].w); }, heeft: id => van(id) !== LEEG,
+    van, /* zoals hij is opgeslagen, los van wat er in de editor staat */ bewaard: id => eigen[id]?.w || VAST[id] || LEEG, schoon, SOORT, LIJN, get eigen() { return Object.keys(eigen).filter(id => eigen[id].w); }, heeft: id => van(id) !== LEEG,
     // proef: laat een aanpassing zien zonder hem te bewaren. Zonder w weer weg
     proef(id, w) { if (w) proef[id] = w; else delete proef[id]; pas(id); },
     // bewaren in deze browser en, als het kan, bij het account. Geeft 'account', 'hier' of 'vol'

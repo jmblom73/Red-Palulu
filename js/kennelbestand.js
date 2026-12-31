@@ -27,8 +27,9 @@ const Kennelbestand = (() => {
     // opslaan via het venster van de computer: { naam }, { stop: 1 } als de speler annuleert, of null als het venster hier niet mag
     async viaVenster(voorstel, maak) { let h; try { h = await showSaveFilePicker({ ...VENSTER, ...(Spelmap.naam ? { startIn: Spelmap.greep } : {}), suggestedName: voorstel + '.json' }); } catch (e) { return e?.name === 'AbortError' ? { stop: 1 } : null; } const w = await h.createWritable(); try { const t = await maak(); await w.write(t); await w.close(); return { naam: schoon(h.name) || voorstel, bestand: h.name, tekst: t }; } catch (e) { try { await w.abort(); } catch (f) { /* al dicht */ } throw e; } },
     // een bestand kiezen: het venster begint in de map van de vorige keer en toont alleen kennelbestanden
-    async kies(klaar) {
-      if (this.venster && self.showOpenFilePicker) try { const [h] = await showOpenFilePicker({ ...VENSTER, ...(Spelmap.naam ? { startIn: Spelmap.greep } : {}) }); return klaar(await h.getFile()); } catch (e) { if (e?.name === 'AbortError') return; }
+    // soort = { id, naam, map }: een ander bestand dan een kennel, zoals een renbaan of cijfers (js/laden.js)
+    async kies(klaar, soort) {
+      if (this.venster && self.showOpenFilePicker) try { const [h] = await showOpenFilePicker({ ...VENSTER, ...(soort ? { id: 'red-palulu-' + soort.id, types: [{ ...SOORT[0], description: soort.naam }] } : {}), ...(Spelmap.naam ? { startIn: soort ? await Spelmap.deel(soort.map) : Spelmap.greep } : {}) }); return klaar(await h.getFile()); } catch (e) { if (e?.name === 'AbortError') return; }
       const i = document.createElement('input'); i.type = 'file'; if (!mobiel) i.accept = '.json,application/json'; /* op een telefoon maakt zo'n filter bestanden soms juist onkiesbaar */ i.onchange = () => { if (i.files[0]) klaar(i.files[0]); }; this.vak = i; i.click();
     }
   };
