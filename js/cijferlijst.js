@@ -2,13 +2,15 @@
    Elke regel: pad | naam | eenheid | uitleg. Eenheid: % (het spel rekent met een deel van 1), %0 (al een percentage), x (keer), m, s, m/s, cm, d (dagen), mnd, f (gulden), p (punten op de kaart).
    Een getal zonder regel komt vanzelf onderaan zijn groep, dus er kan niets vergeten worden. */
 const CijferLijst = (() => {
+  /* js/standaardcijfers.js is het bestand met de standaard: per regel [pad, zoals het in de code staat, de standaard]. Alleen waar die twee verschillen, verandert er iets. Het spel leest dat bestand en schrijft er nooit in */
+  const BASIS = {}, inBestand = Array.isArray(globalThis.STANDAARDCIJFERS); try { for (const r of inBestand ? globalThis.STANDAARDCIJFERS : []) if (Array.isArray(r) && typeof r[0] === 'string' && Number.isFinite(r[1]) && Number.isFinite(r[2]) && Math.abs(r[2] - r[1]) > 1e-9 && Spel.cijfer(r[0]) !== undefined) BASIS[r[0]] = r[2]; Spel.zetStandaard(BASIS); } catch (e) { console.warn('js/standaardcijfers.js niet gebruikt', e); } Object.freeze(BASIS);
   const EIG = Spel.EIG, EK = Spel.EK, KL = { A: 'klasse A', B: 'klasse B', C: 'klasse C', V: 'vrije klasse', T: 'titelwedstrijd' }, GES = { reu: 'reuen', teef: 'teven' };
-  const NAAM = { lotje: 'Lotje', tineke: 'Tineke', esmee: 'Esmée', mads: 'Mads', paapie: 'Paapie', evi: 'Evi', tinka: 'Tinka', mikkel: 'Mikkel' }; for (const r of Spel.REUEN) NAAM[r.id] = r.naam;
-  const VAST = ['lotje', 'tineke', 'esmee', 'mads', 'paapie', 'evi', 'tinka', 'mikkel'], STAND = { rustig: 'Rustig inlopen', sprint: 'Met sprintjes', geen: 'Niet inlopen' };
+  const NAAM = { lotje: 'Lotje', tineke: 'Tineke', esmee: 'Esmée', mads: 'Mads', paapie: 'Paapie', evi: 'Evi', tinka: 'Tinka', mikkel: 'Mikkel', kanon: 'Kanonskogel', whippet: 'Alle whippets', greyhound: 'Alle Greyhounds' }; for (const r of Spel.REUEN) NAAM[r.id] = r.naam;
+  const VAST = ['lotje', 'tineke', 'esmee', 'mads', 'paapie', 'evi', 'tinka', 'mikkel', 'kanon'], STAND = { rustig: 'Rustig inlopen', sprint: 'Met sprintjes', geen: 'Niet inlopen' };
   const MOM = { superstart: 'Superstart', slechtestart: 'Slechte start', tevroeg: 'Te vroeg weg', vleugels: 'Vleugels', superbocht: 'Superbocht', wijdebocht: 'Wijde bocht', eindboost: 'Eindboost', pijpleeg: 'Pijp leeg', misstap: 'Misstap', afgeleid: 'Afgeleid', kramp: 'Spierkramp' };
   const naamVan = (o, k) => o[k]?.n || o[k]?.naam || k, MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
   /* ---------- groepen: [id, naam, wat het is, de proef die erbij past] ---------- */
-  const GROEP = [['honden', 'Honden', 'De eigenschappen van de vaste honden en de dekreuen, van 0 tot 99.', 'rennen'], ['eig', 'Gewicht van eigenschappen', 'Wat één punt van een eigenschap waard is in de ren.', 'rennen'], ['snel', 'Snelheid en adem', 'Hoe hard de honden lopen, en hoe dat over de baan verloopt.', 'rennen'], ['start', 'Start', 'De klep van het hok en de eerste sprongen.', 'rennen'], ['bocht', 'Bochten en veld', 'Lijn langs de reling, achterstand en inhalen.', 'rennen'], ['eind', 'Eindsprint', 'De laatste meters.', 'rennen'], ['mom', 'Momenten', 'Meevallers en tegenvallers tijdens de ren.', 'rennen'], ['stuur', 'Boost en stap opzij', 'Wat jij tijdens de ren kunt doen.', ''], ['stoor', 'Storen en duwen', 'Als honden elkaar raken.', 'rennen'], ['inloop', 'Inlopen, moeheid en vorm', 'Wat er voor de ren gebeurt.', 'rennen'], ['bles', 'Blessures', 'Kansen en rustdagen.', 'rennen'], ['train', 'Training', 'Wat elke training oplevert en kost.', 'opgroeien'], ['voer', 'Voer', 'Wat elk voer doet.', 'opgroeien'], ['groei', 'Groei en leeftijd', 'Opgroeien, beste jaren en ouder worden.', 'opgroeien'], ['fok', 'Fokken', 'Nesten, aanleg en bijzondere honden.', 'nesten'], ['buff', 'Buffs', 'Blijvende en tijdelijke extra’s van een hond.', 'rennen'], ['klas', 'Klassen en tegenstanders', 'Hoe sterk de anderen zijn en hoe je promoveert.', 'rennen'], ['geld', 'Geld', 'Prijzengeld, dekgeld en kopen.', 'loopbaan'], ['leven', 'Leven naast de baan', 'Leermeesters, vriendschap en verveling. Dit telt in het spel, maar niet in de proefrennen.', ''], ['weer', 'Weer', 'Regen, plassen en onweer.', 'weer'], ['grey', 'Greyhounds en Paapie', 'De finale van de grote honden.', 'rennen'], ['kans', 'Verwachting op het programma', 'Alleen de kansen die het spel vooraf laat zien. De ren zelf verandert niet.', '']];
+  const GROEP = [['honden', 'Honden', 'De eigenschappen van elke hond, van 0 tot 99. Kies alle whippets of alle Greyhounds tegelijk, of één hond.', 'rennen'], ['eig', 'Gewicht van eigenschappen', 'Wat één punt van een eigenschap waard is in de ren.', 'rennen'], ['snel', 'Snelheid en adem', 'Hoe hard de honden lopen, en hoe dat over de baan verloopt.', 'rennen'], ['start', 'Start', 'De klep van het hok en de eerste sprongen.', 'rennen'], ['bocht', 'Bochten en veld', 'Lijn langs de reling, achterstand en inhalen.', 'rennen'], ['eind', 'Eindsprint', 'De laatste meters.', 'rennen'], ['mom', 'Momenten', 'Meevallers en tegenvallers tijdens de ren.', 'rennen'], ['stuur', 'Boost en stap opzij', 'Wat jij tijdens de ren kunt doen.', ''], ['stoor', 'Storen en duwen', 'Als honden elkaar raken.', 'rennen'], ['inloop', 'Inlopen, moeheid en vorm', 'Wat er voor de ren gebeurt.', 'rennen'], ['bles', 'Blessures', 'Kansen en rustdagen.', 'rennen'], ['train', 'Training', 'Wat elke training oplevert en kost.', 'opgroeien'], ['voer', 'Voer', 'Wat elk voer doet.', 'opgroeien'], ['groei', 'Groei en leeftijd', 'Opgroeien, beste jaren en ouder worden.', 'opgroeien'], ['fok', 'Fokken', 'Nesten, aanleg en bijzondere honden.', 'nesten'], ['buff', 'Buffs', 'Blijvende en tijdelijke extra’s van een hond.', 'rennen'], ['klas', 'Klassen en tegenstanders', 'Hoe sterk de anderen zijn en hoe je promoveert.', 'rennen'], ['geld', 'Geld', 'Prijzengeld, dekgeld en kopen.', 'loopbaan'], ['leven', 'Leven naast de baan', 'Leermeesters, vriendschap en verveling. Dit telt in het spel, maar niet in de proefrennen.', ''], ['weer', 'Weer', 'Regen, plassen en onweer.', 'weer'], ['grey', 'Greyhounds en Paapie', 'De finale van de grote honden.', 'rennen'], ['kans', 'Verwachting op het programma', 'Alleen de kansen die het spel vooraf laat zien. De ren zelf verandert niet.', '']];
   const T = `
 #snel
 BASIS_V.whippet|Basissnelheid whippet|m/s|De kale snelheid. Hier komen de eigenschappen bij en af.
@@ -162,19 +164,19 @@ WARMTE.liep|Warmer als hij al gelopen en uitgelopen heeft|%
 WARMTE.stijf|Kouder als hij niet is uitgelopen|%
 WARMTE.zwak.0|Voordeel van inlopen begint onder start|p
 WARMTE.zwak.1|Voordeel van inlopen is het grootst bij start|p
-WARMTE.geen.traag.0|Niet inlopen, goede starter: later weg|s
-WARMTE.geen.traag.1|Niet inlopen, slechte starter: extra later weg|s
-WARMTE.geen.acc.0|Niet inlopen, goede starter: trager optrekken|%
-WARMTE.geen.acc.1|Niet inlopen, slechte starter: extra trager optrekken|%
-WARMTE.geen.v.0|Niet inlopen, warm weer: langzamer|%
+WARMTE.geen.traag.0|Niet inlopen, altijd: later weg|s
+WARMTE.geen.traag.1|Niet inlopen, koud weer: extra later weg|s
+WARMTE.geen.acc.0|Niet inlopen, altijd: trager optrekken|%
+WARMTE.geen.acc.1|Niet inlopen, koud weer: extra trager optrekken|%
+WARMTE.geen.v.0|Niet inlopen, altijd: langzamer|%
 WARMTE.geen.v.1|Niet inlopen, koud weer: extra langzamer|%
 WARMTE.geen.e|Niet inlopen: adem bij de start|x
-WARMTE.sprint.traag.0|Sprintjes, goede starter: sneller weg|s
-WARMTE.sprint.traag.1|Sprintjes, slechte starter: extra sneller weg|s
-WARMTE.sprint.traag.2|Sprintjes, koud weer: extra sneller weg|s
-WARMTE.sprint.acc.0|Sprintjes, goede starter: beter optrekken|%
-WARMTE.sprint.acc.1|Sprintjes, slechte starter: extra beter optrekken|%
-WARMTE.sprint.acc.2|Sprintjes, koud weer: extra beter optrekken|%
+WARMTE.sprint.traag.0|Sprintjes, altijd: sneller weg|s
+WARMTE.sprint.traag.1|Sprintjes, koud weer: extra sneller weg|s
+WARMTE.sprint.traag.2|Sprintjes, slechte starter: extra sneller weg|s
+WARMTE.sprint.acc.0|Sprintjes, altijd: beter optrekken|%
+WARMTE.sprint.acc.1|Sprintjes, koud weer: extra beter optrekken|%
+WARMTE.sprint.acc.2|Sprintjes, slechte starter: extra beter optrekken|%
 WARMTE.sprint.e|Sprintjes: adem bij de start|x
 LOTJEINLOOP.trek|Lotje trekt aan de lijn, vergeleken met een hond met haar aard|x
 LOTJEINLOOP.min|Lotje trekt elke keer minstens zo lang (boven 0,08 is één keer)|
@@ -341,7 +343,7 @@ HOOG.reu.0|Kleinste reu|cm
 HOOG.reu.1|Grootste reu|cm
 LOOPS|Loops duurt|d
 NALOOPS|Na de loopsheid minder in vorm|d
-NALOOPREM|Na de loopsheid langzamer|m/s
+NALOOPREM|Na de loopsheid minder kracht|%
 #klas
 JAARGROEI|Tegenstanders beter, per jaar na 1991|p
 PROMO|Punten voor promotie of degradatie|st
@@ -416,8 +418,8 @@ OVER.kans|Finale overdoen: kans op vermoeide benen|%
 OVER.rem|Finale overdoen: met vermoeide benen langzamer|%
 BREUK.kans|Kans dat de haas kapotgaat|%
 BREUK.moe|Overlopen maakt moe|p
-BREUK.rem.touw|Gebroken touw: de haas stopt na|m
-BREUK.rem.klos|Kapotte klos: de haas stopt na|m
+BREUK.rem.touw|Gebroken touw: hoe hard de haas remt|m/s²
+BREUK.rem.klos|Kapotte klos: hoe hard de haas remt|m/s²
 #grey
 BASIS_V.greyhound|Basissnelheid Greyhound|m/s
 BASIS_V.opG|Optrekken na de start, Greyhound|
@@ -463,6 +465,7 @@ HAPKANS|Kans op een hap van de haas|%
     const [a, b, c, d] = p.split('.'); switch (a) {
       case 'HOND': return { g: 'honden', h: b, n: EK.includes(c) ? EIG[c] : c === 'stoor' ? `Aanleg om te storen (${+d + 1})` : c, e: 'p', eig: EK.includes(c) };
       case 'JAAR': return { g: 'honden', h: b, n: `${EIG[d]} in ${c}`, e: 'x', jr: +c, eig: true };
+      case 'ALLE': return { g: 'honden', h: b, n: d ? `${EIG[d]} in ${c}` : EIG[c], e: 'p', aj: d ? +c : 0 };
       case 'LENGTE': return { g: 'honden', h: b, n: 'Schofthoogte', e: 'cm' };
       case 'DEKREU': return { g: 'honden', h: b, n: { geld: 'Dekgeld', roem: 'Roem nodig', regen: 'Regenhond', maat: 'Schofthoogte, keer het gemiddelde', bouw: 'Bouw, van fijn (-1) tot stevig (1)' }[c], e: { geld: 'f', roem: 'st', regen: '%', maat: 'x' }[c] || '' };
       case 'ROEM': return { g: 'klas', n: `Roem voor plaats ${+b + 1}`, e: 'st' };
@@ -473,7 +476,7 @@ HAPKANS|Kans op een hap van de haas|%
       case 'PRIJS': return { g: 'geld', n: `${b === 'nat' ? 'Nationaal' : 'Internationaal'}, plaats ${+c + 1}`, e: 'f' };
       case 'MOMX': return { g: 'mom', n: `${MOM[b]}: hoe vaak`, e: 'x', u: 'Zo veel keer vaker of minder vaak dan gewoon. Bij 0 komt het niet meer voor.' };
       case 'MOMENT': return { g: 'mom', n: `${MOM[b]}: ${c === 'v' ? 'snelheid' : 'duurt'}`, e: c === 'v' ? 'x' : 's' };
-      case 'INLOPEN': return { g: c === 'scheur' ? 'bles' : 'inloop', n: `${STAND[b]}: ${{ scheur: 'kans op een spierblessure', laat: 'kans op te laat bij het hok', trek: 'trekken aan de lijn', warm: 'extra stijve spieren', leeg: 'kans op een lege pijp' }[c]}`, e: c === 'trek' ? 'x' : '%' };
+      case 'INLOPEN': return { g: c === 'scheur' ? 'bles' : 'inloop', n: `${STAND[b]}: ${{ scheur: 'kans op een spierblessure', laat: 'kans op te laat bij het hok', trek: 'trekken aan de lijn', warm: 'kans op een spierblessure als hij nog warm is', leeg: 'kans op een lege pijp' }[c]}`, e: c === 'trek' ? 'x' : '%' };
       case 'TRAINING': { const n = naamVan(Spel.TRAINING, b); return { g: 'train', n: `${n}: ${c === 'e' ? EIG[d].toLowerCase() : { moe: 'moeheid', eet: 'honger', w: 'zelf meespelen vanaf' }[c]}`, e: c === 'e' ? 'x' : c === 'moe' ? 'p' : c === 'w' ? 'mnd' : '' }; }
       case 'VOEDING': { const n = naamVan(Spel.VOEDING, b); return { g: 'voer', n: `${n}: ${c === 'e' ? EIG[d].toLowerCase() : { a: 'al het andere leren', kcal: 'voedingswaarde', moe: 'moeheid', vorm: 'vorm', geld: 'kosten' }[c]}`, e: c === 'e' || c === 'a' ? 'x' : c === 'geld' ? 'f' : c === 'kcal' ? '' : 'p' }; }
       case 'TOPJAREN': return { g: 'groei', n: `${EIG[b]}: ${['beste jaren vanaf', 'beste jaren tot', 'daarna minder per maand'][c]}`, e: c === '2' ? '%' : 'mnd' };
@@ -486,18 +489,20 @@ HAPKANS|Kans op een hap van de haas|%
     } return null;
   }
   // wat een getal wel is, maar geen statistiek: vachtkleur, aan of uit, en het dubbel van een dekreu
-  const NIET = /(\.|^)(goed|git|vaal|effen|neutraal)$|\.tint\.|^DEKREU\.\w+\.gen\.|^KLEP\.(weg|grey)$|^START\.klep$/;
+  const NIET = /(\.|^)(goed|git|vaal|effen|neutraal)$|\.tint\.|^DEKREU\.\w+\.gen\.|^KLEP\.(weg|grey)$|^START\.klep$|^NIV\.T$/; // NIV.T gebruikt het spel niet
   const DEC = x => { const s = String(+(+x).toPrecision(6)); return s.includes('.') ? s.split('.')[1].length : 0; };
   function maak(pad) {
     const st = Spel.standaard(pad), q = G[pad] || familie(pad) || { g: 'kans', n: pad, e: '' }, s = q.e === '%' ? 100 : 1, v = st * s, i = { pad, st, ...q, s }; if (!q.n) i.n = pad;
     if (/^ZWAKKE/.test(pad)) return i; const a = Math.abs(v), kansje = q.e === '%' && st >= 0 && /kans|deel|komt|scheuring|Kan |eigenwijs|erft|kan al|kan zonder/i.test(i.n);
     if (q.e === 'p' && !/moe|adem|toeval|extra|kost|duw|vorm |lager/i.test(i.n) && pad !== 'RUSTVORM.af' && v >= 0) { i.min = q.eig ? 1 : 0; i.max = 99; i.stap = 1; } else if (q.e === 'st') { i.min = 0; i.max = Math.max(4, Math.ceil(v * 3)); i.stap = 1; } else if (q.e === 'x') { i.min = Math.abs(v - 1) < .12 && v ? rond(v - Math.max(.05, Math.abs(v - 1) * 4), 3) : 0; i.max = Math.abs(v - 1) < .12 && v && !/hoe vaak|vaker|leren|kosten/.test(i.n) ? rond(v + Math.max(.05, Math.abs(v - 1) * 4), 3) : rond(Math.max(3, v * 3), 2); }
     else if (q.e === 'cm') { i.min = 38; i.max = 62; i.stap = .5; } else if (v < 0) { i.min = v * 3; i.max = a * 2; } else { i.min = 0; i.max = v ? v * 3 : q.e === '%' ? 20 : 5; if (kansje) i.max = Math.min(100, Math.max(i.max, 1)); }
+    if (p0(pad) === 'ALLE') { i.min = -40; i.max = 40; i.stap = 1; }
     if (q.jr) { i.min = .05; i.max = 3; i.stap = .01; } // de editor laat dit zien als cijfer op de kaart, zie js/cijfereditor.js
     // een basissnelheid of rem mag niet op nul: dan komt niemand binnen
     if (/^CRUISE\.(tot|spaar|adem)$/.test(pad)) { i.min = 0; i.max = 100; } if (/^BASIS_V\.(whippet|greyhound)$/.test(pad)) { i.min = 10; i.max = 22; } if (/^(BASIS_V\.op|BASIS_V\.opG)$/.test(pad)) { i.min = 1; i.max = 12; } if (/^(START\.rem|START\.remG|WIND)$/.test(pad)) { i.min = .8; i.max = 1.15; } if (/^LOOP\.\w+\.kop$/.test(pad)) { i.min = .9; i.max = 1.25; } if (/^ADEM\.verlies$|^KRAP$/.test(pad)) i.max = 40; if (pad === 'KLEP.duur') i.min = .05; if (/^KLEP\.deel/.test(pad)) { i.min = 1; i.max = 95; } if (pad === 'SPURT.laatst') i.min = 10; if (pad === 'SPURT.m') i.min = 10; if (/\.straal$|^SPURT\.bij$|^TURBO\.over$|^TREK\.[pk]$|^ADEM\.leeg$/.test(pad)) i.min = Math.max(1.1, v * .3); if (pad === 'KENNELMAX') { i.min = 1; i.max = 24; } if (/^POULE/.test(pad)) { i.min = 6; i.max = 30; } if (pad === 'GREY.n') { i.min = 12; i.max = 40; } if (/^(STOPT|GREY\.stopt)/.test(pad)) { i.min = 40; i.max = 140; } if (pad === 'PROMO') i.min = 10; if (/^LIJN/.test(pad)) { i.min = 0; i.max = pad === 'LIJN.naar' ? .45 : .3; i.stap = .05; } if (/^HITBOX/.test(pad) && v) { i.min = v * .4; i.max = v * 1.8; } if (/^LOTJEGROEI/.test(pad) && q.e === '%') { i.min = -20; i.max = 30; } if (/^TOPJAREN\.\w+\.[01]$|^RIJP\.\d\.0$/.test(pad)) { i.min = 1; i.max = Math.max(110, v); } if (/^LOTJE91\.(van|tot)$/.test(pad)) { i.min = 30; i.max = 110; } if (/^DEKREU\.\w+\.bouw$/.test(pad)) { i.min = -1; i.max = 1; i.stap = .05; } if (/^DEKREU\.\w+\.maat$/.test(pad)) { i.min = .85; i.max = 1.2; i.stap = .005; } if (pad === 'WARMTE.zomer') { i.min = 1; i.max = 365; } if (/^WGBAAN/.test(pad)) i.min = .001; if (/^BOOST\.v$|^OPZIJ\.v$/.test(pad)) { i.min = .95; i.max = 1.2; } if (pad === 'REGEN.altijd') i.max = 20; if (pad === 'SPREID') { i.min = 0; i.max = 6; i.stap = .05; } if (pad === 'BAAN.bang') { i.min = -10; i.max = 0; } if (q.e === '%' && v <= 100 && !/^START\.sprong/.test(pad)) i.max = Math.min(100, i.max); if (/^(LEER|TREK\.moe|CONDITIE|RUSTVORM)/.test(pad) && q.e === 'p') i.max = Math.min(100, i.max);
     if (!i.stap) { const r = i.max - i.min, p = 10 ** Math.floor(Math.log10(r / 100 || 1)); i.stap = +(r / 100 >= 5 * p ? 5 * p : r / 100 >= 2 * p ? 2 * p : p).toPrecision(1); if (/^(d|mnd|f|dagnr)$/.test(q.e)) i.stap = Math.max(1, Math.round(i.stap)); } i.min = +(+i.min).toPrecision(4); i.max = +(+i.max).toPrecision(4); i.dec = Math.min(6, Math.max(DEC(v), DEC(i.stap))); return i;
   }
+  function p0(x) { return x.split('.')[0]; }
   function rond(x, n = 2) { return Math.round(x * 10 ** n) / 10 ** n; }
   const alles = []; (function loop(o, p, d) { for (const k of Object.keys(o)) { const v = o[k], q = p ? p + '.' + k : k; if (typeof v === 'number') alles.push(q); else if (v && typeof v === 'object' && d < 7) { if (/^HOND\.\w+$/.test(p) && EK.includes(k)) alles.push(q); else loop(v, q, d + 1); } } })(Spel.REG, '', 0);
   const volg = Object.keys(G), lijst = alles.filter(p => !NIET.test(p)).map(p => maak(p.replace(/^LOS\./, ''))), op = Object.fromEntries(lijst.map(i => [i.pad, i]));
@@ -515,7 +520,7 @@ HAPKANS|Kans op een hap van de haas|%
     { n: 'Rijke wedstrijden', x: 'Al het prijzengeld gaat keer twee.', taak: '', maal: Object.fromEntries(['nat', 'int'].flatMap(k => [0, 1, 2, 3, 4, 5].map(i => [`PRIJS.${k}.${i}`, 2]))) }
   ].map(q => ({ ...q, l: [...Object.entries(q.zet || {}), ...Object.entries(q.maal || {}).map(([p, m]) => [p, op[p].st * m])] }));
   const EENHEID = { '%': '%', x: '×', m: 'm', s: 's', 'm/s': 'm/s', cm: 'cm', d: 'dagen', mnd: 'maanden', f: 'gulden', p: '', st: '', dagnr: 'e dag' };
-  return { GROEP, IDEE, lijst, op, NAAM, VAST, HONDEN: [...VAST, ...Spel.REUEN.map(r => r.id).filter(id => !VAST.includes(id))], los: lijst.filter(i => !G[i.pad] && !familie(i.pad)).map(i => i.pad),
+  return { BASIS, inBestand, GROEP, IDEE, lijst, op, NAAM, VAST, HONDEN: [...VAST, ...Spel.REUEN.map(r => r.id).filter(id => !VAST.includes(id))], los: lijst.filter(i => !G[i.pad] && !familie(i.pad)).map(i => i.pad),
     eenheid: i => EENHEID[i.e] ?? i.e, kaart: (i, x) => x * i.s, spel: (i, x) => +(x / i.s).toPrecision(9),
     // zoals het in beeld staat, met een komma
     tekst: (i, x = i.st) => { const v = x * i.s; return String(+v.toFixed(Math.max(i.dec, Math.abs(v) < 1 && v ? 3 : 0))).replace('.', ',').replace('-', '−'); } };

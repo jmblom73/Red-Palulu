@@ -3,7 +3,7 @@
 const Meting = (() => {
   const N = Math.max(1, Math.min(6, (navigator.hardwareConcurrency || 2) - 1)), PER = { rennen: 10, loopbaan: 1, opgroeien: 30, nesten: 25, weer: 5 }; let werkers = [], kapot = 0, rij = [], hier = null, tikt = 0, url = '';
   const tel = (a, b) => { for (const k in b) { const v = b[k]; if (typeof v === 'number') a[k] = (a[k] || 0) + v; else if (Array.isArray(v)) { const q = a[k] ||= []; v.forEach((x, i) => { q[i] = (q[i] || 0) + x; }); } else if (v && typeof v === 'object') tel(a[k] ||= {}, v); } return a; };
-  const bron = () => `const SpelBron = ${SpelBron.toString()};\nconst MeetBron = ${MeetBron.toString()};\nlet meet; onmessage = e => { const m = e.data; try { meet ||= MeetBron(SpelBron({})); const r = meet(m, x => postMessage({ id: m.id, stap: x })); postMessage({ id: m.id, r }); } catch (x) { postMessage({ id: m.id, fout: String(x && x.stack || x).slice(0, 400) }); } };`;
+  const bron = () => `const SpelBron = ${SpelBron.toString()};\nconst MeetBron = ${MeetBron.toString()};\nlet meet; onmessage = e => { const m = e.data; try { meet ||= (q => { q.zetStandaard(${JSON.stringify(CijferLijst.BASIS)}); return MeetBron(q); })(SpelBron({})); const r = meet(m, x => postMessage({ id: m.id, stap: x })); postMessage({ id: m.id, r }); } catch (x) { postMessage({ id: m.id, fout: String(x && x.stack || x).slice(0, 400) }); } };`;
   function klaarMet(w, d) { const t = w.t; if (d.stap) { if (t && !t.p.weg) t.p.stap?.(d.stap); return; } w.t = null; if (t && !t.p.weg) { if (d.fout) t.p.fout(new Error(d.fout)); else t.p.deel(t, d.r); } geef(); }
   function maakWerkers() {
     if (werkers.length || kapot) return; try { url ||= URL.createObjectURL(new Blob([bron()], { type: 'text/javascript' })); for (let i = 0; i < N; i++) { const w = { w: new Worker(url), t: null }; w.w.onmessage = e => klaarMet(w, e.data); w.w.onerror = e => { e.preventDefault?.(); naarHier(); }; werkers.push(w); } } catch (e) { naarHier(); }
@@ -11,7 +11,7 @@ const Meting = (() => {
   // geen workers? Dan hier, een paar rennen per keer, zodat de knoppen blijven werken
   function naarHier() { if (kapot) return; kapot = 1; const open = werkers.map(w => w.t).filter(Boolean); werkers.forEach(w => w.w.terminate()); werkers = []; rij.unshift(...open); geef(); }
   function geef() {
-    rij = rij.filter(t => !t.p.weg); if (kapot) { if (!tikt && rij.length) { tikt = 1; setTimeout(() => { tikt = 0; const t = rij.shift(); if (t && !t.p.weg) { try { hier ||= MeetBron(SpelBron({})); t.p.deel(t, hier(t.m, x => t.p.stap?.(x))); } catch (e) { t.p.fout(e); } } geef(); }, 12); } return; }
+    rij = rij.filter(t => !t.p.weg); if (kapot) { if (!tikt && rij.length) { tikt = 1; setTimeout(() => { tikt = 0; const t = rij.shift(); if (t && !t.p.weg) { try { hier ||= (q => { q.zetStandaard(CijferLijst.BASIS); return MeetBron(q); })(SpelBron({})); t.p.deel(t, hier(t.m, x => t.p.stap?.(x))); } catch (e) { t.p.fout(e); } } geef(); }, 12); } return; }
     maakWerkers(); for (const w of werkers) if (!w.t && rij.length) { w.t = rij.shift(); w.w.postMessage({ ...w.t.m, id: w.t.id }); }
   }
   let nr = 0; const kluis = new Map(), sleutel = v => JSON.stringify([v.taak, v.o, Object.entries(v.w).sort((a, b) => a[0] < b[0] ? -1 : 1), v.banen || 0, v.zaad || 1]);

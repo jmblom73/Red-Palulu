@@ -1,8 +1,8 @@
 /* CijferWerk: de eigen cijfers uit de cijfereditor (js/cijfereditor.js), wens van Jeroen, 29-12-2026: "een editor waarmee ik zelf (theoretisch) alle statistieken in het spel kan aanpassen".
    Een stand is { pad: getal }, met het getal zoals het spel ermee rekent (js/spel.js, zetCijfers). Alleen wat anders is dan gewoon wordt bewaard.
-   VAST: cijfers die voor iedereen in het spel zitten. Een eigen stand in deze browser of bij het account gaat voor. */
+   De standaard staat in js/standaardcijfers.js. Een eigen stand in deze browser of bij het account gaat voor. */
 const CijferWerk = (() => {
-  const VAST = {/*VAST*/}, SL = 'red-palulu-cijfers-1'; let eigen = null, col = null;
+  const VAST = Object.freeze({}) /* de standaard: niets anders dan js/standaardcijfers.js. Dat bestand leest alleen js/cijferlijst.js, en geen enkele knop schrijft erin (Jeroen, 31-12-2026) */, SL = 'red-palulu-cijfers-1'; let eigen = null, col = null;
   // alles van buiten (bestand, account) wordt nagekeken: alleen bekende namen, en getallen binnen de grenzen
   function schoon(w) { const u = {}; if (!w || typeof w !== 'object' || Array.isArray(w)) return u; for (const p of Object.keys(w)) { const i = Object.hasOwn(CijferLijst.op, p) && CijferLijst.op[p]; if (!i || !Number.isFinite(w[p])) continue; const x = CijferLijst.spel(i, Math.min(i.max, Math.max(i.min, CijferLijst.kaart(i, w[p])))); if (Math.abs(x - i.st) > Math.max(1e-9, Math.abs(i.st) * 1e-6)) u[p] = x; } return u; }
   const lees = () => { try { const q = JSON.parse(localStorage.getItem(SL) || 'null'); return q && Number.isFinite(q.op) ? { op: q.op, w: schoon(q.w) } : null; } catch (e) { return null; } };
