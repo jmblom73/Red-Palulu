@@ -1026,8 +1026,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['WARMTE.zwaai', 0.4, 0.4], // Verschil tussen zomer en winter (in beeld 40%)
   ['WARMTE.dag', 0.16, 0.16], // Verschil per dag (in beeld 16%)
   ['WARMTE.nat', 0.22, 0.22], // Kouder als het regent (in beeld 22%)
-  ['WARMTE.liep', 0.32, 0.32], // Warmer als hij al gelopen en uitgelopen heeft (in beeld 32%)
-  ['WARMTE.stijf', 0.15, 0.15], // Kouder als hij niet is uitgelopen (in beeld 15%)
+  ['WARMTE.liep', 0.32, 0.32], // Warmer als hij al gelopen heeft (in beeld 32%)
   ['WARMTE.zwak.0', 78, 78], // Voordeel van inlopen begint onder start
   ['WARMTE.zwak.1', 45, 45], // Voordeel van inlopen is het grootst bij start
   ['WARMTE.geen.traag.0', -0.004, -0.004], // Niet inlopen, altijd: later weg, s
@@ -1055,10 +1054,9 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['TREK.grens.1', 0.35, 0.35], // Trekken: grens licht moe (in beeld 35%)
   ['TREK.grens.2', 0.6, 0.6], // Trekken: grens moe (in beeld 60%)
   ['TREK.grens.3', 0.85, 0.85], // Trekken: grens erg moe (in beeld 85%)
-  ['UITLOOP.duur', 20, 20], // Uitlopen duurt, s
-  ['UITLOOP.stijf', 0.4, 0.4], // Stijf als er minder is uitgelopen dan (in beeld 40%)
-  ['UITLOOP.moe', 0.65, 0.65], // Ergste moeheid voorbij na (in beeld 65%)
-  ['UITLOOP.reken', 0.5, 0.5], // Uitlopen bij een uitgerekende ren (in beeld 50%)
+  ['UITLOOP.duur', 8, 8], // Uitloopfilmpje duurt, s
+  ['UITLOOP.rust', 5, 5], // Vermoeidheid eraf tussen twee rennen
+  ['UITLOOP.eind', 9, 9], // Vermoeidheid eraf na de laatste ren
   ['INLOPEN.geen.warm', 0.03, 0.03], // Niet inlopen: kans op een spierblessure als hij nog warm is (in beeld 3%)
   ['INLOPEN.geen.laat', 0, 0], // Niet inlopen: kans op te laat bij het hok (in beeld 0%)
   ['INLOPEN.geen.trek', 0, 0], // Niet inlopen: trekken aan de lijn, ×
@@ -1385,12 +1383,6 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['TIJDELIJK.tank.d', 14, 14], // Volle tank: duurt, dagen
   ['TIJDELIJK.tank.mom.eindboost', 1.3, 1.3], // Volle tank: hoe vaak tweede adem, ×
   ['TIJDELIJK.tank.mom.pijpleeg', 0.5, 0.5], // Volle tank: hoe vaak pijp leeg, ×
-  ['TIJDELIJK.stijf.d', 1, 1], // Stijve poten: duurt, dagen
-  ['TIJDELIJK.stijf.v', -0.035, -0.035], // Stijve poten: m/s harder, m/s
-  ['TIJDELIJK.stijf.mom.slechtestart', 1.6, 1.6], // Stijve poten: hoe vaak slechte start, ×
-  ['TIJDELIJK.stram.d', 14, 14], // Stramme spieren: duurt, dagen
-  ['TIJDELIJK.stram.v', -0.045, -0.045], // Stramme spieren: m/s harder, m/s
-  ['TIJDELIJK.stram.mom.slechtestart', 1.6, 1.6], // Stramme spieren: hoe vaak slechte start, ×
   ['TIJDELIJK.deuk.d', 14, 14], // Deuk in het zelfvertrouwen: duurt, dagen
   ['TIJDELIJK.deuk.v', -0.03, -0.03], // Deuk in het zelfvertrouwen: m/s harder, m/s
   ['TIJDELIJK.hap.d', 400, 400], // Haas gepakt: duurt, dagen
@@ -1484,6 +1476,23 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['LEEN.maand', 17, 17], // Leenhond: leeftijd, maanden
   ['LEEN.dagen', 3, 3], // Leenhond: zo veel wedstrijden blijft hij
   ['LEEN.prijs', 350, 350], // Leenhond: houden kost, gulden
+  ['HEK.kans', 0.75, 0.75], // Aan het hek: kans op een praatje na een verloren dag (in beeld 75%)
+  ['HEK.wen', 6, 6], // Aan het hek: zo veel praatjes met die kans
+  ['HEK.later', 0.4, 0.4], // Aan het hek: de kans daarna (in beeld 40%)
+  ['HEK.tip', 0.25, 0.25], // Aan het hek: zo veel meer leert je hond met een tip (in beeld 25%)
+  ['HEK.dagen', 4, 4], // Aan het hek: zo veel wedstrijden blijft een revanche staan
+  ['HEK.roem', 2, 2], // Aan het hek: aanzien voor een gewonnen revanche
+  ['HEK.pup', 1.5, 1.5], // Aan het hek: een beloofde pup brengt zo veel keer de gewone prijs op, ×
+  ['HEK.lijst', 3, 3], // Aan het hek: zo veel mensen wachten hooguit op een pup
+  ['HEK.krap', 0.12, 0.12], // Aan het hek: krap verloren is minder dan, s
+  ['HEK.ruim', 0.5, 0.5], // Aan het hek: ruim verloren is meer dan, s
+  ['JAARDOEL.roem.0', 5, 5], // Doel voor het seizoen: aanzien voor een rustig doel
+  ['JAARDOEL.roem.1', 10, 10], // Doel voor het seizoen: aanzien voor een stevig doel
+  ['JAARDOEL.roem.2', 20, 20], // Doel voor het seizoen: aanzien voor een gewaagd doel
+  ['JAARDOEL.half', 8, 8], // Doel voor het seizoen: later kiezen kan met minstens zo veel wedstrijddagen over
+  ['JAARDOEL.rivaal', 3, 3], // Doel voor het seizoen: zo vaak eerder binnen dan een rivaal
+  ['JAARDOEL.opdracht', 8, 8], // Doel voor het seizoen: opdrachten van de dag in een heel jaar
+  ['JAARDOEL.spaar', 300, 300], // Doel voor het seizoen: zo veel sparen, gulden
   ['OPNIEUW.na', 3, 3], // Opnieuw in 1987 met een eigen pup: na zo veel seizoenen
   ['LES.vanaf', 42, 42], // Leermeester vanaf, maanden
   ['LES.inzicht', 66, 66], // Leermeester vanaf koersinzicht

@@ -53,8 +53,8 @@ const Hond3D = (() => {
     T.forEach(([x, w, o], i) => { const y = L(x) - .0012 * zacht(i, 12, 15); for (let j = 0; j <= M; j++) { const t = (j - 3) / (M - 6); let py, z; if (j < 3 || j > M - 3) { const s = j < 3 ? 1 : -1, k = j < 3 ? 3 - j : j - M + 3; z = s * w * (1 - .1 * k - .06 * (k > 2)); py = y - [0, -.0006, .0004, .0045][k]; } else { const a = t * Math.PI, c = Math.cos(a), q = Math.sin(a); z = w * Math.sign(c) * Math.pow(Math.abs(c), .72); py = y - (y - o) * Math.pow(q, .8); } P.push(x, py, z); } if (i) for (let j = 0; j < M; j++) { const a = (i - 1) * (M + 1) + j, e = a + M + 1; I.push(a, a + 1, e, e, a + 1, e + 1); } });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('schelp', new THREE.Float32BufferAttribute(Float32Array.from({ length: P.length / 3 }, (_, i) => { const j = i % (M + 1); return j < 2 || j > M - 2 ? 1.33 : 0; }), 1)); g.setIndex(I); g.setAttribute('rust', g.attributes.position.clone()); return opSnuit(g);
   }
-  const korfAi = () => { // korf op de maat van de AI-kop: ringen om de snuit, met ruimte eromheen
-    const L = [], r = .00105, r3 = [[.352, .5842, .652, .0272, .0055], [.4, .5838, .6343, .0205, .0065], [.44, .5812, .6225, .0175, .0075], [.471, .588, .6135, .0125, .0095]].map(([x, a, b, z, m]) => { const o = snuitVorm(x, a, z), t = snuitVorm(x, b, z), l = Math.hypot(t[0] - o[0], t[1] - o[1]), u = [(t[0] - o[0]) / l, (t[1] - o[1]) / l], h = l / 2 + m; return { c: [(o[0] + t[0]) / 2, (o[1] + t[1]) / 2], u: [u[0] * h, u[1] * h], z: o[2] + m * .85 }; });
+  const korfAi = (dik = 1) => { // korf op de maat van de AI-kop: ringen om de snuit, met ruimte eromheen. dik: een gelakte korf in de kleur van de kennel heeft dikkere draden, dan zie je hem van verder
+    const L = [], r = .00105 * dik, r3 = [[.352, .5842, .652, .0272, .0055], [.4, .5838, .6343, .0205, .0065], [.44, .5812, .6225, .0175, .0075], [.471, .588, .6135, .0125, .0095]].map(([x, a, b, z, m]) => { const o = snuitVorm(x, a, z), t = snuitVorm(x, b, z), l = Math.hypot(t[0] - o[0], t[1] - o[1]), u = [(t[0] - o[0]) / l, (t[1] - o[1]) / l], h = l / 2 + m; return { c: [(o[0] + t[0]) / 2, (o[1] + t[1]) / 2], u: [u[0] * h, u[1] * h], z: o[2] + m * .85 }; });
     { const e = r3[3], n = Math.hypot(...e.u), v = [e.u[1] / n, -e.u[0] / n]; e.c[0] += v[0] * .012; e.c[1] += v[1] * .012; r3.push({ c: [e.c[0] + v[0] * .013, e.c[1] + v[1] * .013], u: e.u.map(q => q * .35), z: e.z * .35 }); }
     const pt = (q, s, c) => new THREE.Vector3(q.c[0] + q.u[0] * s, q.c[1] + q.u[1] * s, q.z * c);
     for (const q of r3.slice(0, 4)) L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([...Array(16)].map((_, i) => pt(q, Math.sin(i / 16 * 6.283), Math.cos(i / 16 * 6.283))), true), 40, r, 5, true));
@@ -321,8 +321,8 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     for (const g of lijst) { P.set(g.attributes.position.array, a * 3); N.set(g.attributes.normal.array, a * 3); for (let i = 0; i < g.index.count; i++) I[b++] = g.index.array[i] + a; a += g.attributes.position.count; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); return g;
   }
-  function korf() {
-    const L = [], r = .00105, ring = (x, y, ry, rz) => { const c = new THREE.CatmullRomCurve3([...Array(12)].map((_, i) => new THREE.Vector3(x + Math.sin(i / 12 * 6.283) * ry * .18, y + Math.sin(i / 12 * 6.283) * ry, Math.cos(i / 12 * 6.283) * rz)), true); L.push(new THREE.TubeGeometry(c, 28, r, 5, true)); };
+  function korf(dik = 1) {
+    const L = [], r = .00105 * dik, ring = (x, y, ry, rz) => { const c = new THREE.CatmullRomCurve3([...Array(12)].map((_, i) => new THREE.Vector3(x + Math.sin(i / 12 * 6.283) * ry * .18, y + Math.sin(i / 12 * 6.283) * ry, Math.cos(i / 12 * 6.283) * rz)), true); L.push(new THREE.TubeGeometry(c, 28, r, 5, true)); };
     ring(.355, .612, .037, .034); ring(.4, .605, .031, .029); ring(.44, .598, .028, .026); ring(.476, .592, .023, .021);
     for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, s = Math.sin(a), c = Math.cos(a); L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[.355, .612, .037, .034], [.4, .605, .031, .029], [.44, .598, .028, .026], [.476, .592, .023, .021], [.49, .589, .008, .007]].map(q => new THREE.Vector3(q[0] + s * q[2] * .18, q[1] + s * q[2], c * q[3]))), 18, r, 5)); }
     L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(.355, .616, .034), new THREE.Vector3(.3, .625, .036), new THREE.Vector3(.262, .652, .02), new THREE.Vector3(.255, .66, 0), new THREE.Vector3(.262, .652, -.02), new THREE.Vector3(.3, .625, -.036), new THREE.Vector3(.355, .616, -.034)]), 30, .0022, 5));
@@ -476,13 +476,15 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     };
     return m;
   }
-  const dekTex = {};
-  function dekTextuur(nr, br = 256) { // br: breedte, voor de brede nummerborden op het starthok
-    const id = nr + '-' + br; if (dekTex[id]) return dekTex[id];
-    const c = document.createElement('canvas'), bord = br > 256, tx = Math.max(1, Kwaliteit.d.tx); c.width = br * tx; c.height = 256 * tx; const g = c.getContext('2d'); g.scale(tx, tx); const D = [['#b5162a', '#f1ece2'], ['#17468f', '#f1ece2'], ['#efece3', '#131214'], ['#17171a', '#f1ece2'], ['#f0ad22', '#1a181a'], ['#f4f1ea', '#c4141f']][nr];
+  const dekTex = {}, DRINK = [-1.1, .08];
+  function dekTextuur(nr, br = 256, eigen) { // br: breedte, voor de brede nummerborden op het starthok. eigen: [stof, strepen], de kleur van de kennel (js/jaardoel.js)
+    const id = nr + '-' + br + (eigen || ''); if (dekTex[id]) return dekTex[id];
+    const c = document.createElement('canvas'), bord = br > 256, tx = Math.max(1, Kwaliteit.d.tx); c.width = br * tx; c.height = 256 * tx; const g = c.getContext('2d'); g.scale(tx, tx); const D = [['#b5162a', '#f1ece2'], ['#17468f', '#f1ece2'], ['#efece3', '#131214'], ['#17171a', '#f1ece2'], ['#f0ad22', '#1a181a'], ['#f4f1ea', '#c4141f'], ['#7d2a25', '#ead9b2'], ['#eef0ec', '#2f62a0']][nr]; if (eigen) [D[0], D[1]] = nr === 7 ? [D[0], eigen[0]] : eigen;
     g.fillStyle = D[0]; g.fillRect(0, 0, br, 256);
     // dek 6: verticaal zwart-wit gestreept (verteld door Jeroen). De strepen liggen gelijk om het midden, zodat ze over de rug doorlopen
     if (nr === 5) { g.fillStyle = '#17171a'; const s = bord ? br / 17 : 64 / 3; for (let x = br / 2 - s / 2 - 2 * s * Math.ceil(br / 4 / s); x < br; x += 2 * s) g.fillRect(x, 0, s, 256); }
+    // 6: een geruite deken en 7: een natte handdoek, voor na de ren bij de auto (js/toneel.js, uitlopen). Daar staat geen nummer op
+    if (nr > 5) { const baan = (kl, a, l) => { g.fillStyle = kl; for (const [m, b] of l) { g.globalAlpha = a; g.fillRect(m - b / 2, 0, b, 256); if (nr === 6) g.fillRect(0, m - b / 2, br, b); } g.globalAlpha = 1; }; if (nr === 6) { baan(eigen ? '#101114' : '#1f3a2c', eigen ? .34 : .62, [[32, 40], [160, 40]]); baan(eigen ? '#101114' : '#2b1512', eigen ? .22 : .4, [[96, 26], [224, 26]]); baan(D[1], .8, [[64, 5], [128, 5], [192, 5], [1, 5]]); } else baan(D[1], .85, [[26, 14], [48, 5], [208, 5], [230, 14]]); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Kwaliteit.d.an; t.wrapS = THREE.RepeatWrapping; return dekTex[id] = t; }
     // cijfers van opgenaaide band, zoals op de foto van Ookmeer: de 1 is een rechte streep, de 3 heeft hoeken
     g.strokeStyle = D[1]; g.lineWidth = 17; g.lineJoin = 'miter'; g.lineCap = 'butt'; g.translate(br / 2, bord ? 128 : 130); if (bord) g.scale(1.4, 1.4); g.beginPath();
     [() => { g.moveTo(0, -62); g.lineTo(0, 62); }, () => { g.moveTo(-31, -26); g.bezierCurveTo(-30, -66, 33, -66, 31, -24); g.bezierCurveTo(30, 0, -12, 22, -30, 51); g.lineTo(38, 51); }, () => { g.moveTo(-33, -34); g.lineTo(-18, -51); g.lineTo(16, -51); g.lineTo(30, -36); g.lineTo(30, -16); g.lineTo(14, -2); g.lineTo(-8, -2); g.moveTo(14, -2); g.lineTo(32, 14); g.lineTo(32, 36); g.lineTo(16, 51); g.lineTo(-18, 51); g.lineTo(-34, 34); }, () => { g.moveTo(-10, -62); g.lineTo(-32, 20); g.lineTo(40, 20); g.moveTo(17, -22); g.lineTo(17, 62); }, () => { g.moveTo(32, -51); g.lineTo(-24, -51); g.lineTo(-28, -8); g.bezierCurveTo(-6, -22, 34, -18, 33, 16); g.bezierCurveTo(32, 58, -20, 62, -34, 36); }, () => { g.moveTo(24, -56); g.bezierCurveTo(-14, -50, -32, -14, -31, 18); g.bezierCurveTo(-30, 62, 32, 62, 32, 20); g.bezierCurveTo(32, -18, -26, -16, -30, 16); }][nr](); if (nr === 5) { g.strokeStyle = D[0]; g.lineWidth = 34; g.lineJoin = 'round'; g.stroke(); g.strokeStyle = D[1]; g.lineWidth = 17; } g.stroke();
@@ -506,10 +508,10 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
   `;
   // de zoom langs de hele rand: b = hoe breed de omgevouwen stof is, n = waar de naad zit. Dek 4 heeft een witte bies, zoals op de foto van Ookmeer; de andere dekken een zoom in hun eigen kleur
   const ZOOM = { b: '.0115', n: '.0092' };
-  function dekMat(nr, bw, wap, duw) {
+  function dekMat(nr, bw, wap, duw, eigen) {
     const m = new THREE.MeshPhysicalMaterial({ roughness: .62, side: THREE.DoubleSide, sheen: .3, sheenRoughness: .5, envMapIntensity: .7 });
     m.onBeforeCompile = s => { s.uniforms.uMasker = Kwaliteit.masker; s.fragmentShader = 'uniform float uMasker;\n' + s.fragmentShader;
-      if (duw) { s.uniforms.uDuw = { value: duw.t }; s.uniforms.uDij = duw.u; } s.uniforms.uT = { value: dekTextuur(nr) }; s.uniforms.uBand = { value: new THREE.Color(nr === 4 ? '#1c1a1b' : '#dcdad2') }; s.uniforms.uZoom = { value: new THREE.Color(['#d98590', '#8fb0dc', '#a9a69c', '#f1ece2', '#8a5a08', '#8d8b86'][nr]) }; s.uniforms.uBies = { value: nr === 3 ? 1 : 0 }; s.uniforms.uBw = { value: bw || new THREE.Vector4() }; s.uniforms.uWap = wap || { value: new THREE.Vector4() }; s.uniforms.uVuil = vuilVan(bw);
+      if (duw) { s.uniforms.uDuw = { value: duw.t }; s.uniforms.uDij = duw.u; } s.uniforms.uT = { value: dekTextuur(nr, 256, eigen) }; s.uniforms.uBand = { value: new THREE.Color(nr === 4 ? '#1c1a1b' : '#dcdad2') }; s.uniforms.uZoom = { value: new THREE.Color(['#d98590', '#8fb0dc', '#a9a69c', '#f1ece2', '#8a5a08', '#8d8b86', eigen ? eigen[1] : '#d9c294', '#c9cfcc'][nr]) }; s.uniforms.uBies = { value: nr === 3 ? 1 : 0 }; s.uniforms.uBw = { value: bw || new THREE.Vector4() }; s.uniforms.uWap = wap || { value: new THREE.Vector4() }; s.uniforms.uVuil = vuilVan(bw);
       s.vertexShader = (duw ? '#define DUW\n' : '') + 'varying vec3 vR;varying vec2 vPl;attribute vec3 rust;\n' + BOUW + STOF + s.vertexShader.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
         float kant=rust.z<0.?-1.:1.,vrij=1.-lint,l0=los(rust,kant)*vrij;vPl=vec2(plooi,lint);vec3 nD=normal;\n#ifdef DUW\nvec4 dw=duw(kant);if(lint<.5)nD=dw.yzw;\n#endif\n
         if(lint<.5){vec3 n=normalize(nD),u=normalize(cross(vec3(0.,1.,.01),n)),w=cross(n,u);const float E=.004;objectNormal=normalize(n-u*(los(rust+u*E,kant)-l0)/E-w*(los(rust+w*E,kant)-l0)/E);} // de helling van de stof geeft licht en schaduw in de plooien`)
@@ -571,7 +573,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
   function vormen(ras = 'whippet') {
     if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; AI = isAi(ras); zetLijf(AI ? ras : 'ai'); try { PR = delen(ras); const huid = bouwHuid(q.hond, q.fijn), dek = inVorm(bouwDek(q.hond < .006), M); inVorm(huid, M); let schil = null;
     if (q.schil) { const b = inVorm(bouwHuid(q.schilnet, .0034), M); schil = new THREE.InstancedBufferGeometry(); for (const k in b.attributes) schil.setAttribute(k, b.attributes[k]); schil.setIndex(b.index); schil.setAttribute('laag', new THREE.InstancedBufferAttribute(new Float32Array([...Array(q.schil)].map((_, i) => (i + 1) / q.schil)), 1)); schil.instanceCount = q.schil; }
-    const [band, ring] = bouwBand(M, q.fijn ? 72 : 44); return G[ras] = { huid, schil, dek, band, ring, korf: opKop(AI ? korfAi() : korf(), M), oren: oorKleur(opKop(AI ? schelp(voegSamen([oorKop(1), oorKop(-1)])) : voegSamen([oor(1), oor(-1)]), M)), oog: new THREE.SphereGeometry(.0107, 32, 24) }; } finally { AI = false; }
+    const [band, ring] = bouwBand(M, q.fijn ? 72 : 44); return G[ras] = { huid, schil, dek, band, ring, korf: opKop(AI ? korfAi() : korf(), M), korfdik: opKop(AI ? korfAi(2.1) : korf(2.1), M), oren: oorKleur(opKop(AI ? schelp(voegSamen([oorKop(1), oorKop(-1)])) : voegSamen([oor(1), oor(-1)]), M)), oog: new THREE.SphereGeometry(.0107, 32, 24) }; } finally { AI = false; }
   }
 
   /* De dij duwt de stof van het dek opzij. Eenmaal per ras: de huid door de galop buigen, per stand van de dij opmeten hoe ver hij buiten het dek komt,
@@ -661,14 +663,14 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       this.wap = { value: new THREE.Vector4(Math.random() * 20, 0, 0, Math.random()) }; const sk = new THREE.Skeleton(bones), sp = this.sp = new THREE.Vector4(), bw = this.bw = new THREE.Vector4(...(o.bouw || [0, 0, 0, 0])), bekU = this.bekU = { value: 0 }, mat = vachtMat(o.vacht, sp, 0, bw, bekU); this.mat = mat; mat.userData.pup = o.pup;
       const mk = (geo, m) => { const s = new THREE.SkinnedMesh(geo, m); s.bind(sk, new THREE.Matrix4()); s.castShadow = true; s.receiveShadow = true; s.frustumCulled = false; this.kiep.add(s); return s; };
       this.huid = mk(g.huid, mat); if (g.schil) { this.schil = mk(g.schil, vachtMat(o.vacht, sp, 1, bw, bekU)); this.schil.castShadow = false; this.schil.visible = false; }
-      if (o.dek != null) { const dt = isAi(ras) ? duwTabel(ras) : null, du = dt && { value: new THREE.Vector4(0, 0, dt.lo, dt.st) }; this.dek = mk(g.dek, dekMat(o.dek, bw, this.wap, dt && { t: dt.t, u: du })); if (dt) this.dek.onBeforeRender = () => { du.value.x = B.dijL.rotation.z; du.value.y = B.dijR.rotation.z; }; }
+      if (o.dek != null) { const dt = isAi(ras) ? duwTabel(ras) : null, du = dt && { value: new THREE.Vector4(0, 0, dt.lo, dt.st) }; this.dek = mk(g.dek, dekMat(o.dek, bw, this.wap, dt && { t: dt.t, u: du }, o.dekkleur)); if (dt) this.dek.onBeforeRender = () => { du.value.x = B.dijL.rotation.z; du.value.y = B.dijR.rotation.z; }; }
       const aanKop = (geo, m, x = 0, y = 0, z = 0) => { const s = new THREE.Mesh(geo, m); s.position.set(x - J.kop.x, y - J.kop.y, z); s.castShadow = true; B.kop.add(s); return s; };
       this.oren = aanKop(g.oren, vachtMat(o.vacht, sp, 0, bw, bekU, 1)); const oog = oogMat(isAi(ras)); for (const z of [-1, 1]) { const oa = isAi(ras) ? snuitVorm(.34, .6394, KP.oog[0]) : [.3373, .639, .0212], or = KP.or; if (isAi(ras)) oa[2] -= (or - .001) / RAS[ras].kop[2];
         const e = aanKop(g.oog, oog, oa[0] + RAS[ras].hals[0], oa[1] + RAS[ras].hals[1] + RAS[ras].poot, z * oa[2]); if (isAi(ras)) e.scale.set(or / .0107 / RAS[ras].kop[0], or / .0107 / RAS[ras].kop[1], z * or / .0107 / RAS[ras].kop[2]); else e.scale.z = z; e.castShadow = false; }
       { // binnenkant van de bek: gehemelte, keel, tanden en tong. Alleen te zien als de bek open is
         const hx = RAS[ras].hals[0], hy = RAS[ras].hals[1] + RAS[ras].poot, m = bekMat(), b = isAi(ras) ? bekAi() : bekVorm(), aan = (geo, mt, bot) => { const s = new THREE.Mesh(geo, mt), j = bot === 'kop' ? J.kop : wp.kaak; s.position.set(hx - j.x, hy - j.y, 0); s.visible = false; B[bot].add(s); return s; };
         this.bekDelen = [aan(b.boven, m.rood, 'kop'), aan(b.tandB, m.tand, 'kop'), aan(b.onder, m.rood, 'kaak'), aan(b.tandO, m.tand, 'kaak'), aan(b.tong, m.tong, 'kaak')]; if (isAi(ras)) this.bekDelen.push(aan(b.kaak, vachtMat(o.vacht, sp, 0, bw), 'kaak')); }
-      if (o.korf) aanKop(g.korf, maskeer(new THREE.MeshStandardMaterial({ color: '#e9e7e0', roughness: .35, metalness: .55 })));
+      if (o.korf) aanKop(o.korfkleur ? g.korfdik : g.korf, maskeer(new THREE.MeshStandardMaterial(o.korfkleur ? { color: o.korfkleur, roughness: .42, metalness: .1 } /* gelakt */ : { color: '#e9e7e0', roughness: .35, metalness: .55 })));
       if (o.halsband) { mk(g.band, bandMat(o.halsband, bw)); mk(g.ring, ringMat(bw)); }
       const S = o.schaal || 1; this.S = S; this.groep.scale.set(S, S, S * (1 + .055 * bw.x)); this.kopMaat(1 + .022 * bw.w);
       if (o.pup) this.maakPup(o.pup);
@@ -771,6 +773,8 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       if (this.pup) { B.nek.rotation.z += -.1 * this.pup; }
       if (this.bekZ) this.bek(0);
     }
+    // drinken uit een emmer: k is hoe ver de kop omlaag is, 0..1. Onderin slobbert hij
+    drinkt(dt, k) { this.stand(dt, 1 - k); const B = this.B, l = k > .92 ? Math.sin(this.t * 21) : 0; B.nek.rotation.y *= 1 - k; B.kop.rotation.y *= 1 - k; B.kop.rotation.x *= 1 - k; B.nek.rotation.z += (DRINK[0] - B.nek.rotation.z) * k; B.kop.rotation.z += (DRINK[1] - B.kop.rotation.z) * k + l * .03; B.borst.rotation.z -= .05 * k; if (k > .92) this.bek(.12 + .1 * l); }
     // bek open: 0 is dicht, 1 is voluit blaffen. Met een korf om kan de bek maar een stukje open
     bek(u) { const v = clamp(u, 0, 1) * (isAi(this.ras) ? (this.o.korf ? .2 : .34) : this.o.korf ? .3 : .52); this.bekU.value = v; this.B.kaak.rotation.z = -v; const z = v > .06; if (z !== this.bekZ) { this.bekZ = z; this.bekDelen.forEach(m => { m.visible = z; }); } }
     // de oren plat naar achteren: 0 is gewoon, 1 is helemaal plat. Ze draaien om hun aanzet op de schedel

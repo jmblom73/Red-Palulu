@@ -1,7 +1,7 @@
 /* Klank: losse geluiden die Jeroen in Gemini maakte (29-12-2026): de gong van de omroep, juichen en applaus, eten, happen naar de bal en een leeuwerik. Sinds 31-12-2026 ook zijn Volvo: starten en wegrijden, het portier en de achterklep (achterklepdicht is nagemaakt uit het portier).
    Gewone mp3-bestanden in audio/, zodat ze ook van schijf klinken. Een soort met meer opnamen wisselt af. */
 const Klank = (() => {
-  const LIJST = { dingdong: 3, juich: 1, klap: 1, eet: 4, balhap: 3, leeuwerik: 1, volvorit: 1, portier: 1, portierdicht: 1, achterklep: 1, achterklepdicht: 1 }, vorig = {}, bank = {};
+  const LIJST = { dingdong: 3, juich: 1, klap: 1, eet: 4, balhap: 3, leeuwerik: 1, volvorit: 1, portier: 1, portierdicht: 1, achterklep: 1, achterklepdicht: 1, lik: 1, schud: 3 }, vorig = {}, bank = {};
   return { sterkte: () => 0, LIJST,
     speel(soort, v = 1) {
       const n = LIJST[soort], s = this.sterkte() * v; if (!n || s <= 0) return null; let i = 1 + Math.floor(Math.random() * n); if (n > 1 && i === vorig[soort]) i = i % n + 1; vorig[soort] = i;

@@ -3,7 +3,7 @@
 #boek nav button{position:relative}#boek nav .nw{position:absolute;top:-7px;right:-3px;margin:0;z-index:2;box-shadow:0 1px 3px rgb(0 0 0/.35)}
 /* de vaste regel onder de groene band */
 #boek .doelr{flex:none;display:flex;align-items:center;gap:0 10px;box-sizing:border-box;width:auto;min-height:36px;margin:0;padding:5px 24px;border:0!important;border-radius:0!important;background:var(--plekd,#1d4a2e)!important;color:#fff!important;font:600 16px/1.2 var(--kop);text-align:left;text-shadow:none;font-style:normal;transform:none!important;box-shadow:none!important;position:relative;z-index:1}
-#boek .doelr b{flex:1 1 auto;min-width:0;font-weight:600}#boek .doelr svg{flex:none;width:18px;height:18px;color:#ffd65c}
+#boek .doelr b{flex:1 1 auto;min-width:0;font-weight:600;text-wrap:balance}#boek .doelr svg{flex:none;width:18px;height:18px;color:#ffd65c}
 #boek .doelr .ver{flex:none;width:92px;height:8px;border-radius:4px;background:rgb(255 255 255/.25);overflow:hidden}#boek .doelr .ver i{display:block;height:100%;border-radius:4px;background:#ffd65c}
 #boek button.doelr{cursor:pointer}#boek button.doelr::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:3px}
 #boek button.doelr:hover{background:#163a24!important}
@@ -12,11 +12,15 @@
 /* sterke en zwakke punten kort: alleen de namen naast elkaar */
 .bufs.kort{flex-direction:row;flex-wrap:wrap;gap:6px}.bufs.kort .buf{padding:4px 9px;font-size:15px}
 /* De witte reling zet de grote knop rechtsboven in de hondenkaart: die moet ook onder deze regel blijven */
-#boek:has(>.plekband):has(>.doelr){--bh:82px}@media(max-width:1199px){:root:not([data-tv]) #boek:has(>.plekband):has(>.doelr){--bh:65px}}
+#boek:has(>.plekband):has(.doelr){--bh:82px}#boek:has(>.plekband):has(.doelr+.doelr){--bh:119px}@media(max-width:1199px){:root:not([data-tv]) #boek:has(>.plekband):has(.doelr){--bh:65px}:root:not([data-tv]) #boek:has(>.plekband):has(.doelr+.doelr){--bh:98px}}
 /* het programmaboekje heeft links een rug */
 [data-menu=renbaan] #boek .doelr{padding-left:36px;box-shadow:inset 10px 0 10px -8px rgb(0 0 0/.45)!important}
-@media(max-width:1199px){:root:not([data-tv]) #boek .doelr{min-height:32px;padding:4px 14px;font-size:15px}:root:not([data-tv])[data-menu=renbaan] #boek .doelr{padding-left:20px}}
+@media(max-width:1199px){:root:not([data-tv]) #boek .doelr{min-height:32px;padding:4px 14px;font-size:15px}:root:not([data-tv])[data-menu=renbaan] #boek .doelr{padding-left:20px}:root:not([data-tv]) #boek .doelr .ver{width:64px}}
 [data-tv] #boek .doelr{font-size:19px;min-height:40px}[data-tv] #boek .doelr .ver{width:120px;height:10px}
+/* eronder het doel voor het seizoen (js/jaardoel.js), op een liggende telefoon ernaast en kort */
+.doelen{flex:none}#boek .doelr+.doelr{border-top:1px solid rgb(255 255 255/.18)!important}#boek .doelen>.doelr{width:100%}#boek .doelr em{flex:none;font-style:normal;font-variant-numeric:tabular-nums;opacity:.92}
+@media(orientation:landscape) and (max-height:520px){:root:not([data-tv]) .doelen{display:flex}:root:not([data-tv]) #boek .doelen>.doelr{flex:1 1 0;width:auto;min-width:0;padding-left:12px;padding-right:12px}:root:not([data-tv]) #boek .doelen>.doelr+.doelr{border-top:0!important;border-left:1px solid rgb(255 255 255/.22)!important}
+:root:not([data-tv]) #boek .doelen>.jaar:not(.kiezen){flex:0 0 auto;width:auto}:root:not([data-tv]) #boek .doelen>.doelr+.jaar:not(.kiezen) b{font-size:0}:root:not([data-tv]) #boek .doelen>.jaar b span{font-size:15px}:root:not([data-tv]) #boek .doelen>.doelr:not(:only-child) .ver{display:none}:root:not([data-tv]) #boek:has(>.plekband):has(.doelr+.doelr){--bh:65px}}
 /* zolang er nog maar één blad is, vult dat tabblad niet de hele breedte */
 #boek nav button:only-child{flex:0 0 auto;min-width:150px;max-width:220px}#boek nav:has(>button:only-child){justify-content:flex-start}
 /* het bericht na Er klopt iets niet */

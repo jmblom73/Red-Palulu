@@ -157,8 +157,7 @@ WARMTE.midden|Het spel rekent met kou van 0% (warm) tot 100% (erg koud). Dit is 
 WARMTE.zwaai|Zo veel kouder dan gemiddeld is het midden in de winter, en zo veel warmer midden in de zomer.|De seizoenen verschillen meer.
 WARMTE.dag|De ene dag is warmer dan de andere. Dit is het grootste verschil tussen twee dagen in dezelfde tijd van het jaar.|Het weer wisselt meer van dag tot dag.
 WARMTE.nat|Zo veel kouder telt het als het regent.|Bij regen helpt inlopen meer.
-WARMTE.liep|Zo veel minder kou voelt een hond die vandaag al heeft gelopen en goed is uitgelopen.|Inlopen voor een volgende ren is minder nodig.
-WARMTE.stijf|Zo veel meer kou voelt een hond die na de vorige ren niet goed is uitgelopen.|Uitlopen wordt belangrijker.
+WARMTE.liep|Zo veel minder kou voelt een hond die vandaag al heeft gelopen.|Inlopen voor een volgende ren is minder nodig.
 WARMTE.zwak.0|Sprintjes helpen een trage starter meer dan een snelle. Dat extra voordeel begint onder dit startcijfer. Een hond die sneller start, krijgt alleen het gewone voordeel.|Meer honden hebben iets extra's aan sprintjes.
 WARMTE.zwak.1|Bij dit startcijfer of lager is het extra voordeel van sprintjes op zijn grootst.|Trage starters krijgen eerder het volle voordeel.
 WARMTE.geen.traag.0|Zo veel later is een hond weg als hij rechtstreeks naar het starthok gaat, ook op een warme dag. Onder nul betekent: juist eerder weg.|Niet inlopen kost meer.
@@ -188,10 +187,9 @@ TREK.grens.0|Trekt een hond korter dan dit, dan telt het niet. Vanaf hier heeft 
 TREK.grens.1|Vanaf hier heeft hij een paar keer getrokken en heet hij licht moe. Dit is de tekst die je ziet; wat het kost, staat bij adem en moeheid.
 TREK.grens.2|Vanaf hier heeft hij lang getrokken en heet hij moe. Dit is de tekst die je ziet; wat het kost, staat bij adem en moeheid.
 TREK.grens.3|Vanaf hier heeft hij de hele tijd getrokken en heet hij erg moe. Dit is de tekst die je ziet; wat het kost, staat bij adem en moeheid.
-UITLOOP.duur|Zo lang duurt het filmpje van het uitlopen in het bos. Kijk je het helemaal uit, dan herstelt je hond het best.
-UITLOOP.stijf|Loop je minder uit dan dit deel van het filmpje, dan krijgt je hond stijve poten in de volgende ren.|Je moet langer uitlopen.
-UITLOOP.moe|Vanaf dit deel van het filmpje zegt het spel dat de ergste moeheid voorbij is. Hoeveel je hond herstelt, loopt gewoon door tot het eind.
-UITLOOP.reken|Rekent het spel een ren van je hond zelf uit, dan telt dit deel van het uitlopen.|Je honden herstellen beter van rennen die je niet bekijkt.
+UITLOOP.duur|Zo lang duurt een filmpje van het uitlopen. Voor het herstel maakt het niets uit of je kijkt.
+UITLOOP.rust|Zo veel vermoeidheid raakt een hond kwijt tussen twee rennen op dezelfde dag.|Je hond begint frisser aan de volgende ren.
+UITLOOP.eind|Zo veel vermoeidheid raakt een hond kwijt na zijn laatste ren van de dag.|Je hond is na een wedstrijd sneller weer fit.
 INLOPEN.geen.warm|De kans op een spierblessure als een hond rechtstreeks naar het starthok gaat, maar nog warm is van de vorige ren. Lotje heeft een eigen getal.|Rechtstreeks gaan is gevaarlijker.
 INLOPEN.geen.scheur|De kans op een spierblessure als een hond rechtstreeks naar het starthok gaat. Dit is het gemiddelde; per hond verschilt het. Lotje heeft een eigen getal.|Niet inlopen is gevaarlijker.
 INLOPEN.rustig.scheur|De kans op een spierblessure per ren na rustig inlopen. Dit is het gemiddelde; per hond verschilt het. De tegenstanders lopen altijd rustig in.|Alle honden zijn vaker geblesseerd.
@@ -372,6 +370,23 @@ LEEN.niveau|De aanleg van de jonge hond die je in het begin mag lenen. Bij {LEEN
 LEEN.maand|Hoe oud de leenhond is als hij komt. Vanaf 15 maanden mag een hond rennen.|Hij is verder in zijn groei en loopt sneller.
 LEEN.dagen|Na zo veel wedstrijden kies je of je de leenhond koopt of teruggeeft.|Je hebt langer de tijd om te sparen.
 LEEN.prijs|Zo veel betaal je om de leenhond te houden.|Je moet langer sparen.
+HEK.kans|Verloor je hond op een wedstrijddag de laatste ren, dan komt met deze kans de baas van de winnaar een praatje maken. De eerste keer komt er altijd iemand.|Er komt vaker iemand langs.
+HEK.wen|Na zo veel praatjes komt er minder vaak iemand.|Het duurt langer voordat het rustiger wordt aan het hek.
+HEK.later|De kans op een praatje als je er al een paar had.|Er blijft vaker iemand langskomen.
+HEK.tip|Neem je een tip aan, dan leert je hond tot de volgende wedstrijd zo veel meer van die training.|Een tip levert meer op.
+HEK.dagen|Zo veel wedstrijddagen kan een revanche nog doorgaan. Komen de twee honden elkaar dan niet tegen, dan vervalt hij.|Je hebt langer de tijd.
+HEK.roem|Zo veel aanzien krijgt je kennel als je hond een revanche wint.|Je mag eerder een betere dekreu vragen.
+HEK.pup|Wie aan het hek om een pup vroeg, betaalt zo veel keer de gewone prijs.|Een nest levert meer geld op.
+HEK.lijst|Zo veel mensen kunnen tegelijk op een pup van jou wachten.|Je kunt meer pups voor een hoge prijs verkopen.
+HEK.krap|Scheelt het minder dan dit, dan praat de baas van de winnaar over een spannende ren. Alleen voor de tekst.|Een ren heet eerder spannend.
+HEK.ruim|Scheelt het meer dan dit, dan praat de baas van de winnaar over een ruime zege. Alleen voor de tekst.|Een ren heet minder snel een ruime zege.
+JAARDOEL.roem.0|Zo veel aanzien krijgt je kennel als je een rustig doel haalt.|Je mag eerder een betere dekreu vragen.
+JAARDOEL.roem.1|Zo veel aanzien krijgt je kennel als je een stevig doel haalt.|Je mag eerder een betere dekreu vragen.
+JAARDOEL.roem.2|Zo veel aanzien krijgt je kennel als je een gewaagd doel haalt.|Je mag eerder een betere dekreu vragen.
+JAARDOEL.half|Koos je in de winter nog geen doel, dan kan het later alsnog, zolang er zo veel wedstrijddagen over zijn. Dit geldt ook voor een kennel van voor deze doelen.|Je moet eerder in het jaar kiezen.
+JAARDOEL.rivaal|Bij het doel om een vaste rivaal te verslaan: zo vaak moet jouw hond in een heel seizoen eerder binnen zijn.|Het doel is moeilijker.
+JAARDOEL.opdracht|Bij het doel om opdrachten van de dag te halen: zo veel in een heel seizoen. Voor elke hond die kan lopen komt de helft erbij, tot drie honden.|Het doel is moeilijker.
+JAARDOEL.spaar|Bij het doel om te sparen: zo veel moet er in een heel seizoen bij komen.|Het doel is moeilijker.
 OPNIEUW.na|Na zo veel hele seizoenen mag je opnieuw beginnen in 1987, met Lotje en één hond die je zelf fokte.|Je moet langer wachten.
 LES.vanaf|Vanaf deze leeftijd kan een hond leermeester zijn voor een jonge hond.|Je hebt later een leermeester.
 LES.inzicht|Een leermeester moet minstens dit koersinzicht hebben.|Minder honden kunnen lesgeven.

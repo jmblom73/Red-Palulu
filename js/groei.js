@@ -36,6 +36,7 @@ const Groei = (() => {
   function doel(S) {
     if (S.einde || S.vrij || S.oefen || Leenhond.beslis(S)) return null; const e = Spel.KAL[S.i], h = eigen(S), l = Leenhond.van(S), baan = q => Spel.BANEN[q.baan].n;
     if (!liep(S)) { const q = e.baan && !thuis(S) ? e : Spel.komend(S).find(x => x.baan && x.t > S.t); return q ? { x: q === e ? `Je eerste wedstrijd is vandaag, in ${baan(q)}` : `Je eerste wedstrijd: ${baan(q)}, ${kort(q.t)}` } : null; }
+    { const u = Hek.uiZin(S); if (u) return { x: `Met ${u.n} eerder binnen zijn dan ${u.r} van ${u.w.n}, de volgende keer dat ze samen lopen` }; }
     if (S.schuld > 0) return { x: `Nog ${gulden(S.schuld)} schuld bij de bank`, d: 1 - S.schuld / Spel.SCHULD.bedrag, naar: 'kast' };
     if (l) { const t = Leenhond.tekort(S), w = `${Spel.BANEN[l.leen.b].n}, ${kort(l.leen.tot)}`; return { x: t ? `Nog ${gulden(t)} om ${l.naam} te houden, tot ${kort(l.leen.tot)}` : `Genoeg geld om ${l.naam} te houden. Kiezen na ${w}`, d: S.kas / Leenhond.LEEN.prijs }; }
     const dr = h.filter(x => x.drachtig).sort((a, b) => a.drachtig.t - b.drachtig.t)[0]; if (dr) { const d = (dr.drachtig.t - S.t) / Spel.DAG; return { x: `Nog ${weken(d)} tot de pups van ${dr.echt ? 'Lotje' : dr.naam} er zijn`, d: 1 - d / 63 }; }

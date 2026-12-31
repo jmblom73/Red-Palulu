@@ -157,8 +157,7 @@ WARMTE.midden|Gemiddelde kou|%
 WARMTE.zwaai|Verschil tussen zomer en winter|%
 WARMTE.dag|Verschil per dag|%
 WARMTE.nat|Kouder als het regent|%
-WARMTE.liep|Warmer als hij al gelopen en uitgelopen heeft|%
-WARMTE.stijf|Kouder als hij niet is uitgelopen|%
+WARMTE.liep|Warmer als hij al gelopen heeft|%
 WARMTE.zwak.0|Voordeel van inlopen begint onder start|p
 WARMTE.zwak.1|Voordeel van inlopen is het grootst bij start|p
 WARMTE.geen.traag.0|Niet inlopen, altijd: later weg|s
@@ -186,10 +185,9 @@ TREK.grens.0|Trekken: grens zo goed als fris|%
 TREK.grens.1|Trekken: grens licht moe|%
 TREK.grens.2|Trekken: grens moe|%
 TREK.grens.3|Trekken: grens erg moe|%
-UITLOOP.duur|Uitlopen duurt|s
-UITLOOP.stijf|Stijf als er minder is uitgelopen dan|%
-UITLOOP.moe|Ergste moeheid voorbij na|%
-UITLOOP.reken|Uitlopen bij een uitgerekende ren|%
+UITLOOP.duur|Uitloopfilmpje duurt|s
+UITLOOP.rust|Vermoeidheid eraf tussen twee rennen|p
+UITLOOP.eind|Vermoeidheid eraf na de laatste ren|p
 #bles
 LOTJEINLOOP.koud|Lotje, niet inlopen en koude spieren: kans op een spierblessure|%
 LOTJEINLOOP.warm|Lotje, niet inlopen en nog warm: kans op een spierblessure|%
@@ -396,6 +394,23 @@ LEEN.niveau|Leenhond: aanleg|p
 LEEN.maand|Leenhond: leeftijd|mnd
 LEEN.dagen|Leenhond: zo veel wedstrijden blijft hij|st
 LEEN.prijs|Leenhond: houden kost|f
+HEK.kans|Aan het hek: kans op een praatje na een verloren dag|%
+HEK.wen|Aan het hek: zo veel praatjes met die kans|st
+HEK.later|Aan het hek: de kans daarna|%
+HEK.tip|Aan het hek: zo veel meer leert je hond met een tip|%
+HEK.dagen|Aan het hek: zo veel wedstrijden blijft een revanche staan|st
+HEK.roem|Aan het hek: aanzien voor een gewonnen revanche|p
+HEK.pup|Aan het hek: een beloofde pup brengt zo veel keer de gewone prijs op|x
+HEK.lijst|Aan het hek: zo veel mensen wachten hooguit op een pup|st
+HEK.krap|Aan het hek: krap verloren is minder dan|s
+HEK.ruim|Aan het hek: ruim verloren is meer dan|s
+JAARDOEL.roem.0|Doel voor het seizoen: aanzien voor een rustig doel|p
+JAARDOEL.roem.1|Doel voor het seizoen: aanzien voor een stevig doel|p
+JAARDOEL.roem.2|Doel voor het seizoen: aanzien voor een gewaagd doel|p
+JAARDOEL.half|Doel voor het seizoen: later kiezen kan met minstens zo veel wedstrijddagen over|st
+JAARDOEL.rivaal|Doel voor het seizoen: zo vaak eerder binnen dan een rivaal|st
+JAARDOEL.opdracht|Doel voor het seizoen: opdrachten van de dag in een heel jaar|st
+JAARDOEL.spaar|Doel voor het seizoen: zo veel sparen|f
 OPNIEUW.na|Opnieuw in 1987 met een eigen pup: na zo veel seizoenen|st
 LES.vanaf|Leermeester vanaf|mnd
 LES.inzicht|Leermeester vanaf koersinzicht|p

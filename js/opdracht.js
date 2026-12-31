@@ -13,6 +13,8 @@ const Opdracht = (() => {
     kop: { n: 'Van kop af', kl: ['#e3b10f', '#8a6604'], wat: () => 'Blijf van 50 meter tot de finish op kop', kort: () => 'Blijf op kop', tip: { cruise: 'Met cruise houdt je hond het tempo hoog als de rest eraan komt.' }, zeg: ['Tante Riet: "Niet omkijken. Gewoon vooraan blijven lopen."', 'Ome Cor: "Mijn haas wil er maar één zien, van begin tot eind."'] },
     win: { n: 'Zege in de voorronde', kl: ['#7a3fa0', '#4a2066'], wat: () => 'Win deze ren', kort: () => 'Win deze ren', tip: { boost: 'De Eindboost geeft de meeste kans om te winnen.', cruise: 'Ook cruise helpt om te winnen.' }, zeg: ['Sjaan: "Doorgaan is netjes, maar ik schrijf liever een winnaar op."', 'Wim: "Doorgaan is niet genoeg vandaag. Ik wil jouw dek als eerste in mijn zand."'] }
   }, SOORTEN = Object.keys(SOORT);
+  // een uitdaging die je aan het hek aannam (js/hek.js) is de opdracht van de ren waarin die twee honden samen lopen. Er is geen rozet en geen geld mee te winnen, wel een aandenken
+  SOORT.duel = { n: 'Revanche', kl: ['#2b5a3c', '#17352a'], wat: o => `Wees eerder binnen dan ${o.n}`, kort: o => `Voor ${o.n} blijven`, tip: { boost: 'De Eindboost geeft de meeste kans om nog iemand in te halen.', cruise: 'Met cruise houdt je hond het tempo hoog als de rest eraan komt.' }, zeg: ['Sjaan: "Ik schrijf jullie onder elkaar op. Dan zie ik het meteen."', 'Ome Cor: "Dit wil ik van dichtbij zien. Zeg maar waar ik moet gaan staan."', 'Tante Riet: "Wie er ook voor is, daarna drinken jullie samen koffie."'] };
   // kans om te winnen (als ln(p / (1 - p))) tegen de voorsprong die in de helft van de rennen gehaald wordt, in meters
   const MARGE = [[.5, .9], [1.1, 1.3], [1.7, 2.1], [2.35, 2.6], [3.1, 4], [4.65, 5.4], [5.5, 7.2], [6.5, 10]];
   const lijn = (t, x) => { if (x <= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) if (x <= t[i][0]) { const [a, b] = t[i - 1], [c, d] = t[i]; return b + (d - b) * (x - a) / (c - a); } return t[t.length - 1][1]; };
@@ -25,7 +27,7 @@ const Opdracht = (() => {
 
   /* de opdracht bij een ren, of null. x: { nat, uit } ; uit = nu geen nieuwe geven (rondleiding) */
   function voor(S, T, r, ev, x = {}) {
-    if (!r || S.vrij || S.oefen || T.kl === 'V' || T.kijk) return null; if (r.opd !== undefined) return r.opd || null;
+    if (!r || S.vrij || S.oefen || T.kl === 'V' || T.kijk) return null; { const u = r.opd?.k === 'duel' ? null : globalThis.Hek?.opd(S, r); if (u) r.opd = u; } if (r.opd !== undefined) return r.opd || null;
     if (r.uit || x.uit || !S.honden.some(h => h.uitslagen.length)) return null; // de allereerste ren is al nieuw genoeg
     const v = Spel.veldVan(S, T, r), p = Spel.kansen(S, v, ev.afstand, ev.baan), mijn = v.map((h, i) => S.honden.includes(h) ? i : -1).filter(i => i >= 0).sort((a, b) => p[b] - p[a]); if (!mijn.length) return null;
     const i = mijn[0], h = v[i], fin = T.r === 3; r.opd = 0; if (fin ? p[i] < OPDRACHT.finale || ev.titel /* in de finale om een titel is winnen zelf de opdracht */ : bijEerste(p, i, hoeveelDoor(T)) < OPDRACHT.ronde) return null;
@@ -54,21 +56,21 @@ const Opdracht = (() => {
   }
   const voorsprong = (K, d) => { const a = K.klaar.filter(q => q !== d && telt(q)).sort((x, y) => x.f - y.f)[0]; return !telt(d) ? null : !a ? 99 : (a.f - d.f) * (a.f > d.f ? a : d).v0f; };
   function uitslag(o, K) {
-    const i = K.d.findIndex(d => d.h.id === o.h), d = K.d[i]; if (!d) return null; if (!telt(d)) return { ok: false, x: null }; const een = K.uitslag()[0] === d, m = o.k === 'voor' ? voorsprong(K, d) : 0, l = o.k === 'start' || o.k === 'kop' ? vooraan(K, i) : null;
+    const i = K.d.findIndex(d => d.h.id === o.h), d = K.d[i]; if (!d) return null; if (o.k === 'duel') { const a = K.d.find(q => q.h.id === o.r); return !a || !telt(d) || !telt(a) ? { ok: false, x: null } : { ok: d.f < a.f, x: +(a.f - d.f).toFixed(2) }; } if (!telt(d)) return { ok: false, x: null }; const een = K.uitslag()[0] === d, m = o.k === 'voor' ? voorsprong(K, d) : 0, l = o.k === 'start' || o.k === 'kop' ? vooraan(K, i) : null;
     if (o.k === 'voor') return { x: rond1(m), ok: rond1(m) >= o.n }; if (o.k === 'tijd') { const f = +d.f.toFixed(2); return { x: f, ok: f <= o.n }; } if (o.k === 'top') { const t = Math.round(d.top * 3.6); return { x: t, ok: t >= o.n }; }
     if (o.k === 'start') return { x: +l.op50, ok: l.op50 }; if (o.k === 'kop') return { x: +l.kop, ok: l.kop && een }; return { x: een ? 1 : 2, ok: een };
   }
   // na de ren: boeken in de kennel. Geeft terug wat er op het scherm moet, of null
   function reken(S, r, K) {
-    const o = r.opd; if (!o || o.ok != null) return null; const u = uitslag(o, K); if (!u) return null; const q = boek(S), h = S.honden.find(x => x.id === o.h); o.ok = +u.ok; o.x = u.x; q.m++; q.t[o.k] = (q.t[o.k] || 0) + 1; let eerste = false;
+    const o = r.opd; if (!o || o.ok != null) return null; const u = uitslag(o, K); if (!u) return null; if (o.k === 'duel') { o.ok = +u.ok; o.x = u.x; return { ...u, geld: 0 }; } const q = boek(S), h = S.honden.find(x => x.id === o.h); o.ok = +u.ok; o.x = u.x; q.m++; q.t[o.k] = (q.t[o.k] || 0) + 1; let eerste = false;
     if (u.ok) { q.n++; eerste = !q.k[o.k]; q.k[o.k] = (q.k[o.k] || 0) + 1; if (h) h.roz = (h.roz || 0) + 1; u.bank = Spel.ontvang(S, OPDRACHT.geld); } return { ...u, eerste, compleet: eerste && SOORTEN.every(k => q.k[k]), geld: u.ok ? OPDRACHT.geld : 0 };
   }
   // wat het werd, in één zin
-  const werd = o => o.x == null ? 'Je hond is niet over de finish gekomen of telt niet mee.' : o.k === 'voor' ? o.x < 0 ? `Je hond kwam ${kom(-o.x)} meter tekort voor de winst.` : `Het werd ${kom(o.x)} meter.` : o.k === 'tijd' ? `Het werd ${kom(o.x, 2)}.` : o.k === 'top' ? `Het werd ${o.x} km/u.` : o.k === 'start' ? o.x ? 'Na 50 meter liep er niemand voor.' : 'Na 50 meter liep er een ander voorop.' : o.k === 'kop' ? o.x && o.ok ? 'Niemand kwam erlangs.' : 'Onderweg liep er een ander voorop.' : o.ok ? 'En dat lukte.' : 'Een ander was sneller.';
+  const werd = o => o.k === 'duel' ? o.x == null ? 'Ze kwamen niet allebei goed over de finish, dus dit telt niet. De volgende keer opnieuw.' : `Het scheelde ${kom(Math.abs(o.x), 2)} seconde.${o.ok ? ` ${o.w} komt zo langs, met iets voor jou.` : ''}` : o.x == null ? 'Je hond is niet over de finish gekomen of telt niet mee.' : o.k === 'voor' ? o.x < 0 ? `Je hond kwam ${kom(-o.x)} meter tekort voor de winst.` : `Het werd ${kom(o.x)} meter.` : o.k === 'tijd' ? `Het werd ${kom(o.x, 2)}.` : o.k === 'top' ? `Het werd ${o.x} km/u.` : o.k === 'start' ? o.x ? 'Na 50 meter liep er niemand voor.' : 'Na 50 meter liep er een ander voorop.' : o.k === 'kop' ? o.x && o.ok ? 'Niemand kwam erlangs.' : 'Onderweg liep er een ander voorop.' : o.ok ? 'En dat lukte.' : 'Een ander was sneller.';
 
   /* ---------- het regeltje in beeld tijdens de ren. M = het geheugen van dat regeltje ---------- */
   function live(o, K, M) {
-    const i = M.i ??= K.d.findIndex(d => d.h.id === o.h), d = K.d[i]; if (!d) return null; if (d.val || d.storen) return { t: '', s: 'nee' }; const ander = K.d.filter(q => q !== d && doet(q)), voorste = Math.max(...ander.map(q => q.s)), plek = 1 + ander.filter(q => q.f && d.f ? q.f < d.f : q.f ? true : d.f ? false : q.s > d.s).length, af = d.f && (K.over || ander.some(q => q.f)), m = d.s - K.s0;
+    const i = M.i ??= K.d.findIndex(d => d.h.id === o.h), d = K.d[i]; if (!d) return null; if (d.val || d.storen) return { t: '', s: 'nee' }; if (o.k === 'duel') { const a = K.d.find(q => q.h.id === o.r); if (!a || a.val || a.storen) return { t: '', s: '' }; if (d.f || a.f) { const v = d.f && (!a.f || d.f < a.f); return { t: '', s: v ? 'ja' : 'nee' }; } const x = rond1(d.s - a.s); return { t: d.s - K.s0 < 5 ? '' : `${x < 0 ? '−' : '+'}${kom(Math.abs(x))} m`, s: x > 0 ? 'op' : '' }; } const ander = K.d.filter(q => q !== d && doet(q)), voorste = Math.max(...ander.map(q => q.s)), plek = 1 + ander.filter(q => q.f && d.f ? q.f < d.f : q.f ? true : d.f ? false : q.s > d.s).length, af = d.f && (K.over || ander.some(q => q.f)), m = d.s - K.s0;
     if (d.f && (o.k !== 'voor' || af)) { M.uit ??= uitslag(o, K); return { t: o.k === 'voor' ? `${kom(M.uit.x)} m` : o.k === 'tijd' ? kom(M.uit.x, 2) : o.k === 'top' ? `${M.uit.x} km/u` : '', s: M.uit.ok ? 'ja' : 'nee' }; }
     if (o.k === 'voor') { if (d.f) M.m ??= K.sFin - voorste; const x = rond1(d.f ? M.m : d.s - voorste); return { t: m < 5 ? '' : `${kom(x)} m`, s: m > 5 && x >= o.n ? 'op' : '' }; }
     if (o.k === 'top') { const t = Math.round(d.top * 3.6); return { t: m < 5 ? '' : `${t} km/u`, s: t >= o.n ? 'ja' : '' }; }
@@ -80,6 +82,7 @@ const Opdracht = (() => {
 
   /* ---------- de rozet: per soort een eigen kleur en een eigen teken ---------- */
   const TEKEN = {
+    duel: '<path d="M3 5l7 7-7 7M21 5l-7 7 7 7"/>',
     voor: '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>', tijd: '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l3 2M9.500 2.500h5M12 2.500V6"/>', top: '<path d="M4 18a9 9 0 1 1 16 0M12 15l4.500-5.500"/><circle cx="12" cy="15" r="1.200"/>',
     start: '<path d="M3 20V8l3-4h12l3 4v12M9 20V9M15 20V9M3 8h18"/>', kop: '<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>', win: '<path d="M7 4h10v5c0 4-2 6-5 6s-5-2-5-6zM12 15v4M8 20h8M7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5"/>'
   };

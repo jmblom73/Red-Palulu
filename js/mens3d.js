@@ -228,7 +228,7 @@ const Mens3D = (() => {
 
   const HU = ['#d29a78', '#e0b090', '#9c6444'];
   const wie = (i, o = {}) => { const w = { ...(ANDERS[i] || WIE[i % 12]) }; if (o.vrouw !== undefined && !!o.vrouw !== !!w.v) Object.assign(w, o.vrouw ? { v: 1, g: 9, h: 1, hk: '#5a2f1f', lijf: WIE[1].lijf, kop: WIE[1].kop, pet: null } : { v: 0, g: 6, h: 0, hk: '#6d6a65', lijf: [.2, .03, 0, 0, 0], kop: WIE[5].kop });
-    if (o.trui) w.t = [o.streep ? 9 : i % 2 === 0 || w.v ? 0 : 1, o.trui, o.streep || o.trui, o.trui]; if (o.broek) { const c = lin(o.broek); w.b = [c.b > c.r * 1.35 ? 0 : 2, o.broek]; } if (o.pet) { w.klep = o.pet; w.pet = null; w.h = 2; } else if (o.pet === 0) { w.pet = null; } return w; };
+    if (o.jas) w.t = [w.t[0], o.jas, ...w.t.slice(2)]; if (o.trui) w.t = [o.streep ? 9 : i % 2 === 0 || w.v ? 0 : 1, o.trui, o.streep || o.trui, o.trui]; if (o.broek) { const c = lin(o.broek); w.b = [c.b > c.r * 1.35 ? 0 : 2, o.broek]; } if (o.pet) { w.klep = o.pet; w.pet = null; w.h = 2; } else if (o.pet === 0) { w.pet = null; } return w; };
   /* wat armen doen als iemand staat te wachten. om = de weg erheen loopt buitenlangs. GEBAAR: hoe vaak wat voorkomt, mannen en vrouwen */
   const GEB = {
     zij: { om: 1, hand: s => V3(-.02, 1.035 - .93, s * .215), el: s => V3(-.55, -.05, s), pols: s => V3(.9, -.5, -.3 * s), duim: s => V3(-.1, 1, .1 * s), vinger: 'vlak' },
