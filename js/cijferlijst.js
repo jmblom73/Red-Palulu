@@ -112,14 +112,18 @@ INZICHT.slot|Inhalen in de eindsprint: per punt inzicht|%
 INZICHT.slotduur|Inhalen in de eindsprint: zo lang|s
 #stuur
 CRUISE.nodig|Nodig voor cruise: uithouding|p
-CRUISE.tot|Tot hier is de knop cruise, daarna Eindboost|%
+CRUISE.tot|Tot hier kan cruise of Versnelling, daarna Eindboost|%
 CRUISE.laag|Cruise: lager tempo per 100 m die nog komt|%
 CRUISE.lang|Cruise: inhouden telt zwaarder op een lange baan|x
 CRUISE.spaar|Cruise: zoveel minder inzakken|%
 CRUISE.adem|Cruise: extra adem gespaard|%
 CRUISE.in|Cruise gaat in binnen|s
-CRUISE.rit|Cruise stopt als je hond zo lang vastzit|s
+CRUISE.rit|Cruise en Versnelling stoppen als je hond zo lang vastzit|s
 CRUISE.vooraf|Net te vroeg voor de Eindboost: zo ver ervoor wacht de hond|m
+VERSNEL.nodig|Nodig voor de Versnelling: uithouding|p
+VERSNEL.v|Versnelling: zoveel harder|km/u
+VERSNEL.in|Versnelling gaat in binnen|s
+VERSNEL.op|Versnelling: extra adem per seconde|%
 BOOST.kracht|Eindboost: sneller per eenheid adem over, met 50 m te gaan|%
 BOOST.max|Eindboost: hooguit zoveel sneller|%
 BOOST.samen|Eindboost bij Samen spelen: adem over|%

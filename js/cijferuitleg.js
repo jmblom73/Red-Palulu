@@ -120,8 +120,12 @@ CRUISE.lang|Op een lange baan houdt een hond met cruise wat meer in. Dit is hoe 
 CRUISE.spaar|Zo veel minder zakt een hond met cruise op het eind in.|Cruise wordt sterker.
 CRUISE.adem|Met cruise verbruikt een hond al minder adem, omdat hij rustiger loopt. Dit komt daar nog bij.|Cruise wordt sterker.
 CRUISE.in|Zo lang duurt het voordat cruise na het drukken helemaal werkt.|Cruise begint geleidelijker.
-CRUISE.rit|Zit je hond na het drukken zo lang achter een ander vast, dan stopt cruise. Bij 0 stopt het nooit.|Cruise houdt het in de drukte langer vol.
+CRUISE.rit|Zit je hond na het drukken zo lang achter een ander vast, dan stopt cruise, en de Versnelling ook. Bij 0 stopt het nooit.|Cruise en Versnelling houden het in de drukte langer vol.
 CRUISE.vooraf|Druk je net te vroeg voor de Eindboost, dan wacht je hond die paar meter en krijgt hij gewoon zijn Eindboost. Dit is hoe ver voor de grens dat nog kan.|Je mag eerder drukken.
+VERSNEL.nodig|Een hond heeft minstens deze uithouding nodig om de Versnelling te kunnen gebruiken.|Minder honden kunnen het.
+VERSNEL.v|Zoveel kilometer per uur loopt je hond harder zolang de Versnelling duurt.|De hond is sneller, maar zijn adem is ook eerder op.
+VERSNEL.in|Zo lang duurt het voordat de Versnelling na het drukken helemaal werkt.|De Versnelling begint geleidelijker.
+VERSNEL.op|Harder lopen kost vanzelf al meer adem. Dit gaat er elke seconde nog bij. Is de adem op, dan stopt de Versnelling en zakt je hond in.|De Versnelling stopt eerder. Te vroeg drukken wordt duurder.
 BOOST.kracht|Aan het begin van de Eindboost telt wat je hond aan adem over heeft, boven wat hij tot de finish nodig heeft. Dit is hoe goed hij die adem omzet in snelheid. Bij 18% loopt een hond met een kwart adem over en nog 50 meter te gaan ongeveer 4,5% harder.|De Eindboost wordt sterker.
 BOOST.max|Harder dan dit kan een hond met de Eindboost niet, hoeveel adem hij ook over heeft. Zet je hem heel laat in, dan loop je tegen deze grens aan en blijft er adem ongebruikt.|Laat inzetten wordt beter.
 BOOST.samen|Bij Samen spelen heeft elke hond bij de Eindboost evenveel adem over, anders is het niet eerlijk. Dit is hoeveel.|De Eindboost is bij Samen spelen sterker.

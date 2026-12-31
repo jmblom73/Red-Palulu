@@ -979,14 +979,18 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
 
   /* ----- Boost en stap opzij ----- */
   ['CRUISE.nodig', 55, 55], // Nodig voor cruise: uithouding
-  ['CRUISE.tot', 0.85, 0.85], // Tot hier is de knop cruise, daarna Eindboost (in beeld 85%)
+  ['CRUISE.tot', 0.85, 0.85], // Tot hier kan cruise of Versnelling, daarna Eindboost (in beeld 85%)
   ['CRUISE.laag', 0.0067, 0.0067], // Cruise: lager tempo per 100 m die nog komt (in beeld 0,67%)
   ['CRUISE.lang', 0.6, 0.6], // Cruise: inhouden telt zwaarder op een lange baan, ×
   ['CRUISE.spaar', 0.27, 0.27], // Cruise: zoveel minder inzakken (in beeld 27%)
   ['CRUISE.adem', 0, 0], // Cruise: extra adem gespaard (in beeld 0%)
   ['CRUISE.in', 1, 1], // Cruise gaat in binnen, s
-  ['CRUISE.rit', 2.5, 2.5], // Cruise stopt als je hond zo lang vastzit, s
+  ['CRUISE.rit', 2.5, 2.5], // Cruise en Versnelling stoppen als je hond zo lang vastzit, s
   ['CRUISE.vooraf', 12, 12], // Net te vroeg voor de Eindboost: zo ver ervoor wacht de hond, m
+  ['VERSNEL.nodig', 55, 55], // Nodig voor de Versnelling: uithouding
+  ['VERSNEL.v', 2, 2], // Versnelling: zoveel harder, km/u
+  ['VERSNEL.in', 0.6, 0.6], // Versnelling gaat in binnen, s
+  ['VERSNEL.op', 0.01, 0.01], // Versnelling: extra adem per seconde (in beeld 1%)
   ['BOOST.kracht', 0.18, 0.18], // Eindboost: sneller per eenheid adem over, met 50 m te gaan (in beeld 18%)
   ['BOOST.max', 0.08, 0.08], // Eindboost: hooguit zoveel sneller (in beeld 8%)
   ['BOOST.samen', 0.24, 0.24], // Eindboost bij Samen spelen: adem over (in beeld 24%)

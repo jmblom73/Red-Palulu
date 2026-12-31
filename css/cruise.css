@@ -10,6 +10,19 @@
 #hud .omslag::after{content:"";position:absolute;top:0;bottom:0;width:26px;left:calc(var(--p)*100% - 26px);background:linear-gradient(90deg,transparent,rgb(255 255 255/.9))}
 :root:not(#k#k#k#k) #hud button .omslag .rest{display:block!important}
 @media(prefers-reduced-motion:reduce){:root:not(#k#k#k#k) #hud button .omslag{display:none}}
+/* de Versnelling: een oranje knop naast Cruise, en oranje zolang hij loopt */
+#ver{--p:0;--or:#f0901e}#ver[hidden]{display:none!important}
+:root:not(#k#k#k#k) #hud :is(#ver,#samen .ver){--or:#f0901e;background:linear-gradient(90deg,var(--bo,#c2151e) calc(var(--p,0)*100%),var(--or) calc(var(--p,0)*100%));color:#1c1204;text-shadow:none;border:0;box-shadow:inset 0 0 0 2px rgb(255 255 255/.85);white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;font:800 19px/1 var(--kop);text-transform:none;opacity:1;transform:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+:root:not(#k#k#k#k) #hud :is(#ver,#samen .ver):disabled{filter:saturate(.6) brightness(.85)}
+:root:not(#k#k#k#k) #hud #ver b{font:inherit}
+:root:not(#k#k#k#k) #hud #ver.scherp{box-shadow:inset 0 0 0 4px #fff,0 0 0 3px #1c1204}
+:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #ver{padding:0 14px;min-width:0}
+:root:not(#k#k#k#k)[data-ruim] #hud #ver{position:absolute;z-index:2;min-height:44px;padding:8px 14px;border-radius:8px;opacity:calc(1 - var(--p))}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur{position:absolute}:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #ver{position:absolute;right:0;bottom:calc(var(--h) + 7px);height:44px;min-width:104px;padding:0 10px;border-radius:var(--rond);font-size:18px;transform:translateY(calc(var(--p)*(100% + 7px)));opacity:calc(1 - var(--p)*var(--p))}}
+:root:not(#k#k#k#k) #hud #stuur #stuurboost.ver,:root:not(#k#k#k#k) #hud button#boost.ver,:root:not(#k#k#k#k) #hud #samen .bo.va{background:#f0901e;color:#1c1204;text-shadow:none;filter:none;opacity:1;box-shadow:inset 0 0 0 3px #fff3d6}
+:root:not(#k#k#k#k) #hud #stuurboost.ver b{white-space:nowrap}
+:root:not(#k#k#k#k) #hud :is(#stuurboost.ver,#boost.ver,.bo.va) .rest{display:none}
+:root:not(#k#k#k#k) #hud :is(#stuurboost.ver,#boost.ver,.bo.va) .adem i{background:#7a1016}
 /* het langere woord Eindboost past ook op de ronde knop van De witte reling */
 :root[data-hud=reling]:not(#k#k#k#k) #hud button#boost:not(.cruise,.weg)>b,:root[data-hud=reling]:not(#k#k#k#k) #hud button#boost .omslag b{white-space:normal;font-size:17px;max-width:106px;overflow-wrap:normal;word-break:normal}
 @media(max-width:760px),(max-height:520px){:root[data-hud=reling]:not([data-tv]):not(#k#k#k#k) #hud button#boost:not(.cruise,.weg)>b,:root[data-hud=reling]:not([data-tv]):not(#k#k#k#k) #hud button#boost .omslag b{font-size:14.500px;max-width:80px}}
@@ -17,3 +30,5 @@
 :root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op{align-self:center;width:34px;min-width:34px;height:34px;padding:0;margin:0 3px;border-radius:50%;background:rgb(60 62 64/.8);color:#c4c4c0;box-shadow:none;animation:none}
 :root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op .flits{display:block;width:19px;height:19px;fill:currentColor}
 :root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op :is(b,.adem,.rest){display:none}
+:root[data-hud=reling]:not(#k#k#k#k#k) #hud button#boost.ver:not(.weg)>b{font-size:16px}
+@media(max-width:760px),(max-height:520px){:root[data-hud=reling]:not([data-tv]):not(#k#k#k#k#k) #hud button#boost.ver:not(.weg)>b{font-size:12.500px}}
