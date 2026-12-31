@@ -6,6 +6,8 @@ Een Nederlandstalige 3D-game over windhondenrennen in Nederland en België, 1987
 
 Een nieuw spel begint meteen met een ren. Verlies je, dan komt de baas van de winnaar soms een praatje maken aan het hek. In de winter kies je een doel voor het volgende seizoen, en in maart en april zijn de bomen nog kaal.
 
+Tijdens een wedstrijd kun je zelf foto's maken: 24 per seizoen, en in de winter zijn ze ontwikkeld. Een eigen pup van tien maanden mag op de clubzaterdag al een keer alleen achter de haas, zonder uitslag.
+
 Tijdens een ren stuur je niet, maar je geeft wel een teken: je laat hem een stap opzij doen, en je kiest één keer per wedstrijddag: een gelijkmatig tempo (Cruise), een versnelling onderweg (Versnelling) of alles geven in het laatste stuk (Eindboost). De hond die je zelf hebt gefokt en getraind, vecht het uit tegen vijf andere honden met hun eigen gedrag. Gokken zit niet in het spel.
 
 ## Spelen
@@ -35,7 +37,7 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 | `js/rondleiding.js` | Rondleiding voor nieuwe spelers |
 | `handleiding.html`, `js/handleiding.js`, `img/` | Handleiding, ook in het spel te openen met het vraagteken |
 | `css/uitleg.css` | Opmaak van rondleiding en handleiding |
-| `lib/` | Three.js (MIT) en de letters Barlow, Barlow Condensed, Alfa Slab One, Kanit, Sofia Sans en Sofia Sans Extra Condensed (SIL Open Font License), met hun licenties |
+| `lib/` | Three.js (MIT) en de letters Barlow, Barlow Condensed, Alfa Slab One, Kanit, Sofia Sans en Sofia Sans Extra Condensed (SIL Open Font License), met hun licenties en ook die van het handschrift Reenie Beanie in `css/fotorol.css` |
 | `manifest.webmanifest`, `sw.js`, `app/` | Installeren als app, met de iconen |
 | `prompts/` | De Gemini-prompts voor beeld, geluid en muziek |
 
@@ -64,7 +66,7 @@ De volledige lijst staat in het spel bij de prijzenkast.
 - **Mag:** het spel voor jezelf spelen op de site hierboven, ook als app op je telefoon.
 - **Mag alleen met toestemming vooraf:** kopiëren, verspreiden, aanpassen, verkopen, gebruiken in ander werk of AI ermee trainen. Dat geldt voor alles in deze repo.
 - **Foto's van Lotje:** de twee foto's in `img/lotje/` vallen ook onder deze rechten. De fotograaf is Cees van Arkel.
-- **Van anderen:** Three.js (MIT) en de letters (SIL Open Font License) in `lib/`.
+- **Van anderen:** Three.js (MIT) en de letters (SIL Open Font License) in `lib/`, en het handschrift Reenie Beanie (SIL Open Font License) in `css/fotorol.css`.
 
 Toestemming vragen: [open een issue](https://github.com/jmblom73/Red-Palulu/issues) en schrijf wat je wilt gebruiken en waarvoor. Geen antwoord betekent geen toestemming.
 
