@@ -1,34 +1,62 @@
-/* de knop voor cruise en boost: blauw is cruise, rood is boost. Op 85% van de ren springt hij om (js/scherm.js, knopKlas) */
-:root:not(#k#k#k#k) #hud #stuur #stuurboost.cruise:not(.op),:root:not(#k#k#k#k) #hud button#boost.cruise:not(.weg),:root:not(#k#k#k#k) #hud #samen .bo.cruise:not(.op){background:#1d5a86;color:#fff;text-shadow:none;box-shadow:inset 0 0 0 2px rgb(255 255 255/.85)}
-:root:not(#k#k#k#k) #hud #stuur #stuurboost.cruise.aan,:root:not(#k#k#k#k) #hud button#boost.cruise.aan,:root:not(#k#k#k#k) #hud #samen .bo.cruise.aan{background:#123f61;filter:none;opacity:1;box-shadow:inset 0 0 0 3px #8fd0ff}
-:root:not(#k#k#k#k) #hud :is(#stuurboost,#boost,.bo).cruise .rest{display:none}
-:root:not(#k#k#k#k) #hud #stuur #stuurboost.cruise b{white-space:nowrap}
-@media(prefers-reduced-motion:no-preference){:root:not(#k#k#k#k) #hud :is(#stuurboost,#boost,.bo).wissel{animation:knopwissel .5s ease-out}}
-@keyframes knopwissel{0%{filter:brightness(2.2)}30%{scale:1.12}100%{filter:none;scale:1}}
-/* van cruise naar Eindboost, tussen 84% en 85% van de ren: --p loopt van 0 naar 1 (js/scherm.js, omslag) */
-:root:not(#k#k#k#k) #hud button .omslag{position:absolute;inset:0;box-sizing:border-box;display:inherit;flex-direction:inherit;align-items:inherit;align-content:inherit;justify-content:inherit;justify-items:inherit;gap:inherit;padding:inherit;border-radius:inherit;box-shadow:inherit;background:var(--bo,#c2151e);color:#fff;white-space:nowrap;overflow:hidden;pointer-events:none;clip-path:inset(0 calc(100% - var(--p)*100%) 0 0)}
-#hud .omslag::after{content:"";position:absolute;top:0;bottom:0;width:26px;left:calc(var(--p)*100% - 26px);background:linear-gradient(90deg,transparent,rgb(255 255 255/.9))}
-:root:not(#k#k#k#k) #hud button .omslag .rest{display:block!important}
-@media(prefers-reduced-motion:reduce){:root:not(#k#k#k#k) #hud button .omslag{display:none}}
-/* de Versnelling: een oranje knop naast Cruise, en oranje zolang hij loopt */
-#ver{--p:0;--or:#f0901e}#ver[hidden]{display:none!important}
-:root:not(#k#k#k#k) #hud :is(#ver,#samen .ver){--or:#f0901e;background:linear-gradient(90deg,var(--bo,#c2151e) calc(var(--p,0)*100%),var(--or) calc(var(--p,0)*100%));color:#1c1204;text-shadow:none;border:0;box-shadow:inset 0 0 0 2px rgb(255 255 255/.85);white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;font:800 19px/1 var(--kop);text-transform:none;opacity:1;transform:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-:root:not(#k#k#k#k) #hud :is(#ver,#samen .ver):disabled{filter:saturate(.6) brightness(.85)}
-:root:not(#k#k#k#k) #hud #ver b{font:inherit}
-:root:not(#k#k#k#k) #hud #ver.scherp{box-shadow:inset 0 0 0 4px #fff,0 0 0 3px #1c1204}
-:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #ver{padding:0 14px;min-width:0}
-:root:not(#k#k#k#k)[data-ruim] #hud #ver{position:absolute;z-index:2;min-height:44px;padding:8px 14px;border-radius:8px;opacity:calc(1 - var(--p))}
-@media(max-width:760px),(max-height:520px) and (pointer:coarse){:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur{position:absolute}:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #ver{position:absolute;right:0;bottom:calc(var(--h) + 7px);height:44px;min-width:104px;padding:0 10px;border-radius:var(--rond);font-size:18px;transform:translateY(calc(var(--p)*(100% + 7px)));opacity:calc(1 - var(--p)*var(--p))}}
-:root:not(#k#k#k#k) #hud #stuur #stuurboost.ver,:root:not(#k#k#k#k) #hud button#boost.ver,:root:not(#k#k#k#k) #hud #samen .bo.va{background:#f0901e;color:#1c1204;text-shadow:none;filter:none;opacity:1;box-shadow:inset 0 0 0 3px #fff3d6}
-:root:not(#k#k#k#k) #hud #stuurboost.ver b{white-space:nowrap}
-:root:not(#k#k#k#k) #hud :is(#stuurboost.ver,#boost.ver,.bo.va) .rest{display:none}
-:root:not(#k#k#k#k) #hud :is(#stuurboost.ver,#boost.ver,.bo.va) .adem i{background:#7a1016}
-/* het langere woord Eindboost past ook op de ronde knop van De witte reling */
-:root[data-hud=reling]:not(#k#k#k#k) #hud button#boost:not(.cruise,.weg)>b,:root[data-hud=reling]:not(#k#k#k#k) #hud button#boost .omslag b{white-space:normal;font-size:17px;max-width:106px;overflow-wrap:normal;word-break:normal}
-@media(max-width:760px),(max-height:520px){:root[data-hud=reling]:not([data-tv]):not(#k#k#k#k) #hud button#boost:not(.cruise,.weg)>b,:root[data-hud=reling]:not([data-tv]):not(#k#k#k#k) #hud button#boost .omslag b{font-size:14.500px;max-width:80px}}
-/* op of te laat: een klein grijs rondje met een bliksem, zodat het gras vrij blijft */
-:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op{align-self:center;width:34px;min-width:34px;height:34px;padding:0;margin:0 3px;border-radius:50%;background:rgb(60 62 64/.8);color:#c4c4c0;box-shadow:none;animation:none}
-:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op .flits{display:block;width:19px;height:19px;fill:currentColor}
-:root:not(#k#k#k#k):not([data-ruim]) #hud #stuur #stuurboost.op :is(b,.adem,.rest){display:none}
-:root[data-hud=reling]:not(#k#k#k#k#k) #hud button#boost.ver:not(.weg)>b{font-size:16px}
-@media(max-width:760px),(max-height:520px){:root[data-hud=reling]:not([data-tv]):not(#k#k#k#k#k) #hud button#boost.ver:not(.weg)>b{font-size:12.500px}}
+/* de kleine knop met drie standen: links Cruise (blauw), rechts de Versnelling (oranje), en vanaf 85% van de ren de Eindboost (rood). Eén opmaak voor elke stijl, voor de kleine en de ruime weergave en voor samen spelen. Zie KEUZE en omslag in js/scherm.js, en js/samen.js */
+:root:not(#k#k#k#k#k#k) #hud .keuze{--rk:8px;--kh:54px;--kw:152px;--ki:24px;--kt:13px;position:relative;box-sizing:border-box;flex:none;display:flex;align-items:stretch;gap:0;width:var(--kw);height:var(--kh);min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:var(--rk);background:#14191d;box-shadow:0 0 0 1.500px rgb(255 255 255/.9),0 3px 8px rgb(0 0 0/.45);transform:none;opacity:1;animation:none;text-shadow:none}
+:root:not(#k#k#k#k#k#k) #hud .keuze[hidden]{display:none}
+:root:not(#k#k#k#k#k#k) #hud .keuze button{--kleur:var(--bo,#c2151e);position:relative;order:0;flex:1 1 0;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:2px 6px 9px;border:0;border-radius:var(--rk);display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;background:var(--kleur);color:#fff;box-shadow:none;text-shadow:none;transform:none;filter:none;opacity:1;animation:none;overflow:hidden;white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:root:not(#k#k#k#k#k#k) #hud .keuze button[hidden]{display:none}
+:root:not(#k#k#k#k#k#k) #hud .keuze button::before,:root:not(#k#k#k#k#k#k) #hud .keuze button::after{content:none}
+:root:not(#k#k#k#k#k#k) #hud .keuze button b{display:block;max-width:none;margin:0;font:700 calc(var(--kt) + 3px)/1 var(--kop);letter-spacing:0;text-transform:none;font-style:normal;color:inherit;white-space:nowrap}
+:root:not(#k#k#k#k#k#k) #hud .keuze .kic{flex:none;width:var(--ki);height:var(--ki);margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:none}
+:root:not(#k#k#k#k#k#k) #hud .kic circle{fill:currentColor;stroke:none}
+:root:not(#k#k#k#k#k#k) #hud .keuze kbd{position:static;flex:none;height:17px;min-width:17px;margin:0;padding:0 4px;font-size:11px;line-height:17px;display:inline-grid;place-items:center}
+:root:not(#k#k#k#k#k#k) #hud .keuze kbd[hidden],:root[data-toetsen=uit]:not([data-tv]):not(#k#k#k#k#k#k) #hud .keuze kbd{display:none}
+/* één knop met een toets: het icoontje links, de naam en de toets rechts onder elkaar */
+:root:not(#k#k#k#k#k#k) #hud .keuze:not(.duo,.op) button:has(kbd:not([hidden])),:root:not(#k#k#k#k#k#k) #hud .keuze .omslag:has(kbd){display:grid;grid-template:auto auto/auto auto;place-content:center;align-items:center;justify-items:center;gap:3px 9px}
+:root:not(#k#k#k#k#k#k) #hud .keuze:not(.duo,.op) button:has(kbd:not([hidden])) .kic,:root:not(#k#k#k#k#k#k) #hud .keuze .omslag:has(kbd) .kic{grid-area:1/1/3/2}
+/* twee helften: icoontje met de toets ernaast, de naam eronder */
+:root:not(#k#k#k#k#k#k) #hud .keuze.duo button{display:grid;grid-template:auto auto/auto auto;place-content:center;align-items:center;justify-items:center;gap:2px 4px;padding:1px 2px 9px}
+:root:not(#k#k#k#k#k#k) #hud .keuze.duo button b{grid-area:2/1/3/3;font-size:var(--kt)}
+:root:not(#k#k#k#k#k#k) #hud .keuze.duo button:not(:has(kbd:not([hidden]))) .kic{grid-column:1/3}
+:root:not(#k#k#k#k#k#k) #hud .keuze.duo button:first-of-type{border-radius:var(--rk) 0 0 var(--rk)}
+:root:not(#k#k#k#k#k#k) #hud .keuze.duo button.ver{border-radius:0 var(--rk) var(--rk) 0;box-shadow:-1.500px 0 0 rgb(255 255 255/.9)}
+/* de kleuren */
+:root:not(#k#k#k#k#k#k) #hud .keuze button.cruise{--kleur:#1d5a86}
+:root:not(#k#k#k#k#k#k) #hud .keuze button.cruise.aan{--kleur:#123f61;box-shadow:inset 0 0 0 2.500px #8fd0ff}
+:root:not(#k#k#k#k#k#k) #hud .keuze button.ver{--kleur:#f0901e;color:#1c1204}
+:root:not(#k#k#k#k#k#k) #hud .keuze:not(.duo) button.ver{box-shadow:inset 0 0 0 2.500px #fff3d6}
+:root:not(#k#k#k#k#k#k) #hud .keuze button.bezig{box-shadow:inset 0 0 0 2.500px #fff}
+:root:not(#k#k#k#k#k#k) #hud .keuze button:disabled{filter:saturate(.65) brightness(.82)}
+:root:not(#k#k#k#k#k#k) #hud .keuze button:is(.aan,.bezig):disabled{filter:none}
+:root:not(#k#k#k#k#k#k) #hud .keuze button:hover:not(:disabled){filter:brightness(1.1)}
+:root:not(#k#k#k#k#k#k) #hud .keuze button.in{filter:brightness(1.3)}
+:root:not(#k#k#k#k#k#k) #hud .keuze button:focus-visible{outline:3px solid #fff;outline-offset:2px;z-index:2}
+:root:not(#k#k#k#k#k#k) #hud .keuze button.ver.scherp{box-shadow:inset 0 0 0 3.500px #fff;z-index:1}
+/* de adem: één streep onder de hele knop */
+:root:not(#k#k#k#k#k#k) #hud .keuze .adem{position:absolute;left:5px;right:5px;bottom:2.500px;width:auto;height:4px;margin:0;border-radius:2px;background:rgb(0 0 0/.5);overflow:hidden;pointer-events:none;z-index:3;display:block}
+:root:not(#k#k#k#k#k#k) #hud .keuze .adem i{display:block;height:100%;background:#f5c918;border-radius:2px}
+:root:not(#k#k#k#k#k#k) #hud .keuze:not(.duo):has(#stuurboost.ver,.bo.ver) .adem i{background:#7a1016}
+/* van twee helften naar Eindboost, tussen 84% en 85% van de ren: --p loopt van 0 naar 1. De icoontjes schuiven naar de naad en daar begint het rood */
+:root:not(#k#k#k#k#k#k) #hud .keuze .omslag{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:7px;padding:2px 6px 9px;border-radius:var(--rk);background:var(--bo,#c2151e);color:#fff;white-space:nowrap;overflow:hidden;pointer-events:none;clip-path:inset(0 calc((1 - var(--p))*50%))}
+:root:not(#k#k#k#k#k#k) #hud .keuze .omslag b{display:block;margin:0;font:700 calc(var(--kt) + 3px)/1 var(--kop);color:inherit}
+:root:not(#k#k#k#k#k#k) #hud .keuze .omslag::before,:root:not(#k#k#k#k#k#k) #hud .keuze .omslag::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:#fff;opacity:calc(1 - var(--p)*var(--p))}
+:root:not(#k#k#k#k#k#k) #hud .keuze .omslag::before{left:calc((1 - var(--p))*50%)}:root:not(#k#k#k#k#k#k) #hud .keuze .omslag::after{right:calc((1 - var(--p))*50%)}
+:root:not(#k#k#k#k#k#k) #hud .keuze.duo button:first-of-type>:is(.kic,b){translate:calc(var(--p,0)*var(--kw)*.2) 0}:root:not(#k#k#k#k#k#k) #hud .keuze.duo button.ver>:is(.kic,b){translate:calc(var(--p,0)*var(--kw)*-.2) 0}
+@media(prefers-reduced-motion:reduce){:root:not(#k#k#k#k#k#k) #hud .keuze .omslag{display:none}}
+@media(prefers-reduced-motion:no-preference){:root:not(#k#k#k#k#k#k) #hud .keuze button.wissel{animation:knopwissel .45s ease-out}}@keyframes knopwissel{0%{filter:brightness(1.9)}100%{filter:none}}
+/* op of te laat: een klein grijs rondje met het icoontje van wat je gebruikte, zodat het gras vrij blijft */
+:root:not(#k#k#k#k#k#k) #hud .keuze.op{align-self:center;width:34px;height:34px;margin:0 3px;border-radius:50%;box-shadow:none;background:rgb(60 62 64/.8)}
+:root:not(#k#k#k#k#k#k) #hud .keuze.op button{--kleur:none;padding:0;border-radius:50%;color:#c4c4c0;filter:none;box-shadow:none}:root:not(#k#k#k#k#k#k) #hud .keuze.op .kic{width:19px;height:19px}:root:not(#k#k#k#k#k#k) #hud .keuze.op :is(b,kbd,.adem){display:none}
+/* de naam van je hond, als je er meer hebt lopen */
+:root:not(#k#k#k#k#k#k) #hud .keuze .wie2{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);font:600 14px/1 var(--lees);color:#fff;text-shadow:0 1px 4px #000;white-space:nowrap}:root:not(#k#k#k#k#k#k) #hud .wie2:empty{display:none}
+/* maten */
+:root:not(#k#k#k#k#k#k) #hud #stuur .keuze{align-self:center;margin:0 5px}:root:not(#k#k#k#k#k#k) #hud #stuur .keuze:not(.op){--rk:var(--rond,8px)}
+:root:not(#k#k#k#k#k#k) #hud #boost.keuze{position:absolute;z-index:2}
+:root:not(#k#k#k#k#k#k) #hud #boost.keuze.op{margin:0}
+@media(min-width:761px) and (min-height:521px){:root:not([data-hud=reling]):not(#k#k#k#k#k#k) #hud #boost.keuze:not(.op){margin-bottom:30px}}
+/* de ruime weergave van De witte reling heeft de stapjes links naast de knop */
+@media(min-width:761px) and (min-height:521px){:root[data-hud=reling]:not([data-tv]):not(#k#k#k#k#k#k) #hud.koers:has(#boost:not([hidden],.weg)) #opzij{right:192px}:root[data-tv][data-hud=reling]:not(#k#k#k#k#k#k) #hud.koers:has(#boost:not([hidden],.weg)) #opzij{right:266px}}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){:root:not(#k#k#k#k#k#k) #hud .keuze{--kw:136px;--kh:52px;--kt:12px}:root:not(#k#k#k#k#k#k) #hud #stuur .keuze{order:3;margin:0 0 0 auto;align-self:end;pointer-events:auto}:root:not(#k#k#k#k#k#k) #hud #boost.keuze{left:auto}:root:not(#k#k#k#k#k#k) #hud .keuze.op{margin-left:auto}}
+:root[data-tv]:not(#k#k#k#k#k#k) #hud .keuze{--kw:216px;--kh:68px;--ki:34px;--kt:18px}:root[data-tv]:not(#k#k#k#k#k#k) #hud .keuze kbd{height:23px;min-width:23px;line-height:23px;font-size:15px}:root[data-tv]:not(#k#k#k#k#k#k) #hud .keuze.op{width:44px;height:44px}:root[data-tv]:not(#k#k#k#k#k#k) #hud .keuze.op .kic{width:26px;height:26px}
+/* samen spelen: de knop vult het vak tussen de twee pijlen */
+:root:not(#k#k#k#k#k#k) #hud #samen .keuze{--kw:100%;--rk:0px;--ki:23px;width:auto;height:auto;box-shadow:none}
+:root:not(#k#k#k#k#k#k) #hud #samen .keuze .bo.op{--kleur:#4a453a;color:#cfc8b8;filter:none}
+:root:not(#k#k#k#k#k#k) #hud #samen .keuze.duo button:first-of-type>:is(.kic,b){translate:calc(var(--p,0)*28px) 0}:root:not(#k#k#k#k#k#k) #hud #samen .keuze.duo button.ver>:is(.kic,b){translate:calc(var(--p,0)*-28px) 0}
