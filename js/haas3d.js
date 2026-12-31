@@ -77,6 +77,12 @@ const Haas3D = (() => {
   }
 
   /* ---------- het brommertje, in de stijl van een Zündapp of Kreidler uit die tijd, zonder merknaam ---------- */
+  // voor een tv: alle losse delen van een groep met hetzelfde materiaal worden één vorm. De spaken alleen al waren 56 losse stappen per beeld
+  function bundel(G) {
+    const per = new Map(); for (const q of [...G.children]) if (q.isMesh && !q.isSkinnedMesh) (per.get(q.material) || per.set(q.material, []).get(q.material)).push(q);
+    for (const [m, l] of per) { if (l.length < 2) continue; const P = [], N = [], I = []; for (const q of l) { q.updateMatrix(); const g = q.geometry.clone().applyMatrix4(q.matrix), a = g.attributes, o = P.length / 3; for (let i = 0; i < a.position.count; i++) { P.push(a.position.getX(i), a.position.getY(i), a.position.getZ(i)); N.push(a.normal.getX(i), a.normal.getY(i), a.normal.getZ(i)); } if (g.index) for (const i of g.index.array) I.push(o + i); else for (let i = 0; i < a.position.count; i++) I.push(o + i); G.remove(q); q.geometry.dispose(); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); const q = new THREE.Mesh(g, m); q.castShadow = true; G.add(q); }
+  }
   function brommer() {
     const G = new THREE.Group(); G.rotation.order = 'YXZ'; const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .6, ...o }), lak = mat('#a3201f', { roughness: .28, metalness: .25 }), zw = mat('#17191b', { roughness: .45 }), ch = mat('#d9dcdd', { metalness: .95, roughness: .22 }), al = mat('#a9adae', { metalness: .7, roughness: .45 }), ru = mat('#141414', { roughness: .92 }), bz = mat('#1d1c1b', { roughness: .7 }), wit = mat('#ece8dc', { roughness: .5 });
     const in_ = [], leg = (m, g, x = 0, y = 0, z = 0, r = [0, 0, 0], ouder = G) => { const q = new THREE.Mesh(g, m); q.position.set(x, y, z); q.rotation.set(...r); q.castShadow = true; ouder.add(q); in_.push(q); return q; };
@@ -105,6 +111,7 @@ const Haas3D = (() => {
       W.zet({ heup: V3(0, .93, .1 * u), buk: lerp(.12, .72, u), enkel: [inW(-.06, .34, -.2), inW(vt.x, vt.y, vt.z)], teen: [0, vast ? .18 : 0], knie: [V3(1, .4, -.15), V3(1, .4, .35)], hand: [li, re], vuist: [1, 1], duim: [V3(-.2, .15, 1), V3(-.2, .15, -1)], elleboog: [V3(-.6, -.5, -.6), V3(-.6, -.5, .6)], kijk: V3(4, lerp(1.2, .1, u), u * 1.5) }); },
       // waar de haas hangt, in de wereld
       last(d = 0) { const u = leg3(d), v = voetP(d, 1); const n = zacht(u * 2), val = clamp(u * 2 - 1, 0, 1) ** 2; /* eerst in de hand, dan laat hij hem vallen */ licht.set(lerp(lerp(v.x - .1, -.12, n), -.21, val), lerp(lerp(v.y + .1, .4, n), .09, val), lerp(v.z + .02, .6, n)); G.updateMatrixWorld(true); return G.localToWorld(licht.clone()); } };
+    if (Kwaliteit.d.zuinig) for (const q of [wa, wv, vw, wikkel, G]) bundel(q);
     G.userData.stap(0, 0); return G;
   }
 

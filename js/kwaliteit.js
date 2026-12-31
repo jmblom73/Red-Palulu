@@ -3,15 +3,16 @@
 const Kwaliteit = (() => {
   // dpr: grofste en fijnste beeld per schermpunt; start: waar een stand begint. traag: hoeveel een beeld te laat mag zijn voordat het beeld minder scherp wordt
   const S = {
-    // voor de grafische chip van een televisie: begint rond 720 lijnen en wordt scherper als de tv dat aankan
-    tv: { n: 'Tv', hond: .0075, fijn: .0045, mens: 1.55, publiek: 100, rijen: 3, gras: 4500, breed: 12, erf: 4200, blad: 95, dichtbij: 70, schaduw: 1024, dpr: [.7, 1.667], start: 1.12, stof: 100, film: 0, traag: 1.33 },
+    // voor de grafische chip van een televisie. Een smart-tv haalde op 31-12-2026 maar 4 beelden per seconde: minder scherp hielp niet, want elk beeld telde 2,4 miljoen driehoekjes in 540 losse stappen.
+    // zuinig: geen schaduwen uit de zon maar vlekken onder de voeten, grovere vormen, en alleen tekenen wat in beeld is. Lukt het dan nog niet, dan volgt TRAP
+    tv: { n: 'Tv', hond: .011, fijn: .006, mens: 1.9, publiek: 60, rijen: 3, gras: 2500, breed: 10, erf: 2500, blad: 60, dichtbij: 45, schaduw: 1024, zonder: 1, dpr: [.5, 1.667], start: .7, stof: 60, film: 0, traag: 1.33, zuinig: 1 },
     licht: { n: 'Licht', hond: .007, fijn: .0042, mens: 1.45, publiek: 130, rijen: 3, gras: 6000, breed: 13, erf: 5000, blad: 110, dichtbij: 80, schaduw: 1024, dpr: [.6, 1.25], stof: 120, film: 0, traag: 1.33 },
     // voor een nieuwe telefoon of tablet: scherper dan Licht en met meer gras, zonder de zware nabewerking
     mobiel: { n: 'Telefoon', hond: .0064, fijn: .0036, mens: 1.25, publiek: 160, rijen: 3, gras: 10000, breed: 13, erf: 7500, blad: 150, dichtbij: 90, schaduw: 2048, dpr: [.9, 2.5], start: Math.min(Math.max(1, self.devicePixelRatio || 1), 1.75), stof: 140, film: 0, traag: 1.2 },
     hoog: { n: 'Hoog', hond: .0058, fijn: .003, mens: 1, publiek: 190, rijen: 3, gras: 15000, breed: 13, erf: 9000, blad: 190, dichtbij: 95, schaduw: 2048, dpr: [.7, 1.75], stof: 170, film: 0, traag: 1.2 },
     ultra: { n: 'Ultra', hond: .0047, fijn: .0024, schil: 8, schilnet: .0075, mens: .8, publiek: 430, rijen: 6, gras: 85000, breed: 24, erf: 42000, blad: 420, dichtbij: 150, schaduw: 4096, dpr: [1.25, 2], stof: 420, film: 1 },
     max: { n: 'Maximaal', hond: .0042, fijn: .0019, schil: 16, schilnet: .0062, mens: .68, publiek: 640, rijen: 7, gras: 170000, breed: 34, erf: 95000, blad: 560, dichtbij: 210, schaduw: 8192, dpr: [1.5, 2.5], stof: 800, film: 1 }
-  }, tv = !!self.Tv?.aan, SL = tv ? 'red-palulu-beeld-tv' : 'red-palulu-beeld-2', grof = matchMedia('(pointer:coarse)').matches;
+  }, TRAP = [{}, { hond: .016, fijn: .009, mens: 2.6, publiek: 16, gras: 600, erf: 600, blad: 24, dichtbij: 15, stof: 24, dpr: [.4, 1], start: .55, zuinig: 2 }, { hond: .02, fijn: .012, mens: 3, publiek: 0, gras: 200, erf: 200, blad: 12, dichtbij: 8, stof: 12, dpr: [.35, .8], start: .45, zuinig: 3 }], tv = !!self.Tv?.aan, SL = tv ? 'red-palulu-beeld-tv' : 'red-palulu-beeld-2', grof = matchMedia('(pointer:coarse)').matches;
 
   const zacht = t => /swiftshader|llvmpipe|softpipe|basic render|software/i.test(t); // geen videokaart: de processor tekent
   // de naam van de videokaart, zonder alles eromheen
@@ -36,7 +37,7 @@ const Kwaliteit = (() => {
   // Ultra was ooit de hoogste stand. Wie die toen koos op een pc die Maximaal aankan, krijgt voortaan vanzelf de beste stand; daarna telt elke keuze weer
   try { if (bewaard() === 'ultra' && !localStorage.getItem(SL + '-v') && standaard() === 'max') localStorage.removeItem(SL); localStorage.setItem(SL + '-v', '1'); } catch (e) {}
   // rijk: Maximaal met nog meer gras en blad, als de kaart na het scherpste beeld nog tijd over heeft
-  const RK = 'red-palulu-rijk'; let k = bewaard() || standaard(), rijk = false, d, merk = ''; try { rijk = !!localStorage.getItem(RK); } catch (e) {}
+  const RK = 'red-palulu-rijk'; let k = bewaard() || standaard(), rijk = false, d, merk = '', trap = 0; const TK = 'red-palulu-tv-trap'; try { trap = tv ? Math.min(TRAP.length - 1, +localStorage.getItem(TK) || 0) : 0; } catch (e) {} try { rijk = !!localStorage.getItem(RK); } catch (e) {}
   /* losse keuzes van de speler (wensen van Jeroen, 26-12-2026). Elk onderdeel loopt mee met Detail (Vanzelf) of krijgt een eigen stand. [stand, naam, wat er verandert, alleen voor een pc]
      om: hoeveel extra mensen, tenten, struiken en bomen er rond de baan staan. tx: hoe fijn de geschilderde texturen zijn, an: hoe scherp ze schuin van opzij blijven */
   const DEEL = {
@@ -47,15 +48,17 @@ const Kwaliteit = (() => {
     texturen: ['Texturen', [['laag', 'Laag', { tx: .5, an: 1 }], ['middel', 'Middel', { tx: 1, an: 8 }], ['hoog', 'Hoog', { tx: 2, an: 16 }]]],
     vacht: ['Vachtdetail', [['uit', 'Glad', { schil: 0 }], ['fijn', 'Fijn', { schil: 8, schilnet: .0075 }], ['heel', 'Heel fijn', { schil: 16, schilnet: .0062 }], ['extra', 'Elk haartje', { schil: 26, schilnet: .0055 }, 1]]]
   }, EIGEN = { // wat Vanzelf is bij elke stand van Detail
-    tv: ['rustig', 'weinig', 'weinig', 'zacht', 'middel', 'uit'], licht: ['rustig', 'weinig', 'weinig', 'zacht', 'middel', 'uit'], mobiel: ['rustig', 'gewoon', 'gewoon', 'gewoon', 'middel', 'uit'], hoog: ['gewoon', 'gewoon', 'gewoon', 'gewoon', 'middel', 'uit'],
+    tv: ['rustig', 'weinig', 'weinig', 'uit', 'laag', 'uit'], licht: ['rustig', 'weinig', 'weinig', 'zacht', 'middel', 'uit'], mobiel: ['rustig', 'gewoon', 'gewoon', 'gewoon', 'middel', 'uit'], hoog: ['gewoon', 'gewoon', 'gewoon', 'gewoon', 'middel', 'uit'],
     ultra: ['druk', 'veel', 'veel', 'scherp', 'hoog', 'fijn'], max: ['heel', 'heel', 'heel', 'heel', 'hoog', 'heel']
   };
   const standen = q => DEEL[q][1].filter(s => !s[3] || !grof && !tv), vanzelf = q => DEEL[q][1].find(s => s[0] === EIGEN[k][Object.keys(DEEL).indexOf(q)]), gekozen = q => standen(q).find(s => s[0] === Instel.get(q));
   const pas = () => {
-    d = { ...S[k], ...vanzelf('omgeving')[2], blad: S[k].blad, dichtbij: S[k].dichtbij, ...vanzelf('texturen')[2] }; if (rijk && k === 'max') Object.assign(d, { gras: 290000, breed: 42, erf: 150000, blad: 760, dichtbij: 260, publiek: 800 });
-    merk = ''; for (const q in DEEL) { const s = gekozen(q); if (s) { Object.assign(d, s[2]); merk += ' ' + q[0] + s[0]; } }
+    const T = k === 'tv' ? TRAP[trap] : {}; d = { ...S[k], ...vanzelf('omgeving')[2], blad: S[k].blad, dichtbij: S[k].dichtbij, ...vanzelf('texturen')[2], ...T }; if (rijk && k === 'max') Object.assign(d, { gras: 290000, breed: 42, erf: 150000, blad: 760, dichtbij: 260, publiek: 800 });
+    merk = k === 'tv' && trap ? ' t' + trap : ''; for (const q in DEEL) { const s = gekozen(q); if (s) { if (q === 'schaduw') d.zonder = 0; Object.assign(d, s[2]); merk += ' ' + q[0] + s[0]; } }
   }; pas();
-  return { standaard, naam, lees, klas, zacht, get auto() { return !bewaard(); }, vergeet() { try { localStorage.removeItem(SL); localStorage.removeItem(RK); } catch (e) {} rijk = false; pas(); }, masker: { value: 0 }, DEEL, standen, vanzelf, gekozen, pas, /* de losse keuzes in een paar letters, om te zien of er iets veranderd is */ get merk() { return merk; }, get k() { return k; }, get d() { return d; }, get n() { return S[k].n; }, naamVan: q => S[q].n,
-    zet(w, bewaar = true) { const auto = w === 'auto'; k = auto ? standaard() : w; if (bewaar) try { auto ? localStorage.removeItem(SL) : localStorage.setItem(SL, w); } catch (e) {} pas(); },
+  return { standaard, naam, lees, klas, zacht, get auto() { return !bewaard(); }, vergeet() { try { localStorage.removeItem(SL); localStorage.removeItem(RK); localStorage.removeItem(TK); } catch (e) {} rijk = false; trap = 0; pas(); }, masker: { value: 0 }, DEEL, standen, vanzelf, gekozen, pas, /* de losse keuzes in een paar letters, om te zien of er iets veranderd is */ get merk() { return merk; }, get k() { return k; }, get d() { return d; }, get n() { return S[k].n; }, naamVan: q => S[q].n,
+    zet(w, bewaar = true) { const auto = w === 'auto'; if (bewaar) { trap = 0; try { localStorage.removeItem(TK); } catch (e) {} } k = auto ? standaard() : w; if (bewaar) try { auto ? localStorage.removeItem(SL) : localStorage.setItem(SL, w); } catch (e) {} pas(); },
+    // op een tv: nog een stap lichter dan Tv. Het spel onthoudt dat, anders begint elke avond met een haperende ren. Zelf een stand kiezen wist het weer
+    get trap() { return k === 'tv' ? trap : 0; }, lager() { if (k !== 'tv' || trap >= TRAP.length - 1) return false; trap++; try { localStorage.setItem(TK, trap); } catch (e) {} pas(); return true; },
     get rijk() { return rijk && k === 'max'; }, set rijk(v) { rijk = !!v; try { v ? localStorage.setItem(RK, '1') : localStorage.removeItem(RK); } catch (e) {} pas(); } };
 })();

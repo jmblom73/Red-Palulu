@@ -31,7 +31,7 @@ const Natuur3D = (() => {
         if (schim) { const dx = x - c.x, dy = y - c.y, dz = z - c.z; if (Math.abs(dx * _r.x + dy * _r.y + dz * _r.z) < sr + r && Math.abs(dx * _u.x + dy * _u.y + dz * _u.z) < sr + r) schim.lijst[schim.k++] = i; } }
       for (const l of lagen) { zet(l); l.m.count = l.k; } if (schim) { zet(schim); schim.zicht = schim.m.count = schim.k; } }
   }
-  const trappen = () => Kwaliteit.d.mens > 1.3 ? [1, 2] : [0, 1, 2], hondMaten = () => Kwaliteit.d.mens > 1.3 ? [.015, .022] : [.0095, .015, .024];
+  const trappen = () => Kwaliteit.d.zuinig ? [2, 3] : Kwaliteit.d.mens > 1.3 ? [1, 2] : [0, 1, 2], hondMaten = () => Kwaliteit.d.zuinig ? [.022, .032] : Kwaliteit.d.mens > 1.3 ? [.015, .022] : [.0095, .015, .024];
   // wat er alvast gemaakt kan worden: alle mensen, het publiek en de honden van de eigenaren. Elk werkje doet per next() een klein stukje; na een andere stand van Detail doet het niets meer
   const warm = () => [...(typeof Mens3D === 'undefined' ? [] : [...Mens3D.warm(), ...trappen().flatMap(t => GROEP.map(([i, h]) => function* () { Mens3D.beeldje(i, h, t); }))]), ...hondMaten().flatMap(q => (Kwaliteit.d.mens > 1.3 ? [0, 1] : [0, 1, 2]).map(nr => function* () { if (!hondMaten().includes(q)) return; yield* Hond3D.lijfjeStap(q); yield; VORM['hond' + nr + q] ||= Hond3D.beeldje(nr, q); }))];
   function mensen(lijst) { // [x, z, draai, lengte, breedte, dichtbij, hoogte van de vloer]
@@ -71,7 +71,7 @@ const Natuur3D = (() => {
         K.iA.push(a.r, a.g, a.b, soort); K.iB.push(tw.r, tw.g, tw.b, W.b[0]); K.iC.push(b.r, b.g, b.b, W.g); K.iD.push(hk.r, hk.g, hk.b, donker ? .32 + rn() * .3 : .88 + rn() * .2); K.iV.push(rn(), rn(), rn(), rn()); }
       l.forEach((p, i) => { const h = p[3] * W.m, br = 1 + (p[4] - 1.03) * .45; q.position.set(p[0], p[6] || 0, p[1]); q.rotation.y = p[2]; q.scale.set(h * br, h, h * br); q.updateMatrix(); q.matrix.toArray(M, i * 16); P.push(p[0], (p[6] || 0) + .95 * h, p[1], 1.15 * h); });
       const maak = maat => { const g0 = Mens3D.beeldje(wie, houding, maat), g = new THREE.InstancedBufferGeometry(); g.index = g0.index; for (const a of ['position', 'normal', 'rust', 'aDl', 'aTw']) g.setAttribute(a, g0.attributes[a]); for (const a in K) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(K[a]), 4)); const m = new THREE.InstancedMesh(g, mat, n); m.instanceMatrix.array.set(M); return m; };
-      kudde(G, P, MAAT.map((x, i) => [maak(x), MAAT.length === 3 ? [170, 62, 0][i] : [90, 0][i]]), maak(2)); }
+      kudde(G, P, MAAT.map((x, i) => [maak(x), MAAT.length === 3 ? [170, 62, 0][i] : [Kwaliteit.d.zuinig ? 80 : 90, 0][i]]), maak(MAAT[MAAT.length - 1])); }
     return G;
   }
   /* honden van eigenaren langs de baan (wens van Jeroen, 26-12-2026: "en meer eigenaren met honden"): staan te kijken aan een lijn, een deel met een dekje om.

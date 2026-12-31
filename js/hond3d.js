@@ -54,14 +54,14 @@ const Hond3D = (() => {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('schelp', new THREE.Float32BufferAttribute(Float32Array.from({ length: P.length / 3 }, (_, i) => { const j = i % (M + 1); return j < 2 || j > M - 2 ? 1.33 : 0; }), 1)); g.setIndex(I); g.setAttribute('rust', g.attributes.position.clone()); return opSnuit(g);
   }
   const korfAi = (dik = 1) => { // korf op de maat van de AI-kop: ringen om de snuit, met ruimte eromheen. dik: een gelakte korf in de kleur van de kennel heeft dikkere draden, dan zie je hem van verder
-    const L = [], r = .00105 * dik, r3 = [[.352, .5842, .652, .0272, .0055], [.4, .5838, .6343, .0205, .0065], [.44, .5812, .6225, .0175, .0075], [.471, .588, .6135, .0125, .0095]].map(([x, a, b, z, m]) => { const o = snuitVorm(x, a, z), t = snuitVorm(x, b, z), l = Math.hypot(t[0] - o[0], t[1] - o[1]), u = [(t[0] - o[0]) / l, (t[1] - o[1]) / l], h = l / 2 + m; return { c: [(o[0] + t[0]) / 2, (o[1] + t[1]) / 2], u: [u[0] * h, u[1] * h], z: o[2] + m * .85 }; });
+    const tv = Kwaliteit.d.zuinig, zijden = tv ? 3 : 5 /* een draad met drie kanten in plaats van vijf */, L = [], r = .00105 * dik, r3 = [[.352, .5842, .652, .0272, .0055], [.4, .5838, .6343, .0205, .0065], [.44, .5812, .6225, .0175, .0075], [.471, .588, .6135, .0125, .0095]].map(([x, a, b, z, m]) => { const o = snuitVorm(x, a, z), t = snuitVorm(x, b, z), l = Math.hypot(t[0] - o[0], t[1] - o[1]), u = [(t[0] - o[0]) / l, (t[1] - o[1]) / l], h = l / 2 + m; return { c: [(o[0] + t[0]) / 2, (o[1] + t[1]) / 2], u: [u[0] * h, u[1] * h], z: o[2] + m * .85 }; });
     { const e = r3[3], n = Math.hypot(...e.u), v = [e.u[1] / n, -e.u[0] / n]; e.c[0] += v[0] * .012; e.c[1] += v[1] * .012; r3.push({ c: [e.c[0] + v[0] * .013, e.c[1] + v[1] * .013], u: e.u.map(q => q * .35), z: e.z * .35 }); }
     const pt = (q, s, c) => new THREE.Vector3(q.c[0] + q.u[0] * s, q.c[1] + q.u[1] * s, q.z * c);
-    for (const q of r3.slice(0, 4)) L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([...Array(16)].map((_, i) => pt(q, Math.sin(i / 16 * 6.283), Math.cos(i / 16 * 6.283))), true), 40, r, 5, true));
-    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(r3.map(q => pt(q, Math.sin(a), Math.cos(a)))), 22, r, 5)); }
+    for (const q of r3.slice(0, 4)) L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([...Array(16)].map((_, i) => pt(q, Math.sin(i / 16 * 6.283), Math.cos(i / 16 * 6.283))), true), tv ? 18 : 40, r, zijden, true));
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(r3.map(q => pt(q, Math.sin(a), Math.cos(a)))), tv ? 10 : 22, r, zijden)); }
     const P = (x, y, z) => new THREE.Vector3(...snuitVorm(x, y, z)), k = r3[0], zij = z => [pt(k, .12, z), P(.318, .622, z * .0362), P(.29, .636, z * .0355), P(.264, .648, z * .025)];
-    L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([...zij(1), P(.252, .655, 0), ...zij(-1).reverse()]), 40, .0022, 5));
-    L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([pt(k, 1, 0), P(.3385, .6625, 0), P(.33, .6682, 0), P(.313, .6735, 0), P(.288, .6752, 0), P(.266, .6705, 0), P(.252, .657, 0)]), 30, .0013, 5));
+    L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([...zij(1), P(.252, .655, 0), ...zij(-1).reverse()]), tv ? 18 : 40, .0022, zijden));
+    L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([pt(k, 1, 0), P(.3385, .6625, 0), P(.33, .6682, 0), P(.313, .6735, 0), P(.288, .6752, 0), P(.266, .6705, 0), P(.252, .657, 0)]), tv ? 14 : 30, .0013, zijden));
     return voegSamen(L);
   };
   function trekVorm(M, x, y, z) { // rusthouding -> echte verhoudingen
@@ -315,6 +315,13 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
   }
 
   /* ---------- kleine delen aan de kop ---------- */
+  // voor een tv: punten die dicht bij elkaar liggen en dezelfde kant op kijken worden er één. Alle gegevens van een punt blijven bij elkaar
+  function grover(g, h) {
+    const p = g.attributes.position, n = g.attributes.normal, ix = g.index.array, M = new Map(), nr = new Int32Array(p.count), eerst = [], som = [];
+    for (let i = 0; i < p.count; i++) { const v = [p.getX(i), p.getY(i), p.getZ(i)], a = [n.getX(i), n.getY(i), n.getZ(i)], k = a.reduce((m, x, j) => Math.abs(x) > Math.abs(a[m]) ? j : m, 0), s = v.map(x => Math.floor(x / h + .37)).join() + k + (a[k] > 0); let q = M.get(s); if (q === undefined) { M.set(s, q = eerst.length); eerst.push(i); som.push([0, 0, 0, 0]); } nr[i] = q; const w = som[q]; w[0] += v[0]; w[1] += v[1]; w[2] += v[2]; w[3]++; }
+    const uit = new THREE.BufferGeometry(), J = []; for (const k in g.attributes) { const a = g.attributes[k], s = a.itemSize, b = new Float32Array(eerst.length * s); eerst.forEach((o, i) => { for (let j = 0; j < s; j++) b[i * s + j] = k === 'position' ? som[i][j] / som[i][3] : a.array[o * s + j]; }); uit.setAttribute(k, new THREE.BufferAttribute(b, s)); }
+    for (let i = 0; i < ix.length; i += 3) { const a = nr[ix[i]], b = nr[ix[i + 1]], c = nr[ix[i + 2]]; if (a !== b && b !== c && a !== c) J.push(a, b, c); } uit.setIndex(J); return uit;
+  }
   function voegSamen(lijst) {
     let n = 0, m = 0; lijst.forEach(g => { n += g.attributes.position.count; m += g.index.count; });
     const P = new Float32Array(n * 3), N = new Float32Array(n * 3), I = new Uint32Array(m); let a = 0, b = 0;
@@ -573,7 +580,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
   function vormen(ras = 'whippet') {
     if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; AI = isAi(ras); zetLijf(AI ? ras : 'ai'); try { PR = delen(ras); const huid = bouwHuid(q.hond, q.fijn), dek = inVorm(bouwDek(q.hond < .006), M); inVorm(huid, M); let schil = null;
     if (q.schil) { const b = inVorm(bouwHuid(q.schilnet, .0034), M); schil = new THREE.InstancedBufferGeometry(); for (const k in b.attributes) schil.setAttribute(k, b.attributes[k]); schil.setIndex(b.index); schil.setAttribute('laag', new THREE.InstancedBufferAttribute(new Float32Array([...Array(q.schil)].map((_, i) => (i + 1) / q.schil)), 1)); schil.instanceCount = q.schil; }
-    const [band, ring] = bouwBand(M, q.fijn ? 72 : 44); return G[ras] = { huid, schil, dek, band, ring, korf: opKop(AI ? korfAi() : korf(), M), korfdik: opKop(AI ? korfAi(2.1) : korf(2.1), M), oren: oorKleur(opKop(AI ? schelp(voegSamen([oorKop(1), oorKop(-1)])) : voegSamen([oor(1), oor(-1)]), M)), oog: new THREE.SphereGeometry(.0107, 32, 24) }; } finally { AI = false; }
+    const [band, ring] = bouwBand(M, q.fijn ? 72 : 44), tvOor = g => q.zuinig ? grover(g, q.zuinig > 1 ? .009 : .006) : g; return G[ras] = { huid, schil, dek, band, ring, korf: opKop(AI ? korfAi() : korf(), M), korfdik: opKop(AI ? korfAi(2.1) : korf(2.1), M), oren: tvOor(oorKleur(opKop(AI ? schelp(voegSamen([oorKop(1), oorKop(-1)])) : voegSamen([oor(1), oor(-1)]), M))), oog: new THREE.SphereGeometry(.0107, ...(q.zuinig ? [12, 9] : [32, 24])) }; } finally { AI = false; }
   }
 
   /* De dij duwt de stof van het dek opzij. Eenmaal per ras: de huid door de galop buigen, per stand van de dij opmeten hoe ver hij buiten het dek komt,
@@ -661,7 +668,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       for (const n of BONES) { const p = wp[n], q = ou[n] ? wp[ou[n]] : V(0, 0); B[n].position.set(p.x - q.x, p.y - q.y, (p.z || 0) - (q.z || 0)); if (ou[n]) B[ou[n]].add(B[n]); }
       this.kiep.add(B.root); this.kiep.updateMatrixWorld(true);
       this.wap = { value: new THREE.Vector4(Math.random() * 20, 0, 0, Math.random()) }; const sk = new THREE.Skeleton(bones), sp = this.sp = new THREE.Vector4(), bw = this.bw = new THREE.Vector4(...(o.bouw || [0, 0, 0, 0])), bekU = this.bekU = { value: 0 }, mat = vachtMat(o.vacht, sp, 0, bw, bekU); this.mat = mat; mat.userData.pup = o.pup;
-      const mk = (geo, m) => { const s = new THREE.SkinnedMesh(geo, m); s.bind(sk, new THREE.Matrix4()); s.castShadow = true; s.receiveShadow = true; s.frustumCulled = false; this.kiep.add(s); return s; };
+      const mk = (geo, m) => { const s = new THREE.SkinnedMesh(geo, m); s.bind(sk, new THREE.Matrix4()); s.castShadow = true; s.receiveShadow = true; s.frustumCulled = false; if (Kwaliteit.d.zuinig) { s.frustumCulled = true; s.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .4, 0), 1.3); } this.kiep.add(s); return s; };
       this.huid = mk(g.huid, mat); if (g.schil) { this.schil = mk(g.schil, vachtMat(o.vacht, sp, 1, bw, bekU)); this.schil.castShadow = false; this.schil.visible = false; }
       if (o.dek != null) { const dt = isAi(ras) ? duwTabel(ras) : null, du = dt && { value: new THREE.Vector4(0, 0, dt.lo, dt.st) }; this.dek = mk(g.dek, dekMat(o.dek, bw, this.wap, dt && { t: dt.t, u: du }, o.dekkleur)); if (dt) this.dek.onBeforeRender = () => { du.value.x = B.dijL.rotation.z; du.value.y = B.dijR.rotation.z; }; }
       const aanKop = (geo, m, x = 0, y = 0, z = 0) => { const s = new THREE.Mesh(geo, m); s.position.set(x - J.kop.x, y - J.kop.y, z); s.castShadow = true; B.kop.add(s); return s; };
