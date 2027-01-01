@@ -13,6 +13,6 @@
 #introfilm .speel[hidden]{display:none}#introfilm .speel svg{width:30px;height:30px}
 #introfilm .over{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:8px 18px;border:2px solid rgba(255,255,255,.55);border-radius:6px;background:rgba(0,0,0,.5);color:#fff;font:600 18px/1 var(--kop);cursor:pointer}
 #introfilm .over:hover{border-color:#fff}#introfilm button:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
-@media(max-aspect-ratio:10/11){#introfilm .doek{width:100vw}#introfilm video{aspect-ratio:4/3}#introfilm .zin{position:static;margin:20px 20px 0;min-height:2.4em;font-size:30px}#introfilm .zin.jaar{margin-top:14px;text-align:center;font-size:64px}#introfilm .zin.baan{text-align:center;font-size:36px}}
+@media(max-aspect-ratio:10/11){#introfilm .doek{width:100vw}#introfilm video{aspect-ratio:4/3}#introfilm .zin{position:static;margin:20px 20px 0;height:86px;font-size:30px}#introfilm .zin.jaar{text-align:center;font-size:64px}#introfilm .zin.baan{text-align:center;font-size:36px}}
 :root[data-tv] #introfilm .over{min-height:60px;font-size:26px;padding:10px 26px}:root[data-tv] #introfilm .speel{font-size:36px;min-height:84px}
 @media(prefers-reduced-motion:reduce){#introfilm,#introfilm .zin{animation:none;transition:none}}

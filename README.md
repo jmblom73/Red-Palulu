@@ -18,7 +18,7 @@ Speel het spel op https://jmblom73.github.io/Red-Palulu/. Installeren of bouwen 
 
 Op je telefoon installeer je het spel als app: open die site in Chrome en kies in het menu **App installeren** of **Toevoegen aan startscherm**. Daarna werkt het ook zonder internet. Alleen de introfilm heeft dan nog internet nodig.
 
-Open je het spel voor het eerst, dan begint het met een introfilm van 48 seconden. Overslaan kan altijd, en met de knop **Film** op het beginscherm kijk je hem later terug.
+Open je het spel voor het eerst, dan begint het met een introfilm van bijna een minuut. Overslaan kan altijd, en met de knop **Film** op het beginscherm kijk je hem later terug.
 
 Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je kennel kwijt.
 
