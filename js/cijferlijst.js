@@ -298,6 +298,11 @@ ERF.ruis|Toeval bij het erven|p
 ERF.perk|Kans dat een buff erft|%
 ERF.maat|Schofthoogte erft|%
 SPREID|Verschil in schofthoogte binnen een nest|cm
+GEWICHT.teef|Ideaal gewicht van een gewone teef|kg
+GEWICHT.reu|Ideaal gewicht van een gewone reu|kg
+GEWICHT.cm|Ideaal gewicht: bij deze schofthoogte|cm
+GEWICHT.macht|Ideaal gewicht: hoe zwaar de schofthoogte telt|
+GEWICHT.bouw|Ideaal gewicht: verschil tussen fijn en stevig gebouwd|%
 SUPER.pup|Kans op superaanleg bij een pup|%
 SUPER.koop|Kans op superaanleg bij een hond te koop|%
 SUPER.aanleg.0|Superaanleg: minstens|p
