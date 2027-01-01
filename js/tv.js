@@ -215,7 +215,7 @@ self.Tv = (() => {
   const SPEEL = { links: 'ArrowLeft', rechts: 'ArrowRight', op: 'ArrowUp', neer: 'ArrowDown' }, ANDERS = { links: 'rechts', rechts: 'links', op: 'neer', neer: 'op' };
 
   /* ---------- Terug ---------- */
-  const begin = () => { const s = spel(); return !!s && !s.S && !s.start && !zicht('instel') && !zicht('handboek'); };
+  const begin = () => { const s = spel(); return !!s && !s.S && !s.start && !zicht('instel') && !zicht('handboek') && !zicht('uitslag'); }; // op het beginscherm kan ook de scheurkalender openliggen
   const filmAan = () => typeof Introfilm !== 'undefined' && Introfilm.aan; // de introfilm: OK en Terug slaan hem over
   function terug() {
     const t = nu(); if (t - terugT < 400) return; terugT = t; if (filmAan()) return Introfilm.sluit(0); if (schrijft) return klaar(); const w = waar(); if (w === 'laad') return;

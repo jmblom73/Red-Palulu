@@ -23,6 +23,6 @@
 <script src="js/toen.js?v=558d1d27ae6b"></script>
 <script src="js/uitdagingen.js?v=e713c022d96e"></script>
 <script src="js/introfilm.js?v=59fd6050bfa6"></script>
-<script src="js/handleiding.js?v=6317bb1dcad2"></script>
+<script src="js/handleiding.js?v=d4778dbf5406"></script>
 <script>{ const naar = () => location.hash.slice(1); Handleiding.toon(document.getElementById('boekje'), { los: 1, naar: naar() }); document.addEventListener('click', e => { if (e.target.closest('[data-doe=uitlegfilm]')) Introfilm.toon({ film: 'uitleg', geluid: true, volume: .7 }); }); document.fonts?.ready.then(() => naar() && document.getElementById('h-' + naar())?.scrollIntoView()); }</script>
 </body></html>
