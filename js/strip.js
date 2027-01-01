@@ -47,6 +47,8 @@ globalThis.Strip = (() => {
     const oog = o.oog || (w ? 'gewoon' : 'half'); u += oog === 'dicht' ? lijn('M5-3C8 0 12 0 15-3', 2.300) : oog === 'groot' ? rond(9, -6, 7, '#fff', 2.200) + rond(11, -5.500, 3.200, INKT) : oog === 'zielig' ? rond(10, -4, 7, INKT) + rond(12.500, -6.500, 2.600, '#fff') + rond(8, -1.500, 1.400, '#fff') + lijn('M2-14L12-17', 2.200) : oog === 'opzij' ? rond(9, -5, 5.500, '#fff', 2) + rond(6, -5, 2.700, INKT) + (w ? '' : `<path d="M3-6A6 6 0 0 1 15-6Z" fill="${K.d}" stroke="${INKT}" stroke-width="1.800"/>`) : oog === 'half' ? rond(9, -4, 5.500, '#fff', 2) + rond(11, -2.800, 2.700, INKT) + `<path d="M2.800-3.500A6.200 6.200 0 0 1 15.200-3.500Z" fill="${K.d}" stroke="${INKT}" stroke-width="1.800"/>` : oog === 'boos' ? rond(9, -4, 5.500, '#fff', 2) + rond(11, -3, 2.800, INKT) + lijn('M1-13L15-8', 3) : rond(9, -5, 5.500, '#fff', 2) + rond(11, -4.500, 2.900, INKT);
     u += vorm([[OOR, K.oor]], 4.500); if (o.stof) u += '<path d="M39 1C44-2 54 1 54 7C53 13 42 14 38 12Z" fill="#6b4a2f" opacity=".75"/>'; return u;
   }
+  // de kap van de dierenarts: een open beker om de kop, in de maat van de kop. Eerst de binnenkant, dan de kop, dan half doorzichtig de voorkant
+  const KAP = [`<ellipse cx="36" cy="2" rx="10" ry="37" fill="#dfe7e4" stroke="${INKT}" stroke-width="2.600"/>`, `<path d="M-14-13L36-35C48-20 48 24 36 39L-14 14C-18 6-18-5-14-13Z" fill="#f4f8f6" fill-opacity=".62" stroke="${INKT}" stroke-width="2.600" stroke-linejoin="round"/>` + lijn('M-2-14L30-28M-2 15L30 30', 1.600, '#8fa9b4')];
   // een rendek met nummer, voor een hond die staat of zit
   const DEK = { 1: '#c0392b', 2: '#3f6ea8', 3: '#fffdf6', 4: '#3a3530', 5: '#e3b93a' }, dek = (h, k, f) => { const zit = h === 'zit', d = zit ? 'M-40-34L-20-62L6-90L24-66L12-48L-14-24Z' : 'M-36-104C-14-110 14-104 34-100L38-62C18-56-4-62-30-78Z', [x, y] = zit ? [-8, -48] : [4, -76]; return vlak(d, DEK[k]) + `<text x="0" y="0" transform="translate(${x} ${y}) scale(${f ? -1 : 1} 1)" font-size="24" text-anchor="middle" fill="${k === 3 || k === 5 ? INKT : '#fffdf6'}">${k}</text>`; };
   // hond(wie, x, o): h = houding, k = kop kantelen, y = hoogte van de grond, m = maat. Het resultaat weet waar de kop is, voor de ballon
@@ -59,9 +61,9 @@ globalThis.Strip = (() => {
     const z = (l, a, b, d) => l.slice(a, b).map(p => [p[0], p[1] - p[2] * d, p[2] * .45]); u += w ? `<path fill="${K.vlek}" d="${buis(z(H.r, 0, 3, .38))}"/>` : [0, 1, 2, 3].map(i => { const p = H.r[i], q = H.r[i + 1], c = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], r = (p[2] + q[2]) / 2; return lijn(`M${n(c[0] - 3)} ${n(c[1] - r * .75)}L${n(c[0] + 2)} ${n(c[1] - r * .05)}M${n(c[0] + 5)} ${n(c[1] - r * .7)}L${n(c[0] + 9)} ${n(c[1] - r * .1)}`, 2.200, K.d); }).join('');
     u += lijn(`M${H.b[0][0] + 11} ${H.b[0][1] - (o.h === 'rug' ? -4 : 4)}Q${H.b[1][0] + 9} ${(H.b[0][1] + H.b[1][1]) / 2} ${n(H.b[1][0] + H.b[1][2] * .7)} ${H.b[1][1]}`, 1.800);
     if (o.trui) u += o.trui; if (o.dek) u += dek(o.h || 'sta', o.dek, o.f); const b0 = hals[1], b1 = hals[2], bx = b0[0] + (b1[0] - b0[0]) * .15, by = b0[1] + (b1[1] - b0[1]) * .15, l = Math.hypot(b1[0] - b0[0], b1[1] - b0[1]), nx = -(b1[1] - b0[1]) / l * 9.800, ny = (b1[0] - b0[0]) / l * 9.800; u += lijn(`M${n(bx - nx)} ${n(by - ny)}L${n(bx + nx)} ${n(by + ny)}`, 8.500) + lijn(`M${n(bx - nx * .92)} ${n(by - ny * .92)}L${n(bx + nx * .92)} ${n(by + ny * .92)}`, 4.500, K.band);
-    u += `<g transform="translate(${n(e[0] + 2)} ${n(e[1])}) rotate(${kk})${o.h === 'rug' ? ' scale(1 -1)' : ''}">${kop(w, o)}</g>`; const ril = o.ril ? lijn('M-62-104q-6 5 0 10t0 10M72-150q6-5 0-10t0-10M-20-118q-6-5 0-10M66-60q6 5 0 10', 2.200) : '';
+    u += `<g transform="translate(${n(e[0] + 2)} ${n(e[1])}) rotate(${kk})${o.h === 'rug' ? ' scale(1 -1)' : ''}">${o.kap ? KAP[0] : ''}${kop(w, o)}${o.kap ? KAP[1] : ''}</g>`; const ril = o.ril ? lijn('M-62-104q-6 5 0 10t0 10M72-150q6-5 0-10t0-10M-20-118q-6-5 0-10M66-60q6 5 0 10', 2.200) : '';
     // waar zijn bek en zijn oren zijn, voor de ballon
-    const h = (a, b) => { const c = Math.cos(kk / 57.296), s = Math.sin(kk / 57.296); if (o.h === 'rug') b = -b; return [x + f * m * (e[0] + 2 + a * c - b * s), y + m * (e[1] + a * s + b * c)]; }, rand = [[-19, -29], [-10, 0], [9, -14], [52, 5], [36, 14]].map(q => h(...q));
+    const h = (a, b) => { const c = Math.cos(kk / 57.296), s = Math.sin(kk / 57.296); if (o.h === 'rug') b = -b; return [x + f * m * (e[0] + 2 + a * c - b * s), y + m * (e[1] + a * s + b * c)]; }, rand = [[-19, -29], [-10, 0], [9, -14], [52, 5], [36, 14], ...(o.kap ? [[36, -38], [36, 40]] : [])].map(q => h(...q));
     return { wie: w, x: h(20, 0)[0], mond: h(34, 6), top: Math.min(...rand.map(q => q[1])), kop: [Math.min(...rand.map(q => q[0])), Math.max(...rand.map(q => q[0]))], m, s: `<g transform="translate(${n(x)} ${n(y)}) scale(${n(f * m * 100) / 100} ${m})">${u}${ril}</g>` };
   }
 
@@ -141,6 +143,8 @@ globalThis.Strip = (() => {
     buiten: ['#d5e6e4', () => boom(24, 26) + boom(66, 18) + boom(300, 23) + grond('#a9ba78') + lijn('M-10 160H330', 2.400) + lijn('M30 172l3-8l3 8M150 186l3-8l3 8M286 184l3-8l3 8', 1.600)],
     sneeuw: ['#c3d0dc', () => boom(40, 20) + boom(292, 24) + grond('#fbfbf8') + lijn('M-10 160Q90 148 170 160T330 156', 2.400) + [[24, -20], [90, -44], [170, -14], [236, -56], [296, -30], [20, 30], [70, 60], [120, 20], [160, 70], [210, 34], [250, 80], [300, 24], [98, 96], [190, 108], [280, 116], [34, 110]].map(([x, y]) => rond(x, y, 3.500, '#fff')).join('')],
     baan: ['#d5e6e4', BAAN],
+    strand: ['#cfe3ea', () => grond('#7fb0bd', 138) + lijn('M-10 138H330', 2.200) + grond('#eedcb0', 149) + lijn('M-10 149H330', 2) + lijn('M30 170h9M110 186h11M286 178h8', 1.600)],
+    kamp: ['#8b97ad', () => rond(40, 24, 13, '#f6e7a8', 2) + [[96, 40], [150, 18], [212, 46], [296, 26]].map(([x, y]) => rond(x, y, 1.800, '#fffdf6')).join('') + boom(20, 22) + boom(300, 24) + grond('#a9ba78') + lijn('M-10 160H330', 2.400) + '<rect x="-10" y="-300" width="340" height="560" fill="#3d4a66" opacity=".34"/>'],
     weg: ['#d5e6e4', () => boom(22, 20) + boom(296, 24) + grond('#a9ba78', 150) + lijn('M-10 150H330', 2.200) + grond('#9b9a94', 170) + lijn('M-10 170H330', 2.200)]
   };
   // de ezel van boer Teunis, kijkt naar links en draagt dek 4
@@ -166,6 +170,35 @@ globalThis.Strip = (() => {
   const pet = (x, y) => vlak(`M${x - 24} ${y}C${x - 28} ${y - 22} ${x + 6} ${y - 26} ${x + 12} ${y - 7}L${x + 28} ${y - 3}Q${x + 28} ${y + 2} ${x + 12} ${y}Z`, '#8d6b42'), struik = x => vlak(`M${x - 46} 184C${x - 62} 164 ${x - 40} 150 ${x - 26} 156C${x - 20} 138 ${x + 10} 138 ${x + 16} 154C${x + 34} 146 ${x + 54} 164 ${x + 44} 184Z`, '#8fa36b') + lijn(`M${x - 24} 170q6-8 14-2M${x + 8} 166q8-8 14 0`, 1.800);
   const regen = lijn([...Array(30)].map((_, i) => `M${i * 53 % 330 + 6} ${i * 37 % 150 - 30}l-5 15`).join(''), 2.200, '#8fa9b4');
   const bordje6 = x => vlak(`M${x - 18} 146H${x + 18}V182H${x - 18}Z`, '#fffdf6') + letters(x, 173, '6e', 20), microfoon = (x, y) => lijn(`M${x - 14} ${y + 14}L${x} ${y}`, 7) + rond(x + 3, y - 3, 7.500, '#8f979b', 2.400);
+  /* ---------- spullen bij de twintig strips van 1-1-2027 ---------- */
+  // het antwoordapparaat (y = waar het op staat), een stofzuiger (leeg = de zak hangt eruit), een hek tussen twee honden, pootafdrukken, een sok, een klok, een sneeuwpop, een krant op de vloer
+  const apparaat = (x, y) => vlak(`M${x - 38} ${y}V${y - 20}L${x - 30} ${y - 30}H${x + 30}L${x + 38} ${y - 20}V${y}Z`, '#4a453d') + vlak(`M${x - 24} ${y - 25}H${x + 8}V${y - 11}H${x - 24}Z`, '#8f979b', 1.800) + rond(x - 16, y - 18, 3.600, '#fffdf6', 1.400) + rond(x, y - 18, 3.600, '#fffdf6', 1.400) + rond(x + 21, y - 21, 4, '#e0503c', 1.600) + lijn(`M${x - 24} ${y - 5}H${x + 26}`, 2.200, '#8f979b');
+  const apparaatZegt = (x, y) => ({ wie: 2, x, mond: [x + 8, y - 26], top: y - 32, kop: [x - 38, x + 38], m: .8, s: apparaat(x, y) });
+  const stofzuiger = (x, leeg) => lijn(`M${x + 34} 150C${x + 70} 120 ${x + 74} 176 ${x + 96} 176`, 11) + lijn(`M${x + 34} 150C${x + 70} 120 ${x + 74} 176 ${x + 96} 176`, 6, '#8f979b') + vlak(`M${x + 84} 170H${x + 116}V182H${x + 84}Z`, '#4a453d') + (leeg ? vlak(`M${x - 44} 138C${x - 52} 100 ${x - 30} 84 ${x - 4} 90L${x - 2} 98C${x - 22} 96 ${x - 34} 112 ${x - 30} 138Z`, '#c0392b') : '') + vlak(`M${x - 46} 174V150Q${x - 46} 132 ${x - 20} 132H${x + 16}Q${x + 42} 132 ${x + 42} 156V174Z`, '#c0392b') + (leeg ? vlak(`M${x - 34} 136C${x - 30} 126 ${x + 20} 126 ${x + 26} 136Z`, '#3a3530') + vlak(`M${x - 18} 134C${x - 34} 108 ${x - 22} 84 ${x - 2} 88C${x + 22} 84 ${x + 30} 110 ${x + 14} 134Z`, '#c9b48c') + lijn(`M${x - 12} 100q8 6 18 0M${x - 16} 114q12 6 26 0`, 1.800) : lijn(`M${x - 16} 132Q${x - 2} 116 ${x + 12} 132`, 5)) + rond(x - 26, 174, 10, '#3a3530', 2.600) + rond(x + 24, 174, 10, '#3a3530', 2.600) + lijn(`M${x - 34} 154H${x + 30}`, 2);
+  const hekje = open => (open ? vlak('M186 98L226 86V146L186 176Z', '#efe9da', 2.400) + lijn('M199 96V166M213 91V156', 2) : [140, 152, 164, 176].map(x => vlak(`M${x - 4} 104L${x} 98L${x + 4} 104V180H${x - 4}Z`, '#fffdf6', 2)).join('') + lijn('M132 118H188M132 160H188', 6) + lijn('M132 118H188M132 160H188', 2.400, '#fffdf6')) + [130, 190].map(x => vlak(`M${x - 6} 184V92L${x} 84L${x + 6} 92V184Z`, '#8a6440')).join('');
+  const afdruk = (x, y, k = 0, m = 1.500) => `<g transform="translate(${x} ${y}) rotate(${k}) scale(${m})">${poot(0, 0)}</g>`;
+  const sok = (x, y, k, r = 0) => T(x, y, vlak('M-7-2H7V18Q8 24 16 25Q24 27 20 34H-2Q-9 33-8 22Z', k, 2.200) + lijn('M-7 4H7', 2, '#fffdf6'), r);
+  const klok = (x, y, u = 0, k = 0) => T(x, y, rond(0, 0, 22, '#fffdf6', 3.600) + [0, 90, 180, 270].map(a => `<path d="M0-18V-14" stroke="${INKT}" stroke-width="2" transform="rotate(${a})"/>`).join('') + `<path d="M0 0V-14" stroke="${INKT}" stroke-width="2.400" stroke-linecap="round"/><path d="M0 0V-9" stroke="${INKT}" stroke-width="3.400" stroke-linecap="round" transform="rotate(${u * 30})"/>` + rond(0, 0, 2, INKT), k);
+  const klokH = (x, y, u) => ({ hoog: y - 26, van: x - 26, tot: x + 26, s: klok(x, y, u) });
+  const peen = (x, y, k = 0) => T(x, y, vlak('M0-4L24 1L0 5Z', '#e08a3c', 2), k), pop = x => vlak(`M${x - 40} 182C${x - 52} 150 ${x - 28} 128 ${x} 128C${x + 28} 128 ${x + 52} 150 ${x + 40} 182Z`, '#fffdf6') + rond(x, 108, 27, '#fffdf6', 2.600) + rond(x, 74, 19, '#fffdf6', 2.600) + [[0, 98], [0, 112], [0, 148]].map(([a, b]) => rond(x + a, b, 2.800, INKT)).join('') + lijn(`M${x + 24} 106L${x + 54} 88M${x + 44} 94L${x + 48} 82M${x - 24} 106L${x - 52} 92`, 3.500, '#6b4a2f') + rond(x - 9, 71, 2.400, INKT) + rond(x + 3, 71, 2.400, INKT) + T(x - 4, 77, peen(0, 0), 180) + lijn(`M${x - 12} 84q8 4 15-1`, 2) + `<g transform="translate(${x} 62) scale(-1 1)">${pet(3, 0)}</g>`;
+  const krantje = (x, y = 184) => vlak(`M${x - 62} ${y - 20}L${x + 46} ${y - 20}L${x + 66} ${y + 2}H${x - 50}Z`, '#fffdf6', 2.400) + lijn(`M${x - 8} ${y - 20}L${x + 8} ${y + 2}`, 1.600) + lijn(`M${x - 52} ${y - 16}H${x - 16}M${x - 48} ${y - 11}H${x - 32}M${x - 45} ${y - 7}H${x - 29}M${x - 42} ${y - 3}H${x - 26}M${x + 4} ${y - 16}H${x + 42}M${x + 8} ${y - 11}H${x + 47}M${x + 10} ${y - 7}H${x + 50}M${x + 13} ${y - 3}H${x + 54}`, 1.600) + vlak(`M${x - 25} ${y - 12}H${x - 6}L${x + 1} ${y - 2}H${x - 18}Z`, '#8f979b', 1.400);
+  const kerstboom = (x, licht) => ({ hoog: 30, van: x - 46, tot: x + 46, s: vlak(`M${x - 6} 150H${x + 6}V166H${x - 6}Z`, '#8a6440') + vlak(`M${x - 20} 164H${x + 20}L${x + 14} 184H${x - 14}Z`, '#a34636') + vlak(`M${x} 42L${x + 24} 84H${x + 14}L${x + 34} 120H${x + 22}L${x + 46} 156H${x - 46}L${x - 22} 120H${x - 34}L${x - 14} 84H${x - 24}Z`, '#5f8a5c') + [[-8, 78, 0], [10, 74, 1], [-18, 112, 1], [4, 104, 2], [20, 114, 0], [-30, 148, 2], [-8, 138, 0], [14, 142, 1], [34, 150, 2]].map(([a, b, k]) => (licht ? rond(x + a, b, 8.500, '#fff3b0') : '') + rond(x + a, b, 4.500, licht ? '#f0c33c' : ['#c0392b', '#e3b93a', '#3f6ea8'][k], 1.600)).join('') + T(x, 38, vlak('M0-14L4-4L14-4L6 3L9 13L0 7L-9 13L-6 3L-14-4L-4-4Z', '#e3b93a', 2)) });
+  const sneeuwboom = x => ({ hoog: 44, van: x - 46, tot: x + 46, s: vlak(`M${x - 6} 150H${x + 6}V178H${x - 6}Z`, '#8a6440') + vlak(`M${x} 48L${x + 24} 88H${x + 14}L${x + 34} 122H${x + 22}L${x + 46} 158H${x - 46}L${x - 22} 122H${x - 34}L${x - 14} 88H${x - 24}Z`, '#5f7f66') + lijn(`M${x - 12} 72Q${x} 78 ${x + 13} 72M${x - 22} 108Q${x - 4} 116 ${x + 20} 106M${x - 34} 146Q${x} 156 ${x + 32} 146`, 7, '#fffdf6') });
+  const huisje = () => vlak('M150 168V76H286V168Z', '#e9c9a0') + vlak('M138 78L160 32H276L298 78Z', '#b5503f') + vlak('M172 96H206V128H172ZM236 168V108H266V168Z', '#8b97ad', 2.200) + lijn('M189 96V128M172 112H206', 1.800) + vlak('M246 32V14H260V32Z', '#a34636');
+  // de zee komt van rechts en ligt tot x; de strook aan de horizon staat in PLEK.strand
+  const zee = x => vlak(`M${x} 204C${x - 12} 190 ${x + 8} 184 ${x - 2} 174C${x - 10} 166 ${x + 12} 160 ${x + 8} 149H344V204Z`, '#7fb0bd') + lijn(`M${x + 9} 200C${x} 190 ${x + 18} 184 ${x + 8} 174C${x + 1} 166 ${x + 22} 161 ${x + 19} 154`, 4, '#fffdf6') + lijn(`M${x + 34} 166q7-5 14 0t14 0M${x + 26} 184q7-5 14 0t14 0`, 2, '#fffdf6');
+  // een televisie, met op het scherm wat je erin zet (320 breed, 200 hoog)
+  const BLAUW = vlak('M-42-84C-16-92 12-86 32-80L36-46C16-40-6-46-32-60Z', '#3f6ea8') + letters(-2, -58, '2', 26, '#fffdf6'), ROODDEK = BLAUW.replace('#3f6ea8', '#c0392b').replace('>2<', '>1<');
+  const buisbeeld = (x, y, m, s) => `<svg x="${x}" y="${y}" width="${320 * m}" height="${200 * m}" viewBox="0 -8 320 200"><rect x="-10" y="-10" width="340" height="210" fill="#d5e6e4"/>${s}</svg>`;
+  const tv = (x, s, m = .42) => { const b = 320 * m, h = 200 * m, y = 150 - h - 20; return { hoog: y - 30, van: x - b / 2 - 12, tot: x + b / 2 + 12, s: lijn(`M${x - 2} ${y - 9}L${x - 22} ${y - 30}M${x + 2} ${y - 9}L${x + 22} ${y - 30}`, 2.600) + vlak(`M${x - b / 2 - 11} ${y - 10}H${x + b / 2 + 11}V${y + h + 20}H${x - b / 2 - 11}Z`, '#8a6440') + buisbeeld(x - b / 2, y, m, s) + lijn(`M${x - b / 2} ${y}H${x + b / 2}V${y + h}H${x - b / 2}Z`, 2.600) + rond(x + b / 2 - 6, y + h + 10, 3.600, '#e3b93a', 1.600) + rond(x + b / 2 - 20, y + h + 10, 3.600, '#fffdf6', 1.600) + vlak(`M${x - b / 2 - 4} ${y + h + 20}H${x + b / 2 + 4}V182H${x - b / 2 - 4}Z`, '#94693d') }; };
+  const renbeeld = (a, b) => BAAN() + hond(4, a, { h: 'ren', y: 176, m: .8, f: 1, trui: ROODDEK, oog: 'groot' }).s + hond(1, b, { h: 'ren', y: 186, m: .84, f: 1, trui: BLAUW, oog: 'groot', bek: 5 }).s;
+  const sneeuwbeeld = s => s + [20, 62, 110, 150].map((y, i) => `<rect x="-10" y="${y}" width="340" height="${9 + i * 3}" fill="#fff" opacity=".7"/>`).join('') + letters(160, 104, '◀◀', 54, '#fff');
+  // een tunnel waar geluid uit terugkomt
+  const tunnel = (zegt, m = 21) => ({ hoog: 34, van: 184, tot: 340, s: vlak('M184 180V60Q200 34 262 34Q324 34 344 60V180Z', '#a9aca8') + vlak('M206 181V112Q206 64 262 64Q318 64 318 112V181Z', '#2b2722') + lijn('M206 112Q196 112 186 108M214 84L198 72M238 68L232 50M262 64V36M287 68L294 50M310 84L326 72', 2) + (zegt ? zegt.map((z, i) => letters(262, 104 + i * 25, z, m - i * 3, ['#fffdf6', '#c5cbc9', '#8f979b'][i])).join('') : '') });
+  const tent = (x, open = 1) => ({ hoog: 72, van: x - 74, tot: x + 74, s: lijn(`M${x - 58} 92L${x - 84} 182M${x + 58} 92L${x + 84} 182`, 1.800) + vlak(`M${x} 76L${x + 70} 180H${x - 70}Z`, '#d98d4a') + (open ? vlak(`M${x} 96L${x + 26} 180H${x - 26}Z`, '#4a3a2c') + vlak(`M${x} 96L${x - 26} 180L${x - 40} 180Z`, '#f0c088', 2) : lijn(`M${x} 92V180`, 2.200)) + lijn(`M${x} 76V66`, 3.500) });
+  const slaapzak = (x, y) => vlak(`M${x} ${y - 30}C${x + 40} ${y - 42} ${x + 110} ${y - 36} ${x + 132} ${y - 24}C${x + 142} ${y - 14} ${x + 138} ${y - 2} ${x + 126} ${y}H${x}C${x - 8} ${y - 8} ${x - 8} ${y - 22} ${x} ${y - 30}Z`, '#3f6ea8') + lijn(`M${x + 30} ${y - 36}V${y - 2}M${x + 62} ${y - 38}V${y - 2}M${x + 94} ${y - 36}V${y - 2}`, 1.800);
+  const ster = (x, y) => T(x, y, vlak('M0-12L3-3L12-3L5 3L8 11L0 6L-8 11L-5 3L-12-3L-3-3Z', '#e3b93a', 1.800)), mug = (x, y) => rond(x, y, 1.800, INKT) + lijn(`M${x} ${y}l-5-5M${x} ${y}l5-5`, 1.300), stam = x => vlak(`M${x - 24} 182C${x - 16} 150 ${x - 18} 60 ${x - 20} -140H${x + 20}C${x + 18} 60 ${x + 16} 150 ${x + 26} 182Z`, '#8a6440') + lijn(`M${x - 6} 40V90M${x + 6} 100V150M${x - 8} 120V160`, 1.800);
+  const schelp = (x, y) => vlak(`M${x} ${y}C${x - 14} ${y - 2} ${x - 12} ${y - 14} ${x} ${y - 14}C${x + 12} ${y - 14} ${x + 14} ${y - 2} ${x} ${y}Z`, '#fffdf6', 2) + lijn(`M${x} ${y}V${y - 12}M${x} ${y}L${x - 7} ${y - 10}M${x} ${y}L${x + 7} ${y - 10}`, 1.400);
   const LIJST = [
     ['De bank',
       ['binnen', [[2, 'Van de bank af! Die is voor mensen.']], () => [bank(112), S(66, { h: 'lig', y: 142, m: .74 }), M(128, { h: 'slaap', y: 142, m: .74 }), bankVoor(112), baas(282, { f: 1, oog: 'boos', h1: [13, 90], h2: [58, 82] })]],
@@ -418,7 +451,112 @@ globalThis.Strip = (() => {
       ['baan', [], () => [finish(160), S(258, { h: 'zit', f: 1, y: 186, oog: 'opzij' }), kip(70, 186)], 'Een uur later'],
       ['avond', [[1, 'Hij kan er elk moment zijn.']], () => [finish(160), S(258, { h: 'zit', f: 1, y: 186, oog: 'half' })], 'Vier uur later'],
       ['avond', [[0, 'Kom nou. De ezel is allang thuis.']], () => [M(58, { y: 186, m: .78 }), finish(160), S(258, { h: 'zit', f: 1, y: 186, oog: 'groot' })]],
-      ['avond', [[1, 'Is hij al thuis? Dan was hij tóch sneller.']], () => [M(58, { y: 186, m: .78, oog: 'dicht' }), finish(160), S(258, { h: 'zit', f: 1, y: 186, oor: 'neer', oog: 'groot' })]]]
+      ['avond', [[1, 'Is hij al thuis? Dan was hij tóch sneller.']], () => [M(58, { y: 186, m: .78, oog: 'dicht' }), finish(160), S(258, { h: 'zit', f: 1, y: 186, oor: 'neer', oog: 'groot' })]]],
+    /* ---------- de twintig van 1-1-2027 (punt 24 van ronde 2: "Ik schrijf er twintig bij") ---------- */
+    ['De grote beker',
+      ['binnen', [[1, 'Kijk! Ik heb een beker gewonnen!']], () => [S(118, { kap: 1, oor: 'plat', k: -4, kwispel: 1 }), ster(244, 92), ster(52, 74)]],
+      ['binnen', [[1, 'Dit is de allergrootste!'], [0, 'Van de dierenarts?']], () => [S(62, { kap: 1, oor: 'plat', k: -4 }), M(270, { h: 'zit', f: 1 })]],
+      ['binnen', [[1, 'Ja. Met stilzitten. De tweede prijs was een prik.']], () => [S(62, { kap: 1, oor: 'plat', k: -4, oog: 'dicht' }), verband(34, 106, -30), M(270, { h: 'zit', f: 1, oog: 'dicht' })]]],
+    ['Het antwoordapparaat',
+      ['binnen', [[2, 'Ik ben er niet. Praat maar na de piep.']], () => [S(66, { h: 'zit', oog: 'groot' }), tafel(226, 62), apparaatZegt(226, 116)]],
+      ['binnen', [[1, 'De baas zit in dat kastje!'], [0, 'Hij zegt dat hij er niet is.']], () => [S(46, { h: 'zit', oog: 'groot' }), tafel(160, 48), apparaat(160, 116), M(274, { h: 'zit', f: 1 })]],
+      ['binnen', [[1, 'Hij eet niks. Hij is vast ziek.']], () => [S(62, { h: 'zit', oog: 'zielig' }), tafel(226, 72), { hoog: 62, van: 160, tot: 300, s: apparaat(226, 116) }, broodje(180, 108), eenWorst(214, 92), eenWorst(238, 88), eenWorst(226, 78), broodje(274, 108), eenWorst(262, 180), broodje(196, 174)], 'De volgende dag']],
+    ['De stok',
+      ['buiten', [[1, 'Hij gooit zijn stok weg.']], () => [baas(62, { los: 1, h1: [44, 52], h2: [20, 104], oog: 'dicht', snor: 1 }), { hoog: 62, van: 118, tot: 184, s: T(150, 84, stok(0, 6), -24) }, wind(112, 104, 16), S(262, { h: 'zit', f: 1 })]],
+      ['buiten', [[1, 'Kijk nou uit. Je verliest hem steeds.']], () => [baas(66, { los: 1, buk: 12, h1: [20, 126], h2: [26, 124], oog: 'dicht' }), zweet(96, 62), stok(132, 180), S(262, { f: 1, oog: 'boos' })], 'Zes keer later'],
+      ['buiten', [[1, 'Zo. Nu loopt hij niet meer weg.']], () => [baas(62, { los: 1, h1: [34, 112], h2: [20, 104], oog: 'groot' }), lijn('M98 114Q128 168 150 170', 3.200, '#a34636'), T(170, 178, stok(0, 0)), lijn('M150 168V178', 7), lijn('M150 168V178', 3.600, '#c0392b'), S(268, { h: 'zit', f: 1, oog: 'dicht', k: -6 })]]],
+    ['Linksaf',
+      ['binnen', [[0, 'Je eten staat rechts.'], [1, 'Een renhond gaat altijd linksom.']], () => [M(40, { h: 'zit' }), S(200, { f: 1 }), bak(284, 1)]],
+      ['buiten', [], () => [huisje(), regen, S(104, { h: 'ren', f: 1, y: 186, m: .72, oog: 'dicht', oor: 'wind' }), wind(206, 148, 26)], 'Het hele huis om'],
+      ['binnen', [[1, 'Eerste!'], [0, 'Het was heerlijk.']], () => [S(60, { oog: 'groot' }), zweet(40, 78), zweet(64, 92), plas(60), bak(188), M(284, { h: 'zit', f: 1, oog: 'dicht', mond: 'blij' })]]],
+    ['De boom',
+      ['binnen', [[1, 'Een wc binnen! Eindelijk!']], () => [S(88, { oog: 'groot', kwispel: 1 }), kerstboom(250)]],
+      ['binnen', [[1, 'Met lampjes!'], [0, 'Voor als je \'s nachts moet.']], () => [S(38, { h: 'zit', oog: 'groot', m: .74 }), kerstboom(160, 1), M(284, { h: 'zit', f: 1, m: .74 })]],
+      ['sneeuw', [[1, 'Ik mag weer buiten. Hier zijn de lampjes stuk.']], () => [S(74, { h: 'zit', ril: 1 }), sneeuwboom(250)], 'Vijf minuten later']],
+    ['De stofzuiger',
+      ['binnen', [[1, 'Dat beest eet alles op.']], () => [stofzuiger(206), { ...S(70, { h: 'zit', oor: 'neer', oog: 'groot', f: 0 }) }, [[292, 178], [306, 174], [300, 184]].map(([x, y]) => rond(x, y, 2.600, '#8a6440')).join('')]],
+      ['binnen', [[1, 'Nu haalt hij zijn maag eruit!'], [0, 'Dat krijg je ervan.']], () => [stofzuiger(146, 1), stof(108, 184), S(34, { h: 'zit', oor: 'neer', oog: 'groot', m: .74 }), M(290, { h: 'zit', f: 1, m: .74 })]],
+      ['binnen', [[1, 'Ik hoef niet meer.'], [0, 'Dat is heel verstandig.']], () => [S(56, { h: 'zit', oor: 'neer', oog: 'zielig' }), M(276, { f: 1, rek: [5, 27], k: 44, oog: 'dicht' }), bak(182, 1)]]],
+    ['Het hek',
+      ['buiten', [[1, 'Kom dan! Als je durft!']], () => [S(44, { oog: 'boos', bek: 6, m: .76 }), hekje(), hond(4, 276, { f: 1, oog: 'boos', bek: 6, m: .76 })]],
+      ['buiten', [], () => [hekje(1), S(44, { oog: 'groot', bek: 0, m: .76, oor: 'neer' }), hond(4, 276, { f: 1, oog: 'groot', bek: 0, m: .76, oor: 'neer' })], 'Het hek gaat open'],
+      ['buiten', [[1, 'Jij boft met dat hek!']], () => [S(44, { oog: 'boos', bek: 6, m: .76 }), hekje(), hond(4, 276, { f: 1, oog: 'boos', bek: 6, m: .76 })], 'Het hek gaat dicht']],
+    ['De handtekening',
+      ['buiten', [[1, 'Een ster geeft handtekeningen.'], [0, 'Aan wie?']], () => [vlak('M16 184C24 170 128 168 140 182C132 196 30 196 16 184Z', '#6b4a2f', 2), S(62, { oog: 'dicht', k: -8, y: 184 }), M(268, { h: 'zit', f: 1 })]],
+      ['binnen', [[1, 'Aan iedereen.']], () => [afdruk(46, 126, 10), afdruk(276, 84, -14), afdruk(300, 112, 20), afdruk(28, 92, -20), bank(176), bankVoor(176), afdruk(110, 112, -10), afdruk(150, 100, 14), afdruk(244, 118, 20), afdruk(128, 162, 0), afdruk(222, 160, 12), S(176, { y: 152, m: .78, kwispel: 1 })]],
+      ['binnen', [[0, 'Hij is er stil van.']], () => [afdruk(302, 72, -14), afdruk(150, 84, 20), afdruk(24, 84, -20), bank(218), baasZit(218, 152, { bank: 1, oog: 'groot' }), bankVoor(218), afdruk(214, 112, -8, 1.300), afdruk(206, 92, 10, 1.300), afdruk(290, 130, 20), afdruk(160, 162, 0), M(46, { h: 'zit' })]]],
+    ['De sok',
+      ['binnen', [[2, 'Waar is mijn andere sok?']], () => [S(60, { h: 'zit', oog: 'opzij' }), baas(272, { f: 1, schoen: HUID, h1: [34, 78], h2: [16, 104], breed: 46 }), sok(237, 78, '#3f6ea8')]],
+      ['buiten', [[2, 'Allemaal maar één!']], () => [{ hoog: 84, van: -10, tot: 226, s: lijn('M-10 90Q100 104 226 90', 2.400) + [['#c0392b', 20], ['#3f6ea8', 54], ['#e3b93a', 88], ['#5f8a5c', 122], ['#8d6b42', 156], ['#8f979b', 190]].map(([k, x], i) => sok(x, 97 - (i === 0 || i === 5 ? 2 : 0), k) + vlak(`M${x - 2} 90h4v12h-4Z`, HOUT, 1.400)).join('') }, baas(286, { f: 1, oog: 'groot', h1: [26, 88], h2: [30, 92] })]],
+      ['binnen', [[0, 'Waarom neem je er steeds maar één?'], [1, 'Anders merkt hij het.']], () => [M(36, { h: 'zit', m: .76 }), S(292, { h: 'zit', f: 1, m: .76, oog: 'opzij' }), mandAchter(166, 62), ['#8d6b42', '#8f979b', '#3f6ea8', '#c98f5a', '#c0392b', '#e3b93a', '#5f8a5c', '#3f6ea8', '#c0392b'].map((k, i) => sok([136, 160, 184, 200, 122, 146, 170, 192, 158][i], [118, 112, 116, 128, 130, 128, 130, 138, 140][i], k, [-30, 12, 34, 62, -50, -14, 20, 48, 8][i])).join(''), mand(166, 62), sok(226, 158, '#e3b93a', 70)]]],
+    ['De klok',
+      ['binnen', [[2, 'Nog geen eten! De klok is een uur verzet.']], () => [S(52, { h: 'zit', oog: 'zielig' }), bak(136), klokH(184, 104, 5), baas(286, { f: 1, h1: [40, 92], h2: [18, 102] })]],
+      ['binnen', [[1, 'Verzet? Hij hangt er gewoon nog.']], () => [S(78, { h: 'zit', k: -14, oog: 'groot' }), klokH(214, 104, 5)]],
+      ['buiten', [[2, 'Waar is de klok?'], [1, 'Ik heb hem ook even verzet.']], () => [baas(46, { los: 1, oog: 'groot', h1: [26, 110], h2: [30, 108] }), klok(150, 138, 5, 24), hoop(150), S(268, { h: 'zit', f: 1, stof: 1, oog: 'dicht', k: -6 })]]],
+    ['De zon',
+      ['nacht', [[1, 'Elke ochtend blaf ik de zon wakker.'], [0, 'En als jij een keer slaapt?']], () => [S(52, { h: 'zit', oog: 'dicht', k: -8 }), M(266, { h: 'lig', f: 1 })]],
+      ['nacht', [[1, 'Dan blijft het donker.']], () => [S(60, { h: 'zit' }), M(266, { h: 'lig', f: 1, oog: 'dicht' })]],
+      ['buiten', [[1, 'Wie heeft dat gedaan?!']], () => [zon(290, 52), { s: '', hoog: 18, van: 254, tot: 322 }, S(66, { oog: 'groot', bek: 6 }), vlak('M206 122H300V182H206Z', HOUT) + lijn('M206 142H300M206 162H300', 1.600) + vlak('M198 122L252 104L308 122Z', '#a34636'), { hoog: 54, van: 204, tot: 262, s: kip(238, 110, -1) }, nootjes(186, 92)], 'De volgende ochtend']],
+    ['In de verte',
+      ['buiten', [[1, 'Kijk, een whippet. In de verte.'], [0, 'Dat is een Greyhound.']], () => [S(40, { h: 'zit' }), M(140, { h: 'zit' }), hond(5, 290, { f: 1, y: 166, m: .17 })]],
+      ['buiten', [[1, 'Zo. Nu is hij er.'], [0, 'Nog niet.']], () => [S(40, { h: 'zit', m: .76 }), M(132, { h: 'zit', m: .76 }), hond(5, 282, { f: 1, y: 174, m: .58 })]],
+      ['buiten', [[1, 'Hoeveel komt er nog?']], () => [hond(5, 236, { f: 1, y: 190, m: 2.300 }).s, S(44, { h: 'zit', k: -20, oog: 'groot', m: .76 }), M(118, { h: 'zit', m: .76, k: -12 })]]],
+    ['De mand',
+      ['binnen', [[1, 'Die kat ligt in mijn mand! Doe iets!'], [0, 'Ik regel het.']], () => [S(40, { h: 'zit', oog: 'boos', m: .76 }), M(136, { h: 'zit', m: .76 }), mandAchter(262, 54), kat(262, 166), mand(262, 54)]],
+      ['binnen', [], () => [M(104, { k: 14, oog: 'boos', bek: 0 }), mandAchter(262, 54), kat(262, 166), mand(262, 54), lijn('M206 92l8 8M212 84l6 10M200 102l10 4', 2.600)]],
+      ['binnen', [[0, 'We zijn eruit.']], () => [S(60, { h: 'lig', oor: 'neer', oog: 'zielig', m: .74 }), mandAchter(234, 80), M(212, { h: 'lig', y: 164, m: .76, oog: 'half' }), kat(196, 146), mand(234, 80)], 'Een uur later']],
+    ['De sneeuwpop',
+      ['sneeuw', [[1, 'De baas staat al de hele dag buiten.']], () => [S(66, { oog: 'groot' }), { hoog: 34, van: 194, tot: 306, s: pop(246) }]],
+      ['sneeuw', [[1, 'Ik blijf bij je.']], () => [{ hoog: 34, van: 194, tot: 306, s: pop(246) }, S(126, { h: 'zit', oog: 'dicht', ril: 1 })], 'Een uur later'],
+      ['buiten', [[1, 'Hij moest plassen. En toen was hij weg.']], () => [S(66, { h: 'zit', oog: 'zielig' }), `<path d="M176 182C186 168 300 168 312 180C302 194 190 194 176 182Z" fill="#cfe0e2" stroke="${INKT}" stroke-width="2.400"/>`, pet(232, 178), peen(272, 181, 12), lijn('M196 184l26-5', 3.500, '#6b4a2f'), rond(290, 180, 2.800, INKT), rond(262, 187, 2.800, INKT)], 'Het dooit']],
+    ['De wolf',
+      ['nacht', [[1, 'Wij stammen af van de wolf!'], [0, 'Klopt.']], () => [S(56, { oog: 'boos', k: -10 }), M(270, { h: 'zit', f: 1 })]],
+      ['nacht', [], () => [vlak('M262 -10L236 34H252L234 74L276 26H258L280 -10Z', '#fff3b0'), { hoog: 10, van: 0, tot: 1, s: '' }, `<g transform="rotate(-8 110 50)">${letters(112, 56, 'KRAK!', 40)}</g>`, { ...S(86, { y: 168, oog: 'groot', bek: 6, oor: 'wind', m: .74, ril: 1 }), top: 76 }, M(268, { h: 'zit', f: 1, oog: 'opzij' })]],
+      ['nacht', [[1, 'Alleen van vaders kant.']], () => [S(58, { h: 'slaap', oog: 'groot', oor: 'neer', y: 181 }), dekenOp(60), lijn('M4 148q-6 5 0 10t0 10M112 132q6 5 0 10M60 132q6-5 0-10', 2.200), M(262, { h: 'zit', f: 1 })]]],
+    ['In de krant',
+      ['binnen', [[1, 'Mop! Ik sta in de krant!']], () => [M(50, { h: 'zit' }), S(262, { f: 1, oog: 'groot', kwispel: 1 })]],
+      ['binnen', [[1, 'Nou? Zie je me?']], () => [M(50, { h: 'zit' }), krantje(232), S(258, { f: 1, oog: 'dicht', k: -8, y: 176 })]],
+      ['binnen', [[0, 'Je staat óp de krant.'], [1, 'Dat is nog hoger!']], () => [M(50, { h: 'zit' }), krantje(232), S(258, { f: 1, oog: 'groot', kwispel: 1, y: 176 })]]],
+    ['Eb',
+      ['strand', [[1, 'Die grote plas komt naar ons toe!']], () => [zee(226), S(74, { oog: 'groot' })]],
+      ['strand', [[1, 'Weg! Weg jij!']], () => [zee(196), S(70, { oog: 'boos', bek: 8 }), lijn('M166 92l12-5M168 104h13M164 80l8-9', 2.600)]],
+      ['strand', [[1, 'Kijk! Hij gaat al achteruit!']], () => [zee(254), S(84, { oog: 'groot', kwispel: 1 })], 'Een uur later'],
+      ['strand', [[1, 'En blijf daar!']], () => [zee(296), S(96, { oog: 'boos', bek: 7 })], 'Drie uur later'],
+      ['strand', [[1, 'Weg. Helemaal weg.']], () => [S(122, { oog: 'dicht', k: -8 }), schelp(270, 176), schelp(232, 184)], 'Zes uur later'],
+      ['strand', [[0, 'Dat heet eb.'], [1, 'Dan weet Eb nu wie ik ben.']], () => [M(52, { h: 'zit' }), S(266, { h: 'zit', f: 1, oog: 'dicht', k: -8 })]],
+      ['strand', [], () => [zee(284), { ...S(104, { h: 'slaap', oog: 'dicht', y: 182 }) }, zzz(190, 130)], 'Even rusten'],
+      ['strand', [], () => [zee(146), S(92, { h: 'slaap', oog: 'groot', y: 182 }), lijn('M150 130l6-14M164 134l12-10', 2.800)], 'Zes uur later'],
+      ['strand', [[0, 'Dat heet vloed.'], [1, 'Hij heeft zijn broer gehaald!']], () => [vlak('M4 196C14 150 40 142 66 142H252C288 142 308 158 318 196Z', '#eedcb0'), M(62, { h: 'zit', y: 152, m: .76 }), S(258, { h: 'zit', f: 1, y: 152, m: .76, oog: 'groot', oor: 'neer' }), vlak('M-10 168q12-8 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0V204H-10Z', '#7fb0bd'), lijn('M20 182q7-5 14 0t14 0M120 184q7-5 14 0t14 0M236 182q7-5 14 0t14 0', 2, '#fffdf6')]]],
+    ['De video',
+      ['binnen', [[2, 'Ik heb de ren van zondag opgenomen.']], () => [baas(48, { h1: [40, 92], h2: [30, 100], tussen: vlak('M30 74H68V96H30Z', '#3a3530') + rond(42, 85, 4, '#fffdf6', 1.400) + rond(56, 85, 4, '#fffdf6', 1.400), breed: 52 }), tv(238, `<rect x="-10" y="-10" width="340" height="210" fill="#4e5f52"/>`)]],
+      ['binnen', [[1, 'Die met dat blauwe dek is goed!']], () => [S(52, { h: 'zit', oog: 'groot' }), tv(232, renbeeld(250, 110))]],
+      ['binnen', [[1, 'Buitenom! BUITENOM!']], () => [S(50, { oog: 'groot', bek: 8, m: .76 }), tv(238, renbeeld(110, 250)), lijn('M132 84l12-5M134 96h13', 2.600)]],
+      ['binnen', [[1, 'Nee! Binnendoor! Wat een sufferd!']], () => [S(50, { oog: 'boos', bek: 7, m: .76 }), tv(238, renbeeld(70, 190))]],
+      ['binnen', [[1, 'Hij mag het nog een keer doen!']], () => [S(52, { h: 'zit', oog: 'groot', kwispel: 1 }), tv(232, sneeuwbeeld(renbeeld(150, 150)))], 'De baas spoelt terug'],
+      ['binnen', [[1, 'Weer binnendoor! Hij luistert niet!']], () => [S(50, { oog: 'boos', bek: 7, m: .76 }), tv(238, renbeeld(70, 190))]],
+      ['binnen', [[0, 'Staart. Dat ben jij.']], () => [M(46, { h: 'zit' }), tv(226, `<rect x="-10" y="-10" width="340" height="210" fill="#d5e6e4"/>` + BAAN() + hond(1, 110, { y: 330, m: 2.300, oog: 'groot', bek: 3, trui: BLAUW }).s, .44)]],
+      ['binnen', [], () => [S(96, { h: 'zit', oog: 'groot', bek: 0 }), M(250, { h: 'zit', f: 1 })]],
+      ['binnen', [[1, 'En ik riep het nog zo hard.']], () => [S(96, { h: 'zit', oog: 'zielig', oor: 'neer' }), M(250, { h: 'zit', f: 1, oog: 'dicht' })]]],
+    ['De echo',
+      ['weg', [[1, 'HALLO!']], () => [S(66, { bek: 6 }), tunnel(['HALLO!', 'HALLO!', 'HALLO!'])]],
+      ['weg', [[1, 'Er zit iemand in! Wie ben jij?']], () => [S(66, { oog: 'groot' }), tunnel(['BEN JIJ?', 'BEN JIJ?'])]],
+      ['weg', [[1, 'Ik ben Staart!']], () => [S(66, { oog: 'dicht', k: -8 }), tunnel(['STAART!', 'STAART!'])]],
+      ['weg', [[1, 'Hij heet ook Staart.'], [0, 'Wat toevallig.']], () => [S(54, { h: 'zit', oog: 'groot' }), M(270, { h: 'zit', f: 1 })]],
+      ['weg', [[1, 'Ik ben de snelste!']], () => [S(66, { oog: 'boos', bek: 6 }), tunnel(['SNELSTE!', 'SNELSTE!'], 18)]],
+      ['weg', [[0, 'Zeg eens iets aardigs tegen hem.'], [1, 'Brave hond!']], () => [M(24, { h: 'zit', m: .66 }), S(118, { h: 'zit', m: .66 }), tunnel(['BRAVE', 'HOND!'])]],
+      ['weg', [[1, 'Hier. Deze worst is voor jou.']], () => [S(58, { h: 'zit', kwispel: 1 }), eenWorst(164, 186), tunnel(['VOOR JOU', 'VOOR JOU'], 17)]],
+      ['weg', [[1, 'Nee, echt. Hij is voor JOU!']], () => [S(62, { h: 'lig', oog: 'half', m: .76 }), eenWorst(168, 186), tunnel(['VOOR JOU', 'VOOR JOU'], 17)], 'Een uur later'],
+      ['weg', [[1, 'Waar is die worst?'], [0, 'Jullie kwamen er niet uit.']], () => [S(54, { h: 'zit', oog: 'groot' }), M(268, { h: 'zit', f: 1, oog: 'dicht', mond: 'blij' }), [[196, 182], [204, 186], [212, 181]].map(([x, y]) => rond(x, y, 2.400, '#b5503f', 1.200)).join('')]]],
+    ['Vakantie',
+      ['buiten', [[1, 'Waar is ons huis?'], [0, 'Dat krijg je over twee weken terug.']], () => [tent(160), S(38, { h: 'zit', oog: 'groot', m: .74 }), M(286, { h: 'zit', f: 1, m: .74 })]],
+      ['kamp', [[1, 'Hij slaapt op de grond!']], () => [{ hoog: 120, van: 150, tot: 320, s: baasLig(178, 182, { slaap: 1, oog: 'dicht' }).s + slaapzak(192, 186) }, zzz(206, 122), S(58, { h: 'zit', oog: 'groot' })]],
+      ['buiten', [[1, 'Hij eet uit een bak!']], () => [S(54, { h: 'zit', oog: 'groot' }), baasZit(262, 178, { f: 1, h1: [34, 128], h2: [48, 126], oog: 'dicht', tussen: vlak('M26 124H66L60 144H32Z', '#8f979b') + lijn('M28 124q18-10 36 0', 4, '#d9a866') })]],
+      ['buiten', [[1, 'Hij loopt uren rond, en dan is hij weer hier.']], () => [tent(284).s, S(44, { h: 'zit', m: .74 }), { ...baas(176, { los: 1, v1: [20, 169], v2: [-22, 166], h1: [20, 104], h2: [-6, 106] }), hoog: 60, van: 146, tot: 206 }]],
+      ['buiten', [[1, 'En nu gaat hij achter een boom!']], () => [S(54, { h: 'zit', oog: 'groot' }), { hoog: 62, van: 196, tot: 300, s: baas(252, { h1: [14, 108], h2: [20, 106] }).s }, stam(244)]],
+      ['buiten', [[1, 'Hij krabt zich!'], [0, 'Muggen.']], () => [S(36, { h: 'zit', oog: 'groot', m: .7 }), { hoog: 62, van: 132, tot: 204, s: baas(164, { h1: [-8, 76], h2: [20, 62], e1: -1, oog: 'boos' }).s }, mug(140, 74), mug(196, 84), mug(150, 54), M(288, { h: 'zit', f: 1, m: .7 })]],
+      ['buiten', [[1, 'Mop. Hij wordt een hond.'], [0, 'Dat heet vakantie.']], () => [S(54, { h: 'zit', oog: 'groot' }), M(268, { h: 'zit', f: 1 })]],
+      ['binnen', [[1, 'Hij eet weer van een bord.']], () => [S(48, { h: 'zit', oog: 'zielig', oor: 'neer' }), stoel(262), baasZit(252, 138, { f: 1, bank: 1, h1: [36, 104], h2: [48, 104], tussen: lijn('M38 104V86M50 104V86', 3, '#8f979b') }), tafel(184, 42), leegBord(184, 116)], 'Twee weken later'],
+      ['binnen', [[1, 'Hij was er bijna.']], () => [S(58, { h: 'zit', oog: 'zielig', oor: 'neer' }), bank(232), baasZit(232, 152, { f: 1, bank: 1, oog: 'dicht' }), bankVoor(232)]]]
   ];
 
   /* ---------- in het blad: de ballonnen horen bij de tekening, en het puntje loopt tot vlak bij de bek van wie er praat ----------
