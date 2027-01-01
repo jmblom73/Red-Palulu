@@ -289,7 +289,7 @@ ERF.ruis|Een pup krijgt de helft van zijn aanleg van zijn vader en de helft van 
 ERF.perk|De kans dat een pup een blijvende vaardigheid of zwakte van een ouder krijgt. Daar komt nog een kleine kans bij die past bij zijn eigen aanleg.|Vaardigheden blijven vaker in de familie.
 ERF.maat|Hoeveel de hoogte van een pup op die van zijn ouders lijkt. Bij 0% maakt het niet uit hoe groot de ouders zijn.|Grote ouders krijgen vaker grote pups.
 SPREID|Honden zijn niet allemaal even groot. Dit is hoeveel de hoogte meestal van het gemiddelde afwijkt.|Er zijn meer heel kleine en te grote honden.
-GEWICHT.teef|Zo zwaar hoort een teef met een gemiddelde bouw te zijn, bij een schofthoogte van {GEWICHT.cm}. Lotje is de maat. Alleen te zwaar of te mager zijn kost snelheid.|Alle teven worden zwaarder. Lotje zelf blijft 11,8 kg.
+GEWICHT.teef|Zo zwaar hoort een teef met een gemiddelde bouw te zijn, bij een schofthoogte van {GEWICHT.cm}. Met dit getal wegen alle teven samen gemiddeld 11,9 kg. Alleen te zwaar of te mager zijn kost snelheid.|Alle teven worden zwaarder. Lotje zelf blijft 11,8 kg.
 GEWICHT.reu|Zo zwaar hoort een reu met een gemiddelde bouw te zijn, bij een schofthoogte van {GEWICHT.cm}. Alleen te zwaar of te mager zijn kost snelheid.|Alle reuen worden zwaarder.
 GEWICHT.cm|De schofthoogte waar het gewicht van een gewone teef en reu bij hoort. Andere honden worden daarmee vergeleken.|Alle honden worden lichter.|Alle honden worden zwaarder.
 GEWICHT.macht|Hoe snel het gewicht stijgt met de schofthoogte. Bij 1 is een hond die 10% hoger is ook 10% zwaarder. Bij 3 is dat 33%.|Grote honden worden zwaarder en kleine lichter.

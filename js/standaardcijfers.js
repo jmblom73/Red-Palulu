@@ -1280,7 +1280,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['ERF.perk', 0.36, 0.36], // Kans dat een buff erft (in beeld 36%)
   ['ERF.maat', 0.75, 0.75], // Schofthoogte erft (in beeld 75%)
   ['SPREID', 1.25, 1.25], // Verschil in schofthoogte binnen een nest, cm
-  ['GEWICHT.teef', 11.8, 11.8], // Ideaal gewicht van een gewone teef, kg
+  ['GEWICHT.teef', 11.4, 11.4], // Ideaal gewicht van een gewone teef, kg
   ['GEWICHT.reu', 13.15, 13.15], // Ideaal gewicht van een gewone reu, kg
   ['GEWICHT.cm', 48.2, 48.2], // Ideaal gewicht: bij deze schofthoogte, cm
   ['GEWICHT.macht', 2.7, 2.7], // Ideaal gewicht: hoe zwaar de schofthoogte telt
