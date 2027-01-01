@@ -5,7 +5,7 @@ self.Toen = (() => {
   // [baan ('' = overal), niet tonen voor deze dag, verhaal, bron]
   const L = [
     ['lelystad', '', 'In Lelystad stond het starthok buiten de baan. De honden renden van daaruit zo de baan op.', J],
-    ['son', '', 'Son en Breugel was Lotjes thuisbaan. Het was een kleine baan: een rondje was ruim 310 meter.', J + ', gemeten op een luchtfoto'],
+    ['son', '', 'Son en Breugel was Lotjes thuisbaan. Het was een kleine baan van 360 meter.', J],
     ['oss', '', "De renbaan van Oss ging in 1979 open, bij Rusheuvel. De club heette 't Haasje. Het clublokaal was van hout, op een onderkant van baksteen.", O],
     ['breda', '', 'Breda was een kleine baan, net als Den Haag en Son en Breugel. De honden liepen er een bocht meer dan op een grote baan.', J],
     ['jubbega', '', 'In juli 1986 kwamen er 101 honden naar Jubbega. Dat was toen een record voor Friesland.', K],

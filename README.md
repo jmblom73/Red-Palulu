@@ -16,7 +16,9 @@ Tijdens een ren stuur je niet, maar je geeft wel een teken: je laat hem een stap
 
 Speel het spel op https://jmblom73.github.io/Red-Palulu/. Installeren of bouwen hoeft niet.
 
-Op je telefoon installeer je het spel als app: open die site in Chrome en kies in het menu **App installeren** of **Toevoegen aan startscherm**. Daarna werkt het ook zonder internet.
+Op je telefoon installeer je het spel als app: open die site in Chrome en kies in het menu **App installeren** of **Toevoegen aan startscherm**. Daarna werkt het ook zonder internet. Alleen de introfilm heeft dan nog internet nodig.
+
+Open je het spel voor het eerst, dan begint het met een introfilm van 48 seconden. Overslaan kan altijd, en met de knop **Film** op het beginscherm kijk je hem later terug.
 
 Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je kennel kwijt.
 
@@ -33,6 +35,7 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 | `js/baan3d.js`, `js/natuur3d.js` | Renbanen en landschap |
 | `js/training3d.js`, `js/hondspel.js` | Trainingen |
 | `js/blaf.js`, `js/blafecht.js`, `js/kant.js` | Hondengeluiden (berekend en opgenomen) en honden langs de kant |
+| `js/introfilm.js`, `img/introfilm/` | De introfilm, voor een breed scherm en voor een telefoon rechtop |
 | `js/muziek.js`, `audio/` | Muziek voor het menu, thuis, de club en de renbaan, door Jeroen gemaakt met Gemini, en losse geluiden |
 | `img/honden/`, `js/hondbeeld.js` | Hondenbeelden voor de hondkaarten, door Jeroen gemaakt met Gemini |
 | `js/instel.js`, `js/kwaliteit.js`, `js/opslag.js` | Instellingen, beeldkwaliteit en bewaren |

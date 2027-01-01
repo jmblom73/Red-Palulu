@@ -17,14 +17,14 @@ const Muziek = (() => {
   const zet = v => { nu = v; const x = Math.min(1, v * v * sterkte); if (knop) knop.gain.value = x; else if (a) a.volume = x; };
   // in de menu's en in het filmpje bij aankomst wel, in de ren, de trainingen, het uitlopen en de prijsuitreiking niet. Bij het laden en bij de uitslag blijft het zoals het was
   function plek() {
-    const h = $('hud'), l = $('laad'), u = $('uitslag'); if (!h || !u) return false; if (feest) { if (!h.hidden && h.classList.contains('prijs')) { feest = 2; return true; } if (feest === 2) feest = 0; } if (!h.hidden) return h.classList.contains('aankomst'); if (l && !l.hidden || !u.hidden) return wil; return true;
+    const h = $('hud'), l = $('laad'), u = $('uitslag'); if (!h || !u || $('introfilm') /* de film heeft eigen muziek */) return false; if (feest) { if (!h.hidden && h.classList.contains('prijs')) { feest = 2; return true; } if (feest === 2) feest = 0; } if (!h.hidden) return h.classList.contains('aankomst'); if (l && !l.hidden || !u.hidden) return wil; return true;
   }
   function start() { if (!a) maak(); if (ac && ac.state !== 'running') ac.resume(); const p = a.play(); if (p && p.catch) p.then(() => { magNiet = false; }, () => { magNiet = true; }); }
   function stap() {
     wil = plek(); const n = gewenst(), ander = !!a && n !== nr, speelt = aan && sterkte > 0 && wil && !document.hidden; if (ander && (a.paused || nu <= 0)) wissel(n); const doel = speelt && (!a || n === nr) ? 1 : 0;
     if (document.hidden) { if (a && !a.paused) a.pause(); return; }
     if (speelt && (!a || a.paused) && !magNiet) { if (a) zet(0); start(); }
-    if (!a || a.paused) return; const d = .05; zet(doel > nu ? Math.min(1, nu + d / IN) : Math.max(0, nu - d / UIT)); if (!doel && nu <= 0) a.pause();
+    if (!a || a.paused) return; const d = .05; zet(doel > nu ? Math.min(1, nu + d / IN) : Math.max(0, nu - d / ($('introfilm') ? .4 : UIT))); if (!doel && nu <= 0) a.pause();
   }
   // een browser laat muziek pas toe na de eerste klik of toets
   let gewekt = false; const wek = () => { if (magNiet || !gewekt) { gewekt = true; magNiet = false; stap(); } };

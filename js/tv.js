@@ -135,8 +135,9 @@ self.Tv = (() => {
 
   /* ---------- Terug ---------- */
   const begin = () => { const s = spel(); return !!s && !s.S && !s.start && !zicht('instel') && !zicht('handboek'); };
+  const filmAan = () => typeof Introfilm !== 'undefined' && Introfilm.aan; // de introfilm: OK en Terug slaan hem over
   function terug() {
-    const t = nu(); if (t - terugT < 400) return; terugT = t; if (schrijft) return klaar(); const w = waar(); if (w === 'laad') return;
+    const t = nu(); if (t - terugT < 400) return; terugT = t; if (filmAan()) return Introfilm.sluit(0); if (schrijft) return klaar(); const w = waar(); if (w === 'laad') return;
     if (zicht('instel')) return spel().DOE.terug(); if (zicht('handboek')) return $('hulpklaar').click(); if (w === 'speel') return pauzeer(); if (pauze) return hervat(); if (rij) return sluitRij();
     if (begin()) { if (t - wegT < 4000) return weg(); wegT = t; return meld('Druk nog een keer op Terug om te stoppen.'); } spel()?.DOE.terug(); setTimeout(bij, 0);
   }
@@ -149,7 +150,7 @@ self.Tv = (() => {
   /* ---------- de knoppen van de afstandsbediening ---------- */
   function neer(e) {
     if (e.vanTv) return false; const k = welke(e); if (!k || e.ctrlKey || e.altKey || e.metaKey) return false; const t = nu(), her = e.repeat || t - in_[k] < 650 || k === 'neer' && t - (losT[k] || -1e4) < 45; in_[k] = t; /* zonder keyup telt een druk na een pauze gewoon als nieuw */ if (modus !== 'knop') zetModus('knop'); knopT = t;
-    if (k !== 'terug') stapel(); if (schrijft) { if (k === 'links' || k === 'rechts') return false; if (her) return true; klaar(); if (k === 'ok' || k === 'terug') return true; }
+    if (k !== 'terug') stapel(); if (filmAan()) { if (!her) { if (k === 'terug') terug(); else if (k === 'ok') Introfilm.druk(); } return true; } if (schrijft) { if (k === 'links' || k === 'rechts') return false; if (her) return true; klaar(); if (k === 'ok' || k === 'terug') return true; }
     if (document.documentElement.classList.contains('bloot')) { if (!her) { spel().DOE.bloot(); setTimeout(bij, 0); } return true; }
     if (k === 'neer' && neerVast) { if (her) return true; neerVast = false; } const w = waar(); if (w === 'laad') return true; if (rij) rijT = t;
     if (w === 'speel') { if (k === 'terug') { if (!her) terug(); } else if (SPEEL[k]) { los(ANDERS[k]); houd(k, SPEEL[k]); } else if (k === 'ok' && $('hud').dataset.oef === 'sok') { if (vast[k] && !e.repeat && t - (losT[k] || t) >= 45) los(k); losT[k] = 0; houd(k, 'Space'); } /* bij de sok is elke druk een ruk, ook als je snel achter elkaar drukt (een tv die bij vasthouden los en in stuurt, doet dat binnen 45 ms). Vasthouden is trekken */ else if (!her) { stuur('keydown', 'Space'); stuur('keyup', 'Space'); } return true; }
@@ -168,6 +169,7 @@ self.Tv = (() => {
 
   // houdt de keuze in beeld als het boekje opnieuw getekend is, en ruimt op als een ren of training voorbij is
   function bij() {
+    if (filmAan()) return;
     const w = waar(); if (uitleg()) { gewacht = true; Toneel.pauze = true; } else if (gewacht) { gewacht = false; if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = false; }
     if (w !== 'speel' && w !== 'haas' && !(w === 'koers' && (vast.op?.code === 'KeyV' || vast.ok?.code === 'KeyQ'))) allesLos(); if (pauze) { if (!zicht('hud') || !$('spk')) hervat(); else if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = true; } if (rij && (!zicht('hud') || !$('hud').classList.contains('koers') || (nu() - rijT > 12000 && !zicht('instel')))) sluitRij(); if (scherpT && scherpT < nu()) scherp(false);
     if (modus !== 'knop' || w === 'laad' || schrijft) return; for (const e of document.querySelectorAll('input:not([type=range],[readonly])')) e.readOnly = true; const a = document.activeElement;

@@ -352,9 +352,9 @@ kbd{grid-auto-flow:column}[data-menu=reling] .opstart{background:var(--fel)}
 @media(max-width:760px) and (orientation:portrait){:root:not([data-tv]):not(#k#k):not([data-ruim]) #geluidk{margin:0}}
 
 /* muziek aan of uit, op het beginscherm: klein naast de ondertitel */
-.onder{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}:root:not(#k#k) .onder .ondertitel{margin:.1em auto .3em 0;font-size:clamp(21px,2.4vw,30px)}
-:root:not(#k#k) #muziekk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:34px;padding:4px 10px;font-size:13px;line-height:1.2}:root[data-tv]:not(#k#k) #muziekk{min-height:52px;font-size:20px;padding:6px 16px}
-#muziekk svg{width:18px;height:18px;flex:none}#muziekk[aria-pressed=false]{opacity:.8}
+.onder{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}:root:not(#k#k) .onder .ondertitel{margin:.1em auto .3em 0;font-size:clamp(21px,2.4vw,30px)}.onder .knopjes{display:flex;gap:5px}
+:root:not(#k#k) :is(#muziekk,#filmk){display:inline-flex;align-items:center;gap:6px;width:auto;min-height:34px;padding:4px 8px;font-size:13px;line-height:1.2}:root[data-tv]:not(#k#k) :is(#muziekk,#filmk){min-height:52px;font-size:18px;padding:6px 11px}
+:is(#muziekk,#filmk) svg{width:18px;height:18px;flex:none}@media(max-height:480px){:is([data-menu=televisie],[data-menu=reling]):not(#k#k) #filmk{font-size:0;gap:0}}#muziekk[aria-pressed=false]{opacity:.8}
 
 #boek nav button{position:relative}
 @media(max-width:760px){[data-menu=reling] #boek nav button{flex:1 1 auto}}
