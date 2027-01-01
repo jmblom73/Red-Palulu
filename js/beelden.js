@@ -22,6 +22,6 @@ const Beelden = (() => {
     // en pas als de pagina zelf klaar is: anders blijft de browser zolang laden aangeven
     begin(eigen = []) { if (document.readyState !== 'complete') return addEventListener('load', () => setTimeout(() => this.begin(eigen), 50), { once: true }); if (los) return this.voorrang(eigen.map(hond)); los = 1; klaarzetten(); if (!alles()) Later.dan(() => { klaarzetten(); door(); }); if (zuinig) return this.voorrang(eigen.map(hond));
       const eerst = ['kennel-zomer', 'kennel-winter', 'baan-polder', 'baan-gras', 'baan-zand', 'ren-regen', 'ren-zand', 'baan-zaterdag', 'startlijn', 'les-fiets', 'les-bal', 'les-sok', 'les-bocht', 'les-samen', 'les-mix', 'les-rust', 'voer-brok', 'voer-vlees', 'voer-soep', 'voer-pasta', 'voer-klein', 'prikbord-kurk', 'prikbord-lijst', 'beker-a', 'beker-b', 'beker-c', 'beker-titel', 'filmrolletje'], dan = [...Gemini.LAAD.map(q => q[0]), ...Object.keys(Gemini.MAAT), 'kop-fleur', 'kop-bliksem', 'kop-janssen', 'kop-nachttrein', 'kop-maandag', 'kop-stormwind', 'kop-oudgoud', 'grey-bont', 'grey-gestroomd', 'grey-zwart', 'val-whippet', 'val-greyhound'];
-      rij = [...new Set([...eigen.map(hond), ...eerst.map(g), ...(mobiel ? [] : [...dan.map(g), ...Object.keys(HONDBEELD).map(hond)])])]; vooraf = eigen.length + 3; door(); }
+      rij = [...new Set([...eigen.map(hond), ...eerst.map(g), ...(mobiel ? [] : [...dan.map(g), ...Object.keys(HONDBEELD).map(hond), ...Hondplaat.namen.map(hond)])])]; vooraf = eigen.length + 3; door(); }
   };
 })();

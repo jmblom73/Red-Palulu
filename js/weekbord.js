@@ -54,7 +54,7 @@ self.WeekbordScherm = G => {
   const soort = () => vak === 'voer' ? { veld: 'voeding', rij: W.ETEN, T: Spel.VOEDING, tip: W.voer } : { veld: 'training', rij: W.RIJ, T: Spel.TRAINING, tip: W.tip };
   /* de magneet: de kop van je eigen hond, uitgesneden uit zijn foto. HONDHALS zegt waar de hals zit: links daarvan is de kop */
   function magneet(h) {
-    const v = Spel.vacht(h.gen, h.zaad), f = G.beeld(v, h), p = f && (HONDHALS[f] || [185, 192, 283, 112]); if (!f) return `<span class="wbm kaal" data-h="${h.id}" style="background:${G.verf(v)}"><b>${esc(naam(h)[0])}</b></span>`;
+    const v = Spel.vacht(h.gen, h.zaad), f = G.beeld(v, h), q = f ? null : G.plaat(v, h); /* een pup: een plaatje van de 3D-hond (js/hondplaat.js) */ if (q) return `<span class="wbm" data-h="${h.id}" style="${Hondplaat.kop(q)}"></span>`; const p = f && (HONDHALS[f] || [185, 192, 283, 112]); if (!f) return `<span class="wbm kaal" data-h="${h.id}" style="background:${G.verf(v)}"><b>${esc(naam(h)[0])}</b></span>`;
     const [b, a] = HONDBEELD[f], z = Math.max(p[2], p[1]) * 1.13, x = p[2] / 2 - z / 2, y = p[1] / 2 - z / 2 + z * .03, d = n => (n / z).toFixed(3);
     return `<span class="wbm" data-h="${h.id}" style="background-image:url(img/honden/hond-${f}.webp);background-size:calc(var(--m)*${d(b)}) calc(var(--m)*${d(a)});background-position:calc(var(--m)*${d(-x)}) calc(var(--m)*${d(-y)})"></span>`;
   }

@@ -54,7 +54,7 @@
 .kleurblok .kleurvak{max-width:270px}@media(min-width:1200px){:root:not([data-tv]) .kleurblok .kleurvak{max-width:none;gap:6px}:root:not([data-tv]) .kleurblok .kleurvak button.k{width:35px;height:35px}:root:not([data-tv]) .kleurblok .kleurvak .k[aria-pressed=true]::after{left:10px;top:4px}}[data-tv] .kleurblok .kleurvak{max-width:330px}
 /* de eigen halsband over de foto van je hond (halsband in js/scherm.js), en het naambord in het gras */
 #gemini .honden .hband{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.metband{display:block}.metband img,.metband svg.hband{display:block;width:100%;height:auto}.metband svg.hband{position:absolute;inset:0;width:100%;height:100%;opacity:1}
+.metband{display:block}.metband img,.metband svg.hband{display:block;width:100%;height:auto}:is(.metband,#hondgroot .metband) svg.hband{position:absolute;inset:0;width:100%;height:100%;opacity:1}
 #gemini .vrij{container-type:size}#gemini .naambord{--s:max(calc(100cqw/1600),calc(100cqh/900));position:absolute;left:min(calc(98.500cqw - 250*var(--s)),calc((100cqw - 1600*var(--s))*.4 + 1005*var(--s)));top:calc((100cqh - 900*var(--s))*.6 + 514*var(--s));width:calc(250*var(--s));height:auto}
 /* liggende telefoon: daar staat de hond rechts, dus het bord links. Staande telefoon: links onder, voor de hond */
 @media(max-height:520px) and (min-width:761px){#gemini .naambord{left:2cqw;top:auto;bottom:12cqh;width:30cqw}}@media(max-width:760px){#gemini .naambord{left:2.500cqw;top:auto;bottom:3cqh;width:31cqw}}
