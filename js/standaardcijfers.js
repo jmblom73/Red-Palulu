@@ -1623,7 +1623,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['REGEN.altijd', 9, 9], // Keuze Altijd regen, ×
   ['REGEN.geen', 0, 0], // Keuze Geen regen, ×
   ['ONWEER.vanaf', 0.7, 0.7], // Onweer kan bij buien vanaf (in beeld 70%)
-  ['OVER.kans', 0.25, 0.25], // Finale overdoen: kans op vermoeide benen (in beeld 25%)
+  ['OVER.kans', 0.1, 0.1], // Finale overdoen: kans op vermoeide benen (in beeld 10%)
   ['OVER.rem', 0.04, 0.04], // Finale overdoen: met vermoeide benen langzamer (in beeld 4%)
   ['BREUK.kans', 0.025, 0.025], // Kans dat de haas kapotgaat (in beeld 2,5%)
   ['BREUK.moe', 5, 5], // Overlopen maakt moe
