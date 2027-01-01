@@ -11,7 +11,7 @@ const Kennelbestand = (() => {
   const schoon = (n, max = 60) => { let t = String(n || '').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/[\\/:*?"<>|]+/g, ' ').replace(/(\.json)+\s*$/i, '').replace(/\s+/g, ' ').trim().slice(0, max).replace(/^[. ]+|[. ]+$/g, ''); if (/^(con|prn|aux|nul|com\d|lpt\d)$/i.test(t)) t = 'Kennel ' + t; return t; };
   const zelfde = (a, b) => a.localeCompare(b, 'nl', { sensitivity: 'accent' }) === 0;
   // wat er te openen valt: de bestanden in de map Opgeslagen kennels, aangevuld met wat alleen in het spel zelf staat
-  let ml = []; const alles = () => [...ml, ...l.filter(q => !ml.some(m => zelfde(m.naam, q.naam)))].sort((a, b) => b.op - a.op);
+  let ml = []; const alles = () => [...ml, ...l.filter(q => !ml.some(m => zelfde(m.naam, q.naam))), ...Reserve.l.map(q => ({ ...q, reserve: 1 }))].sort((a, b) => b.op - a.op);
   return {
     MAX, laad, schoon, mobiel, get alles() { return alles(); },
     async laadMap() { ml = []; if (await Spelmap.mag()) ml = (await Spelmap.lijst(Spelmap.KENNELS)).map((q, i) => { const naam = q.bestand.replace(/\.json$/i, ''), k = q.begin.match(/^\{"redpalulu":1,"kort":("(?:[^"\\]|\\.)*")/); let kort = ''; try { kort = k ? JSON.parse(k[1]) : ''; } catch (e) { /* dan alleen de naam */ } return { id: 'map' + i, naam, bestand: q.bestand, op: q.op, kort: kort || l.find(x => zelfde(x.naam, naam))?.kort || '' }; }).filter((q, i, a) => i < 60); return ml; }, get l() { return l; },
@@ -21,9 +21,9 @@ const Kennelbestand = (() => {
     voorstel: (kennel, dag) => schoon(`${/red palulu/i.test(kennel) ? '' : 'Red Palulu - '}${kennel} - ${dag}`),
     // een kopie in het spel; dezelfde naam vervangt de vorige, en er blijven er tien
     async bewaar(naam, tekst, kort) { const id = Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36), weg = l.filter(q => zelfde(q.naam, naam)).map(q => q.id), rest = l.filter(q => !weg.includes(q.id)); weg.push(...rest.slice(MAX - 1).map(q => q.id)); try { await doe('readwrite', (k, t) => { for (const w of weg) { k.delete(w); t.delete(w); } k.put({ ...kort, id, naam, op: Date.now() }); t.put(tekst, id); }); } catch (e) { console.warn(e); await laad(); return false; } await laad(); return true; },
-    haal: id => { const m = ml.find(q => q.id === id); return m ? Spelmap.haal(Spelmap.KENNELS, m.bestand) : doe('readonly', (k, t) => t.get(id)); },
+    haal: id => { const m = ml.find(q => q.id === id); return Reserve.l.some(q => q.id === id) ? Reserve.haal(id) : m ? Spelmap.haal(Spelmap.KENNELS, m.bestand) : doe('readonly', (k, t) => t.get(id)); },
     // uit de map weggooien haalt ook de kopie in het spel weg, anders staat hij er meteen weer
-    async weg(id) { const m = ml.find(q => q.id === id); if (m) { await Spelmap.weg(Spelmap.KENNELS, m.bestand); ml = ml.filter(q => q !== m); id = l.find(q => zelfde(q.naam, m.naam))?.id; if (!id) return; } await doe('readwrite', (k, t) => { k.delete(id); t.delete(id); }); return laad(); },
+    async weg(id) { if (Reserve.l.some(q => q.id === id)) return Reserve.weg(id); const m = ml.find(q => q.id === id); if (m) { await Spelmap.weg(Spelmap.KENNELS, m.bestand); ml = ml.filter(q => q !== m); id = l.find(q => zelfde(q.naam, m.naam))?.id; if (!id) return; } await doe('readwrite', (k, t) => { k.delete(id); t.delete(id); }); return laad(); },
     // opslaan via het venster van de computer: { naam }, { stop: 1 } als de speler annuleert, of null als het venster hier niet mag
     async viaVenster(voorstel, maak) { let h; try { h = await showSaveFilePicker({ ...VENSTER, ...(Spelmap.naam ? { startIn: Spelmap.greep } : {}), suggestedName: voorstel + '.json' }); } catch (e) { return e?.name === 'AbortError' ? { stop: 1 } : null; } const w = await h.createWritable(); try { const t = await maak(); await w.write(t); await w.close(); return { naam: schoon(h.name) || voorstel, bestand: h.name, tekst: t }; } catch (e) { try { await w.abort(); } catch (f) { /* al dicht */ } throw e; } },
     // een bestand kiezen: het venster begint in de map van de vorige keer en toont alleen kennelbestanden
