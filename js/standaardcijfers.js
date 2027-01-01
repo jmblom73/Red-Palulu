@@ -1508,6 +1508,10 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['OPDRACHT.geld', 10, 10], // Opdracht gehaald: geld van de club, gulden
   ['OPDRACHT.zonder', 0.6, 0.6], // Opdracht: zo vaak lukt hij zonder knop, in de serie en als je knop al op is (in beeld 60%)
   ['OPDRACHT.met', 0.45, 0.45], // Opdracht: zo vaak lukt hij zonder knop, als je de knop nog hebt (in beeld 45%)
+  ['AANMOEDIG.raak', 0.8, 0.8], // Aanmoedigen: vanaf zo vaak op de maat is een deuk meteen over (in beeld 80%)
+  ['AANMOEDIG.half', 0.5, 0.5], // Aanmoedigen: vanaf zo vaak op de maat duurt een deuk korter (in beeld 50%)
+  ['AANMOEDIG.kort', 0.5, 0.5], // Aanmoedigen: dit blijft er dan van de deuk over (in beeld 50%)
+  ['AANMOEDIG.ruim', 0.22, 0.22], // Aanmoedigen: zo ver mag een klap naast de tel zitten (in beeld 22%)
   ['LEEN.niveau', 67, 67], // Leenhond: aanleg
   ['LEEN.maand', 17, 17], // Leenhond: leeftijd, maanden
   ['LEEN.dagen', 3, 3], // Leenhond: zo veel wedstrijden blijft hij

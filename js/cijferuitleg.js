@@ -402,6 +402,10 @@ OPDRACHT.ronde|Heeft je hond in een serie, herkansing of halve finale minstens d
 OPDRACHT.geld|Zo veel geld krijg je van de club als de opdracht lukt.|Je spaart sneller.
 OPDRACHT.zonder|De club kiest een opdracht die ongeveer zo vaak lukt zonder cruise, Versnelling of Eindboost. Dit geldt in de serie en de herkansing, en later op de dag als je die knop al gebruikte.|De opdrachten worden makkelijker.|De opdrachten worden zwaarder.
 OPDRACHT.met|Hetzelfde, maar dan in de halve finale en de finale als je de knop nog hebt. Met de knop lukt de opdracht vaker dan dit.|De opdrachten worden makkelijker.|De opdrachten worden zwaarder.
+AANMOEDIG.raak|Klap je minstens zo vaak op de maat van de galop, dan is een deuk in het zelfvertrouwen van je hond na de ren meteen over.|Je moet beter klappen om een deuk weg te krijgen.|Een deuk is makkelijker weg te klappen.
+AANMOEDIG.half|Klap je minstens zo vaak op de maat, dan duurt een deuk in het zelfvertrouwen korter.|Alleen wie goed klapt, helpt zijn hond.|Ook wie slordig klapt, helpt zijn hond.
+AANMOEDIG.kort|Klapte je redelijk op de maat, dan blijft dit deel over van de dagen die de deuk nog zou duren.|Een deuk blijft langer.|Een deuk is eerder over.
+AANMOEDIG.ruim|Zo ver mag je klap voor of na de tel zitten. 50% is precies halverwege twee tellen.|Klappen op de maat wordt makkelijker.|Klappen op de maat wordt moeilijker.
 LEEN.niveau|De aanleg van de jonge hond die je in het begin mag lenen. Bij {LEEN.niveau} wint hij ongeveer 4 van de 10 rennen in klasse B. Geldt voor een hond die nog moet komen.|De leenhond is beter.
 LEEN.maand|Hoe oud de leenhond is als hij komt. Vanaf 15 maanden mag een hond rennen.|Hij is verder in zijn groei en loopt sneller.
 LEEN.dagen|Na zo veel wedstrijden kies je of je de leenhond koopt of teruggeeft.|Je hebt langer de tijd om te sparen.

@@ -27,6 +27,7 @@ const Opdracht = (() => {
   const hoeveelDoor = T => T.r === 0 ? Spel.serieDoor(T) : T.r === 1 ? Spel.herDoor(T) || 1 : Spel.halveDoor(T) || 1;
   const boek = S => { const q = S.opd = S.opd || { n: 0, m: 0, k: {}, l: [], t: {} }; return q; };
 
+  const klap = () => typeof Instel !== 'undefined' && Instel.get('meedoen') === 'klap'; // de speler moedigt aan, en heeft dan geen knop (js/aanmoedig.js)
   const eerder = (S, h, ev) => h.uitslagen.filter(u => u.b === ev.baan && u.a === ev.afstand && u.s && !u.dis && !u.val && !u.kn /* een tijd met cruise, Versnelling of Eindboost is geen eerlijke grens */ && S.t - u.t < 400 * 864e5).slice(-3).map(u => u.s);
 
   /* de opdracht bij een ren, of null. x: { nat, uit } ; uit = nu geen nieuwe geven (rondleiding) */
@@ -36,7 +37,7 @@ const Opdracht = (() => {
     const v = Spel.veldVan(S, T, r), p = Spel.kansen(S, v, ev.afstand, ev.baan), mijn = v.map((h, i) => S.honden.includes(h) ? i : -1).filter(i => i >= 0).sort((a, b) => p[b] - p[a]); if (!mijn.length) return null;
     const i = mijn[0], h = v[i], fin = T.r === 3; r.opd = 0; if (fin ? p[i] < OPDRACHT.finale || ev.titel /* in de finale om een titel is winnen zelf de opdracht */ : bijEerste(p, i, hoeveelDoor(T)) < OPDRACHT.ronde) return null;
     const q = boek(S), rij = toeval([S.t, T.key, T.r, h.id].join('|')), L = Math.log(Math.max(1e-6, p[i]) / Math.max(1e-6, 1 - p[i])), k = Spel.kracht(h, S.t), droog = !(x.nat > .1), rest = v.filter(y => y !== h), dif = k.start - Math.max(...rest.map(y => Spel.kracht(y, S.t).start)), kies = [];
-    const hier = eerder(S, h, ev), vrij = w => Spel.inzetbaar(h, S.t, w) && !Spel.gebruikt(h, S.t, 'boost'), m = +(T.r > 1 && ['boost', 'versnel', 'cruise'].some(vrij)), z = scheef(m ? OPDRACHT.met : OPDRACHT.zonder);
+    const hier = eerder(S, h, ev), vrij = w => !klap() /* wie aanmoedigt, heeft geen knop */ && Spel.inzetbaar(h, S.t, w) && !Spel.gebruikt(h, S.t, 'boost'), m = +(T.r > 1 && ['boost', 'versnel', 'cruise'].some(vrij)), z = scheef(m ? OPDRACHT.met : OPDRACHT.zonder);
     { const n = lijn(MARGE, L) - 1.6 * z + (rij() - .5) * .6, a = n < 3 ? Math.round(n * 2) / 2 : Math.round(n); if (a >= 1) kies.push(['voor', a, 3]); }
     if (droog && hier.length) kies.push(['tijd', Math.round((hier.reduce((a, b) => a + b, 0) / hier.length + .34 * z) * 20) / 20, 2.4]);
     if (m && droog && vrij('versnel')) kies.push(['top', Math.round(55.05 + .077 * k.top + (Spel.soortBaan(ev.baan, ev.afstand) === 'klein' ? -.45 : .15)), 1.7]);
@@ -51,16 +52,16 @@ const Opdracht = (() => {
   function kans(S, o, T, r, ev) {
     const v = Spel.veldVan(S, T, r), i = v.findIndex(h => h.id === o.h), h = v[i]; if (!h) return null; const p = Spel.kansen(S, v, ev.afstand, ev.baan), ln = a => Math.log(Math.max(1e-4, a) / Math.max(1e-4, 1 - a)), L = ln(p[i]), k = Spel.kracht(h, S.t), dif = k.start - Math.max(...v.filter(y => y !== h).map(y => Spel.kracht(y, S.t).start)), gesprint = Spel.warmVoor(S, h, T.r) && h.inl.k === 'sprint', t = eerder(S, h, ev);
     const reken = q => { const e = ERBIJ[o.k]?.[q] || 0; if (o.k === 'voor') return s1((lijn(MID, L) + e - o.n) / (1.4 + .2 * Math.max(0, L - 3))); if (o.k === 'win') return s1(.85 * L - .1 + e); if (o.k === 'tijd') return t.length ? s1((o.n - t.reduce((a, b) => a + b, 0) / t.length + .01 + e) / .2) : .5; if (o.k === 'top') return s1((55.05 + .077 * k.top + (Spel.soortBaan(ev.baan, ev.afstand) === 'klein' ? -.45 : .15) - .5 + e - o.n) / (q ? .45 : .59)); if (o.k === 'start') return s1(.134 * dif - .42 + (gesprint ? ERBIJ.start.sprint : e)); if (o.k === 'kop') return s1(-1.45 + .72 * L - .027 * dif); const j = v.findIndex(y => y.id === o.r); return j < 0 ? .5 : s1(.95 * Math.log(Math.max(1e-4, p[i]) / Math.max(1e-4, p[j])) + e); };
-    const nu = reken(''), knop = Object.keys(SOORT[o.k].tip).filter(q => ERBIJ[o.k]?.[q] && (q === 'sprint' ? !Spel.warmVoor(S, h, T.r) : o.m !== 0 && Spel.inzetbaar(h, S.t, q) && !Spel.gebruikt(h, S.t, 'boost'))).sort((a, b) => reken(b) - reken(a))[0], met = knop ? vijf(reken(knop)) : 0; return { nu: vijf(nu), met: met > vijf(nu) ? met : 0, knop: met > vijf(nu) ? KNOPN[knop] : '', win: p[i] };
+    const zelf = klap() && T.r === 3 && !Spel.gebruikt(h, S.t, 'boost') ? ['boost', 'cruise'].find(w => Spel.inzetbaar(h, S.t, w)) || '' : '' /* wie aanmoedigt: de hond gebruikt hem in de finale zelf */, nu = reken(zelf), knop = Object.keys(SOORT[o.k].tip).filter(q => ERBIJ[o.k]?.[q] && (q === 'sprint' ? !Spel.warmVoor(S, h, T.r) : o.m !== 0 && !klap() && Spel.inzetbaar(h, S.t, q) && !Spel.gebruikt(h, S.t, 'boost'))).sort((a, b) => reken(b) - reken(a))[0], met = knop ? vijf(reken(knop)) : 0; return { nu: vijf(nu), met: met > vijf(nu) ? met : 0, knop: met > vijf(nu) ? KNOPN[knop] : '', win: p[i] };
   }
   const wat = o => SOORT[o.k].wat(o), kort = o => SOORT[o.k].kort(o), zeg = o => SOORT[o.k].zeg[o.z] || SOORT[o.k].zeg[0];
   // een tip over de knop die nu helpt, alleen als die er vandaag nog is. Na drie keer dezelfde soort weet de speler het wel
   function tip(S, o, ingelopen) {
-    const h = S.honden.find(x => x.id === o.h), t = SOORT[o.k].tip; if (!h || (S.opd?.t?.[o.k] || 0) >= 3 || o.m === 0 && !(o.k === 'start' && !ingelopen)) return ''; for (const k in t) if (k === 'zelf' ? true : k === 'sprint' ? !ingelopen : Spel.inzetbaar(h, S.t, k) && !Spel.gebruikt(h, S.t, 'boost')) return t[k]; return '';
+    const h = S.honden.find(x => x.id === o.h), t = SOORT[o.k].tip; if (!h || (S.opd?.t?.[o.k] || 0) >= 3 || o.m === 0 && !(o.k === 'start' && !ingelopen)) return ''; for (const k in t) if (k === 'zelf' ? true : k === 'sprint' ? !ingelopen : !klap() && Spel.inzetbaar(h, S.t, k) && !Spel.gebruikt(h, S.t, 'boost')) return t[k]; return '';
   }
 
   // een opdracht die zonder knop kan: zeg dat erbij, tot de speler het een paar keer gezien heeft
-  const zonder = (S, o) => { const h = S.honden.find(x => x.id === o.h); return o.m !== 0 || !h || (S.opd?.w || 0) >= 5 ? '' : `Dit lukt ook zonder cruise, Versnelling of Eindboost.${Spel.gebruikt(h, S.t, 'boost') ? '' : ' Bewaar die voor later op de dag.'}`; };
+  const zonder = (S, o) => { const h = S.honden.find(x => x.id === o.h); return o.m !== 0 || !h || klap() || (S.opd?.w || 0) >= 5 ? '' : `Dit lukt ook zonder cruise, Versnelling of Eindboost.${Spel.gebruikt(h, S.t, 'boost') ? '' : ' Bewaar die voor later op de dag.'}`; };
 
   /* ---------- meten: tijdens de ren en erna. d = de hond, x = wat hij haalde ---------- */
   const doet = q => !q.val && !q.storen, telt = q => q.f && doet(q);

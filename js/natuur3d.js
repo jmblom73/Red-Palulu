@@ -2,7 +2,7 @@
 const Natuur3D = (() => {
   const TAU = Math.PI * 2, V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), C = c => new THREE.Color(c), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const toeval = zaad => () => { zaad = (zaad * 16807) % 2147483647; return zaad / 2147483647; };
-  const klok = { uT: { value: 0 }, uE: { value: 0 } }; // tijd en opwinding, gedeeld door alle figuren en bomen
+  const klok = { uT: { value: 0 }, uE: { value: 0 }, uK: { value: new THREE.Vector2() } }; // tijd en opwinding, gedeeld door alle figuren en bomen. uK: hoeveel het publiek op de maat meeklapt (0 tot 1), en de maat zelf in tellen (js/aanmoedig.js)
 
   /* ---------- mensen ---------- */
   /* Het publiek is gemaakt van dezelfde mensen als de eigenaren (js/mens3d.js, Mens3D.beeldje): eigen gezicht, kleren en houding, tientallen keren getekend met andere kleuren.
@@ -42,17 +42,17 @@ const Natuur3D = (() => {
     const mat = new THREE.MeshStandardMaterial({ roughness: .84 }); mat.onBeforeCompile = s => {
       Object.assign(s.uniforms, klok, { uFoto: { value: Mens3D.bladT() }, uHuid: { value: MensGezicht.huid.map(h => V3(...h)) } });
       // iA: kleur en soort van de bovenkleding, iB: tweede kleur en soort broek, iC: broek en gezicht, iD: haar en huidtint, iV: toeval, iS: schoenen en baard, iP: pet en soort onder de kraag, iQ: kleur onder de kraag
-      s.vertexShader = `attribute vec3 rust;attribute float aDl;attribute vec4 aTw;attribute vec4 iA,iB,iC,iD,iV;varying vec3 vR,vNr;varying float vDl;varying vec4 vA,vB,vC,vD,vV;uniform float uT,uE;\n` + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-        vR=rust;vNr=normal;vDl=aDl;vA=iA;vB=iB;vC=iC;vD=iD;vV=iV;float fa=iV.x*6.28,hy=smoothstep(.3,1.6,position.y);
+      s.vertexShader = `attribute vec3 rust;attribute float aDl;attribute vec4 aTw;attribute vec4 iA,iB,iC,iD,iV;varying vec3 vR,vNr;varying float vDl;varying vec4 vA,vB,vC,vD,vV;uniform float uT,uE;uniform vec2 uK;\n` + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        vR=rust;vNr=normal;vDl=aDl;vA=iA;vB=iB;vC=iC;vD=iD;vV=iV;float fa=iV.x*6.28,hy=smoothstep(.3,1.6,position.y),mk=uK.x*step(iV.w,.25+uK.x),mt=abs(sin(3.14159*(uK.y+.05*(iV.y-.5)))); /* op de maat: mt is 0 als de handen elkaar raken */
         { /* de armen gaan heen en weer tussen twee standen (aTw, soort in aTw.w), ieder in zijn eigen tempo: hoe spannender, hoe drukker */ float so=aTw.w,ei=.8+.45*iV.y,w,druk=smoothstep(.1,.5,uE),bui=smoothstep(-.25,.3,sin(uT*(.33+.2*iV.w)+fa*3.)+uE*1.3);
-          if(so<1.5)w=mix(.18+.1*sin(uT*.8+fa),pow(abs(sin(uT*(8.6+1.6*iV.y)+fa)),.8),bui);
-          else if(so<2.5)w=mix(.75+.2*sin(uT*.7+fa),.5+.5*sin(uT*(6.+3.*iV.y)+fa),max(druk,bui*.6));
+          if(so<1.5)w=mix(mix(.18+.1*sin(uT*.8+fa),pow(abs(sin(uT*(8.6+1.6*iV.y)+fa)),.8),bui),pow(mt,.7),min(1.,uK.x*1.6));
+          else if(so<2.5)w=mix(mix(.75+.2*sin(uT*.7+fa),.5+.5*sin(uT*(6.+3.*iV.y)+fa),max(druk,bui*.6)),.25+.75*(1.-mt),mk);
           else if(so<3.5)w=.5+.5*sin(uT*(3.2+4.*uE)*ei+fa);
           else if(so<4.5)w=smoothstep(.2,.8,.5+.5*sin(uT*.45*ei+fa)+.12*sin(uT*1.7*ei+fa*2.));
           else w=smoothstep(-.1,.7,sin(uT*.6*ei+fa))+.12*sin(uT*4.*ei+fa);
           transformed+=(aTw.xyz-position)*w;transformed.y+=w*(1.-w)*.12*step(.0005,distance(aTw.xyz,position))*step(so,2.5)*step(1.5,so); }
         transformed.x+=sin(uT*(.7+iV.y*.5)+fa)*.022*hy;transformed.z+=sin(uT*.6+fa*2.)*.014*hy;
-        float ju=uE*step(.35,iV.y);transformed.y+=abs(sin(uT*(5.5+iV.y*2.)+fa))*.085*ju;`);
+        float ju=uE*step(.35,iV.y)*(1.-mk);transformed.y+=abs(sin(uT*(5.5+iV.y*2.)+fa))*.085*ju+(1.-mt)*.055*mk;`);
       s.fragmentShader = `uniform sampler2D uFoto;uniform vec3 uHuid[${MensGezicht.huid.length}];varying vec3 vR,vNr;varying float vDl;varying vec4 vA,vB,vC,vD,vV;\n` + Mens3D.GLSL + s.fragmentShader.replace('#include <color_fragment>', `
         float ver=length(vViewPosition),dl=floor(vDl+.5),bij=smoothstep(26.,14.,ver);vec3 c;
         if(dl<.5||(dl<1.5&&dl>.5)){float hemd=step(.5,dl);vec3 k3=mix(vA.rgb*.3+.55,vB.rgb,.0);c=hemd<.5?kleedTop(vR,floor(vA.w+.5),vA.rgb,vB.rgb,k3,smoothstep(7.,3.,ver)):mix(vec3(.72,.7,.64),vB.rgb,step(.5,vV.z));float vw=.5;if(bij>0.)vw=mix(.5,vouwTrui(vR),bij);c*=.66+.5*smoothstep(.12,.72,vw);}

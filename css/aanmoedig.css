@@ -1,0 +1,26 @@
+/* aanmoedigen op de maat van de galop (js/aanmoedig.js): de ronde knop in de ren en de keuze op het programma. --m = hoe ver het is tot de volgende klap (0 tot 1), --slag = vlak na de klap (1 naar 0) */
+.handen{display:block;overflow:visible;fill:#f5c918;stroke:#1a1712;stroke-width:1.300;stroke-linejoin:round}.handen .vonk{fill:none;stroke:#fff;stroke-width:2.200;stroke-linecap:round;opacity:var(--slag,1)}
+.handen .l{transform:translateX(calc((1 - var(--slag,.75))*-6px)) rotate(calc((1 - var(--slag,.75))*-9deg))}.handen .r{transform:translateX(calc((1 - var(--slag,.75))*6px)) rotate(calc((1 - var(--slag,.75))*9deg))}
+:root:not(#k#k#k#k#k#k) #hud .keuze.aanm{--kw:104px;--kh:104px;--ki:54px;--kt:13px;width:var(--kw);height:var(--kh);background:none;box-shadow:none;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;overflow:visible;pointer-events:auto;cursor:pointer}
+:root:not(#k#k#k#k#k#k) #hud .keuze.aanm::before{content:"";position:absolute;inset:-16px;border-radius:50%}
+:root:not(#k#k#k#k#k#k) #hud #aanmknop{flex:1 1 100%;width:100%;height:100%;display:grid;grid-template:none;place-content:center;justify-items:center;gap:1px;padding:0 0 3px;border-radius:50%;background:#14191d;color:#fff;box-shadow:0 0 0 2.500px rgb(255 255 255/.92),0 3px 9px rgb(0 0 0/.5);overflow:visible;transform:scale(calc(1 + var(--slag,0)*.05));transition:background .12s;touch-action:none}
+:root:not(#k#k#k#k#k#k) #hud #aanmknop .handen{width:var(--ki);height:calc(var(--ki)*.9);margin:0}
+:root:not(#k#k#k#k#k#k) #hud #aanmknop b{grid-area:auto;font:700 calc(var(--kt) + 2px)/1.05 var(--kop);white-space:nowrap;color:#fff}
+:root:not(#k#k#k#k#k#k) #hud #aanmknop kbd{position:absolute;left:50%;top:calc(100% - 9px);transform:translateX(-50%)}
+/* de ring komt van buiten naar de knop toe: op de klap valt hij op de rand */
+:root:not(#k#k#k#k#k#k) #hud .keuze.aanm .kring{position:absolute;inset:-4px;border:4px solid #f5c918;border-radius:50%;box-shadow:0 0 0 1.500px rgb(20 20 18/.55),inset 0 0 0 1.500px rgb(20 20 18/.4);transform:scale(calc(1.62 - .62*var(--m,0)));opacity:calc(.12 + .88*var(--m,0)*var(--m,0));pointer-events:none}
+:root:not(#k#k#k#k#k#k) #hud .keuze.aanm:not([data-st=aan]) .kring{display:none}:root:not(#k#k#k#k#k#k) #hud .aanm:not([data-st=aan]) #aanmknop{background:rgb(40 43 44/.86);box-shadow:0 0 0 2px rgb(255 255 255/.55)}:root:not(#k#k#k#k#k#k) #hud .aanm:not([data-st=aan]) #aanmknop .handen{opacity:.7}:root:not(#k#k#k#k#k#k) #hud .keuze.aanm:not([data-st=aan]) .vonk{opacity:0}
+:root:not(#k#k#k#k#k#k) #hud .aanm[data-zeg=raak] #aanmknop{background:#1d6b35;transition:none}:root:not(#k#k#k#k#k#k) #hud .keuze.aanm[data-zeg=raak] .kring{border-color:#7ff0a0}
+:root:not(#k#k#k#k#k#k) #hud .aanm:is([data-zeg=vroeg],[data-zeg=laat]) #aanmknop{background:#5a4a1c;transition:none}
+/* hoe meer mensen meeklappen, hoe feller de rand */
+:root:not(#k#k#k#k#k#k) #hud .aanm[data-niv="2"] #aanmknop{box-shadow:0 0 0 3px #ffe27a,0 3px 9px rgb(0 0 0/.5)}:root:not(#k#k#k#k#k#k) #hud .aanm[data-niv="3"] #aanmknop{box-shadow:0 0 0 4px #f5c918,0 0 22px 4px rgb(245 201 24/.55)}
+:root:not(#k#k#k#k#k#k) #hud .keuze.aanm .koor{position:absolute;right:0;bottom:calc(100% + 34px);width:max-content;max-width:min(230px,58vw);padding:5px 9px;border-radius:6px;background:rgb(20 20 18/.82);color:#fff;font:600 15px/1.2 var(--lees);text-align:right;text-shadow:none;letter-spacing:0;text-transform:none;pointer-events:none}:root:not(#k#k#k#k#k#k) #hud .keuze.aanm .koor[hidden]{display:none!important}:root:not(#k#k#k#k#k#k) #hud.koers .keuze.aanm .koor:not([hidden]){display:block!important}
+/* in de ruime weergave staat wat er te zeggen is bij de omroeper, want boven de knop zitten de stapjes opzij */
+:root:not(#k#k#k#k#k#k) #hud #boost.aanm .koor{display:none!important}:root:not(#k#k#k#k#k#k) #hud #boost.keuze.aanm{margin:0 14px -34px 0!important}
+#mijn>div{scale:var(--klop,1)}
+@media(max-width:760px),(max-height:520px) and (pointer:coarse){:root:not(#k#k#k#k#k#k) #hud .keuze.aanm{--kw:96px;--kh:96px;--ki:50px;--kt:12px}:root:not(#k#k#k#k#k#k) #hud #stuur .keuze.aanm{margin:0 6px 4px auto}}
+:root[data-tv]:not(#k#k#k#k#k#k) #hud .keuze.aanm{--kw:148px;--kh:148px;--ki:76px;--kt:18px}:root[data-tv]:not(#k#k#k#k#k#k) #hud .keuze.aanm .koor{font-size:21px;max-width:340px;bottom:calc(100% + 46px)}
+@media(prefers-reduced-motion:reduce){:root:not(#k#k#k#k#k#k) #hud #aanmknop{transform:none}#mijn>div{scale:1}}
+/* de keuze op het programma */
+.doemee{display:flex;gap:6px;margin:14px 0 8px;max-width:30rem}.doemee button{flex:1 1 0;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 8px;font-size:15px;line-height:1.15;text-align:left}.doemee svg{flex:none;width:26px;height:26px}.doemee .kic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.doemee button[aria-pressed=false] .handen{fill:none;stroke:currentColor;stroke-width:2}.doemee .vonk{stroke:currentColor}.doemee .handen{--slag:.75}
+.rit .jij>b{white-space:nowrap}
