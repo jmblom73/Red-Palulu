@@ -115,6 +115,11 @@ const Verslag = (() => {
     }
     return { delen };
   }
-  return { maak, stukken };
+  /* de slotzin na een gewonnen ren waar verder niets bijzonders aan was. Vroeger stond daar ook na een finale "Precies wat je van deze hond mocht verwachten.", en zo voelt winnen niet.
+     o: ronde (3 = finale), voor = seconden voor op de tweede, n = een vast getal per ren, zodat dezelfde ren altijd dezelfde zin houdt */
+  const FIN = ['Hier train je het hele jaar voor. Straks een bos bloemen, en vanavond iets extra\'s in de bak.', 'Een finale winnen went nooit. Straks sta je op de foto, met een hond die alleen naar huis wil.', 'De finale gewonnen. Bel vanavond iedereen op, ook wie er niets van weet.', 'Eerste in de finale. De omroeper moest het twee keer zeggen, zo hard werd er geklapt.'],
+    NEUS = ['Eerste, op een neuslengte. Zo krap mag het ook.', 'Het scheelde bijna niets, en het viel jouw kant op.', 'Pas op de finishfoto zag je wie er won. Jij dus.'], RUIM = ['Ruim voor de rest. Aan de reling werd er al geklapt voordat de tweede binnen was.', 'Met zoveel voorsprong kon je rustig gaan staan kijken.', 'Zo ver voor de rest, daar praten ze in de kantine nog over.'], GEWOON = ['Netjes gewonnen. Daar kwam je voor.', 'Eerste over de streep, en dat voelt elke keer weer goed.', 'Gewonnen. Je hond snapt er niets van en wil vooral de haas terug.'];
+  function winst(o) { const l = o.ronde === 3 ? FIN : o.voor < .08 ? NEUS : o.voor > .55 ? RUIM : GEWOON; return l[Math.abs(Math.round(o.n || 0)) % l.length]; }
+  return { maak, stukken, winst };
 })();
 if (typeof module !== 'undefined') module.exports = Verslag;
