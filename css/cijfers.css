@@ -39,3 +39,10 @@
 .ce-streep{width:1px;align-self:stretch;margin:3px 5px;background:var(--lijn)}.ce-jaren th .ce-naam{display:flex;justify-content:space-between}
 @media(max-width:1020px){#cijfers .ce-naam .ce-i{width:22px;height:22px;min-height:0;font-size:14px}#cijfers .ce-jaren .ce-naam .ce-i{width:18px;height:18px;min-height:0;font-size:12px}#cijfers .ce-jaren .ce-i::before{inset:-11px -5px}}
 @media(max-width:560px){#ce-balk{flex-wrap:wrap}#cijfers #ce-zoek{flex:1 1 200px}#cijfers #ce-balk :is(#ce-std,#ce-op,[data-ce=dicht]){order:1;flex:1 1 90px;min-height:38px}#ce-balk .ce-mv{flex:none}}
+
+/* zoeken op alles: uitleg, honden en getallen onder elkaar (Jeroen, 1-1-2027) */
+.ce-zdeel{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}#cijfers .ce-zdeel button{padding:5px 12px;font-size:16px}.ce-zdeel b{margin-left:4px;color:var(--grijs);font-weight:600}#ce-midden h4[id^=ce-z-]{outline:none}#ce-midden h4[id^=ce-z-] small{font-weight:400;color:var(--grijs)}
+.ce-vond{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--lijn)}.ce-vond small{display:block;color:var(--grijs);font-size:14px}.ce-vond b{font-size:18px}.ce-vond p{margin:2px 0 0;text-wrap:pretty}#cijfers .ce-vond button{padding:6px 12px;font-size:16px}
+#ce-midden mark{background:#ffe27a;color:#1a1712;border-radius:2px;padding:0 1px}
+#cijfers .ce-hand{display:block}#cijfers .ce-hand .hboek{overflow:visible;padding:0;max-width:72ch}.ce-terug{position:sticky;top:0;z-index:2}
+@media(max-width:560px){.ce-vond{grid-template-columns:minmax(0,1fr)}.ce-vond button{justify-self:start}}
