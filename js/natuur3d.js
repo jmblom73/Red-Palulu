@@ -26,11 +26,13 @@ const Natuur3D = (() => {
     if (!kuddes.size) return; cam.updateMatrixWorld(); _fr.setFromProjectionMatrix(_m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const V = _fr.planes, cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, plat = cam.isOrthographicCamera, f = plat ? hoogte / (cam.top - cam.bottom) : hoogte / 2 * cam.projectionMatrix.elements[5];
     const c = zon.target.position, sr = zon.shadow.camera.right; _d.copy(zon.position).sub(c).normalize(); _r.set(0, 1, 0).cross(_d).normalize(); _u.copy(_d).cross(_r); VLEK.uZon.value.copy(_d); VLEK.uHier.value.copy(c); VLEK.uRe.value.copy(_r); VLEK.uOm.value.copy(_u); VLEK.uVer.value = zon.castShadow ? sr : 0; VLEK.uSterk.value = .62 * clamp((zon.intensity - .4) / 2.4, .12, 1);
     for (const e of kuddes) { let q = e.G; while (q && q !== S) q = q.parent; if (!q) continue; const { P, lagen, schim, laag } = e; for (const l of lagen) l.k = 0; if (schim) schim.k = 0;
-      for (let i = 0; i < e.n; i++) { const o = i * 4, x = P[o], y = P[o + 1], z = P[o + 2], r = P[o + 3]; let in_ = true; for (let v = 0; v < 6; v++) { const p = V[v], b = p.normal; if (b.x * x + b.y * y + b.z * z + p.constant < -r - .3) { in_ = false; break; } }
+      for (let i = 0; i < e.n; i++) { if (e.uit?.[i]) continue; const o = i * 4, x = P[o], y = P[o + 1], z = P[o + 2], r = P[o + 3]; let in_ = true; for (let v = 0; v < 6; v++) { const p = V[v], b = p.normal; if (b.x * x + b.y * y + b.z * z + p.constant < -r - .3) { in_ = false; break; } }
         if (in_) { let w = 0; if (lagen.length > 1) { const px = plat ? f : f / Math.max(.3, Math.hypot(x - cx, y - cy, z - cz)); w = laag[i]; while (w > 0 && px > lagen[w - 1].px * 1.12) w--; while (w < lagen.length - 1 && px < lagen[w].px * .9) w++; laag[i] = w; } const l = lagen[w]; l.lijst[l.k++] = i; }
         if (schim) { const dx = x - c.x, dy = y - c.y, dz = z - c.z; if (Math.abs(dx * _r.x + dy * _r.y + dz * _r.z) < sr + r && Math.abs(dx * _u.x + dy * _u.y + dz * _u.z) < sr + r) schim.lijst[schim.k++] = i; } }
       for (const l of lagen) { zet(l); l.m.count = l.k; } if (schim) { zet(schim); schim.zicht = schim.m.count = schim.k; } }
   }
+  // wie er deze ren niet bij is, omdat hij in de weg staat: weg(x, z). Zie vrijZicht in js/toneel.js
+  function zonder(G, weg) { let k = 0; for (const e of kuddes) { let q = e.G; while (q && q !== G) q = q.parent; if (!q || !e.mens) continue; e.uit = Uint8Array.from({ length: e.n }, (_, i) => +weg(e.P[i * 4], e.P[i * 4 + 2])); for (const u of e.uit) k += u; } return k; }
   const trappen = () => Kwaliteit.d.zuinig ? [2, 3] : Kwaliteit.d.mens > 1.3 ? [1, 2] : [0, 1, 2], hondMaten = () => Kwaliteit.d.zuinig ? [.022, .032] : Kwaliteit.d.mens > 1.3 ? [.015, .022] : [.0095, .015, .024];
   // wat er alvast gemaakt kan worden: alle mensen, het publiek en de honden van de eigenaren. Elk werkje doet per next() een klein stukje; na een andere stand van Detail doet het niets meer
   const warm = () => [...(typeof Mens3D === 'undefined' ? [] : [...Mens3D.warm(), ...trappen().flatMap(t => GROEP.map(([i, h]) => function* () { Mens3D.beeldje(i, h, t); }))]), ...hondMaten().flatMap(q => (Kwaliteit.d.mens > 1.3 ? [0, 1] : [0, 1, 2]).map(nr => function* () { if (!hondMaten().includes(q)) return; yield* Hond3D.lijfjeStap(q); yield; VORM['hond' + nr + q] ||= Hond3D.beeldje(nr, q); }))];
@@ -71,7 +73,7 @@ const Natuur3D = (() => {
         K.iA.push(a.r, a.g, a.b, soort); K.iB.push(tw.r, tw.g, tw.b, W.b[0]); K.iC.push(b.r, b.g, b.b, W.g); K.iD.push(hk.r, hk.g, hk.b, donker ? .32 + rn() * .3 : .88 + rn() * .2); K.iV.push(rn(), rn(), rn(), rn()); }
       l.forEach((p, i) => { const h = p[3] * W.m, br = 1 + (p[4] - 1.03) * .45; q.position.set(p[0], p[6] || 0, p[1]); q.rotation.y = p[2]; q.scale.set(h * br, h, h * br); q.updateMatrix(); q.matrix.toArray(M, i * 16); P.push(p[0], (p[6] || 0) + .95 * h, p[1], 1.15 * h); });
       const maak = maat => { const g0 = Mens3D.beeldje(wie, houding, maat), g = new THREE.InstancedBufferGeometry(); g.index = g0.index; for (const a of ['position', 'normal', 'rust', 'aDl', 'aTw']) g.setAttribute(a, g0.attributes[a]); for (const a in K) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(K[a]), 4)); const m = new THREE.InstancedMesh(g, mat, n); m.instanceMatrix.array.set(M); return m; };
-      kudde(G, P, MAAT.map((x, i) => [maak(x), MAAT.length === 3 ? [170, 62, 0][i] : [Kwaliteit.d.zuinig ? 80 : 90, 0][i]]), maak(MAAT[MAAT.length - 1])); }
+      kudde(G, P, MAAT.map((x, i) => [maak(x), MAAT.length === 3 ? [170, 62, 0][i] : [Kwaliteit.d.zuinig ? 80 : 90, 0][i]]), maak(MAAT[MAAT.length - 1])).mens = 1; }
     return G;
   }
   /* honden van eigenaren langs de baan (wens van Jeroen, 26-12-2026: "en meer eigenaren met honden"): staan te kijken aan een lijn, een deel met een dekje om.
@@ -205,5 +207,5 @@ const Natuur3D = (() => {
   }
   const opruim = (m, e) => m.material.addEventListener('dispose', () => kuddes.delete(e));
   const gedeeld = g => Object.values(BOOM).flat().includes(g);
-  return { warm, opnieuw() { for (const k in VORM) { VORM[k].dispose(); delete VORM[k]; } bladT?.dispose(); bladT = null; twijgT?.dispose(); twijgT = null; }, mensen, honden, bomen, jaar, zetJaar, grasTint, klok, gedeeld, bladeren, twijg: () => twijgT, schift, kuddes };
+  return { warm, opnieuw() { for (const k in VORM) { VORM[k].dispose(); delete VORM[k]; } bladT?.dispose(); bladT = null; twijgT?.dispose(); twijgT = null; }, mensen, honden, bomen, jaar, zetJaar, grasTint, klok, gedeeld, bladeren, twijg: () => twijgT, schift, zonder, kuddes };
 })();

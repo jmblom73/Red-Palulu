@@ -124,6 +124,17 @@ VERSNEL.nodig|Nodig voor de Versnelling: uithouding|p
 VERSNEL.v|Versnelling: zoveel harder|km/u
 VERSNEL.in|Versnelling gaat in binnen|s
 VERSNEL.op|Versnelling: extra adem per seconde|%
+VERSNEL.traag|Versnelling: zoveel ervan haalt een hond die niet snel is|%
+PAST.cruisemis|Cruise die niet past werkt zoveel keer zo sterk|
+PAST.cruisewel|Cruise die precies past werkt zoveel keer zo sterk|
+PAST.boostmis|Een Eindboost die niet past werkt zoveel keer zo sterk|
+PAST.boostwel|Een Eindboost die precies past werkt zoveel keer zo sterk|
+PAST.top|De Versnelling begint te passen vanaf topsnelheid|p
+PAST.adem|De Eindboost begint te passen vanaf uithouding|p
+PAST.ruim|Zoveel punten erboven past de knop helemaal|p
+PAST.weinig|Cruise past bij een hond met minder uithouding dan|p
+PAST.nat|Zo nat is de baan als cruise helemaal past|%
+PAST.glad|Versnelling op een natte baan: zoveel minder|%
 BOOST.kracht|Eindboost: sneller per eenheid adem over, met 50 m te gaan|%
 BOOST.max|Eindboost: hooguit zoveel sneller|%
 BOOST.samen|Eindboost bij Samen spelen: adem over|%

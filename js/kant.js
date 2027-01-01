@@ -20,7 +20,7 @@ const Kant = (() => {
     return (x, z) => l.every(([a, c, m]) => { const dx = c.x - a.x, dz = c.z - a.z, t = clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1); return Math.hypot(x - a.x - t * dx, z - a.z - t * dz) >= m; });
   }
   function maak(S, K, maakHond, klank) {
-    const vrij = vrijeRuimte(K), ruim = (x, z) => vrij(x, z) && (!K.vrijePlek || K.vrijePlek(x, z, .8)) && [0, 1, 2, 3].every(i => vrij(x + Math.cos(i * Math.PI / 2) * .72, z + Math.sin(i * Math.PI / 2) * .72)); // ook de baas naast de hond staat vrij
+    const vrij = vrijeRuimte(K), ruim = (x, z) => vrij(x, z) && !K.inDeWeg?.(x, z, 1) && (!K.vrijePlek || K.vrijePlek(x, z, .8)) && [0, 1, 2, 3].every(i => vrij(x + Math.cos(i * Math.PI / 2) * .72, z + Math.sin(i * Math.PI / 2) * .72)); // ook de baas naast de hond staat vrij
     const b = K.baan, lijst = [], pr = new THREE.Frustum(), pm = new THREE.Matrix4(), bol = new THREE.Sphere(V3(), 1.6), grey = K.ras === 'greyhound';
     plekken(K).slice(0, AANTAL[Kwaliteit.k] || 4).forEach((q, i) => {
       // sla plaatsen over waar de koers niet komt

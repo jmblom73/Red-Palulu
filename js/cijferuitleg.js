@@ -126,6 +126,17 @@ VERSNEL.nodig|Een hond heeft minstens deze uithouding nodig om de Versnelling te
 VERSNEL.v|Zoveel kilometer per uur loopt je hond harder zolang de Versnelling duurt.|De hond is sneller, maar zijn adem is ook eerder op.
 VERSNEL.in|Zo lang duurt het voordat de Versnelling na het drukken helemaal werkt.|De Versnelling begint geleidelijker.
 VERSNEL.op|Harder lopen kost vanzelf al meer adem. Dit gaat er elke seconde nog bij. Is de adem op, dan stopt de Versnelling en zakt je hond in.|De Versnelling stopt eerder. Te vroeg drukken wordt duurder.
+VERSNEL.traag|De 2 km/u erbij is voor een snelle hond. Een hond met een lage topsnelheid haalt dit deel ervan.|De Versnelling helpt ook honden die niet snel zijn.|De Versnelling is meer iets voor snelle honden.
+PAST.cruisemis|Elke knop past ergens bij. Zo sterk werkt cruise op een korte, droge baan bij een hond met genoeg uithouding. 1 is gewoon.|Het maakt minder uit of cruise past.|Cruise helpt minder als hij niet past.
+PAST.cruisewel|Zo sterk werkt cruise op een lange of natte baan, of bij een hond met weinig uithouding. 1 is gewoon.|Cruise helpt meer als hij past.|Het maakt minder uit of cruise past.
+PAST.boostmis|Zo sterk werkt de Eindboost bij een hond met weinig uithouding. 1 is gewoon.|Het maakt minder uit of de Eindboost past.|De Eindboost helpt minder als hij niet past.
+PAST.boostwel|Zo sterk werkt de Eindboost bij een hond met heel veel uithouding. 1 is gewoon.|De Eindboost helpt meer als hij past.|Het maakt minder uit of de Eindboost past.
+PAST.top|Vanaf deze topsnelheid wordt de Versnelling beter voor een hond.|Alleen heel snelle honden hebben er veel aan.|Meer honden hebben er veel aan.
+PAST.adem|Vanaf deze uithouding wordt de Eindboost beter voor een hond.|Alleen honden met heel veel adem hebben er veel aan.|Meer honden hebben er veel aan.
+PAST.ruim|Zo veel punten boven die grens past de Versnelling of de Eindboost helemaal.|Het verschil tussen honden loopt geleidelijker op.|Een paar punten maken al veel uit.
+PAST.weinig|Onder deze uithouding past cruise steeds beter. Tien punten eronder past hij helemaal.|Cruise past bij meer honden.|Cruise past alleen bij honden met heel weinig adem.
+PAST.nat|Op een natte baan past cruise. Vanaf zo nat past hij helemaal. 0 is droog, 100 is drijfnat.|Cruise past pas bij veel regen.|Cruise past al na een bui.
+PAST.glad|Op een natte baan glijdt je hond bij het versnellen een beetje weg. Zo veel minder doet de Versnelling dan. Bij de Eindboost is het de helft.|Bij regen kun je de Versnelling beter laten.|Regen maakt voor de knoppen minder uit.
 BOOST.kracht|Aan het begin van de Eindboost telt wat je hond aan adem over heeft, boven wat hij tot de finish nodig heeft. Dit is hoe goed hij die adem omzet in snelheid. Bij 18% loopt een hond met een kwart adem over en nog 50 meter te gaan ongeveer 4,5% harder.|De Eindboost wordt sterker.
 BOOST.max|Harder dan dit kan een hond met de Eindboost niet, hoeveel adem hij ook over heeft. Zet je hem heel laat in, dan loop je tegen deze grens aan en blijft er adem ongebruikt.|Laat inzetten wordt beter.
 BOOST.samen|Bij Samen spelen heeft elke hond bij de Eindboost evenveel adem over, anders is het niet eerlijk. Dit is hoeveel.|De Eindboost is bij Samen spelen sterker.

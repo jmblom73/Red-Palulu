@@ -116,18 +116,29 @@ Wijd.T = Math.tan(.8);
 /* Band: het beeld van een videoband uit de jaren tachtig, over het hele beeld van de baan en het bospad (wens van Jeroen: korrelig, met strepen).
    Zoals op VHS: de helderheid is een beetje zacht met een randje naast elke rand, de kleur is grof en loopt naar rechts uit, elke beeldlijn begint net te vroeg of te laat,
    er zit korrel in, af en toe een wit streepje waar de band versleten is, onderaan een rafelrand van de koppen, en soms trekt er een storingsstrook voorbij.
-   In de herhaling staat die strook stil bij pauze en rolt hij mee in slow motion. */
+   In de herhaling staat die strook stil bij pauze en rolt hij mee in slow motion.
+   Met `blad` ligt er nog iets over het beeld: de titels, de oude opname en de aftiteling van je jaar op de videoband (js/bandspeler.js). Dat gaat dan door precies hetzelfde beeld als de ren. */
 class Band {
-  constructor(R) {
+  constructor(R, blad) {
     this.R = R; this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.sc = new THREE.Scene(); this.maat = new THREE.Vector2(); this.t = 0; this.tr = -1; this.ta = 0; this.duur = 0; this.wacht = 9; this.beurt = 0;
-    const N = () => ({ value: 0 }); this.un = { t: { value: null }, tv: { value: null }, r: { value: new THREE.Vector2(1, 1) }, lh: N(), f: N(), s: N(), tr: N(), ta: N(), st: N(), ru: N(), vs: N() };
-    this.m = new THREE.ShaderMaterial({ uniforms: this.un, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D t,tv;uniform vec2 r;uniform float lh,f,s,tr,ta,st,ru,vs; // vs: hoe versleten de band is, van .2 (goede band, met een vleugje slijtage) tot 1 (versleten)
+    const N = () => ({ value: 0 }); this.un = { t: { value: null }, tv: { value: null }, r: { value: new THREE.Vector2(1, 1) }, lh: N(), f: N(), s: N(), tr: N(), ta: N(), st: N(), ru: N(), vs: N(), ...(blad ? { kt: { value: null }, kv: { value: new THREE.Vector4(0, 1, 0, 1) }, tm: { value: new THREE.Matrix3() }, ka: N(), kz: N(), la: N(), ro: N() } : {}) };
+    this.m = new THREE.ShaderMaterial({ defines: blad ? { BLAD: 1 } : {}, uniforms: this.un, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D t,tv;uniform vec2 r;uniform float lh,f,s,tr,ta,st,ru,vs; // vs: hoe versleten de band is, van .2 (goede band, met een vleugje slijtage) tot 1 (versleten)
+#ifdef BLAD
+uniform sampler2D kt;uniform vec4 kv;uniform mat3 tm;uniform float ka,kz,la,ro; // kt: het doek met de letters, kv: welk stuk ervan (voor de aftiteling) en tussen welke hoogtes er iets staat. tm: de bewegende camera. kz: zo donker is het beeld achter de letters. la: de naad tussen twee opnamen, ro: hoe ver het beeld dan rolt
+#endif
       float h1(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
       float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
       float vl(float p){float i=floor(p),x=fract(p);x=x*x*(3.-2.*x);return mix(h1(i),h1(i+1.),x);}
       float ruis(float x,float l){float i=floor(x),k=fract(x);k=k*k*(3.-2.*k);return mix(h2(vec2(i,l)),h2(vec2(i+1.,l)),k);} // korrel die langs de lijn is uitgerekt
       vec3 yuv(vec3 c){float y=dot(c,vec3(.299,.587,.114));return vec3(y,(c.b-y)*.564,(c.r-y)*.713);}
-      vec3 g(vec2 p,float od){vec3 c=texture2D(t,p).rgb;return yuv(od>.5?mix(c,texture2D(tv,p).rgb,.24):c);} // in de oneven lijnen zit nog iets van het vorige halfbeeld: in beweging zie je een zweem
+#ifdef BLAD
+      vec3 g(vec2 p,float od){float bk=1.;if(ro>.001){p.y=fract(p.y+ro);bk=smoothstep(0.,.012,p.y)*smoothstep(1.,.93,p.y);}
+        vec2 q=(tm*vec3(p,1.)).xy;vec3 c=texture2D(t,q).rgb;if(od>.5)c=mix(c,texture2D(tv,q).rgb,.24);c=mix(c,vec3(.02,.02,.045),kz);
+        if(ka>0.&&p.y>kv.z&&p.y<kv.w){vec4 b=texture2D(kt,vec2(p.x,kv.x+p.y*kv.y));c=c*(1.-b.a*ka)+b.rgb*ka;}return yuv(c*bk);}
+#else
+      vec3 g(vec2 p,float od){vec3 c=texture2D(t,p).rgb;return yuv(od>.5?mix(c,texture2D(tv,p).rgb,.24):c);}
+#endif
+      // in de oneven lijnen zit nog iets van het vorige halfbeeld: in beweging zie je een zweem
       void main(){
         float px=lh/r.x,n=r.y/lh,l=floor((1.-u.y)*n),y=(l+.5)/n,od=mod(l,2.)*step(st,.5)*vs;
         // tijdfouten: elke lijn begint net iets te vroeg of te laat, en bovenaan staat het beeld scheef
@@ -135,6 +146,9 @@ class Band {
         // storingsstrook, en onderaan de rafelrand waar de koppen wisselen
         float sp=smoothstep(.062,.022,abs(y-tr-.012*sin(f*.9)))*ta,kw=smoothstep(.9775,.982,y)*vs;
         dx+=sp*((h2(vec2(l,f+3.))-.5)*22.+(vl(y*60.+f)-.5)*34.)+kw*(5.+(y-.98)*620.+(h2(vec2(l,f+9.))-.5)*16.)*mix(.4,1.,ru);
+#ifdef BLAD
+        dx+=la*ru*((vl(y*9.+f*.7)-.5)*70.+(h2(vec2(l,f+21.))-.5)*26.+exp(-y*5.)*90.);
+#endif
         vec2 p=vec2(u.x+dx*px*s,1.-mix(1.-u.y,y,.8)+st*(mod(f,2.)-.5)*1.1/n),a=vec2(px*.72*mix(.55,1.,s),0.);
         vec3 c0=g(p,od);float y1=g(p-a,od).x,y2=g(p+a,od).x,y3=g(p-a*2.,od).x,y4=g(p+a*2.,od).x,Y=mix(c0.x,c0.x*.34+(y1+y2)*.22+(y3+y4)*.11,.55+.17*vs); // ietsje scherper (wens van Jeroen, 25-12-2026)
        
@@ -154,6 +168,9 @@ class Band {
         // witte ruis (wens van Jeroen, 25-12-2026): sneeuw over het hele beeld, die aanzwelt in banen en in de storingsstrook bijna alles bedekt
         {float nx=floor(x*.62),sg=smoothstep(.45,.95,vl(y*5.-f*.21+60.)*.7+vl(f*.09+31.)*.42),dk2=(.009+.052*sg+.4*sp)*ru*vs,wr=h2(vec2(nx+h1(f+5.)*907.,l+f*83.)),wl=.5+.5*h2(vec2(nx+f,l+13.));Y=mix(Y,1.02,step(1.-dk2,wr)*(.5+.5*wl));k*=1.-step(1.-dk2,wr)*.8;Y+=(h2(vec2(floor(x*1.1)+f*17.,l+f*29.))-.5)*(.045+.085*sg)*ru*vs;}
         Y=mix(Y,Y*.7+sn*.34,kw*.6);k*=(1.-sp*.6)*(1.-kw*.5);
+#ifdef BLAD
+        {float am=smoothstep(1.02-la*1.15,1.2-la*1.15,vl(y*6.+f*1.3+9.)*.75+vl(y*31.-f*2.1)*.25);Y=mix(Y,mix(.14,.1+sn*1.1,smoothstep(.2,.5,ru)),am);k*=1.-min(1.,la*1.8+am);} // in de naad zie je eerst alleen sneeuw, en daarna valt het nieuwe beeld er in banen doorheen
+#endif
         Y=.05*s+Y*(1.-.07*s);Y-=max(0.,Y-.8)*.35*s;k=k*(1.-.08*s)+vec2(.005,.004)*s;
         vec3 c=vec3(Y+1.402*k.y,Y-.344*k.x-.714*k.y,Y+1.772*k.x);c*=1.-.1*s*mix(.3,1.,vs)*mod(l,2.);c*=1.-smoothstep(.45,.95,length((u-.5)*vec2(1.,.92)))*.34*s;
         gl_FragColor=vec4(c,1.);}` });
@@ -164,11 +181,21 @@ class Band {
   // s: hoe sterk. Een goede band (onder .7) is de tussenstap (wens van Jeroen, 25-12-2026): zachte kleuren en lichte korrel. Sinds 31-12-2026 ietsje versletener (Jeroen: "maar nog steeds veel beter dan VHS versleten"): een vleugje van alles wat een versleten band heeft, en af en toe een korte, flauwe storing. Boven .7 is hij versleten; o: { sprong, tempo, rustig, kalm }
   teken(s, dt, o) {
     const R = this.R, m = R.getDrawingBufferSize(new THREE.Vector2()), U = this.un; if (!this.b || !m.equals(this.maat)) { this.weg(); this.maat.copy(m); this.b = [0, 1].map(() => { const t = new THREE.FramebufferTexture(m.x, m.y); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; }); o.sprong = true; }
-    this.beurt ^= 1; const nu = this.b[this.beurt], oud = this.b[1 - this.beurt]; R.copyFramebufferToTexture(new THREE.Vector2(0, 0), nu); this.t += Math.min(dt, .1);
+    const B = o.blad; this.beurt ^= 1; const nu = this.b[this.beurt], oud = this.b[1 - this.beurt]; if (!B?.dicht) { R.copyFramebufferToTexture(new THREE.Vector2(0, 0), nu); if (this.dicht) o.sprong = true; } this.dicht = !!B?.dicht; this.t += Math.min(dt, .1);
     const traag = o.tempo < 1, oud_ = s > .7, vs = o.slijt || (oud_ ? 1 : Band.GOED); if (o.rustig || !oud_ && traag) this.ta = 0; else if (o.tempo === 0) { this.tr = .78 + .02 * Math.sin(this.t * .7); this.ta = .95; } else if (traag) { this.tr -= dt * .2; if (this.tr < -.1 || this.ta < .1) this.tr = 1.1; this.ta = .8; }
     else { if (this.duur > 0) { this.duur -= dt; this.tr -= dt * .16; this.ta = Math.min(1, this.duur * 3, (this.d0 - this.duur) * 6 + .3) * (.65 + .35 * s); } else this.ta = 0; this.wacht -= dt; if (this.wacht < 0) { this.wacht = oud_ ? 2 + Math.random() * 4.5 : 11 + Math.random() * 13; if (!o.kalm) this.stoot(!oud_ ? .3 + Math.random() * .4 : Math.random() < .4 ? .3 + Math.random() * .3 : .8 + Math.random() * 1.7); /* een versleten band hapert vaak (wens van Jeroen): soms een korte tik, soms een strook die voorbijtrekt */ } }
-    U.t.value = nu; U.tv.value = o.sprong ? nu : oud; U.r.value.copy(m); { const z = Math.min(m.x, m.y); U.lh.value = z < 560 ? 1 : Math.max(2, Math.round(z / 500)); } U.f.value = Math.floor(this.t * (o.rustig ? 8 : 25)) % 250; U.s.value = s; U.tr.value = this.tr; U.ta.value = Math.max(0, this.ta) * (oud_ ? 1 : .4); U.st.value = o.tempo === 0 && !o.rustig ? 1 : 0; U.ru.value = o.rustig ? .15 : oud_ ? 1 : .5; U.vs.value = vs;
+    U.t.value = nu; U.tv.value = o.sprong ? nu : oud; U.r.value.copy(m); { const z = Math.min(m.x, m.y); U.lh.value = z < 560 ? 1 : Math.max(2, Math.round(z / 500)); } U.f.value = Math.floor(this.t * (o.rustig ? 8 : 25)) % 250; U.s.value = s; U.tr.value = this.tr; U.ta.value = Math.max(0, this.ta) * (oud_ ? 1 : .4); U.st.value = o.tempo === 0 && !o.rustig ? 1 : 0; U.ru.value = o.rustig ? .15 : oud_ ? 1 : .5; U.vs.value = vs; if (B) this.leg(B, o.rustig);
     const a = R.autoClear; R.autoClear = false; R.setRenderTarget(null); R.render(this.sc, this.cam); R.autoClear = a;
   }
+  // een naad tussen twee opnamen, `ms` lang
+  las(ms) { this.lT = ms; this.l0 = performance.now(); this.stoot(.9); }
+  /* het blad: { plaat: een doek dat in plaats van de ren te zien is, of niets, tekst: een doek met letters, dicht: de ren is niet te zien, letters: staat er tekst op, v: [waar het beeld op het doek begint, hoe groot, van, tot], m: de camera, donker }.
+     Na elke verandering van een doek gaat zijn nummer omhoog (np, nt): dan gaat het opnieuw naar de videokaart. Terug komt: gezien (deze nummers staan nu echt in beeld) en naad (er is nog sneeuw te zien) */
+  leg(B, rustig) {
+    const U = this.un, doek = (k, d, n) => { let q = this[k]; if (q && (q.image !== d || q.br !== d.width || q.ho !== d.height)) { q.dispose(); q = null; } if (!q) { q = this[k] = new THREE.CanvasTexture(d); q.br = d.width; q.ho = d.height; q.generateMipmaps = false; q.minFilter = q.magFilter = THREE.LinearFilter; q.premultiplyAlpha = true; q.nr = n; } if (q.nr !== n) { q.nr = n; q.needsUpdate = true; } return q; };
+    if (B.dicht) U.t.value = U.tv.value = doek('dp', B.plaat, B.np); U.kt.value = doek('dt', B.tekst, B.nt); U.ka.value = B.letters ? 1 : 0; U.kv.value.fromArray(B.v); U.tm.value.fromArray(B.m); U.kz.value = B.donker || 0;
+    const x = this.lT ? Math.min(1, (performance.now() - this.l0) / this.lT) : 1; if (x >= 1) this.lT = 0; B.naad = x < 1; B.gezien = B.np + B.nt; U.la.value = x < .45 ? 1 : 1 - (x - .45) / .55; U.ro.value = rustig || x < .35 || x >= 1 ? 0 : .38 * Math.pow(1 - (x - .35) / .65, 3);
+  }
+  bladWeg() { for (const k of ['dp', 'dt']) { this[k]?.dispose(); this[k] = null; } this.lT = 0; }
 }
 Band.GOED = .22; // hoe versleten een goede band is, naast 1 voor de versleten band

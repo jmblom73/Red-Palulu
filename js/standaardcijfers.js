@@ -990,7 +990,18 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['VERSNEL.nodig', 55, 55], // Nodig voor de Versnelling: uithouding
   ['VERSNEL.v', 2, 2], // Versnelling: zoveel harder, km/u
   ['VERSNEL.in', 0.6, 0.6], // Versnelling gaat in binnen, s
-  ['VERSNEL.op', 0.01, 0.01], // Versnelling: extra adem per seconde (in beeld 1%)
+  ['VERSNEL.op', 0.008, 0.008], // Versnelling: extra adem per seconde (in beeld 0,8%)
+  ['VERSNEL.traag', 0.7, 0.7], // Versnelling: zoveel ervan haalt een hond die niet snel is (in beeld 70%)
+  ['PAST.cruisemis', 0.95, 0.95], // Cruise die niet past werkt zoveel keer zo sterk
+  ['PAST.cruisewel', 1.33, 1.33], // Cruise die precies past werkt zoveel keer zo sterk
+  ['PAST.boostmis', 0.68, 0.68], // Een Eindboost die niet past werkt zoveel keer zo sterk
+  ['PAST.boostwel', 1.5, 1.5], // Een Eindboost die precies past werkt zoveel keer zo sterk
+  ['PAST.top', 66, 66], // De Versnelling begint te passen vanaf topsnelheid
+  ['PAST.adem', 66, 66], // De Eindboost begint te passen vanaf uithouding
+  ['PAST.ruim', 18, 18], // Zoveel punten erboven past de knop helemaal
+  ['PAST.weinig', 68, 68], // Cruise past bij een hond met minder uithouding dan
+  ['PAST.nat', 0.5, 0.5], // Zo nat is de baan als cruise helemaal past (in beeld 50%)
+  ['PAST.glad', 0.4, 0.4], // Versnelling op een natte baan: zoveel minder (in beeld 40%)
   ['BOOST.kracht', 0.18, 0.18], // Eindboost: sneller per eenheid adem over, met 50 m te gaan (in beeld 18%)
   ['BOOST.max', 0.08, 0.08], // Eindboost: hooguit zoveel sneller (in beeld 8%)
   ['BOOST.samen', 0.24, 0.24], // Eindboost bij Samen spelen: adem over (in beeld 24%)
