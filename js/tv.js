@@ -29,8 +29,8 @@ self.Tv = (() => {
   const $ = i => document.getElementById(i), zicht = i => { const e = $(i); return !!e && !e.hidden; }, spel = () => self.__spel;
   const TOETS = { ArrowLeft: 'links', ArrowRight: 'rechts', ArrowUp: 'op', ArrowDown: 'neer', Enter: 'ok', Select: 'ok', Accept: 'ok', Escape: 'terug', GoBack: 'terug', BrowserBack: 'terug', XF86Back: 'terug', MediaPlayPause: 'speel', MediaPlay: 'speel', MediaPause: 'speel' };
   // Samsung geeft soms alleen een nummer: 10009 is Terug, 65376 en 65385 komen van het schermtoetsenbord. 461 is Terug bij LG
-  const NUMMER = { 37: 'links', 38: 'op', 39: 'rechts', 40: 'neer', 13: 'ok', 27: 'terug', 10009: 'terug', 461: 'terug', 166: 'terug', 10252: 'speel', 415: 'speel', 19: 'speel', 65376: 'ok', 65385: 'terug' };
-  const welke = e => TOETS[e.key] || NUMMER[e.keyCode] || (e.keyCode === 8 && !schrijft ? 'terug' : '');
+  const NUMMER = { 37: 'links', 38: 'op', 39: 'rechts', 40: 'neer', 13: 'ok', 27: 'terug', 10009: 'terug', 461: 'terug', 166: 'terug', 10252: 'speel', 415: 'speel', 19: 'speel', 65376: 'ok', 29443: 'ok', 65385: 'terug' }, CODE = { Enter: 'ok', NumpadEnter: 'ok', Select: 'ok' };
+  const welke = e => TOETS[e.key] || NUMMER[e.keyCode] || CODE[e.code] || (e.keyCode === 8 && !schrijft ? 'terug' : '');
   const KIES = 'button,input:not([type=hidden]),select,summary,a[href],.hboek', tekst = e => e?.matches?.('input:not([type=range],[type=checkbox])');
   let modus = 'knop', schrijft = null, pauze = false, rij = false, rijT = 0, scherpT = 0, laatst = -1e4, terugT = -1e4, okT = -1e4, knopT = -1e4, gidsWas = '', toen = '', diep = 0, wegT = -1e4; const geheugen = {}, in_ = {}, vast = {};
   const nu = () => performance.now(), zetModus = m => { modus = m; H.dataset.tv = m; sluitRij(); }; H.dataset.tv = modus;
@@ -100,7 +100,7 @@ self.Tv = (() => {
     return zien.find(e => e.matches('.groot')) || l.find(e => e.matches('.groot')) || zien.find(e => e.matches('[aria-pressed=true]')) || zien[0];
   }
   function schrijf(e) { schrijft = e; e.readOnly = false; e.blur(); e.focus(); try { e.select(); } catch (x) { } }
-  function klaar() { const e = schrijft; schrijft = null; if (!e) return; e.blur(); e.readOnly = true; if (e.isConnected && modus === 'knop') naar(e); }
+  function klaar() { klaarT = nu(); const e = schrijft; schrijft = null; if (!e) return; e.blur(); e.readOnly = true; if (e.isConnected && modus === 'knop') naar(e); }
   function druk() {
     const l = lijst(), a = document.activeElement; if (!a || !l.includes(a)) return naar(zoek(l)); if (leesvak(a)) return; if (tekst(a)) return schrijf(a); if (a.matches('select')) return kiesOptie(a, 1); if (a.matches('input[type=range]')) return;
     const R = rol(a.parentElement); if (R && !inBeeld(plek(a), plek(R))) return schuifMee(a); // eerst laten zien wat je indrukt
@@ -135,10 +135,10 @@ self.Tv = (() => {
   function wijsPijl(k, her, t) { delete W.k[ANDERS[k]]; const nieuw = !(W.k[k] > t); W.k[k] = opGezien ? Infinity : t + (her ? 260 : 110); if (nieuw && !her) { W.sinds = t; W.S = SPEEL[k] && (k === 'op' || k === 'neer') ? rol(document.elementFromPoint(W.x, W.y)) : null; /* dit vak schuift mee zolang je drukt */ const s = 6; schuifMuis(k === 'links' ? -s : k === 'rechts' ? s : 0, k === 'op' ? -s : k === 'neer' ? s : 0); } if (!W.raf) { W.was = t; W.raf = requestAnimationFrame(loop); } toonMuis(true); }
   const zend = (soort, e, M = PointerEvent, x = {}) => { const q = new M(soort, { bubbles: true, cancelable: true, composed: true, view: self, clientX: W.x, clientY: W.y, button: 0, buttons: soort === 'pointerdown' || soort === 'pointermove' ? 1 : 0, pointerId: WID, pointerType: 'mouse', isPrimary: true, ...x }); q.vanTv = true; e.dispatchEvent(q); };
   const zetSchuif = e => { const r = plek(e), min = +e.min || 0, max = +(e.max || 100), st = +e.step || 1, v = min + Math.min(1, Math.max(0, (W.x - r.left - 10) / Math.max(1, r.width - 20))) * (max - min); e.value = Math.round((v - min) / st) * st + min; e.dispatchEvent(new Event('input', { bubbles: true })); };
-  function wijsNeer() { if (W.neer || nu() - W.echtT < 400) return; const e = doel() || document.elementFromPoint(W.x, W.y); if (!e) return; stil(); W.neer = e; W.knop = !!doel(); wijzer().classList.add('neer'); zend('pointerdown', e); if (e.matches('input[type=range]')) zetSchuif(e); if (e.id === 'beeld' && waar() === 'koers') W.kijk = setTimeout(() => houd('muis', 'KeyV'), 260); } // op het beeld vasthouden is de verrekijker
+  function wijsNeer() { if (W.neer || nu() - W.echtT < 400) return; const e = doel() || document.elementFromPoint(W.x, W.y); if (!e) return; stil(); W.neer = e; W.knop = !!doel(); W.ok = !W.knop && waar() === 'koers' && opBeeld(e) ? 1 : 0; /* OK op het beeld is de boost */ wijzer().classList.add('neer'); zend('pointerdown', e); if (e.matches('input[type=range]')) zetSchuif(e); if (W.ok && Toneel.cam !== 'kant') { W.ok = 0; okKoers(); } else if (W.ok) W.kijk = setTimeout(() => { W.ok = 0; houd('muis', 'KeyV'); }, 260); } // op het beeld vasthouden is de verrekijker
   function wijsWeg() { clearTimeout(W.kijk); los('muis'); const e = W.neer; W.neer = null; wijzer().classList.remove('neer'); if (e) zend('pointerup', e.isConnected ? e : document.body); return e; }
   function wijsOp() {
-    const e = wijsWeg(); if (!e?.isConnected || W.knop && doel() !== e) return; if (tekst(e)) return schrijf(e); if (e.matches('select')) return kiesOptie(e, 1); if (e.matches('input[type=range]')) { e.dispatchEvent(new Event('change', { bubbles: true })); return; }
+    const e = wijsWeg(); if (W.ok) { W.ok = 0; return okKoers(); } if (!e?.isConnected || W.knop && doel() !== e) return; if (tekst(e)) return schrijf(e); if (e.matches('select')) return kiesOptie(e, 1); if (e.matches('input[type=range]')) { e.dispatchEvent(new Event('change', { bubbles: true })); return; }
     zend('click', e, MouseEvent, { detail: 1 }); setTimeout(pasMuis, 0);
   }
   function zetMuis(a, zacht) { const zeg = zacht ? () => { } : meld;
@@ -161,8 +161,34 @@ self.Tv = (() => {
   }
   function okLos() { okOp = true; if (W.neer && !okIn) wijsOp(); if (!okIn) return; clearTimeout(okKlik); okKlik = setTimeout(() => { okKlik = 0; const q = okIn; okIn = null; if (!q) return; clearTimeout(q.t); if (!q.lang) okDoe(); }, 50); }
 
+  /* ---------- OK die niet als toets aankomt ----------
+     een smart-tv (1-1-2027): in een ren deed OK niets, dus geen cruise en geen boost. Een tv-browser kan OK op vier manieren doorgeven, en alle vier tellen nu:
+     als toets, alleen het loslaten ervan, als klik op de plek van zijn eigen aanwijzer, of als klik op de knop die gekozen is. Voor de laatste is er tijdens een ren een onzichtbare knop (vanger) */
+  let okToetsT = -1e4, okTikT = -1e4, okNeer = false, klaarT = -1e4, beeldT = -1e4;
+  const opBeeld = e => !!e && !H.classList.contains('bloot') && !e.closest?.(KIES + ',#camvak,#gids,#pauze,#uitslag,#instel,#handboek,#tvproef') && (e.id === 'beeld' || e === document.body || e === H || !!$('hud')?.contains(e));
+  const okKoers = () => { koers('ok', false); setTimeout(() => los('ok'), 120); };
+  function okTik() {
+    const t = nu(); if (t - okToetsT < 600 || t - okTikT < 250) return; okTikT = t; if (filmAan()) return Introfilm.druk(); const w = waar();
+    if (w === 'koers') return eigen && wijsNu() ? (wijsNeer(), wijsOp()) : okKoers(); if (w === 'menu') return eigen && wijsNu() ? (wijsNeer(), wijsOp()) : undefined;
+    if (w === 'speel') { if ($('hud').dataset.oef === 'sok') { los('ok'); houd('ok', 'Space'); setTimeout(() => los('ok'), 380); } else { stuur('keydown', 'Space'); stuur('keyup', 'Space'); } }
+    else if (w === 'haas') { if (vast.ok) los('ok'); else { houd('ok', 'Space'); clearTimeout(vast.ok.t); } } // zonder loslaten: een keer OK is gas geven, nog een keer is stoppen
+  }
+  const vanger = () => { let e = $('tvok'); if (!e) { e = document.createElement('button'); e.id = 'tvok'; e.type = 'button'; e.tabIndex = -1; e.setAttribute('aria-label', 'OK'); e.addEventListener('click', q => { q.stopPropagation(); okTik(); }); document.body.append(e); } return e; };
+
+  /* ---------- knoppen proberen: laat zien wat de tv doorgeeft ---------- */
+  let proefE = null, proefT = 0, proefN = 0, proefM = -1e4;
+  function proef() {
+    if (proefE) return; proefE = document.createElement('div'); proefE.id = 'tvproef'; proefE.innerHTML = '<div><b>Knoppen proberen</b><p>Druk rustig op OK, op elk pijltje, op Terug en op Play. Houd OK ook een keer lang vast. Hier staat wat je tv doorgeeft. Doet een knop niets? Maak dan een foto van dit scherm.</p><ol></ol><p class="klein"></p></div>'; document.body.append(proefE); document.activeElement?.blur?.(); proefN = 0; proefT = nu() + 20000;
+    const z = proefE.querySelector('p.klein'), ua = navigator.userAgent.match(/Tizen [\d.]+|SamsungBrowser\/[\d.]+|Chrome\/\d+/g)?.join(', ') || navigator.userAgent.slice(0, 80), klok = setInterval(() => { const r = Math.ceil((proefT - nu()) / 1000); z.textContent = `${ua}. Sluit vanzelf over ${Math.max(0, r)} tellen.`; if (r <= 0) { clearInterval(klok); proefE.remove(); proefE = null; okNeer = false; setTimeout(bij, 0); } }, 250);
+  }
+  function proefLog(e, x) {
+    proefT = Math.max(proefT, nu() + 12000); const SO = { keydown: 'toets in', keyup: 'toets los', keypress: 'teken', pointerdown: 'aanwijzer drukt', click: 'klik', pointermove: 'aanwijzer beweegt' }; if (e?.type === 'pointermove') { if (nu() - proefM < 1500) return; proefM = nu(); }
+    const l = proefE.querySelector('ol'), q = document.createElement('li'), k = e && 'key' in e; q.value = ++proefN; q.textContent = x || `${SO[e.type] || e.type}${k ? `: ${e.key || '?'} ${e.keyCode}${e.code ? ' ' + e.code : ''}${e.repeat ? ' herhaald' : ''}${welke(e) ? ' = ' + welke(e) : ' (onbekend)'}` : e.clientX != null ? ` op ${Math.round(e.clientX)}, ${Math.round(e.clientY)}` : ''}${e.view && e.view !== self ? ' (buiten)' : ''}`; l.append(q); while (l.children.length > 18) l.firstChild.remove();
+  }
+  for (const s of ['click', 'keypress', 'pointermove']) addEventListener(s, e => { if (!proefE || !e.isTrusted) return; if (s === 'pointermove' && !e.movementX && !e.movementY) return; proefLog(e); if (s === 'click') { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
   /* ---------- tijdens het spelen ---------- */
-  const stuur = (soort, code, shiftKey = false) => { const e = new KeyboardEvent(soort, { code, key: code, shiftKey, bubbles: true, cancelable: true }); e.vanTv = true; (document.activeElement || document.body).dispatchEvent(e); };
+  const stuur = (soort, code, shiftKey = false) => { const e = new KeyboardEvent(soort, { code, key: code, shiftKey, bubbles: true, cancelable: true }); e.vanTv = true; const a = document.activeElement; (a && a.id !== 'tvok' ? a : document.body).dispatchEvent(e); };
   let opGezien = false; const losT = {}, houd = (k, code) => { const t = opGezien ? 0 : setTimeout(() => los(k), 700); /* een tv die loslaten nooit meldt */ if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = t; return; } vast[k] = { code, t }; stuur('keydown', code); }, los = k => { const v = vast[k]; if (!v) return; clearTimeout(v.t); delete vast[k]; stuur('keyup', v.code); }, allesLos = () => Object.keys(vast).forEach(los);
   const groteStap = () => { const r = $('stuur') || document.querySelector('#opzij:not([hidden]) .groot'); return r && (r.id ? r.dataset.g === '1' : !r.hidden && !r.classList.contains('weg')) ? r : null; }, verKnop = () => { const v = $('ver'); return v && !v.hidden && !v.disabled ? v : null; }, scherp = a => { scherpT = a ? nu() + 3500 : 0; $('stuur')?.classList.toggle('shift', a && !!groteStap()); $('ver')?.classList.toggle('scherp', a); document.querySelector('#opzij .groot')?.classList.toggle('scherp', a); };
   function openRij() { rij = true; rijT = nu(); H.dataset.tvrij = '1'; const l = lijst(); naar(l.find(e => e.matches('[data-doe=cam][aria-pressed=true]')) || l.find(e => e.matches('[data-doe=tempo][aria-pressed=true]')) || l.find(e => e.id === 'camknop') || l[0]); }
@@ -200,11 +226,11 @@ self.Tv = (() => {
   let meldT = 0; function meld(x, duur = 3800) { let m = $('tvmeld'); if (!m) { m = document.createElement('div'); m.id = 'tvmeld'; m.setAttribute('role', 'status'); document.body.append(m); } m.textContent = x; m.hidden = false; clearTimeout(meldT); meldT = setTimeout(() => { m.hidden = true; }, duur); }
   // sommige tv's geven Terug niet als toets maar gaan een bladzijde terug. Daarom liggen er een paar lege bladzijden onder het spel
   const stapel = () => { if (diep > 5) return; try { for (; diep < 6; diep++) history.pushState({ tv: diep + 1 }, ''); } catch (e) { diep = 9; } };
-  addEventListener('popstate', () => { diep = Math.max(0, diep - 1); if (nu() - wegT < 4000 && begin() && nu() - terugT >= 400) return; terug(); });
+  addEventListener('popstate', () => { diep = Math.max(0, diep - 1); if (proefE) return proefLog(null, 'bladzijde terug = terug'); if (nu() - wegT < 4000 && begin() && nu() - terugT >= 400) return; terug(); });
 
   /* ---------- de knoppen van de afstandsbediening ---------- */
   function neer(e) {
-    if (e.vanTv) return false; const k = welke(e); if (!k || e.ctrlKey || e.altKey || e.metaKey) return false; const t = nu(), her = e.repeat || t - in_[k] < 650 || k === 'neer' && t - (losT[k] || -1e4) < 45; in_[k] = t; /* zonder keyup telt een druk na een pauze gewoon als nieuw */ W.echt = false; if (!eigen && modus !== 'knop') zetModus('knop'); knopT = t;
+    if (e.vanTv) return false; if (proefE) { proefLog(e); return true; } const k = welke(e); if (!k || e.ctrlKey || e.altKey || e.metaKey) return false; const t = nu(); if (k === 'ok') { okNeer = true; okToetsT = t; } const her = e.repeat || t - in_[k] < 650 || k === 'neer' && t - (losT[k] || -1e4) < 45; in_[k] = t; /* zonder keyup telt een druk na een pauze gewoon als nieuw */ W.echt = false; if (!eigen && modus !== 'knop') zetModus('knop'); knopT = t;
     if (k !== 'terug') stapel(); if (filmAan()) { if (!her) { if (k === 'terug') terug(); else if (k === 'ok') Introfilm.druk(); else if (k === 'links' || k === 'rechts') Introfilm.sprong?.(k === 'links' ? -1 : 1); /* vorig en volgend hoofdstuk in het uitlegfilmpje */ } return true; } if (schrijft) { if (k === 'links' || k === 'rechts') return false; if (her) return true; klaar(); if (k === 'ok' || k === 'terug') return true; }
     if (document.documentElement.classList.contains('bloot')) { if (!her) { spel().DOE.bloot(); setTimeout(bij, 0); } return true; }
     if (k === 'neer' && neerVast) { if (her) return true; neerVast = false; } const w = waar(); if (w === 'laad') return true; if (rij) rijT = t;
@@ -216,23 +242,25 @@ self.Tv = (() => {
     if (rij && k === 'op') { const a = document.activeElement; if (!a || !beste(plek(a), 'op', lijst().filter(x => x !== a))) { sluitRij(); return true; } } if (her && t - laatst < 130) return true; laatst = t; schuif(k); return true;
   }
   // een afstandsbediening die vasthouden doorgeeft als los en weer vast, mag niet haperen: loslaten telt pas na een zevende seconde
-  function op(e) { if (e.vanTv) return false; const k = welke(e); if (!k) return false; opGezien = true; losT[k] = nu(); if (k === 'ok') okLos(); if (W.k[k]) W.k[k] = nu() + 50; if (samenIn[k]) { clearTimeout(samenIn[k].t); samenIn[k].t = setTimeout(() => samenLos(k), 140); } if (k === 'neer') clearTimeout(neerT); if (k === 'op') clearTimeout(opT); delete in_[k]; if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = setTimeout(() => los(k), 140); } return !schrijft; }
+  function op(e) { if (e.vanTv) return false; if (proefE) { proefLog(e); return true; } const k = welke(e); if (!k) return false; if (k === 'ok' && !okNeer && nu() > 1500 && !schrijft && nu() - klaarT > 800) { /* alleen het loslaten kwam door */ if (filmAan() || waar() !== 'menu') okTik(); else if (nu() - okTikT > 250) { okTikT = nu(); okDoe(); } return true; } if (k === 'ok') okNeer = false; opGezien = true; losT[k] = nu(); if (k === 'ok') okLos(); if (W.k[k]) W.k[k] = nu() + 50; if (samenIn[k]) { clearTimeout(samenIn[k].t); samenIn[k].t = setTimeout(() => samenLos(k), 140); } if (k === 'neer') clearTimeout(neerT); if (k === 'op') clearTimeout(opT); delete in_[k]; if (vast[k]) { clearTimeout(vast[k].t); vast[k].t = setTimeout(() => los(k), 140); } return !schrijft; }
   const toets = e => e.type === 'keyup' ? op(e) : neer(e); for (const s of ['keydown', 'keyup']) addEventListener(s, e => { if (toets(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   addEventListener('blur', () => { stil(); if (W.neer) wijsWeg(); if (okIn) { clearTimeout(okIn.t); okIn = null; } allesLos(); for (const k in in_) delete in_[k]; });
   addEventListener('pointermove', e => { if (!e.isTrusted || !e.movementX && !e.movementY) return; if (eigen) { W.x = e.clientX; W.y = e.clientY; W.echtT = nu(); if (nu() - knopT > 700 && !W.echt) { W.echt = true; toonMuis(false); } } if (modus !== 'muis' && nu() - knopT > 700) zetModus('muis'); }, true); // een echte muis gaat voor de onze
-  addEventListener('pointerdown', e => { if (e.vanTv) return; if (e.isTrusted) W.echtT = nu(); if (e.isTrusted && nu() - knopT > 300 && modus !== 'muis') zetModus('muis'); if (tekst(e.target)) { e.target.readOnly = false; schrijft = e.target; } }, true);
+  // de aanwijzer van de tv zelf: OK naast de knoppen is ook dan de boost. Bij Langs de reling pas bij het loslaten, want vasthouden is daar de verrekijker
+  addEventListener('click', e => { if (!e.isTrusted || proefE || waar() !== 'koers' || !opBeeld(e.target)) return; const n = nu() - beeldT; if (n < 450 || n > 3000) okTik(); }, true);
+  addEventListener('pointerdown', e => { if (e.vanTv) return; if (proefE) { if (e.isTrusted) { proefLog(e); e.preventDefault(); e.stopImmediatePropagation(); } return; } if (e.isTrusted && !e.button && waar() === 'koers' && opBeeld(e.target)) { if (Toneel.cam === 'kant') beeldT = nu(); else { beeldT = nu() - 1000; okTik(); } } if (e.isTrusted) W.echtT = nu(); if (e.isTrusted && nu() - knopT > 300 && modus !== 'muis') zetModus('muis'); if (tekst(e.target)) { e.target.readOnly = false; schrijft = e.target; } }, true);
   document.addEventListener('focusout', e => { if (e.target === schrijft && document.activeElement !== schrijft) setTimeout(() => { if (schrijft === e.target && document.activeElement !== schrijft) { schrijft.readOnly = true; schrijft = null; } }, 60); });
 
   // houdt de keuze in beeld als het boekje opnieuw getekend is, en ruimt op als een ren of training voorbij is
   function bij() {
-    pasMuis(); if (filmAan()) return; muisKnop(); muisTip();
+    if (proefE) return; pasMuis(); if (filmAan()) return; muisKnop(); muisTip();
     const w = waar(); if (uitleg()) { gewacht = true; Toneel.pauze = true; } else if (gewacht) { gewacht = false; if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = false; }
     if (w !== 'speel' && w !== 'haas' && !(w === 'koers' && (vast.op?.code === 'KeyV' || vast.muis || vast.ok?.code === 'KeyQ'))) allesLos(); if (pauze) { if (!zicht('hud') || !$('spk')) hervat(); else if (!zicht('instel') && !zicht('handboek')) Toneel.pauze = true; } if (rij && (!zicht('hud') || !$('hud').classList.contains('koers') || (nu() - rijT > 12000 && !zicht('instel')))) sluitRij(); if (scherpT && scherpT < nu()) scherp(false);
-    if (modus !== 'knop' || w === 'laad' || schrijft) return; for (const e of document.querySelectorAll('input:not([type=range],[readonly])')) e.readOnly = true; const a = document.activeElement;
-    if (w !== 'menu') { if (a && a !== document.body && zicht('hud')) a.blur(); return; }
+    if (modus === 'muis' && !schrijft && (w === 'koers' || w !== 'laad' && eigen && wijsNu()) && (!document.activeElement || document.activeElement === document.body)) vanger().focus({ preventScroll: true }); if (modus !== 'knop' || w === 'laad' || schrijft) return; for (const e of document.querySelectorAll('input:not([type=range],[readonly])')) e.readOnly = true; const a = document.activeElement;
+    if (w !== 'menu') { const v = vanger(); if (a !== v) v.focus({ preventScroll: true }); return; }
     const g = zicht('gids') ? ($('gids').querySelector('h3')?.textContent || '') + '|' + ($('gidsknop')?.textContent || '') : ''; if (g !== gidsWas) { gidsWas = g; const k = $('gidsknop'), l = g && lijst(), wijs = document.querySelector('.wijs'), d = wijs && g && l.find(e => e === wijs || wijs.contains(e)), z = g && (k && kan(k) && !(d && k.textContent === 'Overslaan') ? k : d); if (z && !zicht('instel') && !zicht('handboek')) return laagNaam() === 'uitslag' ? (z.focus({ preventScroll: true }), onthoud(z)) : naar(z); }
     if (a && a !== document.body && laag().some(l => l.contains(a)) && kan(a)) { if (naarE === a && nu() - naarT < 2500) schuifMee(a); /* een foto of tabel die later komt duwt de knop weg */ if (toen !== a) { toen = a; onthoud(a); } return; } if (zicht('hud') && $('hud').classList.contains('uitloop')) return; const l = lijst(), e = l.length && zoek(l); if (!e) return; if (laagNaam() === 'uitslag') { e.focus({ preventScroll: true }); onthoud(e); toen = e; } else naar(e); // de uitslag begint bovenaan, bij de finishfoto
   }
   addEventListener('DOMContentLoaded', () => setInterval(bij, 120));
-  return { aan, kader, herken, get keus() { return keus; }, zet, doc, kan: self === top || kader, toets, hervat, get muis() { return eigen; }, zetMuis, get modus() { return modus; }, get knop() { return modus === 'knop'; } };
+  return { aan, kader, herken, get keus() { return keus; }, zet, doc, kan: self === top || kader, toets, hervat, proef, get muis() { return eigen; }, zetMuis, get modus() { return modus; }, get knop() { return modus === 'knop'; } };
 })();

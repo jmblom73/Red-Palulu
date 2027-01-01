@@ -14,6 +14,8 @@ const Kwaliteit = (() => {
     max: { n: 'Maximaal', hond: .0042, fijn: .0019, schil: 16, schilnet: .0062, mens: .68, publiek: 640, rijen: 7, gras: 170000, breed: 34, erf: 95000, blad: 560, dichtbij: 210, schaduw: 8192, dpr: [1.5, 2.5], stof: 800, film: 1 }
   }, TRAP = [{}, { hond: .016, fijn: .009, mens: 2.6, publiek: 16, gras: 600, erf: 600, blad: 24, dichtbij: 15, stof: 24, dpr: [.4, 1], start: .55, zuinig: 2 }, { hond: .02, fijn: .012, mens: 3, publiek: 0, gras: 200, erf: 200, blad: 12, dichtbij: 8, stof: 12, dpr: [.35, .8], start: .45, zuinig: 3 }], tv = !!self.Tv?.aan, SL = tv ? 'red-palulu-beeld-tv' : 'red-palulu-beeld-2', grof = matchMedia('(pointer:coarse)').matches;
 
+  // op een tv is Licht de lichtste stand (TRAP 2). Eerst was dat de Licht voor een oude pc, en die is zwaarder dan Vanzelf: Jeroen koos hem op 1-1-2027 juist om het lichter te maken
+  if (tv) S.licht = { ...S.tv, n: 'Licht' };
   const zacht = t => /swiftshader|llvmpipe|softpipe|basic render|software/i.test(t); // geen videokaart: de processor tekent
   // de naam van de videokaart, zonder alles eromheen
   const lees = g => { const e = g.getExtension('WEBGL_debug_renderer_info'); return String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER) || ''); };
@@ -53,12 +55,12 @@ const Kwaliteit = (() => {
   };
   const standen = q => DEEL[q][1].filter(s => !s[3] || !grof && !tv), vanzelf = q => DEEL[q][1].find(s => s[0] === EIGEN[k][Object.keys(DEEL).indexOf(q)]), gekozen = q => standen(q).find(s => s[0] === Instel.get(q));
   const pas = () => {
-    const T = k === 'tv' ? TRAP[trap] : {}; d = { ...S[k], ...vanzelf('omgeving')[2], blad: S[k].blad, dichtbij: S[k].dichtbij, ...vanzelf('texturen')[2], ...T }; if (rijk && k === 'max') Object.assign(d, { gras: 290000, breed: 42, erf: 150000, blad: 760, dichtbij: 260, publiek: 800 });
-    merk = k === 'tv' && trap ? ' t' + trap : ''; for (const q in DEEL) { const s = gekozen(q); if (s) { if (q === 'schaduw') d.zonder = 0; Object.assign(d, s[2]); merk += ' ' + q[0] + s[0]; } }
-  }; pas();
+    const T = k === 'tv' ? TRAP[trap] : tv && k === 'licht' ? TRAP[2] : {}; d = { ...S[k], ...vanzelf('omgeving')[2], blad: S[k].blad, dichtbij: S[k].dichtbij, ...vanzelf('texturen')[2], ...T }; if (rijk && k === 'max') Object.assign(d, { gras: 290000, breed: 42, erf: 150000, blad: 760, dichtbij: 260, publiek: 800 });
+    merk = k === 'tv' && trap ? ' t' + trap : ''; for (const q in DEEL) { const s = gekozen(q); if (s) { if (q === 'schaduw') d.zonder = 0; if (d.zuinig && q !== 'schaduw' && s === standen(q)[0]) { for (const e in s[2]) d[e] = Math.min(d[e] ?? s[2][e], s[2][e]); } /* op een tv maakt de laagste keuze het nooit zwaarder dan Vanzelf */ else Object.assign(d, s[2]); merk += ' ' + q[0] + s[0]; } }
+  }; if (tv) EIGEN.licht = EIGEN.tv; pas();
   return { standaard, naam, lees, klas, zacht, get auto() { return !bewaard(); }, vergeet() { try { localStorage.removeItem(SL); localStorage.removeItem(RK); localStorage.removeItem(TK); } catch (e) {} rijk = false; trap = 0; pas(); }, masker: { value: 0 }, DEEL, standen, vanzelf, gekozen, pas, /* de losse keuzes in een paar letters, om te zien of er iets veranderd is */ get merk() { return merk; }, get k() { return k; }, get d() { return d; }, get n() { return S[k].n; }, naamVan: q => S[q].n,
     zet(w, bewaar = true) { const auto = w === 'auto'; if (bewaar) { trap = 0; try { localStorage.removeItem(TK); } catch (e) {} } k = auto ? standaard() : w; if (bewaar) try { auto ? localStorage.removeItem(SL) : localStorage.setItem(SL, w); } catch (e) {} pas(); },
     // op een tv: nog een stap lichter dan Tv. Het spel onthoudt dat, anders begint elke avond met een haperende ren. Zelf een stand kiezen wist het weer
-    get trap() { return k === 'tv' ? trap : 0; }, lager() { if (k !== 'tv' || trap >= TRAP.length - 1) return false; trap++; try { localStorage.setItem(TK, trap); } catch (e) {} pas(); return true; },
+    get trap() { return k === 'tv' ? trap : 0; }, get zuinigst() { return tv && k === 'licht'; }, lager() { if (k !== 'tv' || trap >= TRAP.length - 1) return false; trap++; try { localStorage.setItem(TK, trap); } catch (e) {} pas(); return true; },
     get rijk() { return rijk && k === 'max'; }, set rijk(v) { rijk = !!v; try { v ? localStorage.setItem(RK, '1') : localStorage.removeItem(RK); } catch (e) {} pas(); } };
 })();
