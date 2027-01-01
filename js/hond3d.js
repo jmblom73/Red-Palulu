@@ -677,7 +677,7 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
       { // binnenkant van de bek: gehemelte, keel, tanden en tong. Alleen te zien als de bek open is
         const hx = RAS[ras].hals[0], hy = RAS[ras].hals[1] + RAS[ras].poot, m = bekMat(), b = isAi(ras) ? bekAi() : bekVorm(), aan = (geo, mt, bot) => { const s = new THREE.Mesh(geo, mt), j = bot === 'kop' ? J.kop : wp.kaak; s.position.set(hx - j.x, hy - j.y, 0); s.visible = false; B[bot].add(s); return s; };
         this.bekDelen = [aan(b.boven, m.rood, 'kop'), aan(b.tandB, m.tand, 'kop'), aan(b.onder, m.rood, 'kaak'), aan(b.tandO, m.tand, 'kaak'), aan(b.tong, m.tong, 'kaak')]; if (isAi(ras)) this.bekDelen.push(aan(b.kaak, vachtMat(o.vacht, sp, 0, bw), 'kaak')); }
-      if (o.korf) aanKop(o.korfkleur ? g.korfdik : g.korf, maskeer(new THREE.MeshStandardMaterial(o.korfkleur ? { color: o.korfkleur, roughness: .42, metalness: .1 } /* gelakt */ : { color: '#e9e7e0', roughness: .35, metalness: .55 })));
+      if (o.korf) this.korfM = aanKop(o.korfkleur ? g.korfdik : g.korf, maskeer(new THREE.MeshStandardMaterial(o.korfkleur ? { color: o.korfkleur, roughness: .42, metalness: .1 } /* gelakt */ : { color: '#e9e7e0', roughness: .35, metalness: .55 })));
       if (o.halsband) { mk(g.band, bandMat(o.halsband, bw)); mk(g.ring, ringMat(bw)); }
       const S = o.schaal || 1; this.S = S; this.groep.scale.set(S, S, S * (1 + .055 * bw.x)); this.kopMaat(1 + .022 * bw.w);
       if (o.pup) this.maakPup(o.pup);

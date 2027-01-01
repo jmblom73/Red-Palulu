@@ -2,6 +2,9 @@
 .rozet{display:block;width:46px;height:63px}.rozet.schim{color:var(--grijs)}
 .opd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:start;margin:12px 0;padding:12px 14px 10px 12px;background:var(--fel);color:var(--inkt);border:1px solid var(--lijn)}
 .opd small{display:block;font:600 14px/1.2 var(--lees)}.opd>div>b{display:block;font:800 22px/1.12 var(--kop);margin:1px 0 2px;text-wrap:balance}.opd p{margin:.25em 0;font-size:15px;line-height:1.4}
+/* de kans dat het lukt (werklijst van Jeroen, 1-1-2027, punt 2) */
+.kansm{margin:7px 0 6px}.kbalk{display:flex;height:12px;overflow:hidden;background:rgb(0 0 0/.13);border-radius:6px}.kbalk i{display:block;background:#2f6b46}.kbalk i.bij{background:repeating-linear-gradient(115deg,#2f6b46 0 3px,#9cc39a 3px 7px)}.opd .kansm p{margin:4px 0 0;font-size:16px;line-height:1.3}.kansm b{font-variant-numeric:tabular-nums}
+.gids.opk.kort li{grid-template-columns:28px minmax(0,1fr) 66px}.gids.opk:not(.kort) li{grid-template-columns:28px minmax(0,1fr) 62px 54px 58px}
 /* na de ren */
 .opd.uit{margin:0 0 14px;background:#fff;color:#1a1712;border-color:#cfc7b2}.opd.uit.ja{background:#e6f3df;border-color:#8bb47c}.opd.uit .rozet.schim{color:#6a6356}.opd.uit.ja .rozet{transform-origin:50% 0;animation:rozet .7s .25s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes rozet{from{transform:scale(.2) rotate(-24deg);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.opd.uit.ja .rozet{animation:none}}

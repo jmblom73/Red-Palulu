@@ -464,6 +464,10 @@ BAND.vriend|Vrienden vanaf|
 BAND.ruzie|Ruzie vanaf|
 BAND.v|Samen met een vriend: sneller|m/s
 BAND.les|Leren van een vriend|x
+JURY.foto|Aan de jurytafel: waardering per goede foto|p
+JURY.drie|Aan de jurytafel: erbij als alle drie goed zijn|p
+JURY.weer|Aan de jurytafel: de club vraagt het weer na|d
+JURY.kans|Aan de jurytafel: kans dat de club het dan vraagt|%
 #weer
 NAT.hond|Verschil tussen regenhonden en andere|%
 NAT.gras|Nat gras maakt langzamer|%

@@ -1546,6 +1546,10 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['BAND.ruzie', -40, -40], // Ruzie vanaf
   ['BAND.v', 0.012, 0.012], // Samen met een vriend: sneller, m/s
   ['BAND.les', 1.15, 1.15], // Leren van een vriend, ×
+  ['JURY.foto', 2, 2], // Aan de jurytafel: waardering per goede foto
+  ['JURY.drie', 3, 3], // Aan de jurytafel: erbij als alle drie goed zijn
+  ['JURY.weer', 45, 45], // Aan de jurytafel: de club vraagt het weer na, dagen
+  ['JURY.kans', 0.5, 0.5], // Aan de jurytafel: kans dat de club het dan vraagt (in beeld 50%)
   ['SLEUR.0', 1, 1], // Een nieuwe training werkt, ×
   ['SLEUR.1', 1, 1], // Dezelfde training, keer 2: werkt nog, ×
   ['SLEUR.2', 0.85, 0.85], // Dezelfde training, keer 3: werkt nog, ×

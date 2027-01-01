@@ -217,6 +217,7 @@ globalThis.Leven = (() => {
   const CLUB = { kans: .6, vorm: 2, moe: -3 };
   const VRAAG = [
     { id: 'zand', wie: 'wim', t: 'Kuilen in de zandbak', x: 'Wim staat er met twee harken en kijkt naar jou.', a: ['Meeharken', 5, 'Na een half uur ligt de zandbak erbij als een strand. De eerste hond die erin springt, graaft een kuil.'], b: ['Een rondje langs de bomen', { vorm: 1 }, '{n} snuffelt aan elke boom. Bij de laatste is {hij} helemaal rustig.'] },
+    { id: 'jury', wie: 'sjaan', doe: 'jury', t: 'De jury zoekt goede ogen', x: 'Het jurylid met de bril is er niet. De bril wel, die ligt al op tafel. Sjaan heeft drie finishfoto\'s en zoekt iemand die kan kijken.', a: ['Achter de jurytafel', 9, ''], b: ['De benen strekken met {n}', { moe: 1 }, '{n} loopt een rondje om de kantine en ligt daarna weer waar {hij} lag.'] },
     { id: 'bal', wie: 'riet', t: 'Veertig broodjes bal', x: 'Tante Riet heeft veertig bestellingen en twee handen.', a: ['Broodjes smeren', 5, 'Je ruikt de rest van de dag naar jus. {n} vindt je nog nooit zo aardig.'], b: ['De spieren losmaken', { moe: 1 }, '{n} valt halverwege de massage in slaap.'] },
     { id: 'bougie', wie: 'cor', t: 'De haasmotor sputtert', x: 'Ome Cor ligt onder de motor en vraagt of iemand de zaklamp kan vasthouden.', a: ['De zaklamp vasthouden', 6, 'Het was de bougie. "Het is altijd de bougie," zegt ome Cor.'], b: ['{n} uit de herrie halen', { vorm: 1 }, 'Achter de kantine is het stil. {n} gaapt en rekt zich uit.'] },
     { id: 'boekjes', wie: 'sjaan', t: 'Het kopieerapparaat staat stil', x: 'Er missen nog zestig programmaboekjes, en het publiek staat al bij de poort.', a: ['Vouwen en nieten', 5, 'Op bladzijde drie staat nu twee keer dezelfde ren. Het valt niemand op.'], b: ['Een plek in de schaduw zoeken', { moe: 1 }, '{n} ligt op {zijn} rug in het gras en wil nergens meer heen.'] },
@@ -250,14 +251,14 @@ globalThis.Leven = (() => {
       if (!h || Math.random() > CLUB.kans) return null; C.nu.h = h.id;
       if (C.pat < PAT.length && S.t - (C.patT || 0) > 35 * DAG && Math.random() < .45) C.nu.id = 'pat' + C.pat;
       else if ((C.opa || 0) < OPA.length && S.t - (C.opaT || 0) > 45 * DAG && Math.random() < .25) C.nu.id = 'opa' + (C.opa || 0);
-      else { const l = VRAAG.filter(q => !C.was.includes(q.id) && (!q.nat || nat) && (!q.pup || p) && (!q.titel || e.titel)); if (!l.length) return null; const eerst = l.filter(q => q.nat || q.pup || q.titel); C.nu.id = kies(eerst.length && Math.random() < .5 ? eerst : l).id; if (VRAAG.find(q => q.id === C.nu.id).pup) C.nu.p = p.id; } }
+      else if (magJury(S) && S.t - (C.juryT || 0) > JURY.weer * DAG && Math.random() < JURY.kans) C.nu.id = 'jury'; else { const l = VRAAG.filter(q => q.id !== 'jury' && !C.was.includes(q.id) && (!q.nat || nat) && (!q.pup || p) && (!q.titel || e.titel)); if (!l.length) return null; const eerst = l.filter(q => q.nat || q.pup || q.titel); C.nu.id = kies(eerst.length && Math.random() < .5 ? eerst : l).id; if (VRAAG.find(q => q.id === C.nu.id).pup) C.nu.p = p.id; } }
     const N = C.nu, rij = /^(pat|opa)\d/.exec(N.id || ''), i = rij ? +N.id.slice(3) : -1, q = i >= 0 ? rij[1] === 'opa' ? { ...OPA[i], wie: 'arie' } : { ...PAT[i], wie: 'pat' } : VRAAG.find(x => x.id === N.id), h = q && S.honden.find(x => x.id === N.h); if (!q || !h) return null; const p = S.honden.find(x => x.id === N.p); if (q.pup && !p) return null;
-    const tk = x => vul(x, p || h).replaceAll('{p}', p?.naam || ''); return { q, h, p, tk, keus: N.keus, wie: VOLK[q.wie], u: N.keus ? tk(q[N.keus][2]) : '', stijgt: N.stijgt };
+    const tk = x => vul(x, p || h).replaceAll('{p}', p?.naam || ''); return { q, h, p, tk, keus: N.keus, wie: VOLK[q.wie], punten: N.p2, u: N.keus ? N.uit || tk(q[N.keus][2]) : '', stijgt: N.stijgt };
   }
   const plus = (S, g) => { const C = clubVan(S), oud = niveau(S).i; C.g += g; const N = niveau(S); if (N.i === oud) return ''; kop(S, 60 + N.i * 6, `${hoofd(N.n)}: kennel ${S.kennel}`, N.x); plak(S, 'club', `${N.n} van de club`); return N.n; };
   // de keuze: a = helpen, b = bij je hond blijven
   function helpen(S, D, w) {
-    const C = clubVan(S), N = C.nu, { q, h, p } = D; if (N.keus || !q[w]) return; N.keus = w; const e = w === 'a' ? q.a[3] || {} : q.b[1], wie = q.pup ? p : h;
+    const C = clubVan(S), N = C.nu, { q, h, p } = D; if (N.keus || !q[w]) return; N.keus = w; if (q.doe === 'jury') C.juryT = S.t; const e = w === 'a' ? q.a[3] || {} : q.b[1], wie = q.pup ? p : h;
     if (e.vorm) wie.vorm = clamp(wie.vorm + CLUB.vorm, 0, 100); if (e.moe) wie.moe = clamp(wie.moe + CLUB.moe, 0, 100); if (e.soc) wie.sociaal = clamp((wie.sociaal || 0) + e.soc, 0, 1); if (e.inzicht) wie.k.inzicht += e.inzicht; if (e.alle) for (const x of S.honden) if (!x.pensioen) x.vorm = clamp(x.vorm + e.alle, 0, 100);
     if (q.wie === 'pat') { C.pat++; C.patT = S.t; if (C.pat === PAT.length) plak(S, 'club', 'Patrick en Bliksem, vrienden van de kennel'); } else if (/^opa/.test(N.id)) { C.opa = (C.opa || 0) + 1; C.opaT = S.t; if (C.opa === OPA.length) plak(S, 'club', 'Opa Arie en Dame, samen naar huis'); } else C.was = [...C.was, N.id].slice(-16);
     if (w === 'a') { C.n++; N.stijgt = plus(S, q.a[1]); }
@@ -268,6 +269,16 @@ globalThis.Leven = (() => {
   function haasBegin(S) { const D = S.dienst = S.dienst || { best: 0, tot: 0 }; if (D.t !== S.t) { D.t = S.t; D.n = 0; D.klaar = 0; } D.n++; }
   function haasKlaar(S, kw, baan) { const D = S.dienst, g = 3 + Math.round(kw / 12.5), record = kw > D.best; D.klaar = 1; D.tot++; if (record) { D.best = kw; D.waar = baan; D.bt = S.t; } if (kw >= 80 && !(S.album || []).some(q => q.s === 'haas')) plak(S, 'haas', `Zelf de haas gereden in ${BANEN[baan].n}: ${kw}% op de goede afstand`); return { g, record, stijgt: plus(S, g) }; }
 
+  /* ---------- 10. aan de jurytafel (werklijst van Jeroen, 1-1-2027, punt 3): "Heb je clubdienst, dan krijg je drie finishfoto's en zeg jij wie er won." Eén keer per wedstrijddag, zie js/jury.js. S.jury = { t: laatste dag, n: foto's bekeken, g: goed, d: keren, drie: hoe vaak alle drie, best } ---------- */
+  const JURY = { foto: 2 /* waardering per goede foto */, drie: 3 /* en erbij als ze alle drie goed zijn */, weer: 45 /* zoveel dagen later vraagt de club het op zijn vroegst weer */, kans: .5 }; Object.assign(Spel.REG, { JURY });
+  const magJury = S => !S.oefen && S.jury?.t !== S.t && S.honden.some(h => h.uitslagen?.length);
+  function juryBegin(S) { const J = S.jury = S.jury || { n: 0, g: 0, d: 0, drie: 0, best: 0 }; J.t = S.t; J.d++; clubVan(S).juryT = S.t; }
+  function juryKlaar(S, goed, uit, n = 3) { // n: hoeveel foto's je zelf deed. Nam Sjaan het over, dan komt er niets over in het clubblad
+    const J = S.jury, N = S.club?.nu, punten = goed * JURY.foto + (goed === 3 ? JURY.drie : 0); J.n += n; J.g += goed; J.best = Math.max(J.best, goed); if (goed === 3) J.drie++; const stijgt = punten ? plus(S, punten) : '';
+    if (goed === 3) kop(S, 42, 'Jury ziet alles', `Aan de jurytafel in ${BANEN[S.jury.b]?.n || 'de kantine'} zat kennel ${S.kennel}. Drie foto's, drie keer goed. De bril van het echte jurylid is teruggebracht.`); else if (goed < 2 && n === 3) kop(S, 42, 'Jury ziet sterretjes', `Kennel ${S.kennel} zat aan de jurytafel. ${goed ? 'Eén van de drie foto\'s was goed' : 'Drie foto\'s, drie keer mis'}. De club zoekt een lamp met meer licht.`);
+    if (N && N.t === S.t && N.id === 'jury' && !N.keus) { N.keus = 'a'; N.uit = uit; N.p2 = punten; N.stijgt = stijgt; clubVan(S).was = [...clubVan(S).was, 'jury'].slice(-16); } return { g: punten, stijgt };
+  }
+
   /* ---------- tussen twee kalenderdagen ---------- */
   function dag(S, dg, oudT, n) { // S.t is al de nieuwe dag
     for (const h of S.honden) { begin(S, h); if (h.jeugd && maanden(h, S.t) >= JEUGDTOT) { const x = volwassen(S, h); if (x) n.push(x); } else if (jeugd(S, h)) n.push(vul('{n} is toe aan iets nieuws. Kies op de hondenkaart wat {hij} meemaakt.', h)); }
@@ -275,5 +286,5 @@ globalThis.Leven = (() => {
   }
   // een pup die blijft, krijgt een puppytijd. Wie ouder in de kennel komt, slaat de eerste keuzes over
   const begin = (S, h) => { const m = maanden(h, S.t); if (!h.echt && !h.jeugd && !h.opgroei && m < JEUGDTOT - 1) h.jeugd = JEUGD.filter(q => m > q.m + 2.5).map(() => -1); };
-  return { JEUGD, jeugd, kiesJeugd, volwassen, begin, LES, kanLesgeven, magLeren, leraren, leerlingen, inDeLeer, rivalen, isRivaal, verhaal, standTekst, ren, blad, BLAD, LOS, OPA, plak, zege, jaren, seizoen, dag, vul, jaarVan, BAAN, banen, banenVan, baanStand, BAANTEKST, SLEUR, zinIn, sleur, BAND, band, stand, huis, vriend, zetApart, magOpStap, opStap, extraV, extraLes, huisdag, VOLK, NIVEAU, VRAAG, PAT, niveau, optijd, dekking, gedekt, nieuws: kop /* een kop voor het volgende nummer: (S, gewicht, kop, tekst) */, corTip, clubdag, helpen, magHaas, haasBegin, haasKlaar, clubPlus: plus };
+  return { JEUGD, jeugd, kiesJeugd, volwassen, begin, LES, kanLesgeven, magLeren, leraren, leerlingen, inDeLeer, rivalen, isRivaal, verhaal, standTekst, ren, blad, BLAD, LOS, OPA, plak, zege, jaren, seizoen, dag, vul, jaarVan, BAAN, banen, banenVan, baanStand, BAANTEKST, SLEUR, zinIn, sleur, BAND, band, stand, huis, vriend, zetApart, magOpStap, opStap, extraV, extraLes, huisdag, VOLK, NIVEAU, VRAAG, PAT, niveau, optijd, dekking, gedekt, nieuws: kop /* een kop voor het volgende nummer: (S, gewicht, kop, tekst) */, corTip, clubdag, helpen, magHaas, haasBegin, haasKlaar, magJury, juryBegin, juryKlaar, JURY, clubPlus: plus };
 })();

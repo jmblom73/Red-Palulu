@@ -259,6 +259,10 @@ BIJZLEER.duur|Dit deel van wat een hond nog kan leren aan uithouding, leert hij 
 BIJZLEER.start|Dit deel van wat een hond nog kan leren aan de start, leert hij op een bijzondere dag.|Je hond leert er meer van.
 BIJZLEER.bocht|Dit deel van wat een hond nog kan leren aan bochtenwerk, leert hij op een bijzondere dag.|Je hond leert er meer van.
 BIJZLEER.top|Dit deel van wat een hond nog kan leren aan topsnelheid, leert hij op een bijzondere dag.|Je hond leert er meer van.
+JURY.foto|Zo veel waardering van de club krijg je voor elke finishfoto die je goed leest.|Goed kijken levert meer op.
+JURY.drie|Dit komt erbij als je alle drie de finishfoto's goed hebt.|Alles goed is meer waard.
+JURY.weer|Zit je aan de jurytafel, dan vraagt de club het op zijn vroegst na zo veel dagen weer. In de kantine mag het elke wedstrijddag.|De club vraagt het minder vaak.
+JURY.kans|Zo groot is dan per clubdag de kans dat de club je voor de jurytafel vraagt.|De club vraagt het vaker.
 RIJP.0.0|Tot deze leeftijd kan een pup alleen het deel hieronder. Daarna groeit hij door.|Pups beginnen later met groeien.
 RIJP.0.1|Dit deel van zijn aanleg kan een pup al, zonder training.|Pups zijn eerder goed.
 RIJP.1.0|Op deze leeftijd kan een hond het deel hieronder.|Jonge honden worden later goed.
