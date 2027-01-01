@@ -26,7 +26,7 @@ const Hondspel = (() => {
 
   /* ---------- fietsen: uithouding ---------- */
   function fiets(S, d, stof, H, o = {}) {
-    const G = new THREE.Group(), g = d.groep, f = Training3D.fiets(), oog = ogen(d), DUUR = 36, bz = -2.95 /* de fietser rijdt langs de rand van het asfalt, de hond loopt in de berm, en vanaf z = .85 begint de sloot */; S.add(G); G.add(f, f.userData.lijn);
+    const G = new THREE.Group(), g = d.groep, f = Training3D.fiets(o.baas), oog = ogen(d), DUUR = 36, bz = -2.95 /* de fietser rijdt langs de rand van het asfalt, de hond loopt in de berm, en vanaf z = .85 begint de sloot */; S.add(G); G.add(f, f.userData.lijn);
     const takM = new THREE.MeshStandardMaterial({ color: '#6b5138', roughness: 1 }), takken = [-39, -12, 16, 43, 68].map((x, i) => { const t = new THREE.Mesh(new THREE.CylinderGeometry(.045, .06, 1.9, 10).rotateX(Math.PI / 2), takM); t.position.set(x + rnd(-6, 6), .05, bz + 1.35); t.rotation.y = rnd(-.2, .2); t.castShadow = true; G.add(t); return { x: t.position.x, m: t, ok: 0 }; });
     const kon = los(G, konijn()); kon.visible = false; let t = 0, bx = -66, bv = 3.7, doelV = 3.7, wissel = 3, x = bx - .9, z = bz + 1.0, vz = 0, v = 3.6, y = 0, vy = 0, a = 0, mt = 0, lucht = false, goed = 0, tel = 0, sprong = 0, geteld = 0, kt = 0, volgKon = rnd(7, 10), botsT = 0, zegT = 0; 
     const zeg = (s, n = 1.1) => { H.zeg = s; zegT = n; };
@@ -88,8 +88,8 @@ const Hondspel = (() => {
   }
 
   /* ---------- sok: haasvastheid en felheid ---------- */
-  function sok(S, d, stof, H) {
-    const G = new THREE.Group(), g = d.groep, oog = ogen(d), DUUR = 20, wie = Training3D.persoon(3, { fijn: 1 }), sk = new THREE.Mesh(new THREE.BufferGeometry(), Training3D.sokMat()); sk.castShadow = true; sk.frustumCulled = false; { const l = [], n = Math.round(Kwaliteit.d.erf * .14); for (let i = 0; i < n; i++) { const r = .25 + Math.pow(Math.random(), .8) * 3.2, q = (Math.random() - .5) * 2.4; l.push([r * Math.cos(q), r * Math.sin(q)]); } G.add(Baan3D.pollen(l, .042)); } G.add(wie, sk); S.add(G); g.position.set(-.16, 0, 0); g.rotation.y = 0; wie.rotation.y = Math.PI;
+  function sok(S, d, stof, H, o = {}) {
+    const G = new THREE.Group(), g = d.groep, oog = ogen(d), DUUR = 20, wie = Training3D.persoon(3, { fijn: 1, ...o.baas }), sk = new THREE.Mesh(new THREE.BufferGeometry(), Training3D.sokMat()); sk.castShadow = true; sk.frustumCulled = false; { const l = [], n = Math.round(Kwaliteit.d.erf * .14); for (let i = 0; i < n; i++) { const r = .25 + Math.pow(Math.random(), .8) * 3.2, q = (Math.random() - .5) * 2.4; l.push([r * Math.cos(q), r * Math.sin(q)]); } G.add(Baan3D.pollen(l, .042)); } G.add(wie, sk); S.add(G); g.position.set(-.16, 0, 0); g.rotation.y = 0; wie.rotation.y = Math.PI;
     /* Wens van Jeroen, 26-12-2026: "te moeilijk. teveel commando's achter elkaar. gewoon meer schudden en rukken is al goed". Geen opdrachten en geen fouten meer: elke zwaai en elke ruk maakt de hond wilder (`wild`), en dat zie je aan de sok en de baas.
        Punten, wens van Jeroen dezelfde dag: "hoe meer de hond aan de sok rukt en trekt in de 20 seconden, hoe meer punten". De klok loopt vanaf de hap. Een ruk telt vol als er een halve tel tussen zit (`kracht`), sneller tikken geeft per ruk minder maar samen nooit minder.
        Daarna levert trekken (de knop vasthouden) nog `trekt` seconden punten op, tot de hond opnieuw moet rukken. Schudden telt per beweging, uit een voorraadje dat steeds aanvult. 100 punten is de volle training; doorgaan mag. Gemeten met sokproef.js: gewoon meedoen 60 tot 70 */
