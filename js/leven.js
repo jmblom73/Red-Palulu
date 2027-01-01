@@ -63,9 +63,9 @@ globalThis.Leven = (() => {
 
   /* ---------- 6. rivalen: wie wint er van wie? h.tegen = { id: [gewonnen, verloren, reeks, naam] } ---------- */
   const VAST = { rivale: { n: 'Tineke' }, esmee: { n: 'Esmée van de Eloisepolder' }, mads: { n: 'Mads el Kabal' }, insulotje: { n: "Hattrick's Insulotje" } /* alleen in een kennel zonder Lotje */, ...Object.fromEntries(Object.entries(Spel.JONG).map(([id, J]) => [id, { n: J.naam }])) }, TEGENMAX = 14;
-  const speciaal = r => !!(VAST[r.id] || r.terug || r.aarts);
+  const speciaal = r => !!(VAST[r.id] || r.terug || r.aarts || r.oudr);
   function duel(S, h, r, voor) { const T = h.tegen = h.tegen || {}, q = T[r.id] = T[r.id] || [0, 0, 0, r.naam]; q[3] = r.naam; q[voor ? 0 : 1]++; q[2] = voor ? Math.max(1, q[2] + 1) : Math.min(-1, q[2] - 1); const n = q[0] + q[1];
-    if (!speciaal(r) && n >= 6 && Math.abs(q[0] - q[1]) <= 2 && !Object.keys(T).some(id => T[id][4])) { r.aarts = 1; q[4] = 1; q[5] = S.t; } if (r.terug) q[6] = 1; return q; }
+    if (!speciaal(r) && n >= 6 && Math.abs(q[0] - q[1]) <= 2 && !Object.keys(T).some(id => T[id][4])) { r.aarts = 1; q[4] = 1; q[5] = S.t; } if (r.terug) q[6] = 1; if (r.oudr) q[4] = 1; return q; }
   function snoei(h) { const T = h.tegen, l = Object.entries(T || {}); if (l.length > TEGENMAX) h.tegen = Object.fromEntries(l.sort((a, b) => (!!VAST[b[0]] || b[1][4] || b[1][6] ? 99 : b[1][0] + b[1][1]) - (!!VAST[a[0]] || a[1][4] || a[1][6] ? 99 : a[1][0] + a[1][1])).slice(0, TEGENMAX)); }
   const isRivaal = (h, id) => !!(h.tegen?.[id] && (VAST[id] || h.tegen[id][4] || h.tegen[id][6]));
   const rivalen = h => Object.entries(h.tegen || {}).filter(([id]) => isRivaal(h, id)).map(([id, q]) => ({ id, naam: q[3], w: q[0], v: q[1], reeks: q[2], aarts: q[4], terug: q[6] })).sort((a, b) => b.w + b.v - a.w - a.v);
@@ -242,7 +242,7 @@ globalThis.Leven = (() => {
   const OPA = []; // het verhaal van opa Arie staat in prikbord.js
   const clubVan = S => S.club = S.club || { g: 0, was: [], pat: 0, n: 0 }, niveau = S => { const g = S.club?.g || 0, i = NIVEAU.findLastIndex(q => g >= q[0]); return { i, g, n: NIVEAU[i][1], x: NIVEAU[i][2], van: NIVEAU[i][0], tot: NIVEAU[i + 1]?.[0], volg: NIVEAU[i + 1]?.[1] }; }, optijd = S => niveau(S).i > 1,
     // wat een dekking jou kost: als bekend gezicht 10% korting, en als erelid een keer per seizoen gratis bij een gewone reu (niet bij een topreu en niet bij je eigen reu, want daar betaal je alleen het nest)
-    dekking = (S, r) => { const vol = Spel.dekgeld(r), i = niveau(S).i, jaar = new Date(S.t).getUTCFullYear(), eigen = S.honden.some(h => h.id === r.id); return i > 3 && !eigen && vol < Spel.DEKGELD.topvan && S.club.gratis !== jaar ? { geld: 0, vol, gratis: jaar } : i > 0 ? { geld: Math.round(vol * .9 / 5) * 5, vol } : { geld: vol, vol }; }, gedekt = (S, r) => { const D = dekking(S, r); if (D.gratis) S.club.gratis = D.gratis; return D; },
+    dekking = (S, r) => { const vol = Spel.dekgeld(r), i = niveau(S).i, jaar = new Date(S.t).getUTCFullYear(), eigen = S.honden.some(h => h.id === r.id); if (S.oud?.dek && S.oud.z === r.id) return { geld: 0, vol, oud: S.oud.r.w.n }; /* beloofd aan het hek, js/oudrivaal.js */ return i > 3 && !eigen && vol < Spel.DEKGELD.topvan && S.club.gratis !== jaar ? { geld: 0, vol, gratis: jaar } : i > 0 ? { geld: Math.round(vol * .9 / 5) * 5, vol } : { geld: vol, vol }; }, gedekt = (S, r) => { const D = dekking(S, r); if (D.gratis) S.club.gratis = D.gratis; if (D.oud) delete S.oud.dek; return D; },
     // de tip van ome Cor, als steunpilaar: wie van de tegenstanders heeft vandaag een topdag? Het klopt altijd
     corTip = (S, v) => niveau(S).i < 3 || S.oefen ? null : v.filter(h => !S.honden.includes(h) && Spel.dagvorm(h, S.t) > 1.2).map(h => h.naam);
   // wat speelt er vandaag? Het ligt vast zodra je het programma opent

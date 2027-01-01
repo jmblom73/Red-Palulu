@@ -1611,6 +1611,11 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['JAARDOEL.rivaal', 3, 3], // Doel voor het seizoen: zo vaak eerder binnen dan een rivaal
   ['JAARDOEL.opdracht', 8, 8], // Doel voor het seizoen: opdrachten van de dag in een heel jaar
   ['JAARDOEL.spaar', 300, 300], // Doel voor het seizoen: zo veel sparen, gulden
+  ['OUDRIVAAL.later', 2, 2], // Een oude rivaal: komt in 1994, en minstens zo veel jaar na je eerste seizoen
+  ['OUDRIVAAL.zeges', 3, 3], // Een oude rivaal: zo veel wedstrijddagen voor zijn is winnen
+  ['OUDRIVAAL.minder', 3, 3], // Een oude rivaal: zo veel punten minder dan jouw beste hond
+  ['OUDRIVAAL.maanden', 26, 26], // Een oude rivaal: zo oud is de jonge hond, maanden
+  ['OUDRIVAAL.roem', 5, 5], // Een oude rivaal: aanzien als je wint
   ['JAARVERHAAL.dagen', 6, 6], // Jaarverhaal (1992 tot en met 1996): zo veel wedstrijddagen moeten er nog zijn om te beginnen
   ['JAARVERHAAL.midden', 5, 5], // Jaarverhaal (1992 tot en met 1996): de tweede bladzijde komt na zo veel wedstrijddagen
   ['JAARVERHAAL.finales', 2, 2], // Jaarverhaal (1992 tot en met 1996): zo veel finales zijn genoeg voor de film en de sponsor

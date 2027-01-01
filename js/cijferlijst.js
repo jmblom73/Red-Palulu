@@ -526,6 +526,11 @@ JAARDOEL.half|Doel voor het seizoen: later kiezen kan met minstens zo veel wedst
 JAARDOEL.rivaal|Doel voor het seizoen: zo vaak eerder binnen dan een rivaal|st
 JAARDOEL.opdracht|Doel voor het seizoen: opdrachten van de dag in een heel jaar|st
 JAARDOEL.spaar|Doel voor het seizoen: zo veel sparen|f
+OUDRIVAAL.later|Een oude rivaal: komt in 1994, en minstens zo veel jaar na je eerste seizoen|st
+OUDRIVAAL.zeges|Een oude rivaal: zo veel wedstrijddagen voor zijn is winnen|st
+OUDRIVAAL.minder|Een oude rivaal: zo veel punten minder dan jouw beste hond|p
+OUDRIVAAL.maanden|Een oude rivaal: zo oud is de jonge hond|mnd
+OUDRIVAAL.roem|Een oude rivaal: aanzien als je wint|p
 JAARVERHAAL.dagen|Jaarverhaal (1992 tot en met 1996): zo veel wedstrijddagen moeten er nog zijn om te beginnen|st
 JAARVERHAAL.midden|Jaarverhaal (1992 tot en met 1996): de tweede bladzijde komt na zo veel wedstrijddagen|st
 JAARVERHAAL.finales|Jaarverhaal (1992 tot en met 1996): zo veel finales zijn genoeg voor de film en de sponsor|st

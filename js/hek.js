@@ -86,6 +86,7 @@ globalThis.Hek = (() => {
   }
   // wat er op het scherm staat, klaar als html
   function tekst(S, q) {
+    if (q.s.startsWith('oud')) return globalThis.OudeRivaal?.tekst(S, q) || null; // een oude rivaal, js/oudrivaal.js
     const h = S.honden.find(y => y.id === q.h); if (!h || q.t !== S.t) return null; const w = q.w, r = esc(kort(q.rn)), n = esc(roep(h)), g = x => 'ƒ ' + x, v = x => vul(x, h, r, w), D = q.d && DING[q.d];
     const t = { kop: `${w.n}, de baas van ${r}`, sub: q.k > 1 ? `Daar is ${w.n} weer.` : w.ver ? `Komt uit ${UIT[w.land]}, en praat met handen en voeten.` : w.land ? `Komt uit ${UIT[w.land]}.` : '', zin: [q.hoi ? zegt(v(q.hoi), w) : ''], uitleg: '' };
     if (q.s === 'tip') { t.zin.push(w.ver ? v(q.x) : `"${v(q.x)}"`); t.uitleg = `Doe je het, dan leert ${n} tot de volgende wedstrijd ${Math.round(HEK.tip * 100)}% meer van <b>${TRAINING[q.tr].n}</b>.`; t.ja = h.training === q.tr ? 'Dat doen we al' : 'Goede tip, dat doen we'; t.nee = 'Ik train op mijn manier'; }
@@ -97,7 +98,7 @@ globalThis.Hek = (() => {
   }
   // de keuze van de speler. Geeft een zin terug voor bij het nieuws
   function antwoord(S, ja) {
-    const b = boek(S), q = b.nu; delete b.nu; const h = q && S.honden.find(y => y.id === q.h); if (!h || !ja) return ''; const n = roep(h), r = kort(q.rn), w = q.w;
+    const b = boek(S), q = b.nu; delete b.nu; if (q?.s.startsWith('oud')) return globalThis.OudeRivaal?.antwoord(S, q, ja) || ''; const h = q && S.honden.find(y => y.id === q.h); if (!h || !ja) return ''; const n = roep(h), r = kort(q.rn), w = q.w;
     if (q.s === 'tip') { h.training = q.tr; h.raad = { tr: q.tr, van: w.n }; return `De tip van ${w.n}: ${n} doet nu ${TRAINING[q.tr].n}, en leert daar tot de volgende wedstrijd ${Math.round(HEK.tip * 100)}% meer van.`; }
     if (q.s === 'ui') { b.ui = { h: h.id, r: q.r, rn: q.rn, w, t: S.t, over: HEK.dagen, z: Math.floor(Math.random() * 3) }; return `Afgesproken met ${w.n}: de volgende keer dat ${n} en ${r} samen lopen, telt het.`; }
     if (q.s === 'pup') { (b.pup = b.pup || []).push({ h: h.id, w, t: S.t }); return `${w.n} staat op je lijst. Bij het volgende nest van ${n} is er alvast één pup verkocht.`; } return '';
@@ -113,10 +114,10 @@ globalThis.Hek = (() => {
   // en hij loopt in dezelfde serie
   function serie(S, toer) { const u = open(S), a = u && toer.h.find(x => x.l.includes(u.h)), b = u && toer.h.find(x => x.l.includes(u.r)); if (!a || !b || a === b) return; const i = a.l.findIndex(id => !toer.mijn.includes(id)), j = b.l.indexOf(u.r); if (i >= 0) [a.l[i], b.l[j]] = [b.l[j], a.l[i]]; }
   // als opdracht bij de ren waarin ze samen lopen, zie js/opdracht.js
-  const opd = (S, ren) => { const u = open(S); return u && !ren.uit && ren.l.includes(u.h) && ren.l.includes(u.r) ? { k: 'duel', h: u.h, r: u.r, n: kort(u.rn), w: u.w.n, z: u.z || 0 } : null; };
+  const opd = (S, ren) => { const u = open(S); return u && !ren.uit && ren.l.includes(u.h) && ren.l.includes(u.r) && !(u.oud && S.oud?.t === S.t /* één keer per dag */) ? { k: 'duel', ...(u.oud ? { oud: 1 } : {}), h: u.h, r: u.r, n: kort(u.rn), w: u.w.n, z: u.z || 0 } : null; };
   // na elke ren, ook als je hem oversloeg: was de uitdaging hier? Valt of stoort er een, dan telt het niet en blijft hij staan
-  function na(S, K) {
-    const u = open(S); if (!u) return; const a = K.d.find(d => d.h.id === u.h), b = K.d.find(d => d.h.id === u.r), heel = d => d.f && !d.val && !d.storen; if (!a || !b || !heel(a) || !heel(b) || a.f === b.f) return; const q = boek(S), ok = a.f < b.f; delete q.ui; q.t = S.t; q.ken[u.r] = (q.ken[u.r] || 0) + 1;
+  function na(S, K, T, ev) {
+    const u = open(S); if (!u) return; const a = K.d.find(d => d.h.id === u.h), b = K.d.find(d => d.h.id === u.r), heel = d => d.f && !d.val && !d.storen; if (!a || !b || !heel(a) || !heel(b) || a.f === b.f) return; if (u.oud) return globalThis.OudeRivaal?.duel(S, u, a, b, a.f < b.f, T, ev); const q = boek(S), ok = a.f < b.f; delete q.ui; q.t = S.t; q.ken[u.r] = (q.ken[u.r] || 0) + 1;
     q.nu = { s: ok ? 'win' : 'verlies', t: S.t, h: u.h, r: u.r, rn: u.rn, w: u.w, k: q.ken[u.r] }; if (!ok) return; const l = q.l = q.l || [], tel = k => l.filter(y => y.k === k).length, min = Math.min(...DINGEN.map(tel)), k = kies(DINGEN.filter(y => tel(y) === min));
     q.nu.d = k; l.push({ k, n: u.w.n, r: kort(u.rn), h: roep(a.h), t: S.t }); S.roem = (S.roem || 0) + HEK.roem;
   }
@@ -133,7 +134,7 @@ globalThis.Hek = (() => {
   /* ---------- naar de volgende dag ---------- */
   function dag(S) {
     const q = S.hek; if (!q) return []; delete q.nu; const n = []; if (q.pup) q.pup = q.pup.filter(p => { const h = S.honden.find(y => y.id === p.h); return h && (h.sekse === 'reu' || maanden(h, S.t) <= 100); });
-    if (q.ui) { const u = q.ui, h = S.honden.find(y => y.id === u.h); if (S.cor == null) u.over--; if (!h || h.pensioen) delete q.ui; else if (u.over <= 0) { delete q.ui; n.push(`${u.w.n} en ${kort(u.rn)} kom je voorlopig niet tegen. De revanche gaat niet door.`); } } return n;
+    if (q.ui && !q.ui.oud) { const u = q.ui, h = S.honden.find(y => y.id === u.h); if (S.cor == null) u.over--; if (!h || h.pensioen) delete q.ui; else if (u.over <= 0) { delete q.ui; n.push(`${u.w.n} en ${kort(u.rn)} kom je voorlopig niet tegen. De revanche gaat niet door.`); } } return n;
   }
   return { HEK, DING, DINGEN, plaat, wie, roep, kort, les, beste, komt, tekst, antwoord, open, uiZin, veld, serie, opd, na, wacht, extra, neemt, dag };
 })();

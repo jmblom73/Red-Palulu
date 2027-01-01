@@ -501,6 +501,11 @@ JAARDOEL.half|Koos je in de winter nog geen doel, dan kan het later alsnog, zola
 JAARDOEL.rivaal|Bij het doel om een vaste rivaal te verslaan: zo vaak moet jouw hond in een heel seizoen eerder binnen zijn.|Het doel is moeilijker.
 JAARDOEL.opdracht|Bij het doel om opdrachten van de dag te halen: zo veel in een heel seizoen. Voor elke hond die kan lopen komt de helft erbij, tot drie honden.|Het doel is moeilijker.
 JAARDOEL.spaar|Bij het doel om te sparen: zo veel moet er in een heel seizoen bij komen.|Het doel is moeilijker.
+OUDRIVAAL.later|Iemand uit je eerste seizoen staat in 1994 weer aan het hek. Was je eerste seizoen later dan 1987, dan wacht hij minstens zo veel jaar.|Je moet langer wachten.
+OUDRIVAAL.zeges|Wie het eerst op zo veel wedstrijddagen voor de ander eindigt, heeft gewonnen.|Het duurt langer voordat het beslist is.
+OUDRIVAAL.minder|De jonge hond is ongeveer zo goed als jouw beste hond. Dit gaat van al zijn eigenschappen af.|Het wordt makkelijker om van hem te winnen.
+OUDRIVAAL.maanden|De leeftijd van de jonge hond als hij aan het hek staat.|Hij is eerder over zijn beste jaren heen.
+OUDRIVAAL.roem|Zo veel aanzien krijgt je kennel als je van de oude rivaal wint.|Je mag eerder een betere dekreu vragen.
 JAARVERHAAL.dagen|Zo veel wedstrijddagen moeten er dat jaar nog komen, anders begint het verhaal niet meer. Dit telt vooral voor een oudere kennel die je halverwege een jaar opent.|Het verhaal begint alleen vroeg in het jaar.
 JAARVERHAAL.midden|Na zo veel wedstrijddagen komt de bladzijde halverwege, met een tweede keuze.|De tweede keuze komt later in het jaar.
 JAARVERHAAL.finales|In 1992 en 1994 telt het hoeveel finales jouw honden liepen. Dit is het vaste deel van wat je nodig hebt.|De goede afloop is moeilijker.
