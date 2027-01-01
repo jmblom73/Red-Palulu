@@ -1532,6 +1532,12 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['OPNIEUW.na', 3, 3], // Opnieuw in 1987 met een eigen pup: na zo veel seizoenen
   ['ROL.max', 24, 24], // Foto's op het rolletje van een seizoen
   ['ROL.mis', 3, 3], // Mislukte foto's op een vol rolletje
+  ['JAARHOND.wk', 10, 10], // Hond van het jaar: wereldtitel
+  ['JAARHOND.ek', 8, 8], // Hond van het jaar: Europese titel
+  ['JAARHOND.nk', 6, 6], // Hond van het jaar: Nederlandse titel
+  ['JAARHOND.win', 4, 4], // Hond van het jaar: een andere finale winnen
+  ['JAARHOND.podium', 3, 3], // Hond van het jaar: tweede of derde in de finale
+  ['JAARHOND.finale', 1, 1], // Hond van het jaar: vierde tot en met zesde in de finale
   ['LES.vanaf', 42, 42], // Leermeester vanaf, maanden
   ['LES.inzicht', 66, 66], // Leermeester vanaf koersinzicht
   ['LES.jong.0', 5, 5], // Leerling vanaf, maanden

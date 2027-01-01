@@ -139,6 +139,7 @@ globalThis.Leven = (() => {
     if (!k) return null; w[k] = nr; return PERS[k];
   }
   function blad(S, ev, oudT, winst) {
+    globalThis.Leesmap?.leg(S, S.blad); // het vorige nummer gaat in de map met oude nummers
     const l = (S.kop || []).filter(q => q.t === oudT); delete S.kop; if (!ev.baan) { if (S.oefen || !globalThis.Krant) return null; const w = Krant.winter(S, ev, oudT); S.bladnr = (S.bladnr || 0) + 1; return S.blad = { nr: S.bladnr, ...w }; } const b = BANEN[ev.baan].n, T = Object.values(S.toer || {}), eigen = new Set(S.honden.map(h => h.id));
     for (const t of T) { if (!t.eind || !t.eind.length || t.kijk && t.kl !== 'A') continue; const w = Spel.vind(S, t, t.eind[0].id); if (!w) continue; const ik = eigen.has(w.id), ti = ev.titel;
       if (ik && !(S.album || []).some(q => q.t === oudT && q.s === 'zege' && q.h === w.id)) plak(S, 'zege', zege(w, ev), '', w, oudT);
@@ -147,7 +148,7 @@ globalThis.Leven = (() => {
     if (S.breuk && S.breuk.t === oudT) l.push({ g: 56, k: S.breuk.soort === 'klos' ? `Haas haakt achter een klos in ${b}` : `Touw breekt tijdens een ren in ${b}`, x: `Het hele veld stond om de haas heen en niemand wilde weg. De ren is overgelopen voor wie wilde${S.breuk.n ? `, en ${S.breuk.n > 1 ? S.breuk.n + ' honden bleven' : 'één hond bleef'} aan de kant` : ''}.` });
     if (S.onweer && S.onweer.t === oudT) l.push({ g: 57, k: `Onweer legt rennen in ${b} stil`, x: 'Iedereen schuilde, de haas bleef op de baan staan. Daarna is alles netjes overgelopen.' });
     l.sort((p, q) => q.g - p.g); const top = l.slice(0, 3), hoeveel = top.length > 2 ? 1 : 2, los = globalThis.Krant ? Krant.los(S, LOS, hoeveel) : [...LOS].sort(() => Math.random() - .5).slice(0, hoeveel), r = S.oefen ? null : globalThis.Krant?.rubrieken(S, ev, oudT);
-    const val = valFoto(S, T, eigen, ev); S.bladnr = (S.bladnr || 0) + 1; const sf = val ? null : sfeerFoto(S, ev, oudT), pf = val || S.oefen ? null : persFoto(S, ev, T, los, sf); return S.blad = { nr: S.bladnr, t: oudT, b: ev.baan, ...(val ? { val } : pf ? { pf } : sf ? { sf } : {}), k: [...top.map(({ k, x }) => ({ k, x })), ...los.map(([k, x]) => ({ k, x, los: 1 }))], ...(r ? { r } : {}), nw: 1 };
+    const jh = !S.oefen && S.i >= Spel.slot(S) ? globalThis.Krant?.jaarhond(S, oudT) : null; /* na de laatste wedstrijd komt er geen kerstnummer meer */ const val = valFoto(S, T, eigen, ev); S.bladnr = (S.bladnr || 0) + 1; const sf = val ? null : sfeerFoto(S, ev, oudT), pf = val || S.oefen ? null : persFoto(S, ev, T, los, sf); return S.blad = { nr: S.bladnr, t: oudT, b: ev.baan, ...(val ? { val } : pf ? { pf } : sf ? { sf } : {}), ...(jh ? { jh: jh.jh } : {}), k: [...(jh ? [{ k: jh.k, x: jh.x }] : []), ...top.map(({ k, x }) => ({ k, x })), ...los.map(([k, x]) => ({ k, x, los: 1 }))], ...(r ? { r } : {}), nw: 1 };
   }
 
   /* ---------- 7. het plakboek: foto's en mijlpalen. S.album = [{ t, s: soort, x: bijschrift, f: foto, h: hond }]; de foto's zelf staan in Fotos ---------- */
@@ -281,6 +282,7 @@ globalThis.Leven = (() => {
 
   /* ---------- tussen twee kalenderdagen ---------- */
   function dag(S, dg, oudT, n) { // S.t is al de nieuwe dag
+    if (S.blad?.jh?.wint && S.blad.t === oudT) n.unshift(`${S.blad.jh.l[0][0]} is de hond van het jaar! Het staat op de voorpagina van ${BLAD}.`);
     for (const h of S.honden) { begin(S, h); if (h.jeugd && maanden(h, S.t) >= JEUGDTOT) { const x = volwassen(S, h); if (x) n.push(x); } else if (jeugd(S, h)) n.push(vul('{n} is toe aan iets nieuws. Kies op de hondenkaart wat {hij} meemaakt.', h)); }
     n.push(...lesdag(S, dg), ...huisdag(S, dg));
   }

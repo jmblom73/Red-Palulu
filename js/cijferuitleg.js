@@ -426,6 +426,12 @@ JAARDOEL.spaar|Bij het doel om te sparen: zo veel moet er in een heel seizoen bi
 OPNIEUW.na|Na zo veel hele seizoenen mag je opnieuw beginnen in 1987, met Lotje en één hond die je zelf fokte.|Je moet langer wachten.
 ROL.max|Zo veel foto's kun je in een seizoen maken tijdens de rennen.|Er passen meer foto's op een rolletje.
 ROL.mis|Op een vol rolletje mislukken er zo veel: bewogen, een duim voor de lens of dubbel belicht. Op een rolletje met weinig foto's zijn het er minder.|Er mislukken meer foto's.
+JAARHOND.wk|Zo veel punten geeft een wereldtitel voor de hond van het jaar. De Lange Neus telt ze in december op.|Een wereldtitel telt zwaarder.
+JAARHOND.ek|Zo veel punten geeft een Europese titel voor de hond van het jaar.|Een Europese titel telt zwaarder.
+JAARHOND.nk|Zo veel punten geeft een Nederlandse titel voor de hond van het jaar, ook op de lange baan.|Een Nederlandse titel telt zwaarder.
+JAARHOND.win|Zo veel punten geeft elke andere gewonnen finale in klasse A voor de hond van het jaar.|Gewone wedstrijden winnen telt zwaarder.
+JAARHOND.podium|Zo veel punten geeft een tweede of derde plaats in een finale van klasse A voor de hond van het jaar.|Honden die vaak op het podium staan, maken meer kans.
+JAARHOND.finale|Zo veel punten geeft een vierde, vijfde of zesde plaats in een finale van klasse A voor de hond van het jaar.|Honden die vaak in de finale staan, maken meer kans.
 LES.vanaf|Vanaf deze leeftijd kan een hond leermeester zijn voor een jonge hond.|Je hebt later een leermeester.
 LES.inzicht|Een leermeester moet minstens dit koersinzicht hebben.|Minder honden kunnen lesgeven.
 LES.jong.0|Vanaf deze leeftijd kan een jonge hond in de leer.|Pups beginnen later.

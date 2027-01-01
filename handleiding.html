@@ -6,14 +6,14 @@
 <link rel="icon" href="app/icoon-192.png"><link rel="apple-touch-icon" href="app/icoon-180.png">
 <meta name="copyright" content="© 2026 Jeroen. Alle rechten voorbehouden."><meta name="tdm-reservation" content="1">
 <link rel="stylesheet" href="lib/letters.css?v=be9bdc2658ed">
-<link rel="stylesheet" href="css/spel.css?v=0165df86c233">
+<link rel="stylesheet" href="css/spel.css?v=3a0e7c81bb2b">
 <link rel="stylesheet" href="css/uitleg.css?v=94736d96c5c9">
 <link rel="stylesheet" href="css/woorden.css?v=072732423ea6">
 <link rel="stylesheet" href="css/introfilm.css?v=225fc07c22bc">
 </head><body>
 <header><div><div><h1>Red Palulu</h1><p class="ondertitel">De gouden jaren</p><p>Handleiding. Alles over je kennel, je honden en de renbaan.</p></div><a href="index.html">Naar het spel</a></div></header>
 <main id="boekje"></main>
-<script src="js/spel.js?v=56e116f9f334"></script>
+<script src="js/spel.js?v=74e1dbf8b7d7"></script>
 <script src="js/instel.js?v=fac4d05027f3"></script>
 <script src="js/opdracht.js?v=3aab6efafcb9"></script>
 <script src="js/leenhond.js?v=2666b7a7deab"></script>
@@ -23,6 +23,6 @@
 <script src="js/toen.js?v=558d1d27ae6b"></script>
 <script src="js/uitdagingen.js?v=e713c022d96e"></script>
 <script src="js/introfilm.js?v=59fd6050bfa6"></script>
-<script src="js/handleiding.js?v=b8b0e9f310a0"></script>
+<script src="js/handleiding.js?v=9e6734f6c8ef"></script>
 <script>{ const naar = () => location.hash.slice(1); Handleiding.toon(document.getElementById('boekje'), { los: 1, naar: naar() }); document.addEventListener('click', e => { if (e.target.closest('[data-doe=uitlegfilm]')) Introfilm.toon({ film: 'uitleg', geluid: true, volume: .7 }); }); document.fonts?.ready.then(() => naar() && document.getElementById('h-' + naar())?.scrollIntoView()); }</script>
 </body></html>

@@ -450,6 +450,12 @@ JAARDOEL.spaar|Doel voor het seizoen: zo veel sparen|f
 OPNIEUW.na|Opnieuw in 1987 met een eigen pup: na zo veel seizoenen|st
 ROL.max|Foto's op het rolletje van een seizoen|st
 ROL.mis|Mislukte foto's op een vol rolletje|st
+JAARHOND.wk|Hond van het jaar: wereldtitel|p
+JAARHOND.ek|Hond van het jaar: Europese titel|p
+JAARHOND.nk|Hond van het jaar: Nederlandse titel|p
+JAARHOND.win|Hond van het jaar: een andere finale winnen|p
+JAARHOND.podium|Hond van het jaar: tweede of derde in de finale|p
+JAARHOND.finale|Hond van het jaar: vierde tot en met zesde in de finale|p
 LES.vanaf|Leermeester vanaf|mnd
 LES.inzicht|Leermeester vanaf koersinzicht|p
 LES.jong.0|Leerling vanaf|mnd
