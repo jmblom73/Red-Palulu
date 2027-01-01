@@ -5,22 +5,24 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1a1712">
 <link rel="icon" href="app/icoon-192.png"><link rel="apple-touch-icon" href="app/icoon-180.png">
 <meta name="copyright" content="© 2026 Jeroen. Alle rechten voorbehouden."><meta name="tdm-reservation" content="1">
-<link rel="stylesheet" href="lib/letters.css?v=a58f9f17e212">
-<link rel="stylesheet" href="css/spel.css?v=a58f9f17e212">
-<link rel="stylesheet" href="css/uitleg.css?v=a58f9f17e212">
-<link rel="stylesheet" href="css/woorden.css?v=a58f9f17e212">
+<link rel="stylesheet" href="lib/letters.css?v=adf3457597ea">
+<link rel="stylesheet" href="css/spel.css?v=adf3457597ea">
+<link rel="stylesheet" href="css/uitleg.css?v=adf3457597ea">
+<link rel="stylesheet" href="css/woorden.css?v=adf3457597ea">
+<link rel="stylesheet" href="css/introfilm.css?v=adf3457597ea">
 </head><body>
 <header><div><div><h1>Red Palulu</h1><p class="ondertitel">De gouden jaren</p><p>Handleiding. Alles over je kennel, je honden en de renbaan.</p></div><a href="index.html">Naar het spel</a></div></header>
 <main id="boekje"></main>
-<script src="js/spel.js?v=a58f9f17e212"></script>
-<script src="js/instel.js?v=a58f9f17e212"></script>
-<script src="js/opdracht.js?v=a58f9f17e212"></script>
-<script src="js/leenhond.js?v=a58f9f17e212"></script>
-<script src="js/hek.js?v=a58f9f17e212"></script>
-<script src="js/jaardoel.js?v=a58f9f17e212"></script>
-<script src="js/woorden.js?v=a58f9f17e212"></script>
-<script src="js/toen.js?v=a58f9f17e212"></script>
-<script src="js/uitdagingen.js?v=a58f9f17e212"></script>
-<script src="js/handleiding.js?v=a58f9f17e212"></script>
-<script>{ const naar = () => location.hash.slice(1); Handleiding.toon(document.getElementById('boekje'), { los: 1, naar: naar() }); document.fonts?.ready.then(() => naar() && document.getElementById('h-' + naar())?.scrollIntoView()); }</script>
+<script src="js/spel.js?v=adf3457597ea"></script>
+<script src="js/instel.js?v=adf3457597ea"></script>
+<script src="js/opdracht.js?v=adf3457597ea"></script>
+<script src="js/leenhond.js?v=adf3457597ea"></script>
+<script src="js/hek.js?v=adf3457597ea"></script>
+<script src="js/jaardoel.js?v=adf3457597ea"></script>
+<script src="js/woorden.js?v=adf3457597ea"></script>
+<script src="js/toen.js?v=adf3457597ea"></script>
+<script src="js/uitdagingen.js?v=adf3457597ea"></script>
+<script src="js/introfilm.js?v=adf3457597ea"></script>
+<script src="js/handleiding.js?v=adf3457597ea"></script>
+<script>{ const naar = () => location.hash.slice(1); Handleiding.toon(document.getElementById('boekje'), { los: 1, naar: naar() }); document.addEventListener('click', e => { if (e.target.closest('[data-doe=uitlegfilm]')) Introfilm.toon({ film: 'uitleg', geluid: true, volume: .7 }); }); document.fonts?.ready.then(() => naar() && document.getElementById('h-' + naar())?.scrollIntoView()); }</script>
 </body></html>

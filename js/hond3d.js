@@ -181,9 +181,11 @@ const Hond3D = (() => {
 
   /* ---------- surface nets met blok-uitsluiting ---------- */
   // het lijf krijgt een grof net; kop en voeten een veel fijner net op hetzelfde vlak, zodat de naad onzichtbaar is
-  const VAK = [[.268, .56, -.05, .5, .7, .05], [.088, -.012, -.075, .165, .05, .075], [-.274, -.012, -.08, -.2, .05, .08]];
+  // bij een grof lijf (tv) krijgen ook de onderbenen en de staart het fijne net, anders vallen er gaten in
+  const VAKG = [[.268, .56, -.05, .5, .7, .05], [.062, -.012, -.1, .165, .26, .1], [-.36, -.012, -.1, -.19, .36, .1]], VAKF = [[.268, .56, -.05, .5, .7, .05], [.088, -.012, -.075, .165, .05, .075], [-.274, -.012, -.08, -.2, .05, .08]]; let VAK = VAKF;
   const bouwHuid = (h, fijn) => { const s = huidStap(h, fijn); for (;;) { const r = s.next(); if (r.done) return r.value; } };
   function* huidStap(h, fijn) {
+    VAK = h > .014 ? VAKG : VAKF;
     const pos = [], idx = []; const bz = AI && LV1 ? .121 : .099; yield* net(h, [-.36, -.012, -bz, .5, .7, bz], pos, idx, fijn ? 1 : 0); if (fijn) for (const [i, v] of VAK.entries()) yield* net(fijn, AI && i ? [v[0], v[1], -.099, v[3], v[4], .099] : v, pos, idx, 0); return yield* huidAfStap(pos, idx);
   }
   function* net(h, vak, pos, idx, gaten) {
@@ -577,6 +579,36 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
   }
   const oorKleur = g => { if (AI && KP.schuif) { const r = g.attributes.rust; for (let i = 0; i < r.count; i++) r.setX(i, r.getX(i) - KP.schuif); } return g; }; // het hangoor van een pup is groter: zo valt een donker oor er helemaal in
   const opKop = (g, M) => { const [hx, hy] = [M.hals[0], M.hals[1] + M.poot]; g.setAttribute('rust', g.attributes.position.clone()); g.translate(hx, hy, 0); return g; };
+  /* ---------- een tv: de vacht als plaatje ----------
+     De vacht wordt voor elk beeldpunt uitgerekend: strepen, vlekken, haren, spieren. In een ren was dat op een tv de helft van al het tekenwerk, terwijl een hond daar zo'n 60 beeldpunten hoog is.
+     Daarom tekent het spel de vacht één keer, plat van opzij, in een plaatje (links, rechts en de oren). Zolang de hond klein in beeld is, krijgt een grovere vorm dat plaatje. Modder en regen komen er los overheen */
+  const PLB = 512, PLH = 256, PLV = [[0, .42], [.42, .84], [.84, 1]], verGeo = (ras, g) => g.ver ||= (() => { pak(ras); AI = isAi(ras); zetLijf(AI ? ras : 'ai'); try { PR = delen(ras); const h = bouwHuid(.025, .0105); return inVorm(h, RAS[ras]); } finally { AI = false; } })();
+  const randen = g => g.userData.rand ||= (() => { const b = new THREE.Box3().setFromBufferAttribute(g.attributes.rust), m = .012; return [b.min.x - m, b.min.y - m, 1 / (b.max.x - b.min.x + 2 * m), 1 / (b.max.y - b.min.y + 2 * m), Math.max(Math.abs(b.min.z), Math.abs(b.max.z)) + .01]; })();
+  let bakS = null; function bakVacht(R, h) {
+    const o = h.o, g = vormen(h.ras), rt = new THREE.WebGLRenderTarget(PLB, PLH, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, depthBuffer: false }), nul = { value: 0 };
+    if (!bakS) { const d = new THREE.BufferGeometry(); d.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); bakS = { s: new THREE.Scene(), c: new THREE.Camera(), rt: new THREE.WebGLRenderTarget(PLB, PLH, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), vol: new THREE.Mesh(d, new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { t: { value: null }, k: { value: new THREE.Color() } }, vertexShader: 'void main(){gl_Position=vec4(position,1.);}',
+      // wat leeg bleef krijgt de kleur van het dichtstbijzijnde stuk vacht, anders krijgt de hond een rand
+      fragmentShader: 'uniform sampler2D t;uniform vec3 k;void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(t,0)-1;vec4 c=texelFetch(t,p,0);for(int i=1;i<=18&&c.a<.5;i++)for(int j=0;j<16&&c.a<.5;j++){float a=float(j)*.3927;c=texelFetch(t,clamp(p+ivec2(round(vec2(cos(a),sin(a))*float(i))),ivec2(0),m),0);}gl_FragColor=c.a<.5?vec4(k,1.):c;}' })) }; bakS.vol.frustumCulled = false; }
+    const teken = (geo, oor, kant, vak) => { const m = vachtMat(o.vacht, new THREE.Vector4(), 0, h.bw.clone(), nul, oor), was = m.onBeforeCompile, [x, y, bx, by, dz] = randen(geo), [u0, u1] = PLV[vak];
+      m.side = THREE.DoubleSide; m.customProgramCacheKey = () => 'vachtbak' + (oor ? 'o' : ''); m.onBeforeCompile = (s, r) => { was(s, r); s.uniforms.uMasker = nul; s.uniforms.uVuil = { value: new THREE.Vector2() }; s.uniforms.uVl = { value: new THREE.Vector4(x, y, bx, by) }; s.uniforms.uDoel = { value: new THREE.Vector4(u0, u1 - u0, kant, 1 / dz) };
+        s.vertexShader = 'uniform vec4 uVl,uDoel;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvec2 pl=(rust.xy-uVl.xy)*uVl.zw;gl_Position=vec4((uDoel.x+pl.x*uDoel.y)*2.-1.,pl.y*2.-1.,-rust.z*uDoel.z*uDoel.w*.9,1.);');
+        const f = s.fragmentShader, i = f.indexOf('diffuseColor.rgb=col;'); s.fragmentShader = 'uniform vec4 uDoel;\n' + f.slice(0, i).replace(/#include <(lights_pars_begin|envmap_physical_pars_fragment|cube_uv_reflection_fragment|bsdfs|iridescence_fragment|lights_physical_pars_fragment|transmission_pars_fragment|shadowmap_pars_fragment|bumpmap_pars_fragment|normalmap_pars_fragment|fog_pars_fragment)>/g, '') + (oor ? '' : 'if(vR.z*uDoel.z<-.012)discard;') + 'gl_FragColor=vec4(sqrt(clamp(col,0.,1.)),1.);}'; };
+      const q = new THREE.Mesh(geo, m); q.frustumCulled = false; bakS.s.add(q); R.render(bakS.s, bakS.c); bakS.s.remove(q); m.dispose(); };
+    const was = R.getRenderTarget(), auto = R.autoClear, kl = R.getClearColor(new THREE.Color()), al = R.getClearAlpha(), sch = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false; R.setRenderTarget(bakS.rt); R.setClearColor(0, 0); R.clear(); R.autoClear = false;
+    const ver = verGeo(h.ras, g); teken(ver, 0, -1, 0); R.clearDepth(); teken(ver, 0, 1, 1); R.clearDepth(); teken(g.oren, 1, 1, 2);
+    const u = bakS.vol.material.uniforms, b = new THREE.Color(o.vacht.basis); u.t.value = bakS.rt.texture; u.k.value.setRGB(Math.sqrt(b.r), Math.sqrt(b.g), Math.sqrt(b.b)); R.setRenderTarget(rt); bakS.s.add(bakS.vol); R.render(bakS.s, bakS.c); bakS.s.remove(bakS.vol);
+    R.setRenderTarget(was); R.setClearColor(kl, al); R.autoClear = auto; R.shadowMap.autoUpdate = sch; return rt;
+  }
+  // de eenvoudige vacht voor in de verte. uLod: hoe ver de hond weg is, zodat het plaatje niet flikkert
+  function verMat(t, h, geo, oor) {
+    const [x, y, bx, by] = randen(geo), m = new THREE.MeshStandardMaterial({ roughness: .5, envMapIntensity: .8 }); m.customProgramCacheKey = () => 'vachtver' + (oor ? 'o' : '');
+    m.onBeforeCompile = s => { Object.assign(s.uniforms, { uVp: { value: t }, uVl: { value: new THREE.Vector4(x, y, bx, by) }, uLod: h.verLod, uVuil: vuilVan(h.bw), uBw: { value: h.bw } });
+      s.vertexShader = 'varying vec3 vR;attribute vec3 rust;\n' + BOUW + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rust;' + (oor ? '' : 'transformed+=bouw(rust,normal);'));
+      s.fragmentShader = 'varying vec3 vR;uniform sampler2D uVp,uRuis;uniform vec4 uVl;uniform float uLod;uniform vec2 uVuil;\n' + s.fragmentShader.replace('#include <color_fragment>', `{vec2 p=clamp((vR.xy-uVl.xy)*uVl.zw,0.,1.);p.x=${oor ? `${PLV[2][0]}+p.x*.16` : 'p.x*.42+.42*step(0.,vR.z)'};vec3 c=textureLod(uVp,p,uLod).rgb;c*=c;
+        if(uVuil.x+uVuil.y>.004){float vg=texture2D(uRuis,vR.xy*.5+.13).r,ho=mix(.03,.27,uVuil.x);c*=1.-.3*uVuil.y;c=mix(c,vec3(.115,.078,.046),smoothstep(ho+.05,ho-.05,vR.y+(vg-.5)*.3)*min(1.,uVuil.x*4.)*.86);}diffuseColor.rgb=c;}`); };
+    return m;
+  }
+
   function vormen(ras = 'whippet') {
     if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; AI = isAi(ras); zetLijf(AI ? ras : 'ai'); try { PR = delen(ras); const huid = bouwHuid(q.hond, q.fijn), dek = inVorm(bouwDek(q.hond < .006), M); inVorm(huid, M); let schil = null;
     if (q.schil) { const b = inVorm(bouwHuid(q.schilnet, .0034), M); schil = new THREE.InstancedBufferGeometry(); for (const k in b.attributes) schil.setAttribute(k, b.attributes[k]); schil.setIndex(b.index); schil.setAttribute('laag', new THREE.InstancedBufferAttribute(new Float32Array([...Array(q.schil)].map((_, i) => (i + 1) / q.schil)), 1)); schil.instanceCount = q.schil; }
@@ -691,7 +723,12 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     // hoeveel beeldpunten een meter hond krijgt: van dichtbij komen de losse haren erbij
     // het dek: hoe harder de hond loopt, hoe meer het wappert
     waai(dt, doel, op = 0) { const u = this.wap.value; u.y = lerp(u.y, doel, Math.min(1, dt * 5)); u.x = (u.x + dt * (.12 + .88 * u.y)) % 6283; u.z = op; }
-    vachtDetail(px) { if (this.schil) this.schil.visible = px > 620; }
+    vachtDetail(px, R) { if (this.schil) this.schil.visible = px > 620; if (R && Kwaliteit.d.zuinig) this.inVerte(px, R); }
+    // op een tv: geeft true als er net een plaatje gemaakt is, dan is dit beeld vol genoeg
+    inVerte(px, R) {
+      const klein = px < [0, 290, 450, 800][Kwaliteit.d.zuinig] * (this.opAf ? 1.14 : 1) && !this.o.pup && !(this.bekU.value > .06 && px > 150); if (klein && !this.verDeel) { if (bakVacht.nu === R.info.render.frame) return; bakVacht.nu = R.info.render.frame; const g = vormen(this.ras), vg = verGeo(this.ras, g); this.verLod = { value: 0 }; const rt = bakVacht(R, this); bakVacht.nu = R.info.render.frame; const v = new THREE.SkinnedMesh(vg, verMat(rt.texture, this, vg)); v.bind(this.huid.skeleton, this.huid.bindMatrix); v.boundingSphere = this.huid.boundingSphere; v.castShadow = v.receiveShadow = true; this.kiep.add(v); const o = new THREE.Mesh(this.oren.geometry, verMat(rt.texture, this, g.oren, 1)); o.castShadow = true; this.oren.add(o); this.verDeel = { rt, v, o, oogjes: this.B.kop.children.filter(q => q.geometry === g.oog) }; v.material.addEventListener('dispose', () => rt.dispose()); }
+      if (!this.verDeel) return; const d = this.verDeel; if (klein) this.verLod.value = Math.max(0, Math.log2(PLB * .42 * randen(d.v.geometry)[2] / px) - .35); if (this.opAf !== klein) { this.opAf = klein; d.v.visible = klein; this.huid.visible = !klein; d.o.visible = klein; this.oren.material.visible = !klein; } for (const q of d.oogjes) q.visible = !klein || px > 170;
+    }
     zet(n, a) { this.B[n].rotation.z = a; }
     // D = absolute draaiing van elk bot; de lokale draaiing is het verschil met de ouder
     // tn = draaiing van de tenen ten opzichte van de middenvoet
@@ -704,10 +741,10 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     }
     // start = 1 vlak na het openen van het hok: laag en met volle uitslag afzetten, korte snelle sprongen. Zakt naar 0 op kruissnelheid
     // rem = 0..1 bij het afremmen in het zand: korte sprongen met de poten ver naar voren en de achterhand laag. Een poot die draagt, blijft op zijn plek staan
-    // tempo (Jeroen, 30-12-2026: "nu lijken ze te langzaam te lopen"): echte Greyhounds maken 3,3 tot 3,5 sprongen per seconde (Hudson 2012, Hayati 2019), whippets op een wedstrijdvideo 4,4 vlak na de start en 3,4 tot 3,7 aan het eind. Verandert alleen de beweging, niet de snelheid
+    // tempo (Jeroen, 30-12-2026: "nu lijken ze te langzaam te lopen"): echte Greyhounds maken 3,3 tot 3,5 sprongen per seconde (Hudson 2012, Hayati 2019), whippets op een wedstrijdvideo 4,4 vlak na de start en 3,4 tot 3,7 aan het eind. Whippets in het spel: 3,7 op volle snelheid (Jeroen, 1-1-2027; was 3,9). Verandert alleen de beweging, niet de snelheid
     galop(dt, v, helling = 0, start = 0, rem = 0) {
       pak(this.ras); AIH = isAi(this.ras);
-      const amp = Math.max(clamp(v / 10, 0, 1), start, rem * .72), gr = this.ras === 'aig' || this.ras === 'greyhound', pas = (1.05 + .27 * v) / (gr ? 1.16 : 1.32), fr = lerp(v / pas, 3.2, rem), ax = lerp(amp * (gr ? lerp(clamp(.62 + .38 * v / 16, 0, 1), 1, this.samen || 0) /* anders glijden de achtervoeten bij het optrekken naar achteren */ : 1), clamp(v / this.S / (3.7 * fr), 0, 1), rem); this.fase = (this.fase + (this.df ?? dt * Math.max(fr, lerp(fr, gr ? 3.7 : 4.4, start)))) % 1; this.df = null; this.t += dt; const f = this.fase, T = 6.28318531; this.waai(dt, clamp(v / 13, 0, 1), Math.cos(T * (f - .75)));
+      const amp = Math.max(clamp(v / 10, 0, 1), start, rem * .72), gr = this.ras === 'aig' || this.ras === 'greyhound', pas = (1.05 + .27 * v) / (gr ? 1.16 : 1.26), fr = lerp(v / pas, 3.2, rem), ax = lerp(amp * (gr ? lerp(clamp(.62 + .38 * v / 16, 0, 1), 1, this.samen || 0) /* anders glijden de achtervoeten bij het optrekken naar achteren */ : 1), clamp(v / this.S / (3.7 * fr), 0, 1), rem); this.fase = (this.fase + (this.df ?? dt * Math.max(fr, lerp(fr, gr ? 3.7 : 4.4, start)))) % 1; this.df = null; this.t += dt; const f = this.fase, T = 6.28318531; this.waai(dt, clamp(v / 13, 0, 1), Math.cos(T * (f - .75)));
       const rug = baan(isAi(this.ras) ? RUGA : RUG, f), strek = rug[0] * amp, B = this.B; // +1 gestrekt, -1 gebogen
       const bo = .02 + strek * (strek > 0 ? .015 : .22) - .03 * amp + .05 * Math.sin(T * (f - .1)) * amp;
       B.root.position.y = J.lende.y - .066 * amp + .022 * amp * Math.cos(T * 2 * (f - .33)) + (strek < 0 ? -strek * .045 : 0) - .04 * start - .045 * rem - .1 * (this.duik || 0); /* duik = 0..1: plat onder de opengaande klep door */ B.root.rotation.z = rug[1] * amp * (1 - .5 * (this.duik || 0)) - .07 * start + .12 * rem;

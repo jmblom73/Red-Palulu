@@ -16,3 +16,42 @@
 @media(max-aspect-ratio:10/11){#introfilm .doek{width:100vw}#introfilm video{aspect-ratio:4/3}#introfilm .zin{position:static;margin:20px 20px 0;height:86px;font-size:30px}#introfilm .zin.jaar{text-align:center;font-size:64px}#introfilm .zin.baan{text-align:center;font-size:36px}}
 :root[data-tv] #introfilm .over{min-height:60px;font-size:26px;padding:10px 26px}:root[data-tv] #introfilm .speel{font-size:36px;min-height:84px}
 @media(prefers-reduced-motion:reduce){#introfilm,#introfilm .zin{animation:none;transition:none}}
+/* het uitlegfilmpje: het beeld, met eronder een strook uit het programmaboekje. De strook ligt nooit over het beeld, zodat je de knoppen in de ren ziet */
+#introfilm.uitleg{--strook:124px;background:#171410;grid-template:minmax(0,1fr) var(--strook)/minmax(0,1fr)}
+#introfilm.uitleg .doek{width:min(100vw,calc((100svh - var(--strook))*16/9));aspect-ratio:16/9}#introfilm.uitleg.staand .doek{width:min(100vw,calc((100svh - var(--strook))*9/16));aspect-ratio:9/16}
+#introfilm.uitleg video{height:100%;aspect-ratio:auto;object-fit:contain;cursor:pointer}
+#introfilm .strook{align-self:stretch;justify-self:stretch;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;align-items:center;column-gap:20px;padding:0 max(18px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:#f4e6b2;color:#1a1712;border-top:5px solid var(--geel)}
+#introfilm .delen{grid-column:1/3;display:flex;gap:6px;justify-content:center;max-width:900px;width:100%;justify-self:center}
+#introfilm .delen button{--deel:0;position:relative;flex:1 1 auto;min-height:36px;padding:4px 6px 8px;border:0;border-radius:0 0 7px 7px;background:#fffdf6;color:#1a1712;font:700 18px/1.1 var(--kop);white-space:nowrap;overflow:hidden;cursor:pointer}
+#introfilm .delen button::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--deel)*100%);background:currentColor;opacity:.55}
+#introfilm .delen [aria-current]{color:#fff}#introfilm .delen .groen[aria-current]{background:#2f6b46}#introfilm .delen .blauw[aria-current]{background:#1c4fb0}#introfilm .delen .rood[aria-current]{background:var(--rood)}#introfilm .delen [aria-current]::after{background:var(--geel);opacity:1}
+#introfilm.uitleg .zin{position:static;grid-column:1;padding-left:96px;font:700 clamp(21px,2.3vw,40px)/1.15 var(--kop);color:#1a1712;text-shadow:none}
+#introfilm.uitleg kbd{display:inline-grid;place-items:center;min-width:1.35em;height:1.3em;padding:0 .35em;margin:0 .06em;border:2px solid #1a1712;border-bottom-width:4px;border-radius:5px;background:#fff;font:700 .82em/1 var(--kop);vertical-align:.02em}#introfilm.uitleg kbd svg{width:.7em;height:.7em}
+#introfilm .doe{display:flex;gap:8px;align-items:center}#introfilm .doe button{position:static;min-height:44px;padding:6px 14px;border:2px solid #1a1712;border-radius:5px;background:#fffdf6;color:#1a1712;font:700 18px/1 var(--kop);cursor:pointer}#introfilm .doe .over kbd{font-size:13px;border-width:1px;margin-left:4px}#introfilm .doe .pauze{width:48px;padding:0;display:grid;place-items:center}#introfilm .pauze svg{width:24px;height:24px}
+#introfilm .pauze :is(.s,.o),#introfilm.staat .pauze .p,#introfilm.uit .pauze .s{display:none}#introfilm.staat:not(.uit) .pauze .s,#introfilm.uit .pauze .o{display:block}#introfilm.uit .doe .over{background:var(--rood);border-color:var(--rood);color:#fff}
+#introfilm.uitleg .speel{bottom:calc(50% + var(--strook)/2)}
+@media(max-aspect-ratio:10/11){#introfilm.uitleg{--strook:176px}#introfilm .strook{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding-left:10px;padding-right:10px}#introfilm .delen{grid-column:1;gap:4px}#introfilm .delen button{font-size:16px;padding-left:2px;padding-right:2px}#introfilm.uitleg .zin{height:auto;margin:0;padding:0;font-size:25px}#introfilm .doe{justify-content:center}#introfilm.uitleg video{aspect-ratio:auto}}
+/* een telefoon die ligt (Jeroen, 1-1-2027, telefoon). De introfilm vult het scherm: er mag hooguit een zevende van de breedte af. Is het scherm nog lager dan de film (met de adresbalk in beeld), dan gaat er bijna niets van de hoogte af en komt er een rand opzij, anders valt het scorebord weg. Bij het uitlegfilmpje staat de strook naast het beeld, zodat de film de hele hoogte krijgt */
+@media(max-height:520px) and (min-aspect-ratio:10/11){
+#introfilm{container-type:size;--ra:max(18px,env(safe-area-inset-right));--li:max(18px,env(safe-area-inset-left))}
+#introfilm:not(.uitleg){grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#introfilm:not(.uitleg) .doek{position:static;--past:min(100cqw,calc(100cqh*1920/816));width:min(max(100cqw,calc(100cqh*1920/816)),calc(var(--past)*var(--meer,1.16)))}
+#introfilm:not(.uitleg) .zin{left:max(4%,var(--li));right:max(4%,var(--ra));font-size:clamp(19px,3vw,26px)}#introfilm .zin.jaar{font-size:clamp(48px,9vw,80px)}#introfilm:not(.uitleg) .zin.baan{font-size:clamp(22px,3.6vw,32px)}
+#introfilm .over{right:var(--ra);bottom:max(16px,env(safe-area-inset-bottom))}
+#introfilm.uitleg{--kolom:164px;grid-template:minmax(0,1fr)/auto minmax(var(--kolom),1fr);place-items:center stretch}
+#introfilm.uitleg .doek{width:min(calc(100cqw - var(--kolom)),calc(100cqh*16/9))}
+#introfilm .strook{display:flex;flex-direction:column;align-items:stretch;gap:8px;height:100%;box-sizing:border-box;padding:8px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) 0;border-top:0;border-left:4px solid var(--geel)}
+#introfilm .delen{flex-direction:column;gap:3px;align-self:stretch}#introfilm .delen button{flex:none;min-height:0;height:29px;padding:2px 8px 5px 10px;border-radius:0 7px 7px 0;font-size:16px;text-align:left}
+#introfilm.uitleg .zin{flex:1;display:block;align-content:center;padding:0 0 0 8px;text-align:center;font-size:17px;line-height:1.16;text-wrap:balance}
+#introfilm .doe{justify-content:center;padding-left:8px}#introfilm .doe button{min-height:40px}#introfilm .doe .over{font-size:16px;padding:6px 12px}#introfilm .doe .pauze{width:44px}
+#introfilm.uitleg .speel{left:calc((100% - var(--kolom))/2);bottom:50%}
+}
+:root[data-tv] #introfilm.uitleg{--strook:150px}:root[data-tv] #introfilm.uitleg .zin{font-size:44px}:root[data-tv] #introfilm .delen button{font-size:24px;min-height:44px}:root[data-tv] #introfilm.uitleg .doe .over{font-size:24px;min-height:56px}
+@media(max-height:520px) and (min-aspect-ratio:1920/816){#introfilm{--meer:1.05}}
+/* de kaart met het uitlegfilmpje bovenaan de handleiding, en de knop op het beginscherm */
+.hfilm{display:block;width:100%;max-width:560px;min-height:0;margin:14px 0 20px;padding:0;border:2px solid #1a1712;border-radius:8px;overflow:hidden;background:#f4e6b2;color:#1a1712;text-align:left;cursor:pointer}
+.hfilm img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#3c5a3a;margin:0}
+.hfilm span{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;padding:10px 14px 12px;border-top:4px solid var(--geel);font:600 18px/1.25 var(--kop)}
+.hfilm svg{grid-row:1/3;width:46px;height:46px;padding:11px 9px 11px 13px;border-radius:50%;background:var(--rood);color:#fff}
+.hfilm b{font:400 clamp(20px,5vw,26px)/1.1 "Alfa Slab One",Rockwell,serif}
+.hfilm:hover{border-color:var(--rood)}.hfilm:focus-visible{outline:3px solid #2d5fd0;outline-offset:3px}
