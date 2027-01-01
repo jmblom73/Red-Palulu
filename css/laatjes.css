@@ -1,0 +1,48 @@
+/* Instellingen in vijf laatjes (js/laatjes.js): een ladekast uit het clubhuis, met een naamkaartje en een kommetje om aan te trekken */
+#instelin .boven { padding-top:6px }
+#instelin .keuze.mix { grid-template-columns:minmax(64px,auto) minmax(0,1fr) auto }
+#instelin .keuze.mix.uit input { opacity:.45 }
+#instelin .keuze.mix input[type=range] { width:100%;min-width:0 }
+#instelin .keuze.mix .klein { grid-column:1/-1 }
+.ladekast { --front1:#2f6b46;--front2:#23543a;--naad:#123322;--koper1:#e6c069;--koper2:#a87a26;--opfront:#f3efdc;margin:12px 0 0;border:2px solid var(--naad);border-radius:6px;overflow:hidden;background:var(--naad) }
+.laatje+.laatje { border-top:2px solid var(--naad) }
+:root:not(#k#k#k#k#k) .ladekast .lade { all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) 38px;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px;color:var(--opfront);background:linear-gradient(var(--front1),var(--front2));box-shadow:inset 0 1px 0 rgb(255 255 255/.22),inset 0 -2px 0 rgb(0 0 0/.18) }
+.ladekast .lade b { font:400 17px/1.15 var(--titel,var(--kop));color:#1f1a10;background:#fdf7e1;padding:5px 11px 6px;border:2px solid var(--koper2);border-radius:2px;box-shadow:0 1px 0 rgb(0 0 0/.35),inset 0 0 0 1px #fff }
+.ladekast .lade small { font:500 14px/1.25 var(--tekst,inherit);opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right }
+.ladekast .lade i { justify-self:end;width:38px;height:17px;border-radius:3px 3px 19px 19px;background:linear-gradient(var(--koper1),var(--koper2));box-shadow:0 2px 2px rgb(0 0 0/.4),inset 0 2px 0 rgb(255 255 255/.45);transition:transform .15s }
+.ladekast .lade:hover { filter:brightness(1.08) }
+.ladekast .lade:focus-visible { outline:3px solid var(--geel);outline-offset:-4px }
+.ladekast .laatje.open .lade { box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 5px 9px rgb(0 0 0/.35);position:relative;z-index:1 }
+.ladekast .laatje.open .lade i { transform:translateY(5px) }
+.ladein { background:var(--papier);color:var(--inkt);padding:12px 14px 14px;box-shadow:inset 0 9px 10px -7px rgb(0 0 0/.4) }
+.ladein h4,.vierkies h4 { font:700 15px var(--kop);letter-spacing:.02em;color:var(--grijs);margin:16px 0 2px;padding-top:10px;border-top:2px solid var(--lijn) }
+.ladein h4:first-child { margin-top:0;padding-top:0;border-top:0 }
+.ladein>h4+.keuze { border-top:0 }
+.ladein h3 { margin-top:4px }
+.ladein section { border-top:2px solid var(--lijn);margin-top:14px;padding-top:12px }
+.ladein section:first-child { border-top:0;margin-top:0;padding-top:0 }
+#instelin .onderkast { margin-top:14px }
+:root:not(#k#k) #instelin .onderkast button { min-height:38px;font-size:15px;padding:4px 12px }
+.vierkies h4 { border-top:0;margin:12px 0 4px;padding:0 }
+#instelin .vierkies button:disabled { opacity:.45 }
+#instelin .vierklaar { margin-top:18px }
+/* op een telefoon past alles in één scherm */
+@media (max-width:600px) { #instelin .boven { padding-top:0;margin-top:0 } #instelin .boven .keuze { padding:5px 0 } :root:not(#k#k#k#k#k) .ladekast .lade { gap:9px;min-height:47px;padding-block:5px } .ladekast .lade small { font-size:13px } .ladekast { margin-top:8px } #instelin .onderkast { margin-top:10px } }
+@media (prefers-reduced-motion:reduce) { .ladekast .lade i { transition:none } }
+:root[data-menu=televisie] .ladekast { --front1:#2b56a8;--front2:#1c3c7d;--naad:#0c1c40;--koper1:#f4f6fb;--koper2:#9aa8c8;--opfront:#eef3ff;border-radius:0 }
+:root[data-menu=reling] .ladekast { --front1:#fff;--front2:#eef1ee;--naad:#b9c4bb;--koper1:#e2574e;--koper2:#b0241c;--opfront:#26332a;border-radius:10px }
+:root[data-menu=reling][data-kleur=donker] .ladekast { --front1:#33403a;--front2:#28332e;--naad:#151c18;--opfront:#eef3ef }
+[data-tv] .ladekast .lade { min-height:64px }
+[data-tv] .ladekast .lade b { font-size:21px }
+[data-tv] .ladekast .lade small { font-size:18px }
+/* telefoon op zijn kant: de vier links, de kast rechts */
+@media (orientation:landscape) and (max-height:480px) {
+  :root:not([data-tv]) #instel:has(.ladekast)>div { width:min(820px,100%) }
+  :root:not([data-tv]) #instel header { padding-block:6px }
+  :root:not([data-tv]) #instelin:has(.ladekast) { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:max-content;gap:0 20px;align-items:start }
+  :root:not(#k#k#k#k#k):not([data-tv]) .ladekast .lade { min-height:42px;padding-block:3px;gap:9px }
+  :root:not([data-tv]) .ladekast .lade small { font-size:13px }
+  :root:not([data-tv]) #instelin .ladekast { margin-top:10px }
+  :root:not([data-tv]) #instelin .onderkast { grid-column:1/-1 }
+  #instelin .boven .keuze { padding:4px 0 }
+}
