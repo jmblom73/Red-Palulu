@@ -94,7 +94,9 @@ self.Bijzonder = (() => {
     for (const h of eigen) { const s = tijd(h, z.t), i = over.map((x, j) => [Math.abs(x - s), j]).sort((a, b) => a[0] - b[0])[0][1]; over.splice(i, 1); }
     N.x = zoek(l, [...over, ...plek.slice(4)], z.t).map(kopie);
     const team = [...N.e, ...N.x.slice(0, 4 - eigen.length).map(h => h.id)], bank = [...kandidaten(S, z, 'ploeg').slice(4).map(h => h.id), ...N.x.slice(4 - eigen.length).map(h => h.id)]; N.nl = LOT(team); N.bank = bank;
-    const wij = team.map(id => tijd(N.x.find(h => h.id === id) || S.honden.find(h => h.id === id), z.t)).sort((a, b) => a - b), namen = bezet(S), mads = (S.riv.reuA || []).find(h => h.id === 'mads' && Spel.startklaar(S, [h]).length), wil = wij.map(x => x - BIJZ.zwaar + rnd(-.05, .05)), kapitein = mads && Math.abs(tijd(mads, z.t) - wil[0]) < .22 ? kopie(mads) : null;
+    const wij = team.map(id => tijd(N.x.find(h => h.id === id) || S.honden.find(h => h.id === id), z.t)).sort((a, b) => a - b), namen = bezet(S), belg = (S.riv.reuA || []).find(h => h.vast && h.land === 'B' && Spel.startklaar(S, [h]).length) /* Mads, en vanaf 1993 zijn zoon Mikkel: Belgen, dus altijd in deze ploeg (Jeroen, 1-1-2027) */, wil = wij.map(x => x - BIJZ.zwaar + rnd(-.05, .05)), kapitein = belg ? kopie(belg) : null;
+    // is hij sneller of trager dan de plek vraagt, dan maken de andere drie dat samen goed: zo blijft de ploeg even sterk
+    if (kapitein) { const d = clamp((tijd(kapitein, z.t) - wil[0]) / 3, -.12, .12); for (let i = 1; i < wil.length; i++) wil[i] -= d; }
     const zij = Array.from({ length: 24 }, (_, i) => { const h = Spel.rivaal(i % 2 ? 'reu' : 'teef', i % 5 ? 'A' : 'B', z.t, namen, 'B', i % 3 * 2 - 3); h.moe = 0; return h; }), be = [...(kapitein ? [kapitein] : []), ...zoek(zij, kapitein ? wil.slice(1) : wil, z.t)];
     N.x.push(...be); N.be = LOT(be.map(h => h.id)); N.d = [];
   }

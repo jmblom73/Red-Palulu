@@ -609,8 +609,15 @@ RAND = { o, rand }; rand.forEach(v => { const x = P[v * 3], y = P[v * 3 + 1], z 
     return m;
   }
 
+  // de huid van een ras in stukjes klaarzetten, zodat het beginscherm niet stilstaat terwijl de 3D-vormen binnenkomen (js/later.js). vormen() neemt hem daarna over
+  const KLAAR = {};
+  function* vormStap(ras = 'whippet') {
+    const q = Kwaliteit.d, sl = [ras, q.hond, q.fijn].join(), s = huidStap(q.hond, q.fijn); let pr = null, r; if (KLAAR[sl]) return;
+    for (; ;) { if (G[ras]) return; const o = PR, a = AI; AI = isAi(ras); zetLijf(AI ? ras : 'ai'); VAK = q.hond > .014 ? VAKG : VAKF; PR = pr ||= delen(ras); try { r = s.next(); } finally { PR = o; AI = a; } if (r.done) break; yield; }
+    KLAAR[sl] = r.value;
+  }
   function vormen(ras = 'whippet') {
-    if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; AI = isAi(ras); zetLijf(AI ? ras : 'ai'); try { PR = delen(ras); const huid = bouwHuid(q.hond, q.fijn), dek = inVorm(bouwDek(q.hond < .006), M); inVorm(huid, M); let schil = null;
+    if (G[ras]) return G[ras]; const M = RAS[ras], q = Kwaliteit.d; AI = isAi(ras); zetLijf(AI ? ras : 'ai'); try { PR = delen(ras); const sl = [ras, q.hond, q.fijn].join(), huid = KLAAR[sl] || bouwHuid(q.hond, q.fijn); delete KLAAR[sl]; const dek = inVorm(bouwDek(q.hond < .006), M); inVorm(huid, M); let schil = null;
     if (q.schil) { const b = inVorm(bouwHuid(q.schilnet, .0034), M); schil = new THREE.InstancedBufferGeometry(); for (const k in b.attributes) schil.setAttribute(k, b.attributes[k]); schil.setIndex(b.index); schil.setAttribute('laag', new THREE.InstancedBufferAttribute(new Float32Array([...Array(q.schil)].map((_, i) => (i + 1) / q.schil)), 1)); schil.instanceCount = q.schil; }
     const [band, ring] = bouwBand(M, q.fijn ? 72 : 44), tvOor = g => q.zuinig ? grover(g, q.zuinig > 1 ? .009 : .006) : g; return G[ras] = { huid, schil, dek, band, ring, korf: opKop(AI ? korfAi() : korf(), M), korfdik: opKop(AI ? korfAi(2.1) : korf(2.1), M), oren: tvOor(oorKleur(opKop(AI ? schelp(voegSamen([oorKop(1), oorKop(-1)])) : voegSamen([oor(1), oor(-1)]), M))), oog: new THREE.SphereGeometry(.0107, ...(q.zuinig ? [12, 9] : [32, 24])) }; } finally { AI = false; }
   }
@@ -924,5 +931,5 @@ function* lijfjeStap(maat) { const M = RAS.whippet, pr = delen('whippet'), s = h
     const P = [], N = [], A = [], O = [], I = [], v = new THREE.Vector3(), voeg = (m, o) => { const p = m.geometry.attributes.position, ix = m.geometry.index, b = P.length / 3; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); A.push(v.x, v.y, v.z); O.push(o); if (m.isSkinnedMesh) m.applyBoneTransform(i, v); v.applyMatrix4(m.matrixWorld); P.push(v.x, v.y, v.z); } for (let i = 0; i < ix.count; i++) I.push(b + ix.getX(i)); };
     voeg(h.huid, 0); voeg(h.oren, 1); h.weg(); const g = new THREE.BufferGeometry(); for (const [n, l, k] of [['position', P, 3], ['aP', A, 3], ['aO', O, 1]]) g.setAttribute(n, new THREE.Float32BufferAttribute(l, k)); g.setIndex(I); g.computeVertexNormals(); return g;
   }
-  return { scharnier, beeldje, lijfjeStap, hap, maskeer, opnieuw() { duwWeg(); for (const m in KIJK) { KIJK[m].huid.dispose(); KIJK[m].oren.dispose(); delete KIJK[m]; } for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } for (const i in dekTex) { dekTex[i].dispose(); delete dekTex[i]; } const h = HAARTEX.value; if (h.image?.src) { h.anisotropy = Math.min(8, Kwaliteit.d.an); h.needsUpdate = true; } }, Hond, vormen, dekTextuur, BONES };
+  return { scharnier, beeldje, lijfjeStap, vormStap, hap, maskeer, opnieuw() { duwWeg(); for (const m in KIJK) { KIJK[m].huid.dispose(); KIJK[m].oren.dispose(); delete KIJK[m]; } for (const r in G) { Object.values(G[r]).forEach(g => g && g.dispose()); delete G[r]; } for (const i in dekTex) { dekTex[i].dispose(); delete dekTex[i]; } const h = HAARTEX.value; if (h.image?.src) { h.anisotropy = Math.min(8, Kwaliteit.d.an); h.needsUpdate = true; } }, Hond, vormen, dekTextuur, BONES };
 })();

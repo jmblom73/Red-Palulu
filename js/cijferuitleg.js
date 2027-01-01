@@ -368,10 +368,10 @@ KENNELMAX|Zo veel honden passen er in je kennel. Honden met pensioen tellen niet
 DEG.half|Zo veel degradatiepunten krijgt een hond die in de halve finale blijft steken.|Een hond zakt sneller een klasse.
 DEG.her|Zo veel degradatiepunten krijgt een hond die na de herkansing klaar is.|Een hond zakt sneller een klasse.
 GRENS.*|Een hond die groter is dan dit, loopt in de vrije klasse. Daar zijn geen prijzen.|Minder honden zijn te groot.
-MADSKOMT|Op zo veel van de wedstrijden is Mads er. Op een kampioenschap altijd.|Je komt hem vaker tegen.
+MADSKOMT|Op zo veel van de wedstrijden is Mads er. Op een internationaal kampioenschap altijd, en op een Nederlands kampioenschap nooit: hij is een Belg.|Je komt hem vaker tegen.
 RIVALEKOMT|Op zo veel van de wedstrijden is Tineke er. Op een kampioenschap altijd.|Lotje komt haar vaker tegen.
 ESMEEKOMT|Op zo veel van de wedstrijden is Esmée er. Op een kampioenschap altijd.|Lotje komt haar vaker tegen.
-JONGKOMT|Op zo veel van de wedstrijden zijn Evi, Tinka en Mikkel er, elk apart. Op een kampioenschap altijd.|Je komt ze vaker tegen.
+JONGKOMT|Op zo veel van de wedstrijden zijn Evi, Tinka en Mikkel er, elk apart. Op een kampioenschap altijd, maar Mikkel is een Belg en loopt niet in een Nederlands kampioenschap.|Je komt ze vaker tegen.
 RIVALEDOM|In dit deel van haar rennen wil Tineke niet om een ander heen en blijft ze binnen lopen.|Ze zit vaker vast en wint minder.
 TEGENSTAND.licht|Koos je bij het begin voor lichte tegenstanders, dan komt dit bij al hun eigenschappen. Onder nul gaat het eraf.|De tegenstanders zijn sterker.|De tegenstanders zijn zwakker.
 TEGENSTAND.zwaar|Koos je bij het begin voor zware tegenstanders, dan komt dit bij al hun eigenschappen.|De tegenstanders zijn sterker.|De tegenstanders zijn zwakker.

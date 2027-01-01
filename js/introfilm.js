@@ -94,5 +94,7 @@ const Introfilm = (() => {
   const druk = () => { if (vak) F.delen ? vak.classList.contains('uit') ? sluit(1) : pauze() : knop.hidden ? sluit(0) : speel(true, 1); };
   // vanzelf beginnen mag niet bij databesparing, traag internet of 'minder beweging' op het apparaat. De knop Film werkt dan nog wel
   const mag = () => { const c = navigator.connection; return !gezien() && !c?.saveData && !/2g|3g/.test(c?.effectiveType || '') && !matchMedia('(prefers-reduced-motion:reduce)').matches; };
-  return { toon, wacht, sluit, druk, sprong, get mag() { return mag(); }, get gezien() { return gezien(); }, get aan() { return !!vak; }, _test: { ZINNEN, UITLEG, DELEN, get film() { return film; }, get chip() { return chip; }, set chip(v) { chip = v; }, set laatst(v) { laatst = v; } } };
+  return { toon, wacht, sluit, druk, sprong, get mag() { return mag(); }, get gezien() { return gezien(); }, get aan() { return !!vak; },
+    // heeft de film de lijn nog nodig? Dan wacht de rest van het spel met binnenkomen (js/later.js), anders hapert hij op een trage telefoon. Genoeg is 15 seconden vooruit, of de browser die zelf stopt met ophalen
+    get honger() { const f = film; if (!vak || !f || f.ended || f.error || f.networkState === 1) return false; const t = f.currentTime, b = f.buffered; let e = 0; for (let i = 0; i < b.length; i++) if (b.start(i) <= t + .3) e = Math.max(e, b.end(i)); return e < Math.min((f.duration || 60) - .5, t + 15); }, _test: { ZINNEN, UITLEG, DELEN, get film() { return film; }, get chip() { return chip; }, set chip(v) { chip = v; }, set laatst(v) { laatst = v; } } };
 })();

@@ -115,11 +115,26 @@ const Verslag = (() => {
     }
     return { delen };
   }
+  /* ---------- waar bleef de tijd? Punt 5 van de werklijst. Jeroen koos dat in het rapport (1-1-2027): "Na een ren lees je waar je hond tijd verloor. Daar komt één knop bij, en die zet de training klaar die daarbij helpt."
+     Per stuk van de baan: hoeveel seconden de hond daar verloor (plus) of won (min) op de winnaar. Won hij zelf, dan op nummer twee. Bij elkaar zijn de stukken precies het verschil in de uitslag.
+     k = waardoor het kwam: start, bocht, recht, adem (de adem was op), gedrang (zat klem) of duw. HELP: welke eigenschap daarbij hoort, en welke training ---------- */
+  const HELP = { start: ['start', 'bal'], recht: ['top', 'bal'], bocht: ['bocht', 'bocht'], adem: ['duur', 'fiets'], gedrang: ['inzicht', 'samen'], duw: ['sterk', 'sok'] };
+  function tijd(K, d) {
+    if (!d.f || d.storen || d.hink || !K.band) return null; const u = K.uitslag().filter(x => x.f && !x.storen), wint = u[0] === d, r = wint ? u[1] : u[0]; if (!r || r === d) return null;
+    const b = K.band, X = {}; Spel.BAND.forEach((k, m) => { X[k] = m; }); const hs = x => Math.round(x * 100), ij = (x, s) => { const l = b.d; for (let j = 1; j < l.length; j++) if (l[j][x.i][X.s] >= s) return j; return l.length - 1; };
+    const op = (x, s) => { const j = ij(x, s), z = b.d[j][x.i][X.s], a = b.d[j - 1][x.i][X.s]; return z > a ? b.t[j - 1] + (b.t[j] - b.t[j - 1]) * Math.min(1, (s - a) / (z - a)) : b.t[j]; }; // het moment waarop een hond bij s meter was
+    const st = stukken(K); let was = 0; const som = {}, aantal = {}, l = st.map((q, n) => {
+      const nu = n === st.length - 1 ? hs(d.f) - hs(r.f) : hs(op(d, q.tot) - op(r, q.tot)), t = nu - was, ja = n ? ij(d, q.van) : 0, jz = Math.max(ja, n === st.length - 1 ? ij(d, K.sFin) : ij(d, q.tot)), v = (j, k) => b.d[j][d.i][X[k]] || 0; was = nu;
+      let e = 1; for (let j = ja; j <= jz; j++) e = Math.min(e, v(j, 'e')); const klem = v(jz, 'ingesloten') - v(ja, 'ingesloten'), duw = K.log.some(x => x.i === d.i && x.denk === 'stoot' && x.duw && x.t >= b.t[ja] && x.t <= b.t[jz]);
+      const k = klem > Math.max(1, .25 * (b.t[jz] - b.t[ja])) ? 'gedrang' : duw ? 'duw' : !n ? 'start' : e < .12 ? 'adem' : q.b && n < st.length - 1 ? 'bocht' : 'recht'; if (t > 0) { som[k] = (som[k] || 0) + t; aantal[k] = (aantal[k] || 0) + 1; } return { n: q.n, t: t / 100, k };
+    });
+    return { bij: r, wint, l, top: Object.keys(som).sort((a, c) => som[c] - som[a]).map(k => ({ k, s: som[k] / 100, n: aantal[k], e: HELP[k][0], w: HELP[k][1], st: l.filter(q => q.k === k && q.t > 0) })) };
+  }
   /* de slotzin na een gewonnen ren waar verder niets bijzonders aan was. Vroeger stond daar ook na een finale "Precies wat je van deze hond mocht verwachten.", en zo voelt winnen niet.
      o: ronde (3 = finale), voor = seconden voor op de tweede, n = een vast getal per ren, zodat dezelfde ren altijd dezelfde zin houdt */
   const FIN = ['Hier train je het hele jaar voor. Straks een bos bloemen, en vanavond iets extra\'s in de bak.', 'Een finale winnen went nooit. Straks sta je op de foto, met een hond die alleen naar huis wil.', 'De finale gewonnen. Bel vanavond iedereen op, ook wie er niets van weet.', 'Eerste in de finale. De omroeper moest het twee keer zeggen, zo hard werd er geklapt.'],
     NEUS = ['Eerste, op een neuslengte. Zo krap mag het ook.', 'Het scheelde bijna niets, en het viel jouw kant op.', 'Pas op de finishfoto zag je wie er won. Jij dus.'], RUIM = ['Ruim voor de rest. Aan de reling werd er al geklapt voordat de tweede binnen was.', 'Met zoveel voorsprong kon je rustig gaan staan kijken.', 'Zo ver voor de rest, daar praten ze in de kantine nog over.'], GEWOON = ['Netjes gewonnen. Daar kwam je voor.', 'Eerste over de streep, en dat voelt elke keer weer goed.', 'Gewonnen. Je hond snapt er niets van en wil vooral de haas terug.'];
   function winst(o) { const l = o.ronde === 3 ? FIN : o.voor < .08 ? NEUS : o.voor > .55 ? RUIM : GEWOON; return l[Math.abs(Math.round(o.n || 0)) % l.length]; }
-  return { maak, stukken, winst };
+  return { maak, stukken, winst, tijd, HELP };
 })();
 if (typeof module !== 'undefined') module.exports = Verslag;
