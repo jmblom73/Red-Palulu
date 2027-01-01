@@ -48,26 +48,26 @@ const Familie = (() => {
   const dagT = t => new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long' }).format(new Date(t)), samen = l => l.length < 2 ? l[0] || '' : `${l.slice(0, -1).join(', ')} en ${l.at(-1)}`;
   function maak(o) {
     const { esc, $ } = o; let blad = '', start = 0; const naarBoven = () => { const b = $('boek').querySelector('.blad'); if (b) b.scrollTop = 0; };
-    const G = Object.assign(Object.create(o) /* niet kopiëren: S en hud zijn elke keer anders */, { naarHub() { LINK?.stil(); blad = 'hub'; $('uitslag').hidden = true; o.toon3d(); o.teken(); naarBoven(); }, ververs(toon) { if (toon) o.toon3d(); o.teken(); }, naarBoven });
-    const BANK = Bank.maak(G), LINK = typeof FamilieRen === 'undefined' ? null : FamilieRen.maak(G);
+    const G = Object.assign(Object.create(o) /* niet kopiëren: S en hud zijn elke keer anders */, { naarStand(t, j) { LINK?.stil(); BANK.stil(); blad = 'stand'; STAND.in(j); if (t) STAND.krijg(t); $('uitslag').hidden = true; o.toon3d(); o.teken(); naarBoven(); STAND.wijs(); }, naarHub() { LINK?.stil(); blad = 'hub'; $('uitslag').hidden = true; o.toon3d(); o.teken(); naarBoven(); }, ververs(toon) { if (toon) o.toon3d(); o.teken(); }, naarBoven });
+    const BANK = Bank.maak(G), LINK = typeof FamilieRen === 'undefined' ? null : FamilieRen.maak(G), STAND = typeof FamilieStand === 'undefined' ? null : FamilieStand.maak(G);
     const kaart = (doe, t, n, x, id, w = '') => `<button id="${id}" data-doe="${doe}"${w ? ` data-w="${w}"` : ''}>${t}<span class="op"><b>${n}</b><small>${x}</small></span></button>`;
     const vak = () => `<section class="vrij famvak"><h2>Met de familie</h2><p>Met zes op de bank, of ieder thuis met een link.</p><div class="rij"><button data-doe="familie" id="v-fam">Samen spelen met de familie</button></div></section>`;
     function hub() {
-      const a = lees().avonden.slice(-3).reverse(), bezig = BANK.bezig;
+      const a = STAND ? [] : lees().avonden.slice(-3).reverse(), bezig = BANK.bezig;
       o.boek(`<h1>Met de familie</h1><p>Niets telt mee voor je kennel. Alleen voor de eer.</p>
       <div class="train beginrij famrij">${kaart('bankin', TEK.bank, 'Met zes op de bank', bezig ? `Jullie zijn bezig. ${bezig}` : 'Ieder kiest een dek. Vijf rennen, en dan de beker van de avond. Voor 1 tot en met 6 personen.', 'fam-bank')}${LINK && !o.TV() /* daar kun je geen berichtje sturen of openen */ ? kaart('linkin', TEK.link, 'Familieren met een link', LINK.regel(), 'fam-link') : ''}${kaart('week', TEK.week, 'Ren van de week', 'Iedereen loopt deze week dezelfde ren. Wie is het snelst?', 'fam-week')}${kaart('famduo', TEK.duo, 'Met twee aan het stuur', 'Twee spelers op één scherm, elk met een eigen hond en eigen knoppen.', 'fam-duo')}</div>
-      ${a.length ? `<section class="vrij"><h2>De laatste avonden</h2><ul class="famavond">${a.map(q => `<li><span>${dagT(q.t)}</span><b>${esc(samen(q.w))}</b><em>${q.l.find(x => x[0] === q.w[0])?.[1] ?? ''} punten</em></li>`).join('')}</ul></section>` : ''}
+      ${STAND ? STAND.vak() : ''}${a.length ? `<section class="vrij"><h2>De laatste avonden</h2><ul class="famavond">${a.map(q => `<li><span>${dagT(q.t)}</span><b>${esc(samen(q.w))}</b><em>${q.l.find(x => x[0] === q.w[0])?.[1] ?? ''} punten</em></li>`).join('')}</ul></section>` : ''}
       <section><div class="rij"><button data-doe="famuit">${start ? 'Terug naar het beginscherm' : 'Terug naar de vrije modus'}</button></div></section>`, '', false);
     }
     return {
-      vak, get open() { return !!blad; }, /* op de telefoon het hele scherm: tijdens het kiezen moeten alle zes de honden in beeld passen */ get vol() { return blad === 'bank' ? BANK.vol : blad === 'link' && !!LINK.vol; }, get BANK() { return BANK; }, get LINK() { return LINK; },
+      vak, get open() { return !!blad; }, /* op de telefoon het hele scherm: tijdens het kiezen moeten alle zes de honden in beeld passen */ get vol() { return blad === 'bank' ? BANK.vol : blad === 'link' && !!LINK.vol || blad === 'stand' && STAND.vol; }, get BANK() { return BANK; }, get LINK() { return LINK; },
       // wat het scherm over de ren moet weten: welke baan, en of het regent
-      ev: () => (blad === 'bank' ? BANK : blad === 'link' ? LINK : null)?.ev() || null, kop: () => blad === 'bank' ? 'Met zes op de bank' : blad === 'link' ? 'Familieren' : 'Met de familie',
-      scherm() { if (blad === 'bank') return BANK.scherm(); if (blad === 'link') return LINK.scherm(); return hub(); }, toon() { const l = (blad === 'bank' ? BANK : blad === 'link' ? LINK : null)?.honden() || []; if (l.length) o.toonH(l[0], l.slice(1)); else o.toonH(o.lotje(), []); },
-      in(van) { start = van ? 1 : 0; blad = 'hub'; }, sluit() { blad = ''; BANK.stil(); LINK?.stil(); strip(null); }, link(tekst) { if (!LINK) return; blad = 'link'; LINK.krijg(tekst); }, naarLink() { blad = 'link'; },
+      ev: () => (blad === 'bank' ? BANK : blad === 'link' ? LINK : null)?.ev() || null, kop: () => blad === 'bank' ? 'Met zes op de bank' : blad === 'link' ? 'Familieren' : blad === 'stand' ? 'De familiestand' : 'Met de familie',
+      scherm() { if (blad === 'bank') return BANK.scherm(); if (blad === 'link') return LINK.scherm(); if (blad === 'stand') return STAND.scherm(); return hub(); }, toon() { const l = (blad === 'bank' ? BANK : blad === 'link' ? LINK : null)?.honden() || []; if (l.length) o.toonH(l[0], l.slice(1)); else o.toonH(o.lotje(), []); },
+      in(van) { start = van ? 1 : 0; blad = 'hub'; }, sluit() { blad = ''; BANK.stil(); LINK?.stil(); strip(null); }, link(tekst) { if (STAND && /stand=/.test(tekst)) return G.naarStand(tekst); if (!LINK) return; blad = 'link'; LINK.krijg(tekst); }, naarLink() { blad = 'link'; },
       // een stap terug. Waar: dan is dit blad dicht en gaat het scherm zelf verder
-      terug() { if (blad === 'hub') { blad = ''; return true; } if ((blad === 'bank' ? BANK : LINK).terug()) return false; G.naarHub(); return false; }, get start() { return start; },
-      DOE: { bankin() { blad = 'bank'; BANK.in(); }, linkin() { blad = 'link'; LINK.in(); }, famhub: G.naarHub, ...BANK.DOE, ...(LINK?.DOE || {}) }
+      terug() { if (blad === 'hub') { blad = ''; return true; } if ((blad === 'bank' ? BANK : blad === 'stand' ? STAND : LINK).terug()) return false; G.naarHub(); return false; }, get start() { return start; },
+      DOE: { bankin() { blad = 'bank'; BANK.in(); }, linkin() { blad = 'link'; LINK.in(); }, famhub: G.naarHub, famstand() { G.naarStand(); }, ...BANK.DOE, ...(LINK?.DOE || {}), ...(STAND?.DOE || {}) }
     };
   }
   return { T, MAXNAAM, schoon, lees, bewaar, onthoud, voorstel, avond, fit, schud, dicht, weer, strip, stap, samen, dagT, maak, wis() { D = null; try { localStorage.removeItem(SL); } catch (e) { /* dan niet */ } }, _: { vers() { D = null; }, get L() { return L; } } };

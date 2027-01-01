@@ -1,0 +1,27 @@
+/* De familiestand (js/familiestand.js): een lijst op de koelkast. In elke stijl hetzelfde, want het is een ding en geen menu */
+.fskoel{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:6px 22px;max-width:760px;box-sizing:border-box;margin:14px 0 12px;padding:24px 44px 22px 16px;border-radius:16px 10px 10px 16px;color:#1a1712;background:radial-gradient(120% 60% at 20% 0,#fff,#fff0 70%),linear-gradient(100deg,#f2f4ef,#e2e7e1 60%,#cfd7d1);box-shadow:inset 0 0 0 2px #b9c2bb,inset 0 -3px 0 2px #a9b3ab,0 3px 10px #0004}
+.fskoel:after{content:"";position:absolute;right:13px;top:22px;bottom:22px;width:13px;max-height:190px;border-radius:7px;background:linear-gradient(90deg,#7f8a86,#f6f9f8 35%,#aeb8b4 62%,#6f7975);box-shadow:2px 3px 5px #0005}
+.fsblad{position:relative;flex:1 1 300px;min-width:0;max-width:520px;padding:16px 14px 12px;color:#1a1712;background:linear-gradient(#8fb0d055 1px,#0000 1px) 0 0/100% 17px,linear-gradient(90deg,#8fb0d055 1px,#0000 1px) 0 0/17px 100%,#fdfbf4;box-shadow:0 2px 7px #0004;transform:rotate(-.7deg)}
+.fsblad:before,.fsblad:after,.fsbrief:before{content:"";position:absolute;top:-9px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffffffb0 0 12%,#fff0 34%),#c4161f;box-shadow:1px 2px 3px #0007}
+.fsblad:before{left:14px}.fsblad:after{right:14px;background:radial-gradient(circle at 36% 30%,#ffffffb0 0 12%,#fff0 34%),#1d57b8}
+:root:not(#k#k#k#k) .fsblad h2{all:unset;display:block;padding:2px 0 7px;font:800 24px/1.1 var(--kop);color:#1a1712;text-transform:none;letter-spacing:0}
+:root:not(#k#k#k#k) .fslijst{all:unset;display:block;list-style:none}
+:root:not(#k#k#k#k) .fslijst li{all:unset;display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:0 8px;align-items:center;padding:5px 0;color:#1a1712;border-top:1px solid #1a171230}
+.fslijst em{font:800 22px/1 var(--kop);font-style:normal;color:#1d4f9c}.fslijst b{display:block;font:800 20px/1.1 var(--kop);overflow-wrap:anywhere}.fslijst strong{font:800 27px/1 var(--kop);font-variant-numeric:tabular-nums}
+.fslijst i{display:block;height:9px;margin:4px 0 1px;border-radius:5px 3px 6px 4px;background:linear-gradient(#1d4f9c,#1d4f9c) no-repeat 0 0/var(--b) 100%,#1a17121a}.fslijst li:first-child i{background-image:linear-gradient(#c4161f,#c4161f)}
+.fslijst small{display:block;font:500 14px/1.3 Barlow,sans-serif;color:#3d3830}
+:root:not(#k#k#k#k) .fsbrief{position:relative;flex:0 1 210px;box-sizing:border-box;margin:10px 0 0;padding:17px 14px 14px;background:linear-gradient(170deg,#fbe98a,#f3d95c);color:#1a1712;font:600 16px/1.35 Barlow,sans-serif;box-shadow:1px 3px 7px #0004;transform:rotate(1.6deg)}
+.fsbrief:before{left:calc(50% - 10px);background:radial-gradient(circle at 36% 30%,#ffffff90 0 12%,#fff0 34%),#17171a}
+.fshub .fskoel{margin-top:6px}.fsjaren{margin:6px 0}#fs-hoe:empty{display:none}
+.fsbeker{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:6px 18px;align-items:center}.fsbeker img{width:100%;height:auto}.fsbeker h2{margin-top:0}
+.fsplaat{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.fsplaat li{padding:4px 10px 5px;border-radius:3px;background:linear-gradient(160deg,#f3dc93,#c79a3a);color:#2a1c05;box-shadow:inset 0 0 0 1px #8a6420;font-weight:600}
+.fsren{list-style:none;margin:8px 0 0;padding:0}.fsren li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.fsren span{font-size:15px}.fsren small{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+:root:not(#k#k) .fsren button{min-height:40px;padding:4px 10px;font-size:14px}.fslos{align-items:center}.fsregel{font-weight:600}div.fsregel{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:10px 0}div.fsregel p{margin:0}:root:not(#k#k) div.fsregel button{flex:none}
+.fsscan{display:grid;gap:6px;justify-items:center}.fsscan>div{justify-self:stretch}.fsscan .qr{display:block;width:100%;max-width:min(560px,62vh);height:auto;border-radius:8px}
+/* de uitreiking */
+.fspak img,.fsuitr .zbpodium img{filter:drop-shadow(0 6px 10px #0006)}.fspak{display:flex;justify-content:center}.fspak img{width:min(62%,230px);height:auto;margin:-22px 0 2px}
+.fsuitr .zbpodium .zits{width:112px}.fsuitr .in{text-align:center}
+.fsuit{list-style:none;max-width:380px;margin:12px auto;padding:0;text-align:left}.fsuit li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.fsuit em{font-style:normal}.fsuit strong{font:800 20px/1 var(--kop);font-variant-numeric:tabular-nums}
+@media(max-width:620px){.fsbeker{grid-template-columns:minmax(0,112px) minmax(0,1fr)}:root:not(#k#k#k#k) .fsbrief{flex-basis:230px;margin-top:14px}}
+@media(orientation:landscape) and (max-height:520px){:root:not([data-tv]) .fsscan{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;align-items:center}:root:not([data-tv]) .fsscan .qr{max-width:min(100%,70vh)}:root:not([data-tv]):not(#k#k#k#k) .fsscan h1{font-size:25px}:root:not([data-tv]) .fsscan p{font-size:15px}.fspak img{width:150px}}
+[data-tv] .fslijst b{font-size:25px}[data-tv] .fslijst em{font-size:26px}[data-tv] .fslijst strong{font-size:32px}[data-tv] .fslijst small{display:none}[data-tv] .fsblad{max-width:none}:root[data-tv]:not(#k#k#k#k) .fsbrief{font-size:19px;flex-basis:250px}

@@ -122,7 +122,7 @@ self.Woorden = (() => {
 
   /* ---------- stippellijntjes: het eerste woord van elke soort per scherm, alleen in lopende tekst ---------- */
   const BIJ = Object.entries(LIJST).flatMap(([id, w]) => w.r.split('|').map(r => [r, id])).sort((a, b) => b[0].length - a[0].length), ZOEK = new RegExp(`(^|[^\\p{L}\\p{N}-])(${BIJ.map(x => x[0]).join('|')})(?=$|[^\\p{L}\\p{N}-])`, 'giu'), WELK = BIJ.map(([r, id]) => [new RegExp(`^(?:${r})$`, 'iu'), id]), welk = x => WELK.find(q => q[0].test(x))?.[1];
-  const DICHT = 'button,a,summary,h1,h2,h3,h4,h5,label,input,select,textarea,kbd,svg,table,nav,figure,.wrd,.bijnaam,.tape,.krant,.strip,.geenwrd,[data-doe],.wb,.zbbeurt,.jv,.frblad,.frhonden,.frplan,.bankstel,.zbuit,.zbstand', SL = 'red-palulu-woorden-1';
+  const DICHT = 'button,a,summary,h1,h2,h3,h4,h5,label,input,select,textarea,kbd,svg,table,nav,figure,.wrd,.bijnaam,.tape,.krant,.strip,.geenwrd,[data-doe],.wb,.zbbeurt,.jv,.frblad,.frhonden,.frplan,.bankstel,.zbuit,.zbstand,.fskoel,.fsbeker,.fsren,.fsuitr,.fsscan', SL = 'red-palulu-woorden-1';
   let gezien = new Set(); try { gezien = new Set(JSON.parse(localStorage.getItem(SL)) || []); } catch (e) {}
   const aan = () => !self.Tv?.aan && (typeof Instel === 'undefined' || Instel.get('uitleg') !== 'kort');
   function stip(el, tab = '') {
