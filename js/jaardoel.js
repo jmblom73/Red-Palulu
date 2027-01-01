@@ -67,7 +67,7 @@ globalThis.Jaardoel = (() => {
   // i: welk van de drie, of niets voor een jaar zonder doel
   function kies(S, i) { const b = boek(S), q = b.kies; if (!q) return null; delete b.kies; delete b.mis; const d = q.l[i]; if (!d) return null; b.d = { ...d, j: q.j, van: q.half && S.avond !== S.t ? S.t : S.t + 1, a: 0 }; return kijk(S), b.d; }
   // nog geen doel in deze kennel: in de winter, of als er nog genoeg wedstrijden komen. Het eerste seizoen blijft zonder
-  function bij(S) { if (!S || S.vrij || S.oefen || S.einde || S.jd?.kies) return; const j = jaar(S.t); if (winter(S.i)) return vraag(S, seizoen(S.i)); if (!S.jd && j > jaar(KAL[0].t) && KAL.filter(e => e.baan && jaar(e.t) === j && e.t > S.t).length >= JAARDOEL.half) vraag(S, j, 1); }
+  function bij(S) { if (!S || S.vrij || S.oefen || S.einde || S.na || S.jd?.kies) return; const j = jaar(S.t); if (winter(S.i)) return vraag(S, seizoen(S.i)); if (!S.jd && j > jaar(KAL[0].t) && KAL.filter(e => e.baan && jaar(e.t) === j && e.t > S.t).length >= JAARDOEL.half) vraag(S, j, 1); }
   // bij welk seizoen hoort deze winterdag? December hoort bij het jaar erna
   const seizoen = i => { const e = KAL.slice(i).find(q => q.baan); return e ? jaar(e.t) : 0; };
 

@@ -19,7 +19,7 @@ self.Kort = (() => {
     }
     return set;
   }
-  const groot = i => dagen().has(i), aan = S => !!S && !!S.kort && !S.oefen && !S.vrij;
+  const groot = i => dagen().has(i), aan = S => !!S && !!S.kort && !S.na /* na het feest kies je zelf */ && !S.oefen && !S.vrij;
   // mag deze hond dan starten? Een blessure is tegen die tijd misschien over
   const mag = (S, h, e) => { const d = Math.max(0, (e.t - S.t) / DAG); return !Spel.magStarten(h.blessure > 0 && d ? { ...h, blessure: Math.max(0, h.blessure - d) } : h, e, e.t); };
   // ga je hier zelf heen? st.over telt een kampioenschap dat wegviel

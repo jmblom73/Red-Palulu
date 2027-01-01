@@ -19,7 +19,7 @@ const Bandspeler = (() => {
     1996: { b: 'eig-nazit', k: 'BRUILOFT PIET & CORRIE', x: 'Kopie, van oom Piet. Afblijven.', slot: 'Achter de video lag al die jaren een kopie van de bruiloft. Oom Piet wist dat. Hij vond het zo wel rustig.' }
   };
   let G = null, Q = null, beurt = 0, over = null, muz = null, wiebel = 0, hard = 1, doel = 1;
-  const J = () => JAAR[Q.j] || JAAR[1987], esc = s => G.esc(s);
+  const J = () => JAAR[1987 + (Q.j - 1987) % 10] /* na 1996 begint de stapel banden opnieuw */, esc = s => G.esc(s);
 
   /* ---------- geluid: een nummer uit het spel, dat op de oude band een beetje zweeft, en het geruis tussen twee opnamen ---------- */
   function muziekAan() {
@@ -140,7 +140,7 @@ const Bandspeler = (() => {
     else { kaart('slot', `<div class="rol">${kop}<dl>${honden}${mensen}</dl>${eind}</div>`, N); await tot(() => B.op, tk); } if (tk !== beurt) return; einde();
   }
   function einde() {
-    ruis(600); kaart('blauw einde', `<b>EINDE</b><small>${Q.j < 1996 ? `Tot ${Q.j + 1}` : 'Tien jaar, tien banden'}</small>`); doel = 0; const d = $('jb-door'), s = $('jb-stop'); d.innerHTML = '<i aria-hidden="true">◀◀</i> Nog een keer'; d.dataset.w = 'weer'; s.innerHTML = 'Klaar'; el('.jb-video').classList.add('klaar'); s.focus({ preventScroll: true }); Toneel.Geluid.sluiter?.(true);
+    ruis(600); kaart('blauw einde', `<b>EINDE</b><small>${Q.j !== 1996 ? `Tot ${Q.j + 1}` : 'Tien jaar, tien banden'}</small>`); doel = 0; const d = $('jb-door'), s = $('jb-stop'); d.innerHTML = '<i aria-hidden="true">◀◀</i> Nog een keer'; d.dataset.w = 'weer'; s.innerHTML = 'Klaar'; el('.jb-video').classList.add('klaar'); s.focus({ preventScroll: true }); Toneel.Geluid.sluiter?.(true);
   }
   function dicht() {
     beurt++; over?.(); over = null; muziekUit(); removeEventListener('resize', opMaat); Jaarband.dag = 0; Toneel.laadt = false; Toneel.kijker(false); Toneel.stop(); Toneel.venster(null); Toneel.blad = B = null; document.documentElement.classList.remove('jb-aan'); const u = $('uitslag'); u.hidden = true; u.className = ''; u.innerHTML = ''; G.terug(Q.j); Q = null;

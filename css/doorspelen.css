@@ -1,0 +1,17 @@
+/* Doorspelen na het feest (js/doorspelen.js en js/wegenkaart.js). De kaart is een ding en geen menu, dus in elke stijl hetzelfde */
+.wk{position:relative;width:100%;max-width:520px;aspect-ratio:400/385;margin:10px 0 4px;overflow:hidden;border-radius:3px;box-shadow:0 2px 10px #0005;font-family:Barlow,Arial,sans-serif;container-type:inline-size}
+.wkp{position:absolute;inset:0;width:100%;height:100%;display:block}
+:root:not(#k#k#k#k#k) .wkb{all:unset;position:absolute;box-sizing:border-box;display:block;cursor:pointer;color:#211a0e;-webkit-tap-highlight-color:#0000}
+:root:not(#k#k#k#k#k) .wkb span{position:relative;display:inline-flex;align-items:center;gap:2px;min-height:26px;padding:0 3px;white-space:nowrap}
+:root:not(#k#k#k#k#k) .wkb b{font:700 clamp(12.5px,3.7cqw,17px)/1 Barlow,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#211a0e;text-shadow:0 0 3px #fff8e0,0 0 3px #fff8e0,0 0 2px #fff8e0,0 0 5px #fff8e0}
+.wkv{flex:none;width:14px;height:19px;margin-top:-11px;filter:drop-shadow(1px 1px 1px #0005)}.wks{flex:none;box-sizing:border-box;width:10px;height:10px;margin:0 2px;border:2.5px solid #3a2d1a;border-radius:50%;background:#fff}
+/* de speld staat op de plaats zelf, de naam ernaast */
+:root:not(#k#k#k#k#k) .wkb.l{transform:translate(calc(-100% + 10px),-50%)}.wkb.l span{flex-direction:row-reverse}:root:not(#k#k#k#k#k) .wkb.r,:root:not(#k#k#k#k#k) .wkb.n{transform:translate(-10px,-50%)}
+:root:not(#k#k#k#k#k) .wkb.o{transform:translate(-50%,-8px)}.wkb.o span{flex-direction:column}:root:not(#k#k#k#k#k) .wkb.b{transform:translate(-62%,calc(-100% + 8px))}.wkb.b span{flex-direction:column-reverse}.wkb:is(.o,.b) .wkv{margin:0}
+.wkpen{position:absolute;left:-9px;top:-3px;width:calc(100% + 18px);height:calc(100% + 6px);pointer-events:none}
+:root:not(#k#k#k#k#k) .wkb:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+:root:not(#k#k#k#k#k) .wkb:focus-visible span{outline:3px solid #1d3f9c;outline-offset:2px;border-radius:5px;background:#fff8e0cc}
+.wkuit{max-width:520px;margin:0 0 10px!important;font-size:15px}
+.dskeus{margin:0 0 12px}.dskeus h4{margin:12px 0 4px}.dskeus .rij{display:flex;flex-wrap:wrap;gap:6px;margin:0}.dskeus .rij button{min-height:42px;flex:0 1 auto}.dskeus .rij button small{display:block;font-size:13px;opacity:.85}.dskeus p{margin:4px 0 0}
+.dsduo{display:flex;flex-wrap:wrap;gap:0 30px;align-items:flex-start}.dsduo>div{box-sizing:border-box;min-width:0}.dsduo>div:first-child{flex:0 1 520px}.dsduo>div:last-child{flex:1 1 400px}
+[data-tv=knop]:not(#k#k#k#k#k) .wkb:focus{position:absolute;z-index:2}[data-tv=knop]:not(#k#k#k#k#k) .wkb:focus-visible span{outline:0}

@@ -24,6 +24,7 @@ self.Bijzonder = (() => {
   // de clubzaterdagen van een jaar waar je zelf kunt komen. Een lichte training telt niet mee: dan is de wedstrijd de dag erna al
   const memo = new Map();
   function zaterdagen(S, j) {
+    if (S.na) { const z = Spel.zaterdag(S); return z && !z.licht && jaarVan(z.t) === j ? [z.t] : []; } // na het feest (js/doorspelen.js) is er alleen de zaterdag voor de ren die je koos
     const kort = !!globalThis.Kort?.aan(S), sl = Spel.slot(S), sleutel = `${j}|${kort}|${sl}`; if (memo.has(sleutel)) return memo.get(sleutel); const l = [];
     KAL.forEach((e, i) => { const n = KAL[i + 1]; if (i >= sl || !n?.baan || jaarVan(n.t) !== j || kort && !Kort.groot(i)) return; const z = Spel.zaterdag({ i, t: e.t, einde: 0, honden: [], oud: S.oud }); if (z && !z.licht) l.push(z.t); }); memo.set(sleutel, l); return l;
   }
@@ -38,7 +39,8 @@ self.Bijzonder = (() => {
     (function leg(a, b, n, som, q) { if (n > best.n || n === best.n && som < best.som) best = { n, som, q }; for (let i = a; i < rest.length; i++) for (let m = b; m < l.length; m++) leg(i + 1, m + 1, n + 1, som + ver(rest[i], l[m]), { ...q, [rest[i]]: l[m] }); })(0, 0, 0, 0, {});
     return { ...uit, ...best.q };
   }
-  function plan(S, j) { if (globalThis.Kort?.aan(S)) return planKort(S, j); const l = zaterdagen(S, j), uit = {}; for (const k of SOORTEN) { const wil = Date.UTC(j, ...DOEL[k], 12), v = l.filter(t => !Object.values(uit).includes(t)).sort((a, b) => Math.abs(a - wil) - Math.abs(b - wil))[0]; if (v) uit[k] = v; } return uit; }
+  function plan(S, j) { if (S.na) { const uit = {}, z = Spel.zaterdag(S), al = S.bijz?.[j] || {}; for (const k of SOORTEN) if (al[k]) uit[k] = al[k].t; if (S.na.bz && !uit[S.na.bz] && z && !z.licht && jaarVan(z.t) === j) uit[S.na.bz] = z.t; return uit; } // dan kies je zelf welke zaterdag bijzonder is
+    if (globalThis.Kort?.aan(S)) return planKort(S, j); const l = zaterdagen(S, j), uit = {}; for (const k of SOORTEN) { const wil = Date.UTC(j, ...DOEL[k], 12), v = l.filter(t => !Object.values(uit).includes(t)).sort((a, b) => Math.abs(a - wil) - Math.abs(b - wil))[0]; if (v) uit[k] = v; } return uit; }
   const uitslag = (S, z, k) => S.bijz?.[jaarVan(z.t)]?.[k] || null;
   // de soort van deze zaterdag, of ''. Was hij dit jaar al op een andere dag (na wisselen van lang naar kort seizoen), dan niet nog een keer
   function van(S, z = S && Spel.zaterdag(S)) { if (!S || S.oefen || S.vrij || S.einde || !z || z.licht) return ''; const j = jaarVan(z.t), p = plan(S, j), k = SOORTEN.find(q => p[q] === z.t) || '', u = k && uitslag(S, z, k); if (k && globalThis.Kort?.aan(S) && Spel.zaterdag(S)?.t === z.t) { if (S.bijzd?.j !== j) S.bijzd = { j }; S.bijzd[k] = z.t; } return u && u.t !== z.t ? '' : k; }

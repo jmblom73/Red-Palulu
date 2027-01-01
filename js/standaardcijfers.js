@@ -322,6 +322,9 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['LENGTE.evi', 47.5, 47.5], // Evi: Schofthoogte, cm
   ['LENGTE.tinka', 49.5, 49.5], // Tinka: Schofthoogte, cm
   ['LENGTE.mikkel', 50.5, 50.5], // Mikkel: Schofthoogte, cm
+  ['LENGTE.ella', 47.5, 47.5], // Ella: Schofthoogte, cm
+  ['LENGTE.tootje', 51, 51], // Tootje: Schofthoogte, cm
+  ['LENGTE.milan', 50.5, 50.5], // Milan: Schofthoogte, cm
   ['LENGTE.kanon', 50.1919, 50.1919], // Kanonskogel: Schofthoogte, cm
   ['LENGTE.paapie', 51.41, 51.41], // Paapie: Schofthoogte, cm
   ['JAAR.lotje.1987.start', 1, 1], // Lotje: Start uit de kist in 1987, ×

@@ -50,7 +50,7 @@ self.Jaarband = (() => {
   const nieuw = S => { const q = jaren(S).find(x => x.af); return q && q.j > (S.jb || 0) && q.j >= jaarVan(S.t) - 1 ? q : null; };
   /* het etiket: eerst stond er iets anders op de band, en dat is doorgestreept. Een + ervoor: dat schreef oom Piet erop (js/bandspeler.js) */
   const ETIKET = { 1987: 'Bruiloft, deel 1', 1988: 'De tuin', 1989: "Ameland '86", 1990: 'Bruiloft, deel 2', 1991: '+alsjeblieft', 1992: 'Sinterklaas', 1993: 'Voetbal', 1994: 'Zwemles', 1995: 'Dierentuin', 1996: 'Niet wissen!' };
-  const etiket = j => [ETIKET[j] || '', `Rennen ${j}`], oud = (j, t) => { const x = ETIKET[j]; return !x ? '' : x[0] === '+' ? `<u>${x.slice(1)}</u>${t}` : `<s>${x}</s>${t}`; };
+  const etiket = j => [ETIKET[j] || ETIKET[1987 + (j - 1987) % 10] || '', `Rennen ${j}`], oud = (j, t) => { const x = ETIKET[j]; return !x ? '' : x[0] === '+' ? `<u>${x.slice(1)}</u>${t}` : `<s>${x}</s>${t}`; };
   const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
   return {
     etiket,

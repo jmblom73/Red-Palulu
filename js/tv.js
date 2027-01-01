@@ -50,7 +50,7 @@ self.Tv = (() => {
   }
 
   /* ---------- kiezen met de pijltjes ---------- */
-  const kan = e => !e.disabled && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden', plek = e => e.getBoundingClientRect(), leesvak = e => e.matches('.hboek,.blad');
+  const dichtvak = e => !!(e.matches('summary') ? e.parentElement.parentElement : e)?.closest('details:not([open])') /* in een dichte openklapregel: die knop is er nog niet, anders kwam je niet voorbij de laatste regel */, kan = e => !e.disabled && e.getClientRects().length > 0 && !dichtvak(e) && getComputedStyle(e).visibility !== 'hidden', plek = e => e.getBoundingClientRect(), leesvak = e => e.matches('.hboek,.blad');
   // een blad zonder knoppen, zoals de prijzenkast, is zelf te kiezen: dan schuiven de pijltjes de tekst
   const lijst = () => laag().flatMap(l => { const k = [...(l.matches(KIES) ? [l] : []), ...l.querySelectorAll(KIES)].filter(kan), b = l.querySelector('.blad'); if (b && !k.some(e => b.contains(e))) { b.tabIndex = -1; k.push(b); } return k; });
   const rol = e => { for (; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e).overflowY; if ((s === 'auto' || s === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; } return null; };
@@ -88,7 +88,7 @@ self.Tv = (() => {
     if (!v || !R) { if (t) return naar(t); }
     else { // staat er tekst tussen, dan schuift die eerst voorbij
       if (t) { const p = plek(t), ver = k === 'neer' ? p.top - V.bottom : V.top - p.bottom; if (ver < V.height * .2) return naar(t); }
-      naarT = -1e4; const rest = k === 'neer' ? R.scrollHeight - R.clientHeight - R.scrollTop : R.scrollTop; if (rest > 3) return R.scrollBy({ top: weg * Math.min(rest, V.height * .6) }); if (t) return naar(t);
+      naarT = -1e4; const rest = k === 'neer' ? R.scrollHeight - R.clientHeight - R.scrollTop : R.scrollTop; if (rest > 3) { const was = R.scrollTop; R.scrollBy({ top: weg * Math.min(rest, V.height * .6), behavior: 'instant' }); if (Math.abs(R.scrollTop - was) > .5) return; } /* soms telt het blad meer hoogte dan er te schuiven valt: dan kwam je niet bij de rode knop */ if (t) return naar(t);
     }
     naar(beste(r, k, buiten, 0, schijn) || beste(r, k, buiten, 1, schijn));
   }

@@ -57,7 +57,7 @@ const Fotorol = (() => {
   const rol = (S, maak) => { const j = jaarVan(S.t), R = S.rollen; return R?.[j] || (maak ? (S.rollen = R || {})[j] = { l: [] } : null); }, over = S => Math.max(0, MAX() - (rol(S)?.l.length || 0));
   const mag = S => !!S && Instel.get('rol') && !S.vrij && !S.oefen && Groei.open(S, 'foto') && over(S) > 0;
   // de laatste wedstrijd van een jaar. Daarna is het winter en ligt de envelop klaar
-  const slot = {}, laatste = j => slot[j] ||= Math.max(0, ...Spel.KAL.filter(e => e.baan && jaarVan(e.t) === j).map(e => e.t)), klaar = (S, j) => !!S.rollen?.[j]?.l.length && (!!S.einde || S.t > laatste(j));
+  const slot = {}, laatste = j => (j <= Spel.EINDJAAR && slot[j]) || (slot[j] = Math.max(0, ...Spel.KAL.filter(e => e.baan && jaarVan(e.t) === j).map(e => e.t))), klaar = (S, j) => !!S.rollen?.[j]?.l.length && (!!S.einde || S.t > laatste(j));
   const envelop = S => Object.keys(S.rollen || {}).map(Number).filter(j => klaar(S, j) && !S.rollen[j].o).sort((a, b) => a - b)[0] || 0;
 
   /* ---------- in de ren: de cameraknop ---------- */
