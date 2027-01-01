@@ -1,14 +1,16 @@
 # Gemini-prompts voor Red Palulu
 
-Dezelfde 259 prompts staan met kopieerknoppen en een werklijst op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.
+Dezelfde 278 prompts staan met kopieerknoppen en een werklijst op de pagina "Gemini-prompts Red Palulu". Dit bestand wordt gemaakt door prompts-bron/bouw.js.
 Lever beelden, filmpjes en muziek aan in de map "Gemini klaar" (in Red Palulu op de pc), het liefst met het nummer als naam, zoals 67 of 11 teef.
 
 ## Volgorde
-1. Muziek per plek: 257, 258, 259
-2. Nieuwe geluiden: 245, 246, 247, 248, 249, 250, 251
-3. Nieuwe beelden: 252, 253, 254, 255, 256
+1. Filmpjes voor je intro: 275, 276, 274, 277, 278, 273, 272
+2. Muziek voor je intro: 261
+3. De omroeper: twaalf nieuwe zinnen, en elke baan bij naam: 262, 263, 264, 265, 266, 267
+4. Voor de jaren na 1991: 268, 269, 270, 271
+5. Mag, hoeft niet: 260
 
-Al binnen: 1, 15, 17, 20, 25, 28, 29, 43, 124, 131, 215, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 180, 181, 182, 183, 196, 199, 201, 203, 204, 205, 206, 207, 210, 211, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 10, 67, 91, 97, 197, 198, 200, 202, 218, 92, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244
+Al binnen: 1, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 15, 17, 20, 25, 28, 29, 43, 124, 131, 215, 184, 185, 186, 187, 188, 190, 191, 192, 193, 194, 195, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 30, 31, 32, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 123, 125, 126, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 147, 148, 149, 150, 151, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 180, 181, 182, 183, 196, 199, 201, 203, 204, 205, 206, 207, 210, 211, 216, 217, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 10, 67, 91, 97, 197, 198, 200, 202, 218, 92, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244
 Overslaan: 2, 3, 4, 5, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 85, 115, 116, 117, 118, 119, 120, 121, 122, 142, 143, 144, 145, 146, 152, 153, 154, 155, 176, 177, 178, 179, 189, 208, 209, 212, 213, 214
 
 ## Licentie
@@ -471,7 +473,7 @@ Avoid: heavy or short muzzle, broad skull, terrier or Labrador look, thick neck,
 Voor het nest, het opgroeien en de rennen om naar te kijken.
 
 ### 252. lotje-pensioen
-Lotje met pensioen. Ronde 3. Upload het beeld van Lotje met het rode rendek dat nu op haar kaart staat. Wordt haar snoet toch te grijs, vraag dan in hetzelfde gesprek: make the muzzle black again, with only a few grey hairs on the chin.
+Lotje met pensioen. Al binnen. Upload het beeld van Lotje met het rode rendek dat nu op haar kaart staat. Wordt haar snoet toch te grijs, vraag dan in hetzelfde gesprek: make the muzzle black again, with only a few grey hairs on the chin.
 
 The female whippet from the attached image, a few years later: almost seven years old and just retired from racing. Keep her exactly as she is in the attached image: the same long, sturdy muzzle and head shape, the same warm golden fawn coat, the same dark ears and pale legs, the same strong, athletic build with almost bare, smooth thigh muscles, and the same black mask that runs without a break from the nose over the whole muzzle up to and around the eyes. Only one small thing has changed: a light dusting of fine grey hairs on her chin and along her lips, mixed in between the black ones, visible only when you look closely. The mask is still clearly black, and there is no grey around her eyes, on her forehead or on the bridge of her nose. She wears only a narrow, plain leather collar. She lies relaxed and content on a worn old sofa with a crocheted blanket, front legs stretched out over the edge of the seat, head up, looking calmly just past the camera, sharp and close in the picture. Right beside the sofa, on a low wooden sideboard, stand five silver cups of different sizes with smooth, blank plates, next to a vase with a dried bouquet. A plain red racing jacket lies neatly folded on the armrest. A cosy Dutch living room with brown patterned curtains. Her coat is very short, dry, smooth and matte. Faded 35mm colour photograph look, Netherlands around 1988, soft, golden autumn daylight from a window on the left, natural greens, yellow and red accents, no text, no logos, no real people, no watermark. Landscape 3:2 image.
 Avoid: white or grey face, grey eyebrows, frosted muzzle, thin or frail old dog, engraved text on the cups, second dog.
@@ -636,9 +638,14 @@ Titelbeeld. Al binnen. Stijl: @rp-foto. Red Palulu en de ondertitel De gouden ja
 Six muzzled whippets at full gallop on a sand oval, seen low from the inside of the bend, sand flying from their paws, white rail and poplars behind. A calm, completely empty golden sky fills the upper third. The dogs are in the middle of the picture, nothing important near the left and right edges. Each dog wears its own smooth, tight racing jacket with one large digit on the side, and every jacket appears exactly once: solid red with a white 1, solid blue with a white 2, solid white with a black 3, solid black with a white 4, solid yellow with a black 5, and black-and-white vertical stripes with a red 6. All dogs wear a light wire racing muzzle. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, low, golden evening sun from the left, natural greens, yellow and red accents, no text except the jacket digits, no logos, no real people, no watermark. Wide 16:9 image.
 
 ### 253. baan-zaterdag
-Trainingsdag in de ochtendmist. Ronde 3. Stijl: @rp-foto.
+Trainingsdag in de ochtendmist. Al binnen. Stijl: @rp-foto.
 
 A small Dutch grass sighthound track on a quiet Saturday morning in autumn. Thin white mist hangs low over the dewy grass, and a low white wooden rail curves away into it. Tall oaks and pines stand behind the bend as pale grey shapes. Two owners in windbreakers, seen from behind, walk three whippets on loose leather leads along the rail: one fawn, one brindle and one black with white, each in a simple knitted dog coat. Far away one man in a cap rakes the sand pit. The grass bank and the wooden benches are empty, everybody else is still at home. The people and dogs are in the lower half of the picture, the upper half is calm, pale mist. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, soft, misty early morning light, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Wide 16:9 image.
+
+### 260. baan-avondren
+Avondren onder de lampen. Ronde 5. Stijl: @rp-foto. Mag, hoeft niet. Nu staat er een beeld dat ik zelf donker heb gemaakt.
+
+A small Dutch grass sighthound track late on a clear September evening. Six tall wooden poles with simple white floodlights stand around the bend and throw hard pools of light on the dewy grass, with deep dark green in between. Four muzzled whippets in racing jackets burst out of the dark into the light, their long shadows running ahead of them. Behind the white rail a row of people in thick jackets, seen as dark shapes, with the small warm windows of the clubhouse behind them. Thin mist hangs in the beams, the sky is deep blue with a few stars. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Wide 16:9 image.
 
 ### 82. baan-gras
 Grasbaan in het bos. Al binnen. Stijl: @rp-foto.
@@ -1015,22 +1022,42 @@ Een pup gaat naar zijn nieuwe huis. Al binnen. Stijl: @rp-foto.
 A fictional young couple at the green door of a small brick dog kennel, she holds a ten-week-old fawn whippet puppy wrapped in a towel against her jumper, he carries a bag of dog food and a chewed slipper. The puppy looks back over her shoulder at the mother dog behind the wire. Happy and a little sad. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
 
 ### 254. pers-winnaar
-Persfoto: de winnaar met bloemen. Ronde 3. Dit wordt een gewone zwart-witfoto. De puntjes van krantenpapier zet ik er zelf op, dan blijft hij op elk scherm scherp.
+Persfoto: de winnaar met bloemen. Al binnen. Dit wordt een gewone zwart-witfoto. De puntjes van krantenpapier zet ik er zelf op, dan blijft hij op elk scherm scherp.
 
 Black-and-white press photograph from a Dutch local newspaper around 1988, taken by a small-town reporter on fast 35mm film: only shades of grey, deep blacks, bright whites, clear film grain, fairly hard contrast, sharp main subject, documentary and a little imperfect. A beaming owner in his fifties, in a windbreaker, kneels on the grass of a small sighthound track with one arm around a brindle whippet and holds out a big bouquet in cellophane. The whippet has just taken a bite out of the flowers and looks into the lens with a petal on its nose. A small, smooth silver cup stands in the grass. Behind the white rail a few people clap and laugh, with clear, natural faces. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Fictional people only, everyday late 1980s clothing without brand names. The photograph fills the whole picture, landscape 3:2 image.
 Avoid: colour, sepia, text, caption, logo, watermark, white border, newspaper page around it, printed dots, modern objects, wire muzzle, engraved text on the cup.
 
 ### 255. pers-finish
-Persfoto: neus aan neus op de streep. Ronde 3. Dit wordt een gewone zwart-witfoto. De puntjes van krantenpapier zet ik er zelf op, dan blijft hij op elk scherm scherp.
+Persfoto: neus aan neus op de streep. Al binnen. Dit wordt een gewone zwart-witfoto. De puntjes van krantenpapier zet ik er zelf op, dan blijft hij op elk scherm scherp.
 
 Black-and-white press photograph from a Dutch local newspaper around 1988, taken by a small-town reporter on fast 35mm film: only shades of grey, deep blacks, bright whites, clear film grain, fairly hard contrast, sharp main subject, documentary and a little imperfect. Two muzzled whippets cross the white finish line on a grass track nose to nose at full gallop, frozen by a fast shutter, exact side view from low beside the rail, bits of grass flying up behind them. The nearest dog wears a smooth, tight white racing jacket with one large black digit 3, the other a black racing jacket with one large white digit 4. Behind the line a timekeeper in a flat cap leans far forward with a stopwatch in one raised hand, mouth open. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Fictional people only, everyday late 1980s clothing without brand names. The photograph fills the whole picture, landscape 3:2 image.
 Avoid: colour, sepia, text, caption, logo, watermark, white border, newspaper page around it, printed dots, modern objects, extra legs, missing legs, fused legs, other digits.
 
 ### 256. pers-baanploeg
-Persfoto: de baanploeg. Ronde 3. Dit wordt een gewone zwart-witfoto. De puntjes van krantenpapier zet ik er zelf op, dan blijft hij op elk scherm scherp.
+Persfoto: de baanploeg. Al binnen. Dit wordt een gewone zwart-witfoto. De puntjes van krantenpapier zet ik er zelf op, dan blijft hij op elk scherm scherp.
 
 Black-and-white press photograph from a Dutch local newspaper around 1988, taken by a small-town reporter on fast 35mm film: only shades of grey, deep blacks, bright whites, clear film grain, fairly hard contrast, sharp main subject, documentary and a little imperfect. Three volunteers of a small sighthound track pose shoulder to shoulder in front of a dark wooden shed, stiff and deadly serious, as if they had won a gold medal: an old man in a cap with a garden rake held upright, a stout woman in an apron with a huge soup pan, and a lanky young man in overalls who carries a fluffy white sheepskin lure on both hands like a trophy. At their feet a pale whippet lies fast asleep. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Fictional people only, everyday late 1980s clothing without brand names. The photograph fills the whole picture, landscape 3:2 image.
 Avoid: colour, sepia, text, caption, logo, watermark, white border, newspaper page around it, printed dots, modern objects, smiling people, wire muzzle, racing jacket.
+
+### 268. verhaal-slotfeest
+Het slotfeest in de kantine. Ronde 4. Stijl: @rp-foto. Upload eerst jouw beeld van de kantine, dan blijft het dezelfde ruimte.
+
+A farewell party inside the small wood-panelled clubhouse of a sighthound track, on a dark December evening. Coloured paper garlands hang across the ceiling, and bowls of crisps, cubes of cheese with little flags and a big cream cake stand on a long table with a paper tablecloth. Nine whippets in all colours are guests too: some lie on old blankets, one sleeps under the table with a paper party hat on, and one stands with both front paws on a chair and its nose almost in the cake. An old man in a flat cap stands on a beer crate and gives a speech from a crumpled sheet of paper. Around him men and women in knitted jumpers raise their glasses and laugh, with clear, natural faces. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
+
+### 269. verhaal-filmploeg
+De filmploeg op de baan (1992). Ronde 4. Stijl: @rp-foto.
+
+A small Dutch television crew films at a grass sighthound track on a summer day in 1992. A cameraman with a big video camera on his shoulder, a woman with a clipboard, and a sound man with a long boom pole that ends in a fluffy grey windshield. A fawn whippet has mistaken the fluffy windshield for the lure: it stands on its hind legs and has sunk its teeth into it, tail wagging. The sound man pulls back in surprise, the owner holds the leather lead with both hands and laughs out loud. White rail and a grass bank behind them. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
+
+### 270. verhaal-hoogwater
+De schuur vol honden (1995). Ronde 4. Stijl: @rp-foto.
+
+Early morning in an old brick barn in the Dutch river country, winter of 1995. Warm light bulbs hang from the beams. On a thick layer of straw and old blankets lie eleven whippets and two big greyhounds in knitted dog coats, close together and wide awake. People in wet raincoats and rubber boots carry in dog baskets and bags of food, and a girl hands out steaming soup. Through the open barn doors you see a flooded meadow under a grey sky: brown water up to the top of the fence posts, and a small rowing boat tied to the barn. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
+
+### 271. verhaal-jubileum
+Het jubileum van de club (1996). Ronde 4. Stijl: @rp-foto.
+
+A summer anniversary party at a small Dutch grass sighthound track. A big white marquee with strings of coloured light bulbs, a village brass band in simple jackets, long tables with checked cloths. In front, an old man in a flat cap and a girl of about ten stand side by side and hold one large, smooth silver cup together, and a grey-muzzled whippet with a big orange ribbon around its neck sits between them. Behind them some forty people with whippets on leather leads gather for a group picture, and one dog looks the wrong way. Every adult whippet is refined and slim: fine bones, a long narrow head with small folded ears, a slender arched neck, a deep chest, a tucked-up waist and a long thin tail. Its coat is very short, dry and smooth, never wet-looking. Faded 35mm colour photograph look, Netherlands around 1988, warm late afternoon light from the left, natural greens, yellow and red accents, no text, no logos, fictional people only, no watermark. Landscape 3:2 image.
 
 ### 133. foto-eerste-ren
 Zenuwen voor de eerste ren. Al binnen. Stijl: @rp-foto.
@@ -1186,6 +1213,41 @@ Avoid: heavy or short muzzle, broad skull, pronounced stop, terrier or Labrador 
 
 ## Meer renhoudingen
 De momenten die nog ontbraken, naar je nieuwe foto’s. Ook van voren, zoals de haas ze ziet.
+
+### 272. film-starthok
+Filmpje: haar oog in het donker. Ronde 1. Kies in Gemini "Video maken". Upload eerst het beeld van Lotje met het rode rendek. Mag, hoeft niet: alleen als je nog tegoed hebt.
+
+Realistic 10-second continuous shot, dark and tense, Netherlands 1987. Extreme close-up inside a dark wooden starting box: the head of the fawn female whippet from the attached image, with her black mask and dark ears, wearing a light metal wire muzzle. Thin stripes of low, golden evening sun fall through the vertical bars of the closed front gate and slide over her face. Her wide, dark eyes are fixed on something far away outside. Her nostrils flare, her breath shows as faint mist in the cold air, and her shoulders tremble with tension. Very slowly the camera moves closer, until her eye fills the picture, with the bright green track reflected in it. Shallow depth of field, 35mm film look, rich contrast, no text, no logos. Sound: quick, quiet panting, very close.
+
+### 273. film-poten
+Filmpje: poten in slow motion. Ronde 1. Kies in Gemini "Video maken". Geen beeld uploaden. Kijk of er vier poten lopen zoals het hoort.
+
+Realistic 10-second slow-motion shot, filmed at a thousand frames per second, Netherlands 1987. The camera glides along at ground level, right beside a fawn whippet at full gallop on a grass race track, and shows only her slender, muscular legs and paws and the lower edge of her red racing jacket. At every push-off blades of grass and crumbs of dark earth burst up and hang glittering in the air. Low golden evening sun shines from behind through the flying dust. The white wooden rail streaks by, far out of focus. Anatomically correct double-suspension gallop: four legs, stretched out long and then gathered together under the body. Very shallow depth of field, 35mm film look, rich contrast, no text, no logos. Sound: deep, slow, thudding paws and rushing wind.
+
+### 274. film-droom
+Filmpje: Lotje valt in slaap en droomt van de baan. Ronde 1. Kies in Gemini "Video maken". Upload eerst jouw beeld 252, Lotje met pensioen. Dit wordt het slot.
+
+Realistic 10-second continuous shot that begins with the attached image. Static camera, soft golden daylight from the window on the left. The fawn whippet on the sofa blinks slowly, lays her head down on the armrest beside the red racing jacket, heaves one deep, contented sigh and falls asleep with her eyes closed. Then she dreams that she is racing: her front paws paddle in the air in a quick, light galloping rhythm, her lips puff softly and the tip of her tail taps the crocheted blanket. She keeps exactly the same face, black mask, coat and collar as in the image, and the sofa, the silver cups and the dried flowers stay where they are. A cosy Dutch living room around 1992, 35mm film look, rich contrast, no text, no logos. Sound: soft breathing, two tiny muffled yips and the ticking of a clock.
+
+### 275. film-ogen
+Filmpje: door de ogen van de hond. Ronde 1. Kies in Gemini "Video maken". Upload eerst jouw beeld 182, het starthok van binnen. Hiermee begint het filmpje.
+
+Realistic 10-second continuous shot that begins with the attached image, seen through the eyes of a racing whippet inside a dark starting box, Netherlands 1987. The camera is at dog height and moves gently up and down with the dog's quick breathing. Her two slim front paws on the sand, at the bottom of the picture, shift with impatience. Outside, behind the bars, the fluffy white lure suddenly shoots away along the track and kicks up dust. In that same instant the barred front gate snaps up and out of sight, daylight floods in, and the camera bursts out of the box, low over the sand, faster and faster after the white lure, while the rail streaks past on the left. Bright, warm sunlight, slight camera shake, strong motion blur at the edges, 35mm film look, rich contrast, no text, no logos. Sound: quick, close panting, then one loud metal clang, then thundering paws and rushing wind.
+
+### 276. film-klep
+Filmpje: de klep vliegt open. Ronde 1. Kies in Gemini "Video maken". Upload eerst jouw beeld 86, het starthok met zes honden.
+
+Realistic 10-second continuous slow-motion shot that begins with the attached image, Netherlands 1987. Six whippets in numbered racing jackets wait behind the bars of a starting box on a sand track, trembling with tension. For a moment nothing else moves. Then the barred front gate flies up in one stroke and all six dogs explode out of the box at the same time, straight towards the low camera: shoulders stretch, front paws reach, and sand bursts up in golden clouds that hang in the air. They rush past the camera on the left and on the right, so close that dust sweeps over the lens. Each dog keeps its own coat colour and its own jacket number from the image, with four natural legs and an anatomically correct gallop. Low, warm sunlight, shallow depth of field, 35mm film look, rich contrast, no text, no logos. Sound: silence, one hard metal clang, then the deep rumble of paws.
+
+### 277. film-haas
+Filmpje: achter de haas aan. Ronde 1. Kies in Gemini "Video maken". Upload eerst jouw beeld 156, de honden achter de haas.
+
+Realistic 10-second continuous tracking shot that begins with the attached image, Netherlands 1987. The camera races backwards just above the sand, right in front of the fluffy white lure that bounces along the track close to the lens. Behind it six whippets in numbered racing jackets storm out of the bend and come closer and closer, ears flat, eyes fixed on the lure, leaning into the turn. Sand flies up from every paw and drifts through the low sun in long golden clouds. The wooden rail streaks by. Each dog keeps its own coat colour and its own jacket number from the image, with four natural legs and an anatomically correct gallop. Slight camera shake, strong motion blur in the foreground, 35mm film look, rich contrast, no text, no logos. Sound: a whirring wire, thundering paws, panting, and a cheering crowd far away.
+
+### 278. film-regen
+Filmpje: de laatste bocht in de regen. Ronde 1. Kies in Gemini "Video maken". Upload eerst jouw beeld 90, de laatste bocht.
+
+Realistic 10-second slow-motion shot that begins with the attached image, Netherlands 1987. Heavy summer rain pours down on a muddy sand track. Six whippets in numbered racing jackets gallop shoulder to shoulder through the last bend. The camera moves along beside them at knee height. Every paw that lands throws up a fan of mud and water, drops fly from their ears and noses, and the wet jackets cling to their bodies. Behind the hedge people under colourful umbrellas jump and wave. Cold grey light with bright, glittering drops, Each dog keeps its own coat colour and its own jacket number from the image, with four natural legs and an anatomically correct gallop. 35mm film look, rich contrast, no text, no logos. Sound: pouring rain, splashing paws and a shouting crowd.
 
 ### 152. ren-afzet
 De afzet. Was een voorbeeld voor de galop. Die loopt in het spel nu op jouw foto’s. Stijl: @rp-ren. Foto uploaden: ren-8-afzet. Alleen voor de houding.
@@ -1556,39 +1618,69 @@ Omroeper bij de finish (juichend). Al binnen. Upload eerst jouw beeld 94 (de omr
 Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. The runners storm to the finish: he jumps up, shouts with a red face and throws his fist in the air, then drops back on his stool, laughing and out of breath. His voice fills the clip from the first to the last second, very loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks playful nonsense Dutch. At the roaring climax of a live race commentary he shouts: "Op de streep an, op de streep an! Nek an nek, nek an nek! En jaaa! Jaaaaaaaa!" Then he laughs happily and sighs: "Hahaha, ooh, wat een loperij, wat een loperij..." The only sound is this one loudspeaker voice.
 
 ### 245. geluid-brommer
-De brommer die de haas terugbrengt. Ronde 2. Klinkt hij te zwaar, als een motor, begin dan een nieuw gesprek en plak dezelfde prompt nog eens.
+De brommer die de haas terugbrengt. Al binnen. Klinkt hij te zwaar, als een motor, begin dan een nieuw gesprek en plak dezelfde prompt nog eens.
 
 Realistic 10-second continuous shot, smooth tracking shot, natural daylight, outdoors on a wide open field beside a small dog track in the late 1980s. Extreme close-up of the engine and exhaust of an old 1970s Kreidler-style 50cc moped, riding slowly along the sand track: the small air-cooled two-stroke cylinder with its cooling fins and the long chrome exhaust fill the frame, a thin wisp of blue smoke trailing behind, the rider's boot on the footrest. Loud, close-up engine sound from start to finish: a small two-stroke engine puttering along at low speed, a bright, dry, popping ring-ding-ding from the exhaust, with a light rattle of the engine and the soft crunch of tyres on sand. Halfway through, the rider gives a little more throttle and the engine sings up to a higher, buzzing note, then settles back into its steady putter. Natural open-air sound, only the moped, right beside the camera. Plain moped without lettering.
 
 ### 246. geluid-regen-tent
-Regen op de partytent. Ronde 2.
+Regen op de partytent. Al binnen.
 
 Realistic 10-second continuous shot, static camera, grey daylight, outdoors beside a small grass dog track in the late 1980s. Extreme close-up of the edge of a white canvas party tent in pouring rain: big drops burst on the tight canvas, and the water streams off the edge into the wet grass right in front of the camera. Loud, close-up rain from start to finish, one long, full downpour: a dense, lively patter of heavy drops on tight canvas, a soft, wide rush of rain on grass all around, and little splashes where the water falls into a puddle. Natural open-air sound, only the rain, right beside the camera.
 
 ### 247. geluid-regen-auto
-Regen op het autodak. Ronde 2.
+Regen op het autodak. Al binnen.
 
 Realistic 10-second continuous shot, static camera, grey daylight of a heavy summer shower. Inside a parked 1980s estate car, extreme close-up of the side window and the thin steel roof just above it: fat raindrops burst on the glass and the water runs down in streams. Loud, close-up rain from start to finish, one long, full downpour: hundreds of heavy drops drumming on the thin metal roof right above the camera, a dense, bright, hollow patter with small, sharp ticks on the glass. It sounds close and cosy, the way you hear it when you sit inside the car. Only the rain on the car.
 
 ### 248. geluid-onweer
-Onweer dat dichterbij komt. Ronde 2. Je hoort drie klappen, elke keer dichterbij. Ik knip ze los, zodat het spel zelf kiest wanneer ze komen.
+Onweer dat dichterbij komt. Al binnen. Je hoort drie klappen, elke keer dichterbij. Ik knip ze los, zodat het spel zelf kiest wanneer ze komen.
 
 Realistic 10-second continuous shot, static camera, dark, heavy daylight just before a summer storm, outdoors in a wide open polder. One huge thundercloud fills the whole frame above a thin line of poplars, and lightning flashes inside it, each time closer. Loud, powerful thunder: first a long, deep rumble rolling in the distance; then a second clap, nearer, that growls and tumbles across the sky; and finally a blinding flash with a tremendous, dry, splitting crack right overhead, followed by a heavy boom that slowly rolls away. In between, the air is still and breathless. Natural open-air sound, only the thunder.
 
 ### 249. geluid-volvo-start
-De Volvo start en rijdt weg. Ronde 2.
+De Volvo start en rijdt weg. Al binnen.
 
 Realistic 10-second continuous shot, static camera, soft early morning daylight, outdoors on a gravel drive in the Dutch countryside in the late 1980s. Extreme close-up, low behind a boxy blue-green metallic 1980s estate car: the trembling exhaust pipe and the rear bumper fill the frame, and a small white cloud puffs out into the cool air. Loud, close-up car sound: the starter motor whinnies and churns for a second, the old four-cylinder petrol engine catches with a throaty cough, revs up once and settles into a deep, slightly uneven, burbling idle. Then the car slowly pulls away, gravel crunching under the tyres, and the hum of the engine fades down the road. Natural open-air sound, only the car. Plain car without badges or lettering.
 
 ### 250. geluid-volvo-deuren
-Portier en achterklep van de Volvo. Ronde 2.
+Portier en achterklep van de Volvo. Al binnen.
 
 Realistic 10-second continuous shot, static camera, natural daylight, outdoors on a quiet grass car park in the late 1980s. Close-up of the rear corner of a boxy blue-green metallic 1980s estate car: the rear side door and the tailgate fill the frame. A hand pulls the door handle: a crisp metal click, the door swings open with a short creak and falls shut with a solid, heavy thunk. A moment later the same hand opens the tailgate: a click, a soft hiss while it swings up, and then it is pulled down and shuts with a deep, hollow slam. Loud, crisp, close-up sounds, each one clear and separate, with a short quiet moment in between. Natural open-air sound, only the doors of the car, right beside the camera. Plain car without badges or lettering.
 
 ### 251. geluid-kantine
-De kantine. Ronde 2.
+De kantine. Al binnen.
 
 Realistic 10-second continuous shot, static camera, warm lamplight, inside the small wood-panelled canteen of a dog track in the Netherlands in the late 1980s. Extreme close-up of a crowded table: hands stir coffee, set thick white cups back on their saucers and pass a plate of rolls, while a dozen people packed around the table lean in and chat, and a small old transistor radio plays on the shelf right behind them. Loud, cosy, close-up canteen sound from start to finish: cups clinking on saucers, teaspoons tinkling, a chair scraping now and then, a warm murmur of many Dutch voices talking and chuckling at the same time, all overlapping, and behind it a cheerful little accordion waltz, thin and tinny, from the radio. The room is small, low and full of coats and people, so every sound is warm and near.
+
+### 262. geluid-omroeper-weer
+Omroeper over het weer. Ronde 3. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het dezelfde man.
+
+Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. He peers out of the window at the sky, points at it and warns the crowd, speaking the whole time. His voice fills the clip from the first to the last second, loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks playful nonsense Dutch. With the friendly, slightly worried cadence of a village fair announcer he says: "Beste moesjes, der komt een buike over! Pluutjes op, pluutjes op! En hou je petje vast, het windeke trekt an! Poeh, poeh, en gisteren was het nog zo hitterig!" The only sound is this one loudspeaker voice.
+
+### 263. geluid-omroeper-finale
+Omroeper voor de finale. Ronde 3. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het dezelfde man.
+
+Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. He leans in, raises one finger and lowers his voice, as if he is telling a secret. His voice fills the clip from the first to the last second, close, first almost whispering and then suddenly big and proud: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks playful nonsense Dutch. Like a circus announcer who keeps everybody waiting he says: "En nou stille, moesjes, nou efkes stille... De grrroote finalie! Wie gaat er met de beker naar huuske? Niemand die het weet, niemand die het weet!" The only sound is this one loudspeaker voice.
+
+### 264. geluid-omroeper-prijzen
+Omroeper bij de prijsuitreiking. Ronde 3. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het dezelfde man.
+
+Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. He claps his hands beside the microphone, beams with pride and then bursts out laughing at something he sees through the window. His voice fills the clip from the first to the last second, loud, warm and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks playful nonsense Dutch. Festive, like a mayor at a village party, he says: "Dames en moesjes, de prijzerij! Handjes op mekaar! Een bloemeke voor de bazin en een worste voor het hondeke! Nee! Niet de blommekes opeten, niet de blommekes!" The only sound is this one loudspeaker voice.
+
+### 265. geluid-omroeper-mededeling
+Omroeper met een mededeling. Ronde 3. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het dezelfde man.
+
+Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. He reads from a crumpled note, holds it closer to his eyes and looks up with a sheepish grin. His voice fills the clip from the first to the last second, dry, calm and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks playful nonsense Dutch. Deadly serious, like someone reading out official news, he says: "Mededeling, mededeling! De blauwe wagen: uw lampekes branden nog! En wie is er een worste kwijt? De worste ligt bij de kassa. Nou ja... lag bij de kassa." The only sound is this one loudspeaker voice.
+
+### 266. geluid-omroeper-banen-1
+Omroeper noemt de baan, deel 1. Ronde 3. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het dezelfde man. Ik knip de namen los, dus een korte stilte ertussen is juist goed.
+
+Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. He spreads his arms and greets the crowd seven times, each time a little prouder, with a short pause after every name. His voice fills the clip from the first to the last second, loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks Dutch in a playful country accent. Cheerful and very clear, he says: "Welkem in Son! Welkem in Oss! Welkem in Breda! Welkem in Geldrop! Welkem in Rijssen! Welkem in Venlo! Welkem in Den Haag!" The only sound is this one loudspeaker voice.
+
+### 267. geluid-omroeper-banen-2
+Omroeper noemt de baan, deel 2. Ronde 3. Upload eerst jouw beeld 94 (de omroeper) uit de map Gemini klaar. Zo blijft het dezelfde man. Ik knip de namen los, dus een korte stilte ertussen is juist goed.
+
+Realistic 10-second continuous shot, static camera, natural daylight. Close-up of a cheerful round man in his sixties with a moustache and a red checked jacket, the announcer of a small sighthound race track in the Netherlands around 1988, in a cramped wooden cabin with a window onto the track, his mouth right behind an old microphone. He spreads his arms and greets the crowd seven times, each time a little prouder, with a short pause after every name. His voice fills the clip from the first to the last second, loud and close: a warm, slightly hoarse male voice coming out of an old tin horn loudspeaker, nasal, buzzing and crackling. He is a Dutchman from the countryside, with rounded vowels, soft consonants and a soft Dutch g, and he speaks Dutch in a playful country accent. Cheerful and very clear, he says: "Welkem in Jubbega! Welkem in Lelystad! Welkem in Pekela! Welkem in Amsterdam! Welkem in Rotterdam! Welkem in Beringen! Welkem in Versoix!" The only sound is this one loudspeaker voice. Versoix is French and sounds like "ver-swa".
 
 ### 207. geluid-omroep
 Omroeptoon. Al binnen.
@@ -1601,19 +1693,24 @@ No text or logos in the picture.
 Hiervoor kies je in Gemini "Muziek maken". Download het als MP3 en zet het in de map Gemini klaar. Volgens de uitleg van Google werkt dit vanaf 18 jaar en duurt een kort nummer ongeveer een minuut.
 
 ### 257. muziek-thuis
-Muziek voor thuis: de radio op de vensterbank. Ronde 1. Kies in Gemini "Muziek maken", plak de prompt en download het nummer als MP3. Een minuut is genoeg, langer mag. Zing je hem na één keer luisteren mee, dan is hij goed.
+Muziek voor thuis: de radio op de vensterbank. Al binnen. Kies in Gemini "Muziek maken", plak de prompt en download het nummer als MP3. Een minuut is genoeg, langer mag. Zing je hem na één keer luisteren mee, dan is hij goed.
 
 Instrumental only, no vocals. Relaxed background music for a quiet morning at home with the dogs, somewhere in the Netherlands in 1988. It sounds like a small transistor radio on a windowsill: warm, mellow and a little narrow. Gently strummed acoustic guitar, soft electric piano, brushed snare, round upright bass, and a friendly whistled melody that returns every few bars. 84 BPM, major key, sunny and unhurried. An original melody, calm from beginning to end.
 
 ### 258. muziek-club
-Muziek voor de clubzaterdag: accordeon en koffie. Ronde 1. Kies in Gemini "Muziek maken", plak de prompt en download het nummer als MP3. Een minuut is genoeg, langer mag. Zing je hem na één keer luisteren mee, dan is hij goed.
+Muziek voor de clubzaterdag: accordeon en koffie. Al binnen. Kies in Gemini "Muziek maken", plak de prompt en download het nummer als MP3. Een minuut is genoeg, langer mag. Zing je hem na één keer luisteren mee, dan is hij goed.
 
 Instrumental only, no vocals. Cheerful music for a Saturday morning at a small Dutch dog club in 1988, where everybody knows each other and the coffee is ready. A playful accordion takes the tune, with plucked acoustic guitar, upright bass, light brushed drums, and now and then a cheeky clarinet that answers. 104 BPM, major key, a swinging two-beat feel, cosy and slightly clumsy, like neighbours who enjoy playing together. An original melody you can hum after hearing it once.
 
 ### 259. muziek-fanfare
-Muziek voor de renbaan: de fanfare. Ronde 1. Kies in Gemini "Muziek maken", plak de prompt en download het nummer als MP3. Een minuut is genoeg, langer mag. Zing je hem na één keer luisteren mee, dan is hij goed.
+Muziek voor de renbaan: de fanfare. Al binnen. Kies in Gemini "Muziek maken", plak de prompt en download het nummer als MP3. Een minuut is genoeg, langer mag. Zing je hem na één keer luisteren mee, dan is hij goed.
 
 Instrumental only, no vocals. A village brass band plays a bright march on a Sunday afternoon beside a small Dutch sighthound race track in 1988. Cornets and trumpets carry a proud, simple tune, trombones and tuba stamp along, and snare drum, bass drum and cymbals keep everyone more or less together. 112 BPM, major key, festive and warm, played outdoors by enthusiastic amateurs. An original melody with a short, clear repeat.
+
+### 261. muziek-film
+Muziek voor het introfilmpje. Ronde 2. Kies in Gemini "Muziek maken", plak de prompt en download het nummer als MP3. Bevalt hij half, maak er dan gerust twee of drie. Ik knip de beste stukken aan elkaar.
+
+Instrumental only, no vocals. Exciting opening music for a short film about sighthound racing in the Netherlands in 1988, about one minute long. It begins almost silent: one low, long cello note and a slow heartbeat on a muffled bass drum. Then one big hit, and galloping snare drums and low strings race away in quick triplets at 150 BPM, like six dogs at full speed. After twenty seconds the drums drop away and a warm solo trumpet plays a short, proud tune over soft strings, hopeful and a little nostalgic. The gallop comes back louder, with full brass climbing higher and higher, and ends on one great final chord that rings out. After that, three quiet notes on an acoustic guitar. Minor key at the start, major key at the end. An original melody you remember after hearing it once.
 
 ### 208. muziek-titel
 Titelscherm. Niet nodig: jouw eigen nummer speelt al in het hele menu.
