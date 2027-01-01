@@ -98,13 +98,13 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['HOND.kanon.sterk', 82.4, 82.4], // Kanonskogel: Kracht
   ['HOND.kanon.stoor.0', 0, 0], // Kanonskogel: Aanleg om te storen (1)
   ['HOND.kanon.stoor.1', 2, 2], // Kanonskogel: Aanleg om te storen (2)
-  ['HOND.d1.start', 77.2, 77.2], // Bliksem van de Polderdijk: Start uit de kist
-  ['HOND.d1.top', 69.6, 69.6], // Bliksem van de Polderdijk: Topsnelheid
-  ['HOND.d1.duur', 47.6, 47.6], // Bliksem van de Polderdijk: Uithouding
+  ['HOND.d1.start', 76.2, 76.2], // Bliksem van de Polderdijk: Start uit de kist
+  ['HOND.d1.top', 67.6, 67.6], // Bliksem van de Polderdijk: Topsnelheid
+  ['HOND.d1.duur', 45.6, 45.6], // Bliksem van de Polderdijk: Uithouding
   ['HOND.d1.bocht', 58, 58], // Bliksem van de Polderdijk: Bochten
   ['HOND.d1.inzicht', 49.2, 49.2], // Bliksem van de Polderdijk: Koersinzicht
   ['HOND.d1.hart', 64.4, 64.4], // Bliksem van de Polderdijk: Haasvastheid
-  ['HOND.d1.fel', 69.6, 69.6], // Bliksem van de Polderdijk: Felheid
+  ['HOND.d1.fel', 68.6, 68.6], // Bliksem van de Polderdijk: Felheid
   ['HOND.d1.sterk', 62.8, 62.8], // Bliksem van de Polderdijk: Kracht
   ['HOND.d1.stoor.0', 30, 30], // Bliksem van de Polderdijk: Aanleg om te storen (1)
   ['HOND.d1.stoor.1', 12, 12], // Bliksem van de Polderdijk: Aanleg om te storen (2)
@@ -128,23 +128,23 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['HOND.d3.sterk', 73.6, 73.6], // Nachttrein naar Luik: Kracht
   ['HOND.d3.stoor.0', 80, 80], // Nachttrein naar Luik: Aanleg om te storen (1)
   ['HOND.d3.stoor.1', 24, 24], // Nachttrein naar Luik: Aanleg om te storen (2)
-  ['HOND.d7.start', 60.4, 60.4], // Professor Pluis: Start uit de kist
-  ['HOND.d7.top', 68.4, 68.4], // Professor Pluis: Topsnelheid
-  ['HOND.d7.duur', 64.4, 64.4], // Professor Pluis: Uithouding
-  ['HOND.d7.bocht', 73.8, 73.8], // Professor Pluis: Bochten
+  ['HOND.d7.start', 58.4, 58.4], // Professor Pluis: Start uit de kist
+  ['HOND.d7.top', 65.4, 65.4], // Professor Pluis: Topsnelheid
+  ['HOND.d7.duur', 62.4, 62.4], // Professor Pluis: Uithouding
+  ['HOND.d7.bocht', 72.8, 72.8], // Professor Pluis: Bochten
   ['HOND.d7.inzicht', 88, 88], // Professor Pluis: Koersinzicht
   ['HOND.d7.hart', 72.4, 72.4], // Professor Pluis: Haasvastheid
-  ['HOND.d7.fel', 47.6, 47.6], // Professor Pluis: Felheid
+  ['HOND.d7.fel', 46.6, 46.6], // Professor Pluis: Felheid
   ['HOND.d7.sterk', 49.6, 49.6], // Professor Pluis: Kracht
   ['HOND.d7.stoor.0', 2, 2], // Professor Pluis: Aanleg om te storen (1)
   ['HOND.d7.stoor.1', 4, 4], // Professor Pluis: Aanleg om te storen (2)
-  ['HOND.d8.start', 72.4, 72.4], // Zakhorloge: Start uit de kist
-  ['HOND.d8.top', 63.2, 63.2], // Zakhorloge: Topsnelheid
-  ['HOND.d8.duur', 59.2, 59.2], // Zakhorloge: Uithouding
-  ['HOND.d8.bocht', 85.4, 85.4], // Zakhorloge: Bochten
+  ['HOND.d8.start', 64.4, 64.4], // Zakhorloge: Start uit de kist
+  ['HOND.d8.top', 51.2, 51.2], // Zakhorloge: Topsnelheid
+  ['HOND.d8.duur', 49.2, 49.2], // Zakhorloge: Uithouding
+  ['HOND.d8.bocht', 83.4, 83.4], // Zakhorloge: Bochten
   ['HOND.d8.inzicht', 62.4, 62.4], // Zakhorloge: Koersinzicht
   ['HOND.d8.hart', 64.4, 64.4], // Zakhorloge: Haasvastheid
-  ['HOND.d8.fel', 59.2, 59.2], // Zakhorloge: Felheid
+  ['HOND.d8.fel', 55.2, 55.2], // Zakhorloge: Felheid
   ['HOND.d8.sterk', 41.6, 41.6], // Zakhorloge: Kracht
   ['HOND.d8.stoor.0', 8, 8], // Zakhorloge: Aanleg om te storen (1)
   ['HOND.d8.stoor.1', 14, 14], // Zakhorloge: Aanleg om te storen (2)
@@ -188,9 +188,9 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['HOND.d12.sterk', 60.4, 60.4], // Regen in Ieper: Kracht
   ['HOND.d12.stoor.0', 12, 12], // Regen in Ieper: Aanleg om te storen (1)
   ['HOND.d12.stoor.1', 8, 8], // Regen in Ieper: Aanleg om te storen (2)
-  ['HOND.d13.start', 78.4, 78.4], // Zilveren Dirk: Start uit de kist
-  ['HOND.d13.top', 73.2, 73.2], // Zilveren Dirk: Topsnelheid
-  ['HOND.d13.duur', 64.4, 64.4], // Zilveren Dirk: Uithouding
+  ['HOND.d13.start', 77.4, 77.4], // Zilveren Dirk: Start uit de kist
+  ['HOND.d13.top', 72.2, 72.2], // Zilveren Dirk: Topsnelheid
+  ['HOND.d13.duur', 63.4, 63.4], // Zilveren Dirk: Uithouding
   ['HOND.d13.bocht', 75.2, 75.2], // Zilveren Dirk: Bochten
   ['HOND.d13.inzicht', 67.2, 67.2], // Zilveren Dirk: Koersinzicht
   ['HOND.d13.hart', 71.2, 71.2], // Zilveren Dirk: Haasvastheid
@@ -198,13 +198,13 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['HOND.d13.sterk', 68.4, 68.4], // Zilveren Dirk: Kracht
   ['HOND.d13.stoor.0', 16, 16], // Zilveren Dirk: Aanleg om te storen (1)
   ['HOND.d13.stoor.1', 20, 20], // Zilveren Dirk: Aanleg om te storen (2)
-  ['HOND.d4.start', 76.4, 76.4], // Blauwe Maandag: Start uit de kist
-  ['HOND.d4.top', 79.2, 79.2], // Blauwe Maandag: Topsnelheid
-  ['HOND.d4.duur', 68.4, 68.4], // Blauwe Maandag: Uithouding
-  ['HOND.d4.bocht', 80.4, 80.4], // Blauwe Maandag: Bochten
+  ['HOND.d4.start', 73.4, 73.4], // Blauwe Maandag: Start uit de kist
+  ['HOND.d4.top', 74.2, 74.2], // Blauwe Maandag: Topsnelheid
+  ['HOND.d4.duur', 64.4, 64.4], // Blauwe Maandag: Uithouding
+  ['HOND.d4.bocht', 79.4, 79.4], // Blauwe Maandag: Bochten
   ['HOND.d4.inzicht', 69.6, 69.6], // Blauwe Maandag: Koersinzicht
   ['HOND.d4.hart', 74.4, 74.4], // Blauwe Maandag: Haasvastheid
-  ['HOND.d4.fel', 62.4, 62.4], // Blauwe Maandag: Felheid
+  ['HOND.d4.fel', 61.4, 61.4], // Blauwe Maandag: Felheid
   ['HOND.d4.sterk', 64.4, 64.4], // Blauwe Maandag: Kracht
   ['HOND.d4.stoor.0', 10, 10], // Blauwe Maandag: Aanleg om te storen (1)
   ['HOND.d4.stoor.1', 14, 14], // Blauwe Maandag: Aanleg om te storen (2)
@@ -265,7 +265,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['DEKREU.d2.maat', 1.03427046994, 1.03427046994], // Meneer Janssen: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d2.bouw', -0.4, -0.4], // Meneer Janssen: Bouw, van fijn (-1) tot stevig (1)
   ['DEKREU.d3.geld', 140, 140], // Nachttrein naar Luik: Dekgeld, gulden
-  ['DEKREU.d3.maat', 1.05479170942, 1.05479170942], // Nachttrein naar Luik: Schofthoogte, keer het gemiddelde, ×
+  ['DEKREU.d3.maat', 1.04658321363, 1.04658321363], // Nachttrein naar Luik: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d3.bouw', 0.6, 0.6], // Nachttrein naar Luik: Bouw, van fijn (-1) tot stevig (1)
   ['DEKREU.d7.geld', 125, 125], // Professor Pluis: Dekgeld, gulden
   ['DEKREU.d7.maat', 0.995280114919, 0.995280114919], // Professor Pluis: Schofthoogte, keer het gemiddelde, ×
@@ -277,7 +277,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['DEKREU.d9.maat', 1.01374923045, 1.01374923045], // Trouwe Hendrik: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d9.bouw', 0.1, 0.1], // Trouwe Hendrik: Bouw, van fijn (-1) tot stevig (1)
   ['DEKREU.d10.geld', 150, 150], // Beer van de Brug: Dekgeld, gulden
-  ['DEKREU.d10.maat', 1.05889595732, 1.05889595732], // Beer van de Brug: Schofthoogte, keer het gemiddelde, ×
+  ['DEKREU.d10.maat', 1.04658321363, 1.04658321363], // Beer van de Brug: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d10.bouw', 0.85, 0.85], // Beer van de Brug: Bouw, van fijn (-1) tot stevig (1)
   ['DEKREU.d11.geld', 100, 100], // Jantje Doorsnee: Dekgeld, gulden
   ['DEKREU.d11.maat', 1.00554073466, 1.00554073466], // Jantje Doorsnee: Schofthoogte, keer het gemiddelde, ×
@@ -301,7 +301,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['DEKREU.d14.bouw', -0.4, -0.4], // Graaf van Gisteren: Bouw, van fijn (-1) tot stevig (1)
   ['DEKREU.d15.geld', 475, 475], // Donderslag: Dekgeld, gulden
   ['DEKREU.d15.roem', 50, 50], // Donderslag: Roem nodig
-  ['DEKREU.d15.maat', 1.06300020521, 1.06300020521], // Donderslag: Schofthoogte, keer het gemiddelde, ×
+  ['DEKREU.d15.maat', 1.04658321363, 1.04658321363], // Donderslag: Schofthoogte, keer het gemiddelde, ×
   ['DEKREU.d15.bouw', 0.9, 0.9], // Donderslag: Bouw, van fijn (-1) tot stevig (1)
   ['DEKREU.d5.geld', 600, 600], // Kapitein Stormwind: Dekgeld, gulden
   ['DEKREU.d5.roem', 60, 60], // Kapitein Stormwind: Roem nodig
@@ -1329,11 +1329,35 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['ERF.perk', 0.36, 0.36], // Kans dat een buff erft (in beeld 36%)
   ['ERF.maat', 0.75, 0.75], // Schofthoogte erft (in beeld 75%)
   ['SPREID', 1.25, 1.25], // Verschil in schofthoogte binnen een nest, cm
-  ['GEWICHT.teef', 11.4, 11.4], // Ideaal gewicht van een gewone teef, kg
-  ['GEWICHT.reu', 13.15, 13.15], // Ideaal gewicht van een gewone reu, kg
+  ['GEWICHT.teef', 11.55, 11.55], // Ideaal gewicht van een gewone teef, kg
+  ['GEWICHT.reu', 13.25, 13.25], // Ideaal gewicht van een gewone reu, kg
   ['GEWICHT.cm', 48.2, 48.2], // Ideaal gewicht: bij deze schofthoogte, cm
   ['GEWICHT.macht', 2.7, 2.7], // Ideaal gewicht: hoe zwaar de schofthoogte telt
   ['GEWICHT.bouw', 0.1, 0.1], // Ideaal gewicht: verschil tussen fijn en stevig gebouwd (in beeld 10%)
+  ['GEWICHT.min', 10, 10], // Ideaal gewicht: lichtste whippet, kg
+  ['GEWICHT.max', 17, 17], // Ideaal gewicht: zwaarste whippet, kg
+  ['KRACHTLIJF.bouw', 12, 12], // Kracht erbij als een hond heel stevig gebouwd is
+  ['KRACHTLIJF.cm', 3, 3], // Kracht erbij per cm schofthoogte
+  ['KRACHTLIJF.eigen', 0.5, 0.5], // Kracht: zo veel blijft toeval (in beeld 50%)
+  ['KRACHTLIJF.talent', 13, 13], // Kracht: vanaf dit verschil is het een talent
+  ['KRACHTLIJF.erft', 0.7, 0.7], // Kracht: zo veel geven de ouders door (in beeld 70%)
+  ['GROOTTE.top', 1.5, 1.5], // Grootte: gunstigst, zo veel cm boven het midden
+  ['GROOTTE.krom', 0.7, 0.7], // Grootte: hoe zwaar het telt, ×
+  ['GROOTTE.deel.start', 1.1, 1.1], // Grootte: deel voor start, ×
+  ['GROOTTE.deel.top', 1.6, 1.6], // Grootte: deel voor topsnelheid, ×
+  ['GROOTTE.deel.duur', 1.3, 1.3], // Grootte: deel voor uithouding, ×
+  ['GROOTTE.deel.bocht', 0.3, 0.3], // Grootte: deel voor bochten, ×
+  ['GROOTTE.deel.fel', 0.5, 0.5], // Grootte: deel voor felheid, ×
+  ['GROOTTE.klasse.A', 1.5, 1.5], // Grootte: klasse A
+  ['GROOTTE.klasse.B', 0, 0], // Grootte: klasse B
+  ['GROOTTE.klasse.C', -1.5, -1.5], // Grootte: klasse C
+  ['GROOTTE.los', 1.5, 1.5], // Grootte: ruimte voor uitzonderingen
+  ['UITGROEI.eind', 20.5, 20.5], // Groei: volgroeid met, maanden
+  ['UITGROEI.sekse', 1.5, 1.5], // Groei: verschil reu en teef, maanden
+  ['UITGROEI.cm', 1, 1], // Groei: later klaar per cm, maanden
+  ['UITGROEI.kg', 0.1, 0.1], // Groei: gewicht dat nog komt (in beeld 10%)
+  ['UITGROEI.hoog', 0.006, 0.006], // Groei: hoogte die nog komt, per maand (in beeld 0,6%)
+  ['UITGROEI.rijp', 0.5, 0.5], // Groei: op volle kracht, later per cm, maanden
   ['SUPER.pup', 0.08, 0.08], // Kans op superaanleg bij een pup (in beeld 8%)
   ['SUPER.koop', 0.1, 0.1], // Kans op superaanleg bij een hond te koop (in beeld 10%)
   ['SUPER.aanleg.0', 96, 96], // Superaanleg: minstens
@@ -1408,6 +1432,8 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['HOOG.teef.1', 52, 52], // Grootste teef, cm
   ['HOOG.reu.0', 46, 46], // Kleinste reu, cm
   ['HOOG.reu.1', 53, 53], // Grootste reu, cm
+  ['MIDDEN.teef', 48, 48], // Gewone teef, cm
+  ['MIDDEN.reu', 49.5, 49.5], // Gewone reu, cm
   ['LOOPS', 21, 21], // Loops duurt, dagen
   ['NALOOPS', 21, 21], // Na de loopsheid minder in vorm, dagen
   ['NALOOPREM', 0.12, 0.12], // Na de loopsheid minder kracht (in beeld 12%)

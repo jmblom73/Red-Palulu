@@ -352,6 +352,30 @@ GEWICHT.reu|Ideaal gewicht van een gewone reu|kg
 GEWICHT.cm|Ideaal gewicht: bij deze schofthoogte|cm
 GEWICHT.macht|Ideaal gewicht: hoe zwaar de schofthoogte telt|
 GEWICHT.bouw|Ideaal gewicht: verschil tussen fijn en stevig gebouwd|%
+GEWICHT.min|Ideaal gewicht: lichtste whippet|kg
+GEWICHT.max|Ideaal gewicht: zwaarste whippet|kg
+KRACHTLIJF.bouw|Kracht erbij als een hond heel stevig gebouwd is|p
+KRACHTLIJF.cm|Kracht erbij per cm schofthoogte|p
+KRACHTLIJF.eigen|Kracht: zo veel blijft toeval|%
+KRACHTLIJF.talent|Kracht: vanaf dit verschil is het een talent|p
+KRACHTLIJF.erft|Kracht: zo veel geven de ouders door|%
+GROOTTE.top|Grootte: gunstigst, zo veel cm boven het midden|
+GROOTTE.krom|Grootte: hoe zwaar het telt|x
+GROOTTE.deel.start|Grootte: deel voor start|x
+GROOTTE.deel.top|Grootte: deel voor topsnelheid|x
+GROOTTE.deel.duur|Grootte: deel voor uithouding|x
+GROOTTE.deel.bocht|Grootte: deel voor bochten|x
+GROOTTE.deel.fel|Grootte: deel voor felheid|x
+GROOTTE.klasse.A|Grootte: klasse A|p
+GROOTTE.klasse.B|Grootte: klasse B|p
+GROOTTE.klasse.C|Grootte: klasse C|p
+GROOTTE.los|Grootte: ruimte voor uitzonderingen|p
+UITGROEI.eind|Groei: volgroeid met|mnd
+UITGROEI.sekse|Groei: verschil reu en teef|mnd
+UITGROEI.cm|Groei: later klaar per cm|mnd
+UITGROEI.kg|Groei: gewicht dat nog komt|%
+UITGROEI.hoog|Groei: hoogte die nog komt, per maand|%
+UITGROEI.rijp|Groei: op volle kracht, later per cm|mnd
 SUPER.pup|Kans op superaanleg bij een pup|%
 SUPER.koop|Kans op superaanleg bij een hond te koop|%
 SUPER.aanleg.0|Superaanleg: minstens|p
@@ -426,6 +450,8 @@ HOOG.teef.0|Kleinste teef|cm
 HOOG.teef.1|Grootste teef|cm
 HOOG.reu.0|Kleinste reu|cm
 HOOG.reu.1|Grootste reu|cm
+MIDDEN.teef|Gewone teef|cm
+MIDDEN.reu|Gewone reu|cm
 LOOPS|Loops duurt|d
 NALOOPS|Na de loopsheid minder in vorm|d
 NALOOPREM|Na de loopsheid minder kracht|%

@@ -13,7 +13,7 @@
 </head><body>
 <header><div><div><h1>Red Palulu</h1><p class="ondertitel">De gouden jaren</p><p>Handleiding. Alles over je kennel, je honden en de renbaan.</p></div><a href="index.html">Naar het spel</a></div></header>
 <main id="boekje"></main>
-<script src="js/spel.js?v=217a68b61e93"></script>
+<script src="js/spel.js?v=73c4dbc721a3"></script>
 <script src="js/instel.js?v=925fcf9612c5"></script>
 <script src="js/opdracht.js?v=9355f8350d72"></script>
 <script src="js/leenhond.js?v=2666b7a7deab"></script>
@@ -23,6 +23,6 @@
 <script src="js/toen.js?v=558d1d27ae6b"></script>
 <script src="js/uitdagingen.js?v=f28339bb9f78"></script>
 <script src="js/introfilm.js?v=59fd6050bfa6"></script>
-<script src="js/handleiding.js?v=e90cee899eb0"></script>
+<script src="js/handleiding.js?v=60b687c30838"></script>
 <script>{ const naar = () => location.hash.slice(1); Handleiding.toon(document.getElementById('boekje'), { los: 1, naar: naar() }); document.addEventListener('click', e => { if (e.target.closest('[data-doe=uitlegfilm]')) Introfilm.toon({ film: 'uitleg', geluid: true, volume: .7 }); }); document.fonts?.ready.then(() => naar() && document.getElementById('h-' + naar())?.scrollIntoView()); }</script>
 </body></html>

@@ -347,6 +347,30 @@ GEWICHT.reu|Zo zwaar hoort een reu met een gemiddelde bouw te zijn, bij een scho
 GEWICHT.cm|De schofthoogte waar het gewicht van een gewone teef en reu bij hoort. Andere honden worden daarmee vergeleken.|Alle honden worden lichter.|Alle honden worden zwaarder.
 GEWICHT.macht|Hoe snel het gewicht stijgt met de schofthoogte. Bij 1 is een hond die 10% hoger is ook 10% zwaarder. Bij 3 is dat 33%.|Grote honden worden zwaarder en kleine lichter.
 GEWICHT.bouw|Een heel stevig gebouwde hond is zo veel zwaarder dan een gewone hond van dezelfde hoogte, en een heel fijne zo veel lichter.|Honden van dezelfde hoogte verschillen meer in gewicht.
+GEWICHT.min|Lichter dan dit hoort een gezonde volgroeide whippet niet te zijn, hoe klein en fijn hij ook is.|Kleine honden worden zwaarder.
+GEWICHT.max|Zwaarder dan dit hoort een gezonde volgroeide whippet niet te zijn, hoe groot en gespierd hij ook is. Honden met twee keer de krachtlijn mogen zwaarder zijn.|Grote honden worden zwaarder.
+KRACHTLIJF.bouw|Zo veel meer aanleg voor kracht krijgt een heel stevige nieuwe hond, tegenover zijn andere eigenschappen. Een heel fijne hond krijgt zo veel minder. Honden die er al zijn, veranderen niet.|Je ziet beter aan een hond hoe sterk hij is.
+KRACHTLIJF.cm|Zo veel aanleg voor kracht krijgt een nieuwe hond erbij voor elke cm boven het midden van zijn sekse, en eraf voor elke cm eronder.|Grote honden zijn vaker sterk en kleine vaker niet.
+KRACHTLIJF.eigen|Hoeveel van het toeval in kracht overblijft. Bij 0% ligt kracht helemaal vast aan bouw en hoogte.|Kracht past minder goed bij het lijf.
+KRACHTLIJF.talent|Een hond met een uitgesproken talent voor kracht mag die houden, en krijgt dan een stevig lijf. Dit is hoeveel punten hij daarvoor moet afwijken van zijn andere eigenschappen.|Er zijn minder echte krachtpatsers.
+KRACHTLIJF.erft|Hoeveel van de extra of ontbrekende kracht van de ouders een pup meekrijgt, los van zijn eigen bouw en hoogte.|Pups lijken in kracht meer op hun ouders.
+GROOTTE.top|Zo veel cm boven het midden van zijn sekse is een hond op zijn best. Nog groter is niet beter.|Grotere honden zijn in het voordeel.
+GROOTTE.krom|Hoe snel de aanleg daalt als een hond verder van de gunstigste hoogte af zit. Bij 0 telt grootte niet mee.|Kleine honden krijgen minder aanleg.
+GROOTTE.deel.start|Hoe zwaar de grootte telt voor de aanleg voor start.|Kleine honden krijgen minder start.
+GROOTTE.deel.top|Hoe zwaar de grootte telt voor de aanleg voor topsnelheid.|Kleine honden krijgen minder topsnelheid.
+GROOTTE.deel.duur|Hoe zwaar de grootte telt voor de aanleg voor uithouding.|Kleine honden krijgen minder uithouding.
+GROOTTE.deel.bocht|Hoe zwaar de grootte telt voor de aanleg voor bochten.|Kleine honden krijgen minder bochten.
+GROOTTE.deel.fel|Hoe zwaar de grootte telt voor de aanleg voor felheid.|Kleine honden krijgen minder felheid.
+GROOTTE.klasse.A|Tegenstanders in klasse A zijn gemiddeld wat groter. Dit is hoe sterk dat is.|Meer grote honden in klasse A.
+GROOTTE.klasse.B|Hoe groot tegenstanders in klasse B gemiddeld zijn. Bij 0 gewoon.|Meer grote honden in klasse B.
+GROOTTE.klasse.C|Tegenstanders in klasse C zijn gemiddeld wat kleiner. Dit is hoe sterk dat is.|Meer grote honden in klasse C.
+GROOTTE.los|Hoe los de hoogte van een tegenstander van zijn niveau mag staan.|Meer kleine honden die toch goed zijn, en grote die tegenvallen.
+UITGROEI.eind|Leeftijd waarop een gewone hond al zijn spieren en gewicht heeft. Een teef is eerder klaar, een reu later.|Jonge honden blijven langer licht.
+UITGROEI.sekse|Zo veel maanden is een teef eerder klaar, en een reu later.|Teven zijn nog eerder klaar en reuen later.
+UITGROEI.cm|Zo veel maanden later is een hond klaar voor elke cm boven het midden van zijn sekse.|Grote honden groeien langer door.
+UITGROEI.kg|Zo veel lichter is een hond van 12 maanden dan als hij volgroeid is.|Jonge honden zijn lichter op de kaart.
+UITGROEI.hoog|Zo veel lager is een hond voor elke maand die hij nog in de hoogte groeit. Alleen wat je op de kaart ziet.|Jonge honden zijn lager op de kaart.
+UITGROEI.rijp|Zo veel maanden later komt een hond op volle kracht voor elke cm schofthoogte. Kleine honden zijn er dus eerder.|Grote honden zijn later op hun best.
 SUPER.pup|De kans per pup op superaanleg: één eigenschap die bijna zo hoog is als het kan.|Er zijn meer toppers in een nest.
 SUPER.koop|Dezelfde kans bij een hond die te koop staat.|Kopen wordt aantrekkelijker.
 SUPER.aanleg.0|De eigenschap met superaanleg wordt minstens zo hoog.|De toppers zijn nog beter.
@@ -406,8 +430,9 @@ GEHEIM.ronde.*|De kans dat het talent in een ren van deze ronde ineens blijkt.|H
 GEHEIM.dagen|Op deze wedstrijddag blijkt het talent zeker, als het niet eerder uitkwam.|Het kan langer verborgen blijven.
 GEHEIM.v|Op het moment dat het talent blijkt, loopt de hond even harder. Bij 1,045 is dat 4,5%.|De verrassing in die ren is groter.
 GEHEIM.duur|Zo lang loopt de hond dan harder.|De verrassing in die ren is groter.
-HOOG.*.0|Kleiner dan dit wordt een hond van dit geslacht niet. Het gemiddelde ligt midden tussen de kleinste en de grootste.|De honden worden gemiddeld groter.
-HOOG.*.1|Groter dan dit wordt een hond van dit geslacht niet. Het gemiddelde ligt midden tussen de kleinste en de grootste.|De honden worden gemiddeld groter.
+HOOG.*.0|Kleiner dan dit wordt een hond van dit geslacht niet.|Heel kleine honden komen minder voor.
+HOOG.*.1|Groter dan dit wordt een hond van dit geslacht niet.|Heel grote honden komen iets vaker voor.
+MIDDEN.*|Zo hoog is een gewone hond van dit geslacht. De meeste honden zitten daar hooguit 2 cm boven of onder.|De honden worden gemiddeld groter.
 LOOPS|Zo lang is een teef loops. Ze mag dan niet rennen.|Teven missen meer wedstrijden.
 NALOOPS|Zo lang is een teef na de loopsheid nog iets minder snel.|Ze is later weer op volle kracht.
 NALOOPREM|Zo veel lager zijn haar start, topsnelheid, uithouding en kracht meteen na de loopsheid. Daarna wordt het elke dag minder.|De weken na de loopsheid zijn zwaarder.
