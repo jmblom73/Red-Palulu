@@ -501,6 +501,33 @@ JAARDOEL.half|Koos je in de winter nog geen doel, dan kan het later alsnog, zola
 JAARDOEL.rivaal|Bij het doel om een vaste rivaal te verslaan: zo vaak moet jouw hond in een heel seizoen eerder binnen zijn.|Het doel is moeilijker.
 JAARDOEL.opdracht|Bij het doel om opdrachten van de dag te halen: zo veel in een heel seizoen. Voor elke hond die kan lopen komt de helft erbij, tot drie honden.|Het doel is moeilijker.
 JAARDOEL.spaar|Bij het doel om te sparen: zo veel moet er in een heel seizoen bij komen.|Het doel is moeilijker.
+JAARVERHAAL.dagen|Zo veel wedstrijddagen moeten er dat jaar nog komen, anders begint het verhaal niet meer. Dit telt vooral voor een oudere kennel die je halverwege een jaar opent.|Het verhaal begint alleen vroeg in het jaar.
+JAARVERHAAL.midden|Na zo veel wedstrijddagen komt de bladzijde halverwege, met een tweede keuze.|De tweede keuze komt later in het jaar.
+JAARVERHAAL.finales|In 1992 en 1994 telt het hoeveel finales jouw honden liepen. Dit is het vaste deel van wat je nodig hebt.|De goede afloop is moeilijker.
+JAARVERHAAL.goedhond|Voor elke hond die kan lopen, tot vier, komen er zo veel finales bij die je nodig hebt.|Met veel honden is de goede afloop moeilijker.
+JAARVERHAAL.film|Dit betaalt de filmploeg na elke wedstrijddag waarop een hond van jou de finale liep, als ze ook bij je thuis mogen filmen.|Je verdient meer aan de film.
+JAARVERHAAL.filmbaan|Hetzelfde, maar dan mogen ze alleen op de renbaan filmen.|Je verdient meer aan de film.
+JAARVERHAAL.filmmoe|Met een filmploeg in huis rusten je honden minder. Zo veel moeheid komt er per wedstrijddag bij.|Je honden zijn vermoeider.
+JAARVERHAAL.rust|Zeg je nee tegen de film, dan gaat er na elke wedstrijddag zo veel moeheid af.|Je honden zijn eerder uitgerust.
+JAARVERHAAL.veld|Zo veel heeft de club in 1993 nodig om het trainingsveld zelf te kopen, voor 1 oktober.|Je moet zelf meer geld geven.
+JAARVERHAAL.veldclub|Dit halen de leden van de club per wedstrijddag op voor het veld.|Je hoeft zelf minder te geven.
+JAARVERHAAL.veldgift|Met één druk op de knop geef je zo veel uit je eigen kas.|Je hoeft minder vaak te drukken.
+JAARVERHAAL.teken|Zo veel handtekeningen moeten er op 1 oktober 1993 liggen.|Het veld redden is moeilijker.
+JAARVERHAAL.tekendag|Zo veel handtekeningen komen er na elke wedstrijddag bij, hoe je honden ook liepen.|Het veld redden is makkelijker.
+JAARVERHAAL.tekenfinale|Loopt een hond van jou een finale, dan tekenen er zo veel mensen extra.|Finales helpen het veld meer.
+JAARVERHAAL.tekenwinst|Wint een hond van jou een finale, dan komen er nog zo veel bij.|Winnen helpt het veld meer.
+JAARVERHAAL.benzine|Kies je voor een ander veld, dan kost de rit per wedstrijddag zo veel.|Het andere veld is duurder.
+JAARVERHAAL.zand|In het mulle zand van het andere veld krijgen je honden per wedstrijddag zo veel kracht erbij, tot wat ze in zich hebben.|Je honden worden sneller sterker.
+JAARVERHAAL.voer|De slager uit 1994 betaalt per wedstrijddag zo veel voor elke hond die kan lopen.|De slager levert je meer op.
+JAARVERHAAL.garage|De garage uit 1994 betaalt per wedstrijddag zo veel.|De garage levert je meer op.
+JAARVERHAAL.bonus|Dit komt er in december bij als je genoeg finales liep voor de garage.|De garage levert je meer op.
+JAARVERHAAL.vrij|Kies je geen sponsor, dan krijgt je kennel per finale zo veel aanzien.|Je mag eerder een betere dekreu vragen.
+JAARVERHAAL.logees|In 1995 logeren Bep en haar honden tien dagen bij jou. Zo veel moeheid komt er bij je eigen honden bij.|Je begint het jaar met vermoeide honden.
+JAARVERHAAL.soep|Bep staat daarna bij elke wedstrijd met soep. Zo veel moeheid gaat eraf en zo veel vorm komt erbij, per wedstrijddag.|Je honden zijn eerder uitgerust.
+JAARVERHAAL.koos|De papegaai doet de klep van het starthok na. Je honden leren daarvan zo veel start per wedstrijddag, tot wat ze in zich hebben.|Je honden leren sneller starten.
+JAARVERHAAL.dijk|Hielp je zandzakken vullen, dan levert elke finale zo veel aanzien op.|Je mag eerder een betere dekreu vragen.
+JAARVERHAAL.worst|Leert tante Riet de haas trekken in 1996, dan brengt ze worst mee. Zo veel moeheid gaat eraf en zo veel vorm komt erbij, per wedstrijddag.|Je honden zijn eerder uitgerust.
+JAARVERHAAL.oefen|Leer je zelf de haas trekken, dan krijg je per wedstrijddag zo veel van de club.|Je verdient er meer mee.
 OPNIEUW.na|Na zo veel hele seizoenen mag je opnieuw beginnen in 1987, met Lotje en één hond die je zelf fokte.|Je moet langer wachten.
 ROL.max|Zo veel foto's kun je in een seizoen maken tijdens de rennen.|Er passen meer foto's op een rolletje.
 ROL.mis|Op een vol rolletje mislukken er zo veel: bewogen, een duim voor de lens of dubbel belicht. Op een rolletje met weinig foto's zijn het er minder.|Er mislukken meer foto's.

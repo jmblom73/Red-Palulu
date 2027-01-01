@@ -10,6 +10,10 @@ Tijdens een wedstrijd kun je zelf foto's maken: 24 per seizoen, en in de winter 
 
 Drie keer per jaar is er op zo'n zaterdag een bijzondere dag: een avondren onder de lampen, een landenren tegen België en een dag voor jonge honden. Alle drie zijn verzonnen.
 
+Na 1991 gebeurt er elk jaar iets bij de club, met een keuze in de winter. Ook die gebeurtenissen zijn verzonnen.
+
+Bij **Met de familie** kies je met één tot zes personen op de bank een dek en verdien je punten voor de beker van de avond. Of je stuurt elkaar een link: ieder zet thuis een hond op de lijst en iedereen ziet dezelfde ren. Het staat los van je kennel en er is geen geld mee te winnen.
+
 Tijdens een ren stuur je niet, maar je geeft wel een teken: je laat hem een stap opzij doen, en je kiest één keer per wedstrijddag: een gelijkmatig tempo (Cruise), een versnelling onderweg (Versnelling) of alles geven in het laatste stuk (Eindboost). De hond die je zelf hebt gefokt en getraind, vecht het uit tegen vijf andere honden met hun eigen gedrag. Gokken zit niet in het spel.
 
 ## Spelen
@@ -36,6 +40,8 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 | `js/training3d.js`, `js/hondspel.js` | Trainingen |
 | `js/blaf.js`, `js/blafecht.js`, `js/kant.js` | Hondengeluiden (berekend en opgenomen) en honden langs de kant |
 | `js/slotfeest.js`, `js/kiekwerk.js`, `js/boekje.js` | Het slotfeest aan het eind van het seizoen en het boekje van je plakboek |
+| `js/familie.js`, `js/bank.js`, `js/familieren.js` | Met de familie: samen op de bank en de familieren met een link |
+| `js/jaarverhaal.js`, `js/jaarprent.js` | De verzonnen gebeurtenissen bij de club na 1991 |
 | `js/later.js` | Haalt de zware 3D-vormen en geluiden pas op als het beginscherm er staat |
 | `js/ereronde.js` | De ereronde na een gewonnen finale |
 | `js/introfilm.js`, `img/introfilm/`, `img/uitlegfilm/` | De introfilm en het uitlegfilmpje, voor een breed scherm en voor een telefoon rechtop |

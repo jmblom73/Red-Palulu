@@ -526,6 +526,33 @@ JAARDOEL.half|Doel voor het seizoen: later kiezen kan met minstens zo veel wedst
 JAARDOEL.rivaal|Doel voor het seizoen: zo vaak eerder binnen dan een rivaal|st
 JAARDOEL.opdracht|Doel voor het seizoen: opdrachten van de dag in een heel jaar|st
 JAARDOEL.spaar|Doel voor het seizoen: zo veel sparen|f
+JAARVERHAAL.dagen|Jaarverhaal (1992 tot en met 1996): zo veel wedstrijddagen moeten er nog zijn om te beginnen|st
+JAARVERHAAL.midden|Jaarverhaal (1992 tot en met 1996): de tweede bladzijde komt na zo veel wedstrijddagen|st
+JAARVERHAAL.finales|Jaarverhaal (1992 tot en met 1996): zo veel finales zijn genoeg voor de film en de sponsor|st
+JAARVERHAAL.goedhond|Jaarverhaal (1992 tot en met 1996): finales die daar per hond bij komen|st
+JAARVERHAAL.film|Jaarverhaal (1992 tot en met 1996): de filmploeg betaalt bij jou thuis, per wedstrijddag met een finale|f
+JAARVERHAAL.filmbaan|Jaarverhaal (1992 tot en met 1996): de filmploeg betaalt alleen op de baan, per wedstrijddag met een finale|f
+JAARVERHAAL.filmmoe|Jaarverhaal (1992 tot en met 1996): moeheid door de filmploeg thuis|
+JAARVERHAAL.rust|Jaarverhaal (1992 tot en met 1996): rust zonder filmploeg|
+JAARVERHAAL.veld|Jaarverhaal (1992 tot en met 1996): prijs van het trainingsveld|f
+JAARVERHAAL.veldclub|Jaarverhaal (1992 tot en met 1996): de club haalt zelf op, per wedstrijddag|f
+JAARVERHAAL.veldgift|Jaarverhaal (1992 tot en met 1996): zo veel geef je per keer|f
+JAARVERHAAL.teken|Jaarverhaal (1992 tot en met 1996): zo veel handtekeningen zijn nodig|st
+JAARVERHAAL.tekendag|Jaarverhaal (1992 tot en met 1996): handtekeningen per wedstrijddag|st
+JAARVERHAAL.tekenfinale|Jaarverhaal (1992 tot en met 1996): handtekeningen per finale|st
+JAARVERHAAL.tekenwinst|Jaarverhaal (1992 tot en met 1996): handtekeningen per gewonnen finale|st
+JAARVERHAAL.benzine|Jaarverhaal (1992 tot en met 1996): benzine naar het andere veld|f
+JAARVERHAAL.zand|Jaarverhaal (1992 tot en met 1996): kracht door het mulle zand|
+JAARVERHAAL.voer|Jaarverhaal (1992 tot en met 1996): de slager betaalt het voer, per hond|f
+JAARVERHAAL.garage|Jaarverhaal (1992 tot en met 1996): de garage betaalt per wedstrijddag|f
+JAARVERHAAL.bonus|Jaarverhaal (1992 tot en met 1996): extra van de garage in december|f
+JAARVERHAAL.vrij|Jaarverhaal (1992 tot en met 1996): aanzien per finale zonder sponsor|
+JAARVERHAAL.logees|Jaarverhaal (1992 tot en met 1996): moeheid door de gasten in januari|
+JAARVERHAAL.soep|Jaarverhaal (1992 tot en met 1996): rust en vorm door de soep van Bep|
+JAARVERHAAL.koos|Jaarverhaal (1992 tot en met 1996): leren starten van de papegaai|
+JAARVERHAAL.dijk|Jaarverhaal (1992 tot en met 1996): aanzien per finale van de mensen van de dijk|
+JAARVERHAAL.worst|Jaarverhaal (1992 tot en met 1996): rust en vorm door de worst van tante Riet|
+JAARVERHAAL.oefen|Jaarverhaal (1992 tot en met 1996): geld voor het oefenen met de haas|f
 OPNIEUW.na|Opnieuw in 1987 met een eigen pup: na zo veel seizoenen|st
 ROL.max|Foto's op het rolletje van een seizoen|st
 ROL.mis|Mislukte foto's op een vol rolletje|st

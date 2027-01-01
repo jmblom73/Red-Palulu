@@ -1608,6 +1608,33 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['JAARDOEL.rivaal', 3, 3], // Doel voor het seizoen: zo vaak eerder binnen dan een rivaal
   ['JAARDOEL.opdracht', 8, 8], // Doel voor het seizoen: opdrachten van de dag in een heel jaar
   ['JAARDOEL.spaar', 300, 300], // Doel voor het seizoen: zo veel sparen, gulden
+  ['JAARVERHAAL.dagen', 6, 6], // Jaarverhaal (1992 tot en met 1996): zo veel wedstrijddagen moeten er nog zijn om te beginnen
+  ['JAARVERHAAL.midden', 5, 5], // Jaarverhaal (1992 tot en met 1996): de tweede bladzijde komt na zo veel wedstrijddagen
+  ['JAARVERHAAL.finales', 2, 2], // Jaarverhaal (1992 tot en met 1996): zo veel finales zijn genoeg voor de film en de sponsor
+  ['JAARVERHAAL.goedhond', 4, 4], // Jaarverhaal (1992 tot en met 1996): finales die daar per hond bij komen
+  ['JAARVERHAAL.film', 75, 75], // Jaarverhaal (1992 tot en met 1996): de filmploeg betaalt bij jou thuis, per wedstrijddag met een finale, gulden
+  ['JAARVERHAAL.filmbaan', 40, 40], // Jaarverhaal (1992 tot en met 1996): de filmploeg betaalt alleen op de baan, per wedstrijddag met een finale, gulden
+  ['JAARVERHAAL.filmmoe', 2, 2], // Jaarverhaal (1992 tot en met 1996): moeheid door de filmploeg thuis
+  ['JAARVERHAAL.rust', 3, 3], // Jaarverhaal (1992 tot en met 1996): rust zonder filmploeg
+  ['JAARVERHAAL.veld', 6000, 6000], // Jaarverhaal (1992 tot en met 1996): prijs van het trainingsveld, gulden
+  ['JAARVERHAAL.veldclub', 250, 250], // Jaarverhaal (1992 tot en met 1996): de club haalt zelf op, per wedstrijddag, gulden
+  ['JAARVERHAAL.veldgift', 250, 250], // Jaarverhaal (1992 tot en met 1996): zo veel geef je per keer, gulden
+  ['JAARVERHAAL.teken', 700, 700], // Jaarverhaal (1992 tot en met 1996): zo veel handtekeningen zijn nodig
+  ['JAARVERHAAL.tekendag', 35, 35], // Jaarverhaal (1992 tot en met 1996): handtekeningen per wedstrijddag
+  ['JAARVERHAAL.tekenfinale', 25, 25], // Jaarverhaal (1992 tot en met 1996): handtekeningen per finale
+  ['JAARVERHAAL.tekenwinst', 40, 40], // Jaarverhaal (1992 tot en met 1996): handtekeningen per gewonnen finale
+  ['JAARVERHAAL.benzine', 20, 20], // Jaarverhaal (1992 tot en met 1996): benzine naar het andere veld, gulden
+  ['JAARVERHAAL.zand', 0.3, 0.3], // Jaarverhaal (1992 tot en met 1996): kracht door het mulle zand
+  ['JAARVERHAAL.voer', 12, 12], // Jaarverhaal (1992 tot en met 1996): de slager betaalt het voer, per hond, gulden
+  ['JAARVERHAAL.garage', 50, 50], // Jaarverhaal (1992 tot en met 1996): de garage betaalt per wedstrijddag, gulden
+  ['JAARVERHAAL.bonus', 500, 500], // Jaarverhaal (1992 tot en met 1996): extra van de garage in december, gulden
+  ['JAARVERHAAL.vrij', 1, 1], // Jaarverhaal (1992 tot en met 1996): aanzien per finale zonder sponsor
+  ['JAARVERHAAL.logees', 10, 10], // Jaarverhaal (1992 tot en met 1996): moeheid door de gasten in januari
+  ['JAARVERHAAL.soep', 3, 3], // Jaarverhaal (1992 tot en met 1996): rust en vorm door de soep van Bep
+  ['JAARVERHAAL.koos', 0.3, 0.3], // Jaarverhaal (1992 tot en met 1996): leren starten van de papegaai
+  ['JAARVERHAAL.dijk', 1, 1], // Jaarverhaal (1992 tot en met 1996): aanzien per finale van de mensen van de dijk
+  ['JAARVERHAAL.worst', 3, 3], // Jaarverhaal (1992 tot en met 1996): rust en vorm door de worst van tante Riet
+  ['JAARVERHAAL.oefen', 30, 30], // Jaarverhaal (1992 tot en met 1996): geld voor het oefenen met de haas, gulden
   ['OPNIEUW.na', 3, 3], // Opnieuw in 1987 met een eigen pup: na zo veel seizoenen
   ['ROL.max', 24, 24], // Foto's op het rolletje van een seizoen
   ['ROL.mis', 3, 3], // Mislukte foto's op een vol rolletje

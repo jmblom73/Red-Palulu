@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="css/bokaal.css?v=57a806e0f43d">
 <link rel="stylesheet" href="css/weekbord.css?v=a578ded3f001">
 <link rel="stylesheet" href="css/familie.css?v=ddb8003e9ec8">
+<link rel="stylesheet" href="css/verhaal.css?v=2c2d2d7c298c">
 </head><body>
 <canvas id="beeld" role="img" aria-label="Driedimensionaal beeld van de kennel of de renbaan"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hondfilter" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values=".29 .67 .04 0 0  .29 .67 .04 0 0  0 .12 .88 0 0  0 0 0 1 0"/></filter></svg>
@@ -54,7 +55,7 @@
 <div id="handboek" hidden role="dialog" aria-modal="true" aria-labelledby="hulptitel"></div>
 <script>self.VERSIE = {"css/jury.css":"?v=b775704ce39e","css/slotfeest.css":"?v=45d458eb8a27","js/aivorm.js":"?v=3be0f883e35e","js/aivorm2.js":"?v=3fde8a018311","js/bandspeler.js":"?v=5e43b1d9742e","js/blafecht.js":"?v=42561c9c9f3c","js/boekje.js":"?v=63a4dd310557","js/gezicht.js":"?v=e3bf9cec37a0","js/grond.js":"?v=64e018eb71e1","js/jury.js":"?v=0866a48502bf","js/kantineecht.js":"?v=eb2099083f10","js/kiekwerk.js":"?v=107281d5f1fa","js/mensecht-1.js":"?v=4b07069505e3","js/mensecht-2.js":"?v=8749f1720a5d","js/mensecht-3.js":"?v=b6b8583c379d","js/mensecht-7.js":"?v=355655a45b3c","js/omroepecht.js":"?v=db568261b872","js/slotfeest.js":"?v=5bb3de28fbf8","js/weerecht.js":"?v=1c20119c1b16"};</script>
 <script src="lib/three.min.js?v=170c6789f432"></script>
-<script src="js/spel.js?v=02b3d15a644d"></script>
+<script src="js/spel.js?v=0ef45f1a0dea"></script>
 <script src="js/banenwerk.js?v=06522671e0b8"></script>
 <script src="js/leven.js?v=f347d44e4b84"></script>
 <script src="js/opdracht.js?v=9355f8350d72"></script>
@@ -69,16 +70,18 @@
 <script src="js/veteranen.js?v=494e98be858e"></script>
 <script src="js/fotorol.js?v=9627f333b73d"></script>
 <script src="js/jaardoel.js?v=3fe19d141b1c"></script>
-<script src="js/woorden.js?v=ad9af860e436"></script>
+<script src="js/jaarverhaal.js?v=9fe2127556ac"></script>
+<script src="js/woorden.js?v=92a7e21dbcf2"></script>
 <script src="js/toen.js?v=558d1d27ae6b"></script>
 <script src="js/kort.js?v=1d194b15c6e5"></script>
 <script src="js/groei.js?v=d264b3856665"></script>
 <script src="js/weekbord.js?v=653fab9631a6"></script>
-<script src="js/standaardcijfers.js?v=bacc4884c6ce"></script>
-<script src="js/cijferlijst.js?v=b3c9c3ab4c00"></script>
-<script src="js/cijferuitleg.js?v=f3a0e3ccb60e"></script>
+<script src="js/standaardcijfers.js?v=2354cff11ce3"></script>
+<script src="js/cijferlijst.js?v=8ac89c11e86d"></script>
+<script src="js/cijferuitleg.js?v=146397203f46"></script>
 <script src="js/cijferwerk.js?v=9a842bb3d341"></script>
-<script src="js/strip.js?v=369df8ae56e6"></script>
+<script src="js/strip.js?v=052ba3f9c6e9"></script>
+<script src="js/jaarprent.js?v=818eec109d17"></script>
 <script src="js/krant.js?v=34a866bfcaed"></script>
 <script src="js/leesmap.js?v=45efb7ad4a0b"></script>
 <script src="js/vandaag.js?v=328766560cc4"></script>
@@ -91,7 +94,7 @@
 <script src="js/aanmoedig.js?v=e19197f1d356"></script>
 <script src="js/natuur3d.js?v=1fe9d1ae4d4e"></script>
 <script src="js/omgeving.js?v=d0a857015305"></script>
-<script src="js/baan3d.js?v=d46dafc45345"></script>
+<script src="js/baan3d.js?v=5182b5554fca"></script>
 <script src="js/regen3d.js?v=51fbe7f7b407"></script>
 <script src="js/daglicht.js?v=5162c26618a2"></script>
 <script src="js/nacht3d.js?v=e4ed8a23e8d1"></script>
@@ -125,7 +128,7 @@
 <script src="js/laden.js?v=f0793acc89dc"></script>
 <script src="js/opslag.js?v=d0809e930446"></script>
 <script src="js/uitdagingen.js?v=f28339bb9f78"></script>
-<script src="js/handleiding.js?v=5794335565ed"></script>
+<script src="js/handleiding.js?v=5e439f0f8da9"></script>
 <script src="js/rondleiding.js?v=22ad7e702570"></script>
 <script src="js/hondbeeld.js?v=2679cb0346e1"></script>
 <script src="js/hondplaat.js?v=7241a2e51e8c"></script>
@@ -144,6 +147,6 @@
 <script src="js/familie.js?v=1ce6d3394376"></script>
 <script src="js/opening.js?v=77ab07bcdb33"></script>
 <script src="js/introfilm.js?v=59fd6050bfa6"></script>
-<script src="js/scherm.js?v=ffb21544a474"></script>
+<script src="js/scherm.js?v=242ad51afbc0"></script>
 <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { const doe = () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.warn('Offline opslag lukte niet', e)); typeof Later !== 'undefined' ? Later.einde(doe) : addEventListener('load', doe); } /* pas als het spel zelf binnen is: de app bewaart zo'n 85 MB, en dat mag het beginscherm niet ophouden */</script>
 </body></html>
