@@ -1329,7 +1329,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['ERF.perk', 0.36, 0.36], // Kans dat een buff erft (in beeld 36%)
   ['ERF.maat', 0.75, 0.75], // Schofthoogte erft (in beeld 75%)
   ['SPREID', 1.25, 1.25], // Verschil in schofthoogte binnen een nest, cm
-  ['GEWICHT.teef', 11.55, 11.55], // Ideaal gewicht van een gewone teef, kg
+  ['GEWICHT.teef', 11.28, 11.28], // Ideaal gewicht van een gewone teef, kg
   ['GEWICHT.reu', 13.25, 13.25], // Ideaal gewicht van een gewone reu, kg
   ['GEWICHT.cm', 48.2, 48.2], // Ideaal gewicht: bij deze schofthoogte, cm
   ['GEWICHT.macht', 2.7, 2.7], // Ideaal gewicht: hoe zwaar de schofthoogte telt
@@ -1432,7 +1432,7 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['HOOG.teef.1', 52, 52], // Grootste teef, cm
   ['HOOG.reu.0', 46, 46], // Kleinste reu, cm
   ['HOOG.reu.1', 53, 53], // Grootste reu, cm
-  ['MIDDEN.teef', 48, 48], // Gewone teef, cm
+  ['MIDDEN.teef', 48.5, 48.5], // Gewone teef, cm
   ['MIDDEN.reu', 49.5, 49.5], // Gewone reu, cm
   ['LOOPS', 21, 21], // Loops duurt, dagen
   ['NALOOPS', 21, 21], // Na de loopsheid minder in vorm, dagen
