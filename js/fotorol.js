@@ -18,8 +18,8 @@ const Rolletje = (() => {
   }
   // een vinger over een hoek van de lens: wazig en rozerood, want hij zit veel te dichtbij
   function duim(g) { g.save(); g.translate(60, H - 10); g.rotate(-.55); g.scale(1, .56); for (const [r, a] of [[400, .5], [360, .75], [330, 1]]) { const v = g.createRadialGradient(0, 0, 10, 0, 0, r); v.addColorStop(0, `rgba(96,30,18,${a})`); v.addColorStop(.5, `rgba(158,66,42,${a})`); v.addColorStop(.82, `rgba(214,128,96,${a * .8})`); v.addColorStop(1, 'rgba(224,150,118,0)'); g.fillStyle = v; g.fillRect(-r, -r, 2 * r, 2 * r); } g.restore(); }
-  function ontwikkel(rauw, { soort = '', onder = null, stempel = '', zaad = Math.random() } = {}) {
-    const c = doek(), g = c.getContext('2d');
+  function ontwikkel(rauw, { soort = '', onder = null, stempel = '', zaad = Math.random(), m = 1 } = {}) { // m: hoeveel keer zo groot als een gewone afdruk
+    const c = doek(B * m, H * m), g = c.getContext('2d'); g.scale(m, m);
     if (soort === 'bewogen') { const n = 26, s = 78; for (let i = 0; i < n; i++) { g.globalAlpha = 1 / (i + 1); g.drawImage(rauw, (i / (n - 1) - .5) * s, Math.sin(i / n * 3) * 9 - 4, B, H); } g.globalAlpha = 1; laag(g, 'destination-over', 1, () => g.drawImage(rauw, 0, 0, B, H)); }
     else { g.filter = 'blur(.7px) saturate(1.12)'; g.drawImage(rauw, 0, 0, B, H); g.filter = 'none'; }
     if (soort === 'dubbel' && onder) { laag(g, 'multiply', 1, () => vul(g, '#8d8d8d')); laag(g, 'screen', .8, () => g.drawImage(onder, 0, 0, B, H)); }

@@ -35,6 +35,7 @@ Het spel wordt bewaard in je browser. Wis je de browsergegevens, dan ben je je k
 | `js/baan3d.js`, `js/natuur3d.js` | Renbanen en landschap |
 | `js/training3d.js`, `js/hondspel.js` | Trainingen |
 | `js/blaf.js`, `js/blafecht.js`, `js/kant.js` | Hondengeluiden (berekend en opgenomen) en honden langs de kant |
+| `js/slotfeest.js`, `js/kiekwerk.js`, `js/boekje.js` | Het slotfeest aan het eind van het seizoen en het boekje van je plakboek |
 | `js/introfilm.js`, `img/introfilm/` | De introfilm, voor een breed scherm en voor een telefoon rechtop |
 | `js/muziek.js`, `audio/` | Muziek voor het menu, thuis, de club en de renbaan, door Jeroen gemaakt met Gemini, en losse geluiden |
 | `img/honden/`, `js/hondbeeld.js` | Hondenbeelden voor de hondkaarten, door Jeroen gemaakt met Gemini |
