@@ -1,0 +1,24 @@
+/* De drie kennels naast elkaar (js/kennels.js): drie hokken, met de nummers en kleuren van de eerste drie rendekken */
+.driehok { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px }
+:root:not(#k#k#k#k#k) .driehok .khok { all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;align-content:start;text-align:center;min-width:0;padding:0 5px 7px;border:2px solid var(--inkt);border-radius:5px 5px 3px 3px;background:var(--vak);color:var(--inkt);overflow:hidden;opacity:.86 }
+:root:not(#k#k#k#k#k) .driehok .khok[aria-pressed=true]:not(.vrij) { opacity:1;box-shadow:0 0 0 2px var(--papier),0 0 0 5px var(--rood,#c0392b) }
+:root:not(#k#k#k#k#k) .driehok .khok:focus-visible { outline:3px solid var(--geel);outline-offset:3px;opacity:1 }
+.driehok .khok:hover { opacity:1 }
+/* Sport op zondag: witte kaartjes op het blauwe beeld, dus donkere letters */
+:root[data-menu=televisie] .driehok { --inkt:#12275c;--vak:#fff;--papier:#fff }:root[data-menu=televisie] #boek .driehok .khok.vrij { background:#ffffffd9 }
+.driehok .kdek { position:absolute;left:0;top:0;z-index:1;min-width:24px;padding:2px 0 3px;border-radius:0 0 5px 0;font:800 16px/1.1 var(--kop);text-align:center;color:#fff;background:#b8232b }
+.driehok .k1 .kdek { background:#2457a6 }.driehok .k2 .kdek { background:#fff;color:#1b1710;box-shadow:inset -1px -1px 0 #1b171066 }
+.driehok .khond { display:flex;align-items:flex-end;justify-content:center;width:calc(100% + 10px);height:72px;padding:6px 6px 0;box-sizing:border-box;background:linear-gradient(#cfe0d4 0 66%,#9db277 66%);border-bottom:2px solid var(--inkt);font:800 34px/1 var(--kop);color:#3c4a2c }
+.driehok .khond .vacht.foto { width:auto;height:calc(100% - 3px);min-height:0;max-width:none;margin:0;flex:none }
+.driehok .khond .vacht:not(.foto) { width:58px;height:40px;min-height:0 }
+.driehok .khok b { font:700 15px/1.15 var(--kop);margin-top:6px;max-width:100%;overflow-wrap:anywhere;color:inherit }
+.driehok .khok small { font-size:13px;line-height:1.3;margin-top:3px;color:inherit;opacity:.86 }
+.driehok .khok em { font:700 12px/1 var(--kop);font-style:normal;margin-top:6px;padding:3px 7px;border-radius:9px;background:var(--rood,#c0392b);color:#fff }
+.driehok .khok.vrij { border-style:dashed;background:transparent }.driehok .khok.vrij .khond { align-items:center;padding-top:0;background:none;color:var(--inkt);opacity:.55;border-bottom-style:dashed }
+.kmeld { margin:4px 0 10px;font-weight:700 }
+.kwissel { position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgb(0 0 0/.45);cursor:progress }
+.kwissel b { padding:14px 22px;border-radius:6px;background:#1f1a10;color:#fdf7e1;font:700 20px var(--kop,sans-serif) }
+.kwissel p { max-width:min(420px,88vw);margin:0;padding:18px 20px;border-radius:6px;background:var(--papier);color:var(--inkt);display:grid;gap:12px;cursor:default }.kwissel p b { all:unset;font:700 20px/1.25 var(--kop) }
+.tv .driehok .khok b { font-size:20px }.tv .driehok .khok small { font-size:17px }.tv .driehok .khond { height:96px }
+@media (min-width:700px) { .driehok .khond { height:84px } }
+@media (max-height:480px) { .driehok .khond { height:54px } }
