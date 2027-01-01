@@ -5,10 +5,13 @@ const Nacht3D = (() => {
   const HOOG = 8.6, V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   let gloed = null, G = null, kleed = null;
   const doek = (n, f) => { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), q = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); f(q); g.fillStyle = q; g.fillRect(0, 0, n, n); return new THREE.CanvasTexture(c); };
-  // de plekken voor de masten: langs de buitenkant, om de 36 meter, maar niet in iemands beeld of door een heg
+  /* de plekken voor de masten: langs de buitenkant, om de 36 meter, maar niet in iemands beeld of door een heg, en nooit waar honden lopen. Jeroen, 1-1-2027: "de lampen moeten meer richting de heg geplaatst worden, ze lijken nu midden op de baan te staan".
+     Op zeven banen stond er een mast op de aanloop vanaf het starthok. Daarom telt nu de hele weg van elk hok tot voorbij de finish mee, met twee meter ruimte ernaast */
   function plekken(b, vrij) {
-    const ronde = 2 * b.L + 2 * Math.PI * b.R, s1 = b.L + Math.PI * b.R /* vanaf hier is het rondje dicht; daarvoor ligt bij sommige banen de uitloper met het starthok */, n = Math.round(ronde / 36), l = [];
-    for (let i = 0; i < n; i++) for (const [ds, lat] of [[0, 9.6], [4, 9.6], [-4, 9.6], [0, 11.5], [6, 11.5], [-6, 11.5], [0, 13.5], [0, 16]]) { const s = s1 + (i + .5) * ronde / n + ds, p = Baan3D.plek(b, s, Spel.BREED + lat - 7); if (vrij && !vrij(p.x, p.z, .5)) continue; l.push({ s, lat: Spel.BREED + lat - 7, ...p }); break; }
+    const W = Spel.BREED, ronde = 2 * b.L + 2 * Math.PI * b.R, s1 = b.L + Math.PI * b.R /* vanaf hier is het rondje dicht; daarvoor ligt bij sommige banen de uitloper met het starthok */, n = Math.round(ronde / 36), l = [], weg = [];
+    for (const af of [Spel.kort(b), Spel.lang(b)]) { const f = Spel.sFin(b, af); for (let s = f - af - 6; s < f + 30; s += 1.5) { const p = Baan3D.plek(b, s, W / 2); weg.push(p.x, p.z); } }
+    const loopt = p => { for (let i = 0; i < weg.length; i += 2) if (Math.hypot(weg[i] - p.x, weg[i + 1] - p.z) < W / 2 + 2) return true; return false; };
+    for (let i = 0; i < n; i++) for (const [ds, lat] of [[0, 9.6], [4, 9.6], [-4, 9.6], [0, 11.5], [6, 11.5], [-6, 11.5], [10, 9.6], [-10, 9.6], [0, 13.5], [8, 13.5], [-8, 13.5], [0, 16], [8, 16], [-8, 16], [0, 19]]) { const s = s1 + (i + .5) * ronde / n + ds, p = Baan3D.plek(b, s, W + lat - 7); if (vrij && !vrij(p.x, p.z, .5) || loopt(p)) continue; l.push({ s, lat: W + lat - 7, ...p }); break; }
     return l;
   }
   function maak(plek3, b) {

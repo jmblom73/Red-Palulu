@@ -1199,6 +1199,44 @@ globalThis.STANDAARDCIJFERS = Object.freeze([
   ['BIJZLEER.start', 0.04, 0.04], // Bijzondere dag: start (in beeld 4%)
   ['BIJZLEER.bocht', 0.04, 0.04], // Bijzondere dag: bochtenwerk (in beeld 4%)
   ['BIJZLEER.top', 0.02, 0.02], // Bijzondere dag: topsnelheid (in beeld 2%)
+  ['BOKAAL.vanaf', 150, 150], // Eigen wedstrijd: kan vanaf zoveel in kas, gulden
+  ['BOKAAL.tin', 60, 60], // Bokaal van tin, gulden
+  ['BOKAAL.koper', 110, 110], // Bokaal van koper, gulden
+  ['BOKAAL.zilver', 240, 240], // Bokaal van zilver, gulden
+  ['BOKAAL.goud', 480, 480], // Bokaal, verguld, gulden
+  ['BOKAAL.massief', 4500, 4500], // Bokaal van massief goud, gulden
+  ['BOKAAL.amfoor', 20, 20], // Bokaal: een vaas met oren kost extra, gulden
+  ['BOKAAL.terrine', 40, 40], // Bokaal: een soepterrine kost extra, gulden
+  ['BOKAAL.beeld', 90, 90], // Bokaal: een beeldje kost extra, gulden
+  ['BOKAAL.plaatje', 15, 15], // Bokaal: een plaatje erbij, gulden
+  ['BOKAAL.huur', 60, 60], // Eigen wedstrijd: huur van een baan, gulden
+  ['BOKAAL.ver', 90, 90], // Eigen wedstrijd: huur van Beringen, gulden
+  ['BOKAAL.snert', 45, 45], // Eigen wedstrijd: snert voor iedereen, gulden
+  ['BOKAAL.fanfare', 120, 120], // Eigen wedstrijd: de fanfare, gulden
+  ['BOKAAL.lampen', 80, 80], // Eigen wedstrijd: lampen langs de baan, gulden
+  ['BOKAAL.a', 100, 100], // Gasten: prijzengeld voor een gewone A-hond, gulden
+  ['BOKAAL.b', 30, 30], // Gasten: erbij per punt boven de 60, gulden
+  ['BOKAAL.c', 2.2, 2.2], // Gasten: extra voor de top, gulden
+  ['BOKAAL.perB', 10, 10], // Gasten: per punt boven de 52, in klasse B en C, gulden
+  ['BOKAAL.top', 2500, 2500], // Gasten: de bekendste hond, gulden
+  ['BOKAAL.ster', 0.12, 0.12], // Gasten: korting per ster (in beeld 12%)
+  ['BOKAAL.basis', 5.5, 5.5], // Cijfer van de reling: begin
+  ['BOKAAL.veld', 1.2, 1.2], // Cijfer: voor sterke honden, hooguit
+  ['BOKAAL.spanning', 1.1, 1.1], // Cijfer: voor een spannende finish, hooguit
+  ['BOKAAL.saai', 0.4, 0.4], // Cijfer: eraf voor een saaie ren
+  ['BOKAAL.leeg', 0.35, 0.35], // Cijfer: eraf per leeg hok
+  ['BOKAAL.nat', 0.5, 0.5], // Cijfer: eraf voor regen
+  ['BOKAAL.warm', 0.2, 0.2], // Cijfer: voor de snert
+  ['BOKAAL.muziek', 0.2, 0.2], // Cijfer: voor de fanfare
+  ['BOKAAL.licht', 0.3, 0.3], // Cijfer: voor de lampen
+  ['BOKAAL.weer', 0.3, 0.3], // Cijfer: eraf als je zelf blijft winnen
+  ['BOKAAL.bekend', 7, 7], // Een ster vanaf dit cijfer
+  ['BOKAAL.roem', 1, 1], // Eigen wedstrijd: aanzien
+  ['GLANS.tin', 0, 0], // Cijfer: voor een bokaal van tin
+  ['GLANS.koper', 0.15, 0.15], // Cijfer: voor een bokaal van koper
+  ['GLANS.zilver', 0.3, 0.3], // Cijfer: voor een bokaal van zilver
+  ['GLANS.goud', 0.45, 0.45], // Cijfer: voor een vergulde bokaal
+  ['GLANS.massief', 0.7, 0.7], // Cijfer: voor een bokaal van massief goud
   ['OEFENING.haas.w', 12, 12], // Achter de haas kan vanaf, maanden
   ['OEFENING.start.w', 12, 12], // Starthok oefenen kan vanaf, maanden
   ['OEFENING.proef.w', 15, 15], // Proefren kan vanaf, maanden

@@ -259,6 +259,44 @@ BIJZLEER.duur|Dit deel van wat een hond nog kan leren aan uithouding, leert hij 
 BIJZLEER.start|Dit deel van wat een hond nog kan leren aan de start, leert hij op een bijzondere dag.|Je hond leert er meer van.
 BIJZLEER.bocht|Dit deel van wat een hond nog kan leren aan bochtenwerk, leert hij op een bijzondere dag.|Je hond leert er meer van.
 BIJZLEER.top|Dit deel van wat een hond nog kan leren aan topsnelheid, leert hij op een bijzondere dag.|Je hond leert er meer van.
+BOKAAL.vanaf|Zoveel geld moet er in kas zijn voordat je voor het eerst een eigen wedstrijd kunt uitschrijven.|Je kunt er later mee beginnen.|Je kunt er eerder mee beginnen.
+BOKAAL.tin|Zoveel kost een bokaal van tin.|Duurder.
+BOKAAL.koper|Zoveel kost een bokaal van koper.|Duurder.
+BOKAAL.zilver|Zoveel kost een bokaal van zilver.|Duurder.
+BOKAAL.goud|Zoveel kost een vergulde bokaal.|Duurder.
+BOKAAL.massief|Zoveel kost een bokaal van massief goud. Dit is het duurste wat er in het spel te koop is.|Je moet er langer voor sparen.
+BOKAAL.amfoor|Zoveel komt er bij de prijs van het metaal als je de vaas met oren kiest.|Duurder.
+BOKAAL.terrine|Zoveel komt er bij de prijs van het metaal als je de soepterrine kiest.|Duurder.
+BOKAAL.beeld|Zoveel komt er bij de prijs van het metaal als je het beeldje van je hond kiest.|Duurder.
+BOKAAL.plaatje|Gebruik je dezelfde bokaal nog een jaar, dan betaal je alleen het plaatje met de naam van de winnaar.|Een volgende keer kost meer.
+BOKAAL.huur|Zoveel kost het om je wedstrijd op een andere baan dan je eigen te houden.|Weggaan kost meer.
+BOKAAL.ver|Zoveel kost de baan in België.|Beringen kost meer.
+BOKAAL.snert|Zoveel vraagt Greet voor de snert.|Duurder.
+BOKAAL.fanfare|Zoveel vraagt de fanfare.|Duurder.
+BOKAAL.lampen|Zoveel kosten de lampen, zodat je in de avond kunt rennen.|Duurder.
+BOKAAL.a|Een hond uit klasse A komt niet voor niets. Dit vraagt de eigenaar als de hond gemiddeld 60 punten heeft.|Goede honden komen minder snel.|Goede honden komen sneller.
+BOKAAL.b|Zoveel vraagt de eigenaar meer, per punt dat de hond beter is dan 60.|Sterke honden worden duurder.|Sterke honden worden goedkoper.
+BOKAAL.c|Dit telt steeds zwaarder mee, hoe verder de hond boven de 60 punten zit.|Vooral de allerbesten worden duurder.|De allerbesten komen sneller.
+BOKAAL.perB|Honden onder de 52 punten komen voor de eer. Daarboven vraagt de eigenaar dit per punt.|Goede honden uit klasse B kosten meer.
+BOKAAL.top|Voor minder dan dit bedrag komt de bekendste hond niet.|De bekendste hond komt minder snel.|De bekendste hond komt sneller.
+BOKAAL.ster|Je wedstrijd krijgt een ster als de reling een goed cijfer geeft. Per ster vragen de eigenaren zoveel minder.|Een bekende wedstrijd trekt sneller goede honden.
+BOKAAL.basis|Met dit cijfer begint elke eigen wedstrijd.|Hogere cijfers.|Lagere cijfers.
+BOKAAL.veld|Zoveel komt erbij als er zes toppers lopen.|Een sterk veld telt zwaarder.
+BOKAAL.spanning|Zoveel komt erbij als de eerste twee bijna gelijk over de streep komen.|Een spannende finish telt zwaarder.
+BOKAAL.saai|Zoveel gaat eraf als de winnaar meer dan een seconde voor is.|Een saaie ren kost meer.
+BOKAAL.leeg|Zoveel gaat eraf voor elk starthok waar geen hond in zit.|Lege hokken kosten meer.
+BOKAAL.nat|Zoveel gaat eraf als het regent.|Regen kost meer.
+BOKAAL.warm|Zoveel komt erbij als er snert is. Met regen telt het dubbel.|Snert levert meer op.
+BOKAAL.muziek|Zoveel komt erbij als de fanfare speelt.|De fanfare levert meer op.
+BOKAAL.licht|Zoveel komt erbij als er lampen langs de baan staan.|De lampen leveren meer op.
+BOKAAL.weer|Wint er jaar na jaar een hond van jou, dan gaat er per jaar op rij zoveel af, tot hooguit drie keer.|Je eigen bokaal winnen kost meer.
+BOKAAL.bekend|Geeft de reling minstens dit cijfer, dan krijgt je wedstrijd er een ster bij.|Sterren worden moeilijker.|Sterren worden makkelijker.
+BOKAAL.roem|Het aanzien dat je kennel krijgt, van 1 bij een laag cijfer tot 6 bij een negen, maal dit getal.|Je wedstrijd levert meer aanzien op.|Je wedstrijd levert minder aanzien op.
+GLANS.tin|Zoveel komt erbij voor een bokaal van tin.|Tin levert meer op.
+GLANS.koper|Zoveel komt erbij voor een bokaal van koper.|Koper levert meer op.
+GLANS.zilver|Zoveel komt erbij voor een bokaal van zilver.|Zilver levert meer op.
+GLANS.goud|Zoveel komt erbij voor een vergulde bokaal.|Verguld levert meer op.
+GLANS.massief|Zoveel komt erbij voor een bokaal van massief goud.|Massief goud levert meer op.
 JURY.foto|Zo veel waardering van de club krijg je voor elke finishfoto die je goed leest.|Goed kijken levert meer op.
 JURY.drie|Dit komt erbij als je alle drie de finishfoto's goed hebt.|Alles goed is meer waard.
 JURY.weer|Zit je aan de jurytafel, dan vraagt de club het op zijn vroegst na zo veel dagen weer. In de kantine mag het elke wedstrijddag.|De club vraagt het minder vaak.

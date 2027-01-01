@@ -254,6 +254,44 @@ BIJZLEER.duur|Bijzondere dag: uithouding|%
 BIJZLEER.start|Bijzondere dag: start|%
 BIJZLEER.bocht|Bijzondere dag: bochtenwerk|%
 BIJZLEER.top|Bijzondere dag: topsnelheid|%
+BOKAAL.vanaf|Eigen wedstrijd: kan vanaf zoveel in kas|f
+BOKAAL.tin|Bokaal van tin|f
+BOKAAL.koper|Bokaal van koper|f
+BOKAAL.zilver|Bokaal van zilver|f
+BOKAAL.goud|Bokaal, verguld|f
+BOKAAL.massief|Bokaal van massief goud|f
+BOKAAL.amfoor|Bokaal: een vaas met oren kost extra|f
+BOKAAL.terrine|Bokaal: een soepterrine kost extra|f
+BOKAAL.beeld|Bokaal: een beeldje kost extra|f
+BOKAAL.plaatje|Bokaal: een plaatje erbij|f
+BOKAAL.huur|Eigen wedstrijd: huur van een baan|f
+BOKAAL.ver|Eigen wedstrijd: huur van Beringen|f
+BOKAAL.snert|Eigen wedstrijd: snert voor iedereen|f
+BOKAAL.fanfare|Eigen wedstrijd: de fanfare|f
+BOKAAL.lampen|Eigen wedstrijd: lampen langs de baan|f
+BOKAAL.a|Gasten: prijzengeld voor een gewone A-hond|f
+BOKAAL.b|Gasten: erbij per punt boven de 60|f
+BOKAAL.c|Gasten: extra voor de top|f
+BOKAAL.perB|Gasten: per punt boven de 52, in klasse B en C|f
+BOKAAL.top|Gasten: de bekendste hond|f
+BOKAAL.ster|Gasten: korting per ster|%
+BOKAAL.basis|Cijfer van de reling: begin|
+BOKAAL.veld|Cijfer: voor sterke honden, hooguit|
+BOKAAL.spanning|Cijfer: voor een spannende finish, hooguit|
+BOKAAL.saai|Cijfer: eraf voor een saaie ren|
+BOKAAL.leeg|Cijfer: eraf per leeg hok|
+BOKAAL.nat|Cijfer: eraf voor regen|
+BOKAAL.warm|Cijfer: voor de snert|
+BOKAAL.muziek|Cijfer: voor de fanfare|
+BOKAAL.licht|Cijfer: voor de lampen|
+BOKAAL.weer|Cijfer: eraf als je zelf blijft winnen|
+BOKAAL.bekend|Een ster vanaf dit cijfer|
+BOKAAL.roem|Eigen wedstrijd: aanzien|
+GLANS.tin|Cijfer: voor een bokaal van tin|
+GLANS.koper|Cijfer: voor een bokaal van koper|
+GLANS.zilver|Cijfer: voor een bokaal van zilver|
+GLANS.goud|Cijfer: voor een vergulde bokaal|
+GLANS.massief|Cijfer: voor een bokaal van massief goud|
 OEFENING.haas.w|Achter de haas kan vanaf|mnd
 OEFENING.start.w|Starthok oefenen kan vanaf|mnd
 OEFENING.proef.w|Proefren kan vanaf|mnd
