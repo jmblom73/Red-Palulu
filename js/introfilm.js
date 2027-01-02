@@ -9,25 +9,30 @@ const Introfilm = (() => {
   // het uitlegfilmpje: beelden van 1/30 seconde. De zin voor pc, telefoon en tv; staat er maar één, dan geldt die overal
   const K = t => `<kbd>${t}</kbd>`, pijl = d => `<kbd><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2 2v8l8-4z" transform="rotate(${d} 6 6)"/></svg></kbd>`;
   const UITLEG = [
-    [4, 82, 'Beelden uit het spel, geen echte uitslagen.'],
-    [98, 250, 'Thuis kies je een training voor je hond.'],
-    [258, 336, `Je doet zelf mee. ${K('Spatie')} is springen.`, 'Je doet zelf mee. Tik op Spring voor de tak.', `Je doet zelf mee. ${K('OK')} is springen.`],
-    [353, 416, 'Op zaterdag oefen je met de club.'],
-    [424, 516, `Nu rijd jij de haas. Houd ${K('Spatie')} vast voor gas.`, 'Nu rijd jij de haas. Houd de ronde knop vast voor gas.', `Nu rijd jij de haas. Houd ${K('OK')} vast voor gas.`],
-    [533, 628, 'Op de renbaan krijg je een opdracht.'],
-    [634, 703, 'Laat je hond eerst warm lopen.'],
-    [710, 831, 'Dan wordt er geloot, en gaan de honden het hok in.'],
-    [848, 986, 'Je hond rent zelf. Jij helpt op het goede moment.'],
-    [992, 1121, `Kies hoe je kijkt met ${K('C')}.`, 'Kies hoe je kijkt: onder de drie puntjes.', `Kies hoe je kijkt met ${pijl(90)}.`],
-    [1127, 1227, `Hond in de weg? Stap opzij met ${K('A')} of ${K('D')}.`, `Hond in de weg? Stap opzij met ${pijl(180)} of ${pijl(0)}.`],
-    [1233, 1392, `Het laatste stuk: ${K('Spatie')} voor de Eindboost. Dat kan één keer per wedstrijddag.`, 'Het laatste stuk: tik op Eindboost. Dat kan één keer per wedstrijddag.', `Het laatste stuk: ${K('OK')} voor de Eindboost. Dat kan één keer per wedstrijddag.`],
-    [1400, 1482, 'De eerste twee gaan door naar de halve finale.'],
-    [1488, 1581, 'Win je de finale, dan is de beker voor jou.'],
-    [1598, 1722, 'Genoeg gespaard? Kies een dekreu en plan een nest.'],
-    [1728, 1797, 'En fok je eigen kampioen.'],
-    [1808, 9999, 'Meer weten? Alles staat in de handleiding.'] // deze blijft staan als de film uit is
+    [4, 67, 'Beelden uit het spel, geen echte uitslagen.'],
+    [83, 220, 'Thuis kies je een training voor je hond.'],
+    [228, 308, `Je doet zelf mee. ${K('Spatie')} is springen.`, 'Je doet zelf mee. Tik op Spring voor de tak.', `Je doet zelf mee. ${K('OK')} is springen.`],
+    [318, 398, 'Meer honden? Op het weekbord regel je alles tegelijk.'],
+    [413, 474, 'Op zaterdag oefen je met de club.'],
+    [482, 562, `Nu rijd jij de haas. Houd ${K('Spatie')} vast voor gas.`, 'Nu rijd jij de haas. Houd de ronde knop vast voor gas.', `Nu rijd jij de haas. Houd ${K('OK')} vast voor gas.`],
+    [578, 656, 'Elke renbaan heeft zijn eigen omgeving.'],
+    [662, 746, 'Op de wedstrijddag krijg je een opdracht.'],
+    [752, 821, 'Laat je hond eerst warm lopen.'],
+    [827, 951, 'Dan wordt er geloot, en gaan de honden het hok in.'],
+    [968, 1121, 'Je hond rent zelf. Jij helpt op het goede moment.'],
+    [1127, 1226, `Kies hoe je kijkt met ${K('C')}.`, 'Kies hoe je kijkt: onder de drie puntjes.', `Kies hoe je kijkt met ${pijl(90)}.`],
+    [1232, 1331, `Hond in de weg? Stap opzij met ${K('A')} of ${K('D')}.`, `Hond in de weg? Stap opzij met ${pijl(180)} of ${pijl(0)}.`],
+    [1337, 1406, 'Drie knoppen. Je kiest er één per wedstrijddag.'],
+    [1412, 1481, `Cruise, met ${K('Spatie')}: adem sparen voor het slot.`, 'Tik op Cruise: adem sparen voor het slot.', `Cruise, met ${K('OK')}: adem sparen voor het slot.`],
+    [1487, 1586, `Of Versnelling: harder, tot de adem op is. Houd ${K('Spatie')} even vast.`, 'Of tik op Versnelling: harder, tot de adem op is.', `Of Versnelling, met ${pijl(-90)} en ${K('OK')}: harder, tot de adem op is.`],
+    [1592, 1747, `Of wacht op de Eindboost, met ${K('Spatie')}. Die duurt tot de finish.`, 'Of wacht op de Eindboost. Die duurt tot de finish.', `Of wacht op de Eindboost, met ${K('OK')}. Die duurt tot de finish.`],
+    [1757, 1841, 'De eerste twee gaan door naar de halve finale.'],
+    [1847, 1941, 'Win je de finale, dan is de beker voor jou.'],
+    [1958, 2081, 'Genoeg gespaard? Kies een dekreu en plan een nest.'],
+    [2087, 2156, 'En fok je eigen kampioen.'],
+    [2168, 9999, 'Meer weten? Alles staat in de handleiding.'] // deze blijft staan als de film uit is
   ];
-  const DELEN = [[82, 'Thuis', 'groen'], [337, 'Clubzaterdag', 'blauw'], [517, 'Renbaan', 'rood'], [832, 'De ren', 'rood'], [1582, 'Fokken', 'groen']];
+  const DELEN = [[67, 'Thuis', 'groen'], [397, 'Clubzaterdag', 'blauw'], [562, 'Renbaan', 'rood'], [952, 'De ren', 'rood'], [1942, 'Fokken', 'groen']];
   const FILMS = { intro: { map: 'img/introfilm/', fps: 24, naam: 'Introfilm', zinnen: ZINNEN }, uitleg: { map: 'img/uitlegfilm/', fps: 30, naam: 'Zo speel je Red Palulu', zinnen: UITLEG, delen: DELEN } };
   const opTv = () => 'tv' in document.documentElement.dataset, soort = () => opTv() ? 2 : matchMedia('(pointer:fine)').matches ? 0 : 1;
   let F = FILMS.intro, staand = false, vak = null, film = null, zin = null, knop = null, klaar = null, nr = -1, lus = 0, stil = false, laatst = performance.now(), klok = 0, oudFocus = null, hulp = {}, vol = null;

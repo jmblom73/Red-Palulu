@@ -180,7 +180,7 @@
   /* het introfilmpje (js/introfilm.js) terugkijken vanaf het beginscherm (Jeroen, 1-1-2027) */
   const filmKnop = () => '<button id="filmk" data-doe="introfilm" title="Het introfilmpje bekijken"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>Film</button>',
     /* en het uitlegfilmpje: zo speel je het (Jeroen, 1-1-2027). Geel zolang er nog geen kennel is */
-    uitlegKnop = nieuw => `<button id="uitlegk"${nieuw ? ' class="nu"' : ''} data-doe="uitlegfilm" title="Filmpje van een minuut: zo speel je Red Palulu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>Zo speel je</button>`,
+    uitlegKnop = nieuw => `<button id="uitlegk"${nieuw ? ' class="nu"' : ''} data-doe="uitlegfilm" title="Filmpje van ruim een minuut: zo speel je Red Palulu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>Zo speel je</button>`,
     filmKeus = o => ({ geluid: Instel.get('geluid'), volume: Instel.get('volume') / 100, /* de geluiden van de kennel en de renbaan zijn stil zolang de film loopt */ begin() { Toneel.Geluid.wacht(true); }, einde() { Toneel.Geluid.wacht(!!pz); }, ...o });
   /* kies je begin en de sterkte van de tegenstanders (Jeroen, 30-12-2026). De keuze staat vast zodra de kennel er is */
   const BEGIN = {
