@@ -172,8 +172,10 @@ const Omgeving = (() => {
       zaad = oud; return { mensen, honden };
     }
     const sla = n => { while (n-- > 0) r(); }; // toeval overslaan
+    /* water dat er niet meer is: alles loopt evenver door, ook het toeval, maar wat het neerzette gaat weer weg. Zo blijft elke boom staan waar hij stond */
+    const droog = (p, o) => { const n = G.children.length; water(p, o); while (G.children.length > n) { const m = G.children.at(-1); G.remove(m); m.geometry?.dispose(); } };
     const klaar = () => { for (const m of [steen, hout]) if (m.P.length) G.add(m.mesh()); };
-    return { b, G, L, R, W, H, zP, fx, wit, starts, veel, sla, bomen, mensen, lat, vrij, blok, op, huis, jury, tribune, afdak, veld, pad, vlek, haag, langs, hek, doel, lamp, water, boom, bosvak, woud, ver, caravan, auto, parkeer, parasol, tafels, hekken, podium, extra, rondom, klaar, reling, publiek, baas, honden2, vlaggen };
+    return { b, G, L, R, W, H, zP, fx, wit, starts, veel, sla, droog, bomen, mensen, lat, vrij, blok, op, huis, jury, tribune, afdak, veld, pad, vlek, haag, langs, hek, doel, lamp, water, boom, bosvak, woud, ver, caravan, auto, parkeer, parasol, tafels, hekken, podium, extra, rondom, klaar, reling, publiek, baas, honden2, vlaggen };
   }
 
   /* ---------- per baan. extra = derde starthok op de foto: [plek voor het begin van het rechte stuk aan de overkant in meters, bocht erna in radialen, staat er een hok?] ---------- */
@@ -198,8 +200,8 @@ const Omgeving = (() => {
     } },
     // het hok op het rechte stuk aan de overkant was voor een sprint van 100 meter (verteld door Jeroen, 26-12-2026)
     geldrop: { extra: [24, 0, 1], bouw(t) {
-      t.jury({ w: 5.4, d: 4.3, h: 2.7, dak: 'zadel', dk: '#5b4550', rh: 1.3 }); t.starts.forEach(u => t.afdak(u, '#d5d9d5')); t.G.userData.podium = { x: t.fx - 5, z: t.R - 5.2 }; // de strook tussen het water en de reling is smal
-      t.water([[-66, -10], [-60, -25], [-42, -30.5], [-10, -31], [20, -30.5], [46, -31], [62, -22], [68, -6], [67.5, 8], [60, 22], [44, 31], [18, 35.5], [-12, 35], [-38, 32], [-56, 25], [-65, 10]], { riet: 2600, lelies: [[-48, 10, 17, 17, 620], [-42, -16, 15, 9, 260], [-2, 4, 26, 14, 300], [-6, -14, 16, 8, 170], [44, -22, 14, 7, 110], [48, 28, 14, 6, 150]] });
+      t.jury({ w: 5.4, d: 4.3, h: 2.7, dak: 'zadel', dk: '#5b4550', rh: 1.3 }); t.starts.forEach(u => t.afdak(u, '#d5d9d5')); t.G.userData.podium = { x: t.fx - 5, z: t.R - 5.2 }; // Het middenterrein was gras (Jeroen, 2-1-2027, bij de vraag of er toen al water lag: "Het was gras"). De vijver van de latere luchtfoto is dus weg
+      t.droog([[-66, -10], [-60, -25], [-42, -30.5], [-10, -31], [20, -30.5], [46, -31], [62, -22], [68, -6], [67.5, 8], [60, 22], [44, 31], [18, 35.5], [-12, 35], [-38, 32], [-56, 25], [-65, 10]], { riet: 2600, lelies: [[-48, 10, 17, 17, 620], [-42, -16, 15, 9, 260], [-2, 4, 26, 14, 300], [-6, -14, 16, 8, 170], [44, -22, 14, 7, 110], [48, 28, 14, 6, 150]] });
       t.huis({ x: 22, z: -72, w: 14, d: 8, h: 2.9, ry: Math.PI, muur: '#d6cfbd', dk: '#6a6460', rh: 2, ramen: 5, deur: 2 }); t.veld([[8, -84], [36, -84], [36, -78], [8, -78]], 'asfalt'); t.parkeer(11, -81, 7, 3.2); t.veld([[-52, -86], [-23, -85], [-22, -71], [-48, -69]], 'zand');
       t.veld([[78, 20], [97, 20], [97, 50], [80, 52]], 'aarde', 2.5); t.auto(93.5, -12, 1.5, '#8d8f92'); t.auto(96, 41, 1.1, '#5a6a4a'); { const M = t.op(84, 38.5, -.9); for (const q of [-.7, .7]) t.wit.doos(.08, 1.7, .08, q, .85, 0, '#6d5638', 0, 0, M); t.wit.doos(1.7, .95, .05, 0, 1.45, 0, '#f4f1e6', 0, 0, M); }
       t.woud(620, (x, z) => z < -66 && x > -56 && x < 40 || x > 62 && x < 97 && z > -40 && z < 52, [10, 16], 16); t.ver();

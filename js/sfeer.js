@@ -1,8 +1,8 @@
-/* Sfeer: het filmpje bij aankomst op de renbaan (wens van Jeroen, 25-12-2026). Vijf shots: de baan van bovenaf, bezoekers en eigenaren
+/* Sfeer: het filmpje bij aankomst op de renbaan (wens van Jeroen, 25-12-2026). Eerst het herkenningspunt van deze baan (js/herken.js, 2-1-2027), dan vijf shots: de baan van bovenaf, bezoekers en eigenaren
    met hun honden achter het publiek, het publiek langs de reling, de honden die de baan mogen bekijken, en tot slot je eigen hond. */
 const Sfeer = (() => {
   const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = Spel.clamp, lerp = (a, b, t) => a + (b - a) * t, vlak = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-  const DUUR = [7, 5.2, 3.8, 5.4, 5], NAAM = ['boven', 'plein', 'publiek', 'parade', 'hond'], LOOP = 1.15, OP = V3(0, 1, 0);
+  const DUUR = [3, 6, 5.2, 3.8, 5.4, 5], NAAM = ['plek', 'boven', 'plein', 'publiek', 'parade', 'hond'], LOOP = 1.15, OP = V3(0, 1, 0);
   const BAND = ['#c4222c', '#2f5f8f', '#d8a92a', '#2f6b46', '#7a4a78', '#1f1f1f'];
   const STAP = .64, hoofd = V3(0, 1.62, 0); // STAP: zo ver loopt de hond naast zijn baas
 
@@ -24,11 +24,13 @@ const Sfeer = (() => {
     const eigen = lijst.filter(q => q.mij).slice(0, 2), rest = lijst.filter(q => !q.mij), parade = [...eigen, ...rest.splice(0, (licht ? 3 : 5) - eigen.length)].map((q, i) => paar(q, i)), plein = rest.splice(0, licht ? 1 : 3).map((q, i) => paar(q, i + 3, { fijn: 1 })), ander = plein.length ? [2, 10, 6].slice(0, licht ? 1 : 3).map(i => { const p = x.persoon(i, { fijn: 1 }); groep.add(p); if (regen) { const q = Regen3D.losseParaplu(i); q.position.set(.2, 1.97, -.12); q.rotation.set(.06, i, .05); p.add(q); } return p; }) : [];
     const kist = G.userData.kist; if (kist) kist.visible = false; const bij = (h, s0, s1) => { for (let s = s0; s < s1; s += 1) if (h.position.distanceTo(P(s, 3.4)) < 5) return true; return false; }; for (const h of G.userData.hokken || []) h.visible = !bij(h, sf - 24, sf + 10);
     const pl = G.userData.plein, a = pl ? pl.a : 0, u = V3(Math.cos(a), 0, -Math.sin(a)), w = V3(Math.sin(a), 0, Math.cos(a)), hier = (i, j, y = 0) => V3(pl.x, y, pl.z).addScaledVector(u, i).addScaledVector(w, j); // u: naar rechts in beeld, w: naar de camera toe
-    const rij = NAAM.map((n, i) => [n, DUUR[i]]).filter(([n]) => n !== 'plein' || pl && plein.length).filter(([n]) => n !== 'parade' || parade.length > 1).filter(([n]) => n !== 'hond' || parade.length), totaal = rij.reduce((q, r) => q + r[1], 0), hx = L / 2 + R + W + 6, hz = R + W + 6;
+    const zicht = globalThis.Herken?.kijk(b), rij = NAAM.map((n, i) => [n, DUUR[i] * (n === 'plek' ? zicht?.length || 0 : 1)]).filter(q => q[1]).filter(([n]) => n !== 'plein' || pl && plein.length).filter(([n]) => n !== 'parade' || parade.length > 1).filter(([n]) => n !== 'hond' || parade.length), totaal = rij.reduce((q, r) => q + r[1], 0), hx = L / 2 + R + W + 6, hz = R + W + 6;
     const F = { groep, honden, t: 0, duur: totaal, shot: '', nr: -1, sprong: false, op: 1, zacht: 1, c: V3(), l: V3(), f: 40, schaduw: [V3(), 20] };
     const wijd = (f, k = 1.7) => cam.aspect < 1.3 ? 114.6 * Math.atan(Math.tan(f / 114.6) * Math.min(k, 1.3 / cam.aspect)) : f, cam = x.cam; let blaf = 1.5;
 
     const SHOT = {
+      // het herkenningspunt: een, twee of drie stille beelden na elkaar, met een camera die heel langzaam opzij schuift
+      plek(t, T, nieuw) { const d = T / zicht.length, i = Math.min(zicht.length - 1, Math.floor(t / d)), [c, l, f] = zicht[i], u = stil ? 0 : t / d - i - .5, dx = l[0] - c[0], dz = l[2] - c[2], n = Math.hypot(dx, dz); if (nieuw || F.beeld !== i) { F.beeld = i; F.sprong = true; } F.c.set(c[0] - dz / n * u * 3, c[1] + u * .5, c[2] + dx / n * u * 3); F.l.set(...l); F.f = wijd(f); F.zacht = .12; if (nieuw) F.schaduw = [V3(0, 0, 0), hx + 14, 190]; },
       // van hoog boven de baan in één beweging naar de finish. Op een staand scherm ligt de baan in de lengte
       boven(t, T, nieuw) {
         const k = stil ? .02 : .05 * t / T + .95 * vlak((t / T - .24) / .76), staand = cam.aspect < 1, f = lerp(staand ? 52 : 46, wijd(44), k), tf = Math.tan((staand ? 52 : 46) / 114.6), D = Math.max((staand ? hz : hx) / (tf * cam.aspect), (staand ? hx : hz) * .9 / tf) * 1.06, eind = P(sf - 13, -14); eind.y = 7.5;
